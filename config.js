@@ -5,5 +5,5 @@
 // https://github.com/ACE-Mario/hypixel.aceclan.lol/edit/main/config.js
 // This file is public, so anyone can see the key.
 window.ACE_CONFIG = {
-  hypixelApiKey: '0c3b5a0b-4ced-4207-a0a0-b96a4c0ce530',
+  hypixelApiKey: '7a91079a-cfca-4896-88bd-0659b51fd6f9',
 };
