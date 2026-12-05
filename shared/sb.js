@@ -99,8 +99,12 @@ const U = (() => {
   /** The site-wide Hypixel API key from /config.js (edit that file to change it). */
   const apiKey = () => (window.ACE_CONFIG && window.ACE_CONFIG.hypixelApiKey) || '';
 
-  /** GET a Hypixel API path (e.g. '/v2/counts'), sending the saved key. Resolves to the JSON body. */
-  async function hypixel(path, key = apiKey()) {
+  // Hypixel's public resources need no key. Leaving the key off those keeps them from using up the shared
+  // key's rate limit (every visitor shares it) and skips the extra CORS preflight request a custom header causes.
+  const PUBLIC = /^\/v2\/(resources\/|skyblock\/(bazaar|auctions|auctions_ended|firesales)(\?|$))/;
+
+  /** GET a Hypixel API path (e.g. '/v2/counts'), sending the saved key when the path needs one. Resolves to the JSON body. */
+  async function hypixel(path, key = PUBLIC.test(path) ? '' : apiKey()) {
     const r = await fetch('https://api.hypixel.net' + path, { headers: key ? { 'API-Key': key } : {} });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || j.success === false) throw Object.assign(new Error(j.cause || 'HTTP ' + r.status), { status: r.status });
@@ -143,16 +147,23 @@ const U = (() => {
   }
 
   /* ---------- the logged-in profile's data (cached for a few minutes per tab) ---------- */
-  const CACHE_TTL = 5 * 60e3, memo = {};
+  const CACHE_TTL = 5 * 60e3, memo = {}, inFlight = {};
   async function cachedApi(key, path, force) {
     if (!force) {
       if (memo[key] && Date.now() - memo[key].t < CACHE_TTL) return memo[key];
       try { const c = JSON.parse(sessionStorage.getItem(key)); if (c && Date.now() - c.t < CACHE_TTL) return (memo[key] = c); } catch { /* none */ }
     }
-    const c = { t: Date.now(), j: await hypixel(path) };
-    memo[key] = c;
-    try { sessionStorage.setItem(key, JSON.stringify(c)); } catch { /* too big for sessionStorage: memory only */ }
-    return c;
+    // Two parts of a page asking at once share one request instead of each spending the shared key.
+    if (inFlight[key]) return inFlight[key];
+    inFlight[key] = (async () => {
+      try {
+        const c = { t: Date.now(), j: await hypixel(path) };
+        memo[key] = c;
+        try { sessionStorage.setItem(key, JSON.stringify(c)); } catch { /* too big for sessionStorage: memory only */ }
+        return c;
+      } finally { delete inFlight[key]; }
+    })();
+    return inFlight[key];
   }
   /** { at, profile, member, login } for the logged-in profile, or null when not logged in. */
   async function myProfile(force = false) {
