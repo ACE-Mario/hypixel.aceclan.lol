@@ -2,6 +2,12 @@
 // Polls Jerry for players who chose to share their location and glides their markers between updates.
 (function () {
   'use strict';
+  // The map library comes from a CDN; if it's blocked or down, say so instead of leaving a blank page.
+  if (typeof L === 'undefined') {
+    var box = document.getElementById('map');
+    if (box) box.innerHTML = '<p style="padding:40px 20px;text-align:center;color:var(--muted)">The map couldn\'t load. Check your connection (or an ad blocker) and refresh.</p>';
+    return;
+  }
   var JERRY = 'https://jerry.aceclan.lol';
   var POLL_MS = 2000;
   var STALE_S = 10;          // fade a marker that hasn't updated in this long
