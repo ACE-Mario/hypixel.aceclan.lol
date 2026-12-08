@@ -56,7 +56,8 @@ const U = (() => {
   function dur(sec) {
     sec = Math.round(sec);
     if (sec < 60) return sec + 's';
-    const d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600), m = Math.round(sec % 3600 / 60);
+    // Round to whole minutes first, so 59m 50s shows as "1h", not "60m".
+    const t = Math.round(sec / 60), d = Math.floor(t / 1440), h = Math.floor(t % 1440 / 60), m = t % 60;
     return [d && d + 'd', h && h + 'h', m && m + 'm'].filter(Boolean).join(' ');
   }
   /** Local date/time for a unix time in seconds. */
