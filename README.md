@@ -31,6 +31,12 @@ ACE Clan's Hypixel SkyBlock tools. This is a separate site from the main clan si
   from every item with that skill's stats). It reads inventory, storage, wardrobe, pets and Museum items.
 - `scripts/pet_icons.py`: makes `icons/PET_<TYPE>.png` pet head icons from the NEU pet skins.
 - `scripts/clear_icon_bg.py`: makes the solid square background on some 16px item icons transparent.
+- `drops/`: Drop Trackers. Reads `jerry.aceclan.lol/mc/drops-public` from the Hypixel tracker on the clan PC
+  (G:\Discord\mc_tracker.py): each tracker's live session, items per hour, past sessions (kept when a tracker is
+  stopped or reset, last 300) and all-time totals. Minecraft names only.
+- Profile data: `shared/sb.js` sends keyed Hypixel API calls through `jerry.aceclan.lol/mc/hypixel/...`
+  (G:\Discord\hypixel_proxy.py), which adds the key from G:\Discord\data\hypixel_key.txt, caches for a minute and
+  rate-limits. The key in `config.js` is only a fallback for when the PC is off.
 - `map/`: SkyBlock map with island pictures (`map/img/`) and places (`map/islands.js`), from SkyGuide
   (see `map/SKYGUIDE-LICENSE.txt`).
 - `mod/`: download page for the Ace Clan Hypixel Fabric mod, with the jar next to it. `mod/latest.json` is what

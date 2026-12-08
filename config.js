@@ -1,9 +1,10 @@
 // Site settings shared by every page.
 //
-// hypixelApiKey: the Hypixel API key every visitor's browser uses for api.hypixel.net.
-// Development keys expire, so paste the new one here when it changes:
-// https://github.com/ACE-Mario/hypixel.aceclan.lol/edit/main/config.js
-// This file is public, so anyone can see the key.
+// Profile data now loads through the clan PC (jerry.aceclan.lol/mc/hypixel/...), which keeps the Hypixel
+// key in G:\Discord\data\hypixel_key.txt. Launchers\Update Hypixel key.bat updates that file and this one.
+//
+// hypixelApiKey: only a fallback, used when the clan PC can't be reached. This file is public, so anyone
+// can see the key. Leave it '' to never send a key from visitors' browsers.
 window.ACE_CONFIG = {
   hypixelApiKey: 'a6c15c02-75d4-402a-8b1b-8118928fb439',
 };
