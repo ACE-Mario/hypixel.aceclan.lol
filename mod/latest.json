@@ -1,8 +1,8 @@
 {
-  "version": "1.24.4",
-  "file": "ace-clan-hypixel-1.24.4.jar",
-  "sha256": "1d4914094f09758c482a7518aa5e3abe91ea388745e65e76acba7ce9d8234c85",
+  "version": "1.24.5",
+  "file": "ace-clan-hypixel-1.24.5.jar",
+  "sha256": "7fdaa10cd76b9b95be7e19c01869a053a6c368cb4afca96b6fd82bcb8fe711ee",
   "notes": [
-    "On the PC that runs Jerry, the mod now talks straight to the new Hypixel tracker program, so drop tracking keeps working even while Jerry is off"
+    "Crashes in the mod are sent to the clan's error inbox (no names or keys), so bugs get fixed faster"
   ]
 }
