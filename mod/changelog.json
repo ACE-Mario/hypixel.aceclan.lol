@@ -1,6 +1,13 @@
 {
   "versions": [
     {
+      "version": "1.24.5",
+      "date": "2026-12-08",
+      "notes": [
+        "Crashes in the mod are sent to the clan's error inbox (no names or keys), so bugs get fixed faster"
+      ]
+    },
+    {
       "version": "1.24.4",
       "date": "2026-11-17",
       "notes": [
