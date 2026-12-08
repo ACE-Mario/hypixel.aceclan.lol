@@ -67,15 +67,30 @@
           <span class="pill">Minecraft 26.2</span>
           <span class="pill">Fabric</span>
           <span class="pill">Client-side only</span>
-          <span class="pill">Version 1.24.4</span>
+          <span class="pill" id="mod-version">Version 1.24.4</span>
         </div>
       </div>
       <div class="dl">
-        <a class="btn" href="ace-clan-hypixel-1.24.4.jar" download>⬇ Download the mod</a>
+        <a class="btn" id="mod-get" href="ace-clan-hypixel-1.24.4.jar" download>⬇ Download the mod</a>
         <a class="whatsnew" href="#changelog">What's new? See the changelog ↓</a>
-        <small>ace-clan-hypixel-1.24.4.jar · 371 KB</small>
+        <small id="mod-file">ace-clan-hypixel-1.24.4.jar · 371 KB</small>
       </div>
     </div>
+    <script>
+    // Version, jar and size come from latest.json (the same file the mod's own update check reads), so a new
+    // version only needs the jar + latest.json: this box can't go stale. The values above are the fallback.
+    fetch('latest.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d.version || !d.file) return;
+      var get = document.getElementById('mod-get');
+      get.href = encodeURIComponent(d.file);
+      document.getElementById('mod-version').textContent = 'Version ' + d.version;
+      document.getElementById('mod-file').textContent = d.file;
+      return fetch(get.href, { method: 'HEAD' }).then(function (r) {
+        var n = +r.headers.get('content-length');
+        if (r.ok && n) document.getElementById('mod-file').textContent = d.file + ' · ' + Math.round(n / 1024) + ' KB';
+      });
+    }).catch(function () {});
+    </script>
     <p class="hint">The mod reads chat and menus and draws on your screen. The only commands it ever sends are when you click an item in the storage viewer: <code>/gfs</code>, or the command that opens that ender chest page or backpack.</p>
 
     <h3 class="section-h">Set it up</h3>
