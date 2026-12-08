@@ -31,11 +31,18 @@ ACE Clan's Hypixel SkyBlock tools. This is a separate site from the main clan si
   from every item with that skill's stats). It reads inventory, storage, wardrobe, pets and Museum items.
 - `scripts/pet_icons.py`: makes `icons/PET_<TYPE>.png` pet head icons from the NEU pet skins.
 - `scripts/clear_icon_bg.py`: makes the solid square background on some 16px item icons transparent.
-- `mod/`: download page for the Ace Clan Hypixel Fabric mod, with the jar next to it. For a new version, copy
-  the new jar in, delete the old one, and update the file name, size and version in `mod/index.html`.
+- `map/`: SkyBlock map with island pictures (`map/img/`) and places (`map/islands.js`), from SkyGuide
+  (see `map/SKYGUIDE-LICENSE.txt`).
+- `mod/`: download page for the Ace Clan Hypixel Fabric mod, with the jar next to it. `mod/latest.json` is what
+  the mod's own update check and both download pages (this one and aceclan.lol/download) read. For a new
+  version: copy the new jar in, delete the old one, update `mod/latest.json` (version, file, sha256, notes),
+  then run `python scripts/build_changelog.py` to rebuild `mod/changelog.json`. The version text in
+  `mod/index.html` is only a fallback for when latest.json can't load.
 - `config.js`: site settings, including the shared Hypixel API key every visitor uses. Development keys
   expire, so edit this file (on GitHub: Edit button) whenever the key changes.
-- `shared/`: the shared stylesheet (`site.css`) and helpers (`sb.js`: SkyBlock calendar, formatting).
+- `shared/`: the shared stylesheet (`site.css`), helpers (`sb.js`: SkyBlock calendar, formatting, login, Hypixel
+  API calls) and the skill-tree view used by HotM and HotF (`tree.js`). Every page loads `sb.js?v=<date>`: bump
+  that date in all the pages when `sb.js` changes, so browsers don't keep the old copy.
 - `icons/`: item icons for the Ironman planner's picture tree, plus `index.json` listing them.
   Fetched from sky.coflnet.com with `python scripts/fetch_icons.py NotEnoughUpdates-REPO-master.zip`
   (existing icons are skipped, so re-running only grabs new items).
