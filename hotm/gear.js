@@ -169,7 +169,7 @@ const Gear = (() => {
     const inv = d.member.inventory || {};
     const sources = [inv.inv_armor, inv.equipment_contents, inv.inv_contents, inv.ender_chest_contents, inv.wardrobe_contents,
       inv.personal_vault_contents, ...Object.values(inv.backpack_contents || {})];
-    owned = Object.fromEntries(SLOTS.map(([k]) => [k, []]));
+    const got = Object.fromEntries(SLOTS.map(([k]) => [k, []]));
     noWardrobe = !inv.wardrobe_contents;
     const xp = ((d.member.player_data || {}).experience || {}).SKILL_MINING;
     skill = xp === undefined ? null : SKILL_XP.filter(n => xp >= n).length;
@@ -211,7 +211,7 @@ const Gear = (() => {
         const key = String(it.ea.uuid || it.id);
         if (seen.has(key)) continue;
         seen.add(key);
-        owned[slot[0]].push({ key, museum: museumSrc.includes(src), worn: worn.has(key), id: it.id, lore: it.lore, rawName: it.name || it.id, drill: /\bDRILL\b/.test(last), name: U.plain(it.name || it.id).replace(/[-]/g, '').trim(), ...st });
+        got[slot[0]].push({ key, museum: museumSrc.includes(src), worn: worn.has(key), id: it.id, lore: it.lore, rawName: it.name || it.id, drill: /\bDRILL\b/.test(last), name: U.plain(it.name || it.id).replace(/[-]/g, '').trim(), ...st });
       }
     }
     // Pets that help mining (stats, abilities or a mining pet item), best rarity first.
@@ -227,7 +227,7 @@ const Gear = (() => {
       }
       if (!st.level && !HELD[st.held] && !Object.keys(st.stats).some(k => /MINING|PRISTINE|GEMSTONE/.test(k)) && !st.ab.some(a => a.stat !== 'forfortune')) continue;
       const col = { COMMON: 'f', UNCOMMON: 'a', RARE: '9', EPIC: '5', LEGENDARY: '6', MYTHIC: 'd' }[st.rarity] || 'f';
-      owned.pet.push({
+      got.pet.push({
         key: p.uuid || `${p.type}:${p.tier}:${p.exp}`, id: 'PET_' + p.type, pet: st, worn: !!p.active,
         rawName: `§7[Lvl ${st.level || st.xpLevel || '?'}] §${col}${st.name}`,
         lore: [`§8${U.pretty(st.rarity)} pet`, ...Object.entries(st.stats).filter(([k]) => /MINING|PRISTINE|GEMSTONE/.test(k)).map(([k, v]) => `§7${U.pretty(k)}: §a+${U.num(v)}`),
@@ -237,7 +237,7 @@ const Gear = (() => {
         speed: 0, fortune: { all: 0, gem: 0, metal: 0, block: 0 }, pristine: 0,
       });
     }
-    apiOwned = owned;
+    apiOwned = got;   // built in its own list: the armour catalog can call rebuild() (which resets owned) while this awaits
     rebuild();
   }
 
