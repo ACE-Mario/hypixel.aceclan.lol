@@ -6,5 +6,5 @@
 // hypixelApiKey: only a fallback, used when the clan PC can't be reached. This file is public, so anyone
 // can see the key. Leave it '' to never send a key from visitors' browsers.
 window.ACE_CONFIG = {
-  hypixelApiKey: 'a6c15c02-75d4-402a-8b1b-8118928fb439',
+  hypixelApiKey: '',
 };
