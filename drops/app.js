@@ -89,7 +89,8 @@ function render() {
   const cur = pick(t.players);
   const curLen = t.started_at ? sessionLen({ started_at: t.started_at, ended_at: t.active ? null : t.stopped_at }, now) : 0;
   const curTotal = sum(merge(Object.values(cur)));
-  if (Object.keys(cur).length || t.active) {
+  // A stopped session is already in Past sessions, so only show it here while it runs (or if it wasn't saved)
+  if (t.active || (Object.keys(cur).length && !sessions.some(s => s.started_at === t.started_at))) {
     parts.push(`<h3 class="section-h">${t.active ? '<span class="live-dot"></span> This session, live' : 'Last session'}</h3>
       <div class="stats">
         <div class="stat"><div class="k">${t.active ? 'Running for' : 'Lasted'}</div><div class="v">${curLen ? U.dur(curLen) : '–'}</div></div>
