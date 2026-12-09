@@ -226,6 +226,12 @@
       <p>Download the clan's Fabric mod. It tracks your drops live with Jerry on Discord and shows everything in your sacks, ender chest, backpacks and island chests.</p>
       <span class="go">Get the mod →</span>
     </a>
+    <a class="tool" href="drops/">
+      <div class="icon" aria-hidden="true">📈</div>
+      <h3>Drop Trackers</h3>
+      <p>The clan's tracker totals from the mod: this session live, items per hour, every past session and all-time drops.</p>
+      <span class="go">See the drops →</span>
+    </a>
     <a class="tool" href="map/">
       <div class="icon" aria-hidden="true">🗺️</div>
       <h3>Live Clan Map</h3>
@@ -241,16 +247,16 @@
   Not affiliated with Hypixel or Mojang.
 </footer>
 <script src="config.js"></script>
-<script src="shared/sb.js?v=20261208a"></script>
+<script src="shared/sb.js?v=20261209a"></script>
 <script>
-// Quick check that the site's Hypixel API key (config.js) still works.
+// Quick check that profile data can load (through the clan PC, which holds the Hypixel key).
 (function () {
   const el = document.getElementById('apiStatus');
-  if (!U.apiKey()) { el.textContent = 'No Hypixel API key is set in config.js.'; el.className = 'apistatus bad'; return; }
   U.hypixel('/v2/counts').then(j => {
     el.textContent = `Hypixel API connected · ${U.num(j.playerCount)} players online`; el.className = 'apistatus ok';
   }).catch(err => {
-    el.textContent = err.status === 403 ? 'The Hypixel API key in config.js has expired or is wrong.' : 'Could not reach the Hypixel API right now.';
+    el.textContent = err.status === 403 ? "The clan's Hypixel API key has expired, so profiles can't load right now."
+      : err.status === 503 ? err.message : 'Could not reach the Hypixel API right now.';
     el.className = 'apistatus bad';
   });
 })();
@@ -308,7 +314,7 @@
       }).join('');
       status('Pick a profile:');
     } catch (err) {
-      status(err.status === 403 ? "The site's Hypixel API key has expired. Try again later."
+      status(err.status === 403 ? "The clan's Hypixel API key has expired. Try again later."
         : err.status === 429 ? 'Too many lookups right now. Wait a minute and try again.' : err.message, 'bad');
     } finally { btn.disabled = false; }
   }

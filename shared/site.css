@@ -623,3 +623,12 @@ button.mc-slot { cursor: pointer; }
 .pg-q { display: flex; gap: 8px; align-items: center; padding: 4px 0; text-decoration: none; color: inherit; font-size: 14px; }
 .pg-q small { color: var(--muted); }
 .pg-q:hover { color: var(--text); background: rgba(255, 255, 255, .03); }
+
+/* Drop Trackers */
+.live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 3px #3ddc8433; vertical-align: 1px; animation: livepulse 1.6s infinite; }
+@keyframes livepulse { 50% { box-shadow: 0 0 0 6px #3ddc8400; } }
+.drops-t img.face, .table img.face { width: 16px; height: 16px; image-rendering: pixelated; vertical-align: -3px; border-radius: 2px; }
+.table .you { color: var(--accent2); font-weight: 700; }
+.table tr.sub > td { background: var(--bg2); padding: 10px; }
+.chip.best { color: #f3c969; border-color: #5b4a1c; background: #2a2414; }
+code { background: var(--card2); border-radius: 4px; padding: 1px 5px; font-size: .9em; }
