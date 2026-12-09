@@ -1,8 +1,9 @@
 {
-  "version": "1.24.5",
-  "file": "ace-clan-hypixel-1.24.5.jar",
-  "sha256": "7fdaa10cd76b9b95be7e19c01869a053a6c368cb4afca96b6fd82bcb8fe711ee",
+  "version": "1.25.0",
+  "file": "ace-clan-hypixel-1.25.0.jar",
+  "sha256": "42722fa7cb92baa335f462bcf75c93e8d9632693688c414d53698b4d60c7ea2d",
   "notes": [
-    "Crashes in the mod are sent to the clan's error inbox (no names or keys), so bugs get fixed faster"
+    "Tracker HUD shows items per hour next to each drop once a tracker has run 5 minutes (turn it off in Settings: \"Items per hour\")",
+    "Every tracker session is now saved: see past sessions, rates and best runs on hypixel.aceclan.lol/drops"
   ]
 }
