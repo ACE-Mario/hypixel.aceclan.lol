@@ -1,6 +1,14 @@
 {
   "versions": [
     {
+      "version": "1.25.0",
+      "date": "2026-12-09",
+      "notes": [
+        "Tracker HUD shows items per hour next to each drop once a tracker has run 5 minutes (turn it off in Settings: \"Items per hour\")",
+        "Every tracker session is now saved: see past sessions, rates and best runs on hypixel.aceclan.lol/drops"
+      ]
+    },
+    {
       "version": "1.24.5",
       "date": "2026-12-08",
       "notes": [

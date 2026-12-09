@@ -104,12 +104,33 @@ const U = (() => {
   // key's rate limit (every visitor shares it) and skips the extra CORS preflight request a custom header causes.
   const PUBLIC = /^\/v2\/(resources\/|skyblock\/(bazaar|auctions|auctions_ended|firesales)(\?|$))/;
 
-  /** GET a Hypixel API path (e.g. '/v2/counts'), sending the saved key when the path needs one. Resolves to the JSON body. */
-  async function hypixel(path, key = PUBLIC.test(path) ? '' : apiKey()) {
+  // Paths that need a key go through the clan PC (jerry.aceclan.lol/mc/hypixel/...), which adds the key there,
+  // caches answers for a minute and shares one request between visitors. If the PC can't be reached, the
+  // page falls back to the key in config.js (if there is one).
+  const RELAY = 'https://jerry.aceclan.lol/mc/hypixel';
+  const fail = (j, status) => Object.assign(new Error(j.cause || 'HTTP ' + status), { status });
+
+  async function direct(path, key) {
     const r = await fetch('https://api.hypixel.net' + path, { headers: key ? { 'API-Key': key } : {} });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok || j.success === false) throw Object.assign(new Error(j.cause || 'HTTP ' + r.status), { status: r.status });
+    if (!r.ok || j.success === false) throw fail(j, r.status);
     return j;
+  }
+
+  /** GET a Hypixel API path (e.g. '/v2/counts'). Resolves to the JSON body. */
+  async function hypixel(path, key) {
+    if (key !== undefined || PUBLIC.test(path)) return direct(path, key || '');
+    let r = null;
+    try { r = await fetch(RELAY + path, { cache: 'no-store' }); } catch { /* PC or tunnel down */ }
+    if (r && r.status !== 502 && r.status !== 504 && r.status !== 530) {
+      const j = await r.json().catch(() => ({}));
+      // The relay answers 503 + key "expired" when the PC's key has run out: same message as an expired key here.
+      if (r.status === 503 && j.key === 'expired') throw fail(j, 403);
+      if (!r.ok || j.success === false) throw fail(j, r.status);
+      return j;
+    }
+    if (!apiKey()) throw fail({ cause: "The clan PC that loads profile data is offline right now. Try again later." }, 503);
+    return direct(path, apiKey());
   }
 
   /* ---------- login (Minecraft name + SkyBlock profile, saved in this browser) ---------- */
@@ -188,7 +209,7 @@ const U = (() => {
     const c = await cachedApi('ace-hypixel.m.' + l.profileId, '/v2/skyblock/museum?profile=' + encodeURIComponent(l.profileId), force);
     return { at: c.t, museum: (c.j.members || {})[l.uuid] || {}, login: l };
   }
-  const apiError = e => e.status === 403 ? "The site's Hypixel API key has expired, so profile data can't load right now."
+  const apiError = e => e.status === 403 ? "The clan's Hypixel API key has expired, so profile data can't load right now. It's been reported, so it should be back soon."
     : e.status === 429 ? 'Too many requests to Hypixel right now. Try Refresh in a minute.' : (e.message || 'Could not load profile data.');
 
   /**

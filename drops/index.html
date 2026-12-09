@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drop Trackers · ACE Hypixel</title>
+  <meta name="description" content="The clan's SkyBlock drop trackers: live totals, rates per hour and past sessions, from the ACE mod.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/site.css?v=20261209a">
+</head>
+<body>
+  <div class="sitebar">
+    <div class="wrap sitebar-inner">
+      <a class="ace" href="../">ACE<span>.</span> <small>Hypixel</small></a>
+      <nav><a href="../">All tools</a></nav>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="page-head">
+      <div>
+        <h2>Drop Trackers</h2>
+        <p>What the clan got on each tracker: this session live, items per hour, every past session and all-time totals.
+          Start a tracker with <code>/jerry start &lt;tracker&gt;</code> in game or <code>!jerry start</code> in Discord.</p>
+      </div>
+      <div class="clock">
+        <div class="k" id="liveLabel">Trackers running</div>
+        <div class="v" id="liveCount">…</div>
+        <div class="hint" id="updated"></div>
+      </div>
+    </div>
+
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="panel" id="content"><p class="empty-note">Loading the trackers from Jerry…</p></div>
+  </main>
+
+  <footer class="wrap foot">Drops come from the ACE mod through Jerry's Hypixel tracker. Not affiliated with Hypixel or Mojang.</footer>
+  <script src="../config.js"></script>
+  <script src="../shared/sb.js?v=20261209a"></script>
+  <script src="app.js?v=20261209a"></script>
+</body>
+</html>
