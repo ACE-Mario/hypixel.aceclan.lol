@@ -130,7 +130,7 @@ const ModSync = (() => {
         const l = U.login();
         host.innerHTML = `<span class="ms-msg">${lastError ? `<span class="ms-bad">${U.esc(lastError)}</span>` :
           `<span class="ms-on">● Linked to the mod</span> · ${U.esc(l.name)}, profile <b>${U.esc(profile())}</b>`}
-          <br><small>Changes reach the game when Minecraft starts or after <code>/jerry sync now</code>.</small></span>
+          <br><small>${opts.note ? U.esc(opts.note) : 'Changes reach the game when Minecraft starts or after <code>/jerry sync now</code>.'}</small></span>
           <span class="ms-btns" data-ms="extra"></span><button class="btn small ghost" data-ms="forget">Unlink</button>`;
         if (opts.extra) opts.extra(host.querySelector('[data-ms=extra]'));
       }

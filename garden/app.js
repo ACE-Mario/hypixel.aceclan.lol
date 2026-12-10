@@ -1,0 +1,534 @@
+'use strict';
+/* Garden Layout Designer: edits the same file as the mod's garden planner (config/aceclan_garden.json, synced as
+   "garden" per Minecraft account). Format, from the mod's GardenLayouts.java:
+   {projection, allLayers, layer, profiles: {<SkyBlock profile>: {layouts: [{name, baseY, layers: {"<n>": RLE}}], plots: {"<plot>": name}}}}
+   A layer is 96x96 cells (x + z*96), each a block letter or "." for nothing; saved run-length ("96.3w93f").
+   Layer 0 is the ground at baseY, 1 the block above it. Blocks and presets mirror GardenBlock / GardenPresets. */
+(() => {
+  const SIZE = 96, CELLS = SIZE * SIZE, NONE = '.', MIN_LAYER = -6, MAX_LAYER = 12;
+  const LOCAL = 'ace-hypixel.garden.v1';
+  const $ = s => document.querySelector(s);
+  const esc = U.esc;
+
+  // code, label, colour, SkyBlock item per block (null = nothing), per block, tip
+  const BLOCKS = [
+    ['_', 'Air (keep empty)', '#3A3F55', null, 0, 'Must stay empty: the projection outlines anything in the way'],
+    ['d', 'Dirt', '#7A5634', 'DIRT', 1, ''],
+    ['f', 'Farmland', '#4E3420', 'DIRT', 1, 'Dirt you hoe'],
+    ['w', 'Water', '#2F6BE0', 'WATER_BUCKET', 0, 'Water source. One Water Bucket places them all'],
+    ['a', 'Sand', '#DCCF9A', 'SAND', 1, ''],
+    ['o', 'Soul Sand', '#54402F', 'SOUL_SAND', 1, ''],
+    ['m', 'Mycelium', '#7B6A7E', 'MYCEL', 1, ''],
+    ['p', 'Podzol', '#5E4223', 'DIRT-2', 1, ''],
+    ['J', 'Jungle Log', '#5B4A21', 'LOG-3', 1, 'For cocoa beans'],
+    ['g', 'Glass', '#BFE3EA', 'GLASS', 1, ''],
+    ['S', 'Stone', '#7D7D7D', 'STONE', 1, ''],
+    ['s', 'Slab', '#9E9E9E', 'STEP', 1, 'Any slab counts as right'],
+    ['t', 'Trapdoor', '#9C7A45', 'TRAP_DOOR', 1, 'Any trapdoor counts as right'],
+    ['l', 'Glowstone', '#F2D27A', 'GLOWSTONE', 1, ''],
+    ['L', 'Sea Lantern', '#CFE6E0', 'SEA_LANTERN', 1, ''],
+    ['j', "Jack o' Lantern", '#E59A2A', 'JACK_O_LANTERN', 1, ''],
+    ['T', 'Torch', '#FFE070', 'TORCH', 1, ''],
+    ['W', 'Wheat', '#D8C04A', 'SEEDS', 1, 'Planted with Seeds, on farmland'],
+    ['C', 'Carrot', '#F08A1C', 'CARROT_ITEM', 1, 'On farmland'],
+    ['P', 'Potato', '#C9A55A', 'POTATO_ITEM', 1, 'On farmland'],
+    ['K', 'Pumpkin stem', '#9AA83A', 'PUMPKIN_SEEDS', 1, 'On farmland, with a fruit spot beside it'],
+    ['M', 'Melon stem', '#6FA83A', 'MELON_SEEDS', 1, 'On farmland, with a fruit spot beside it'],
+    ['r', 'Fruit spot', '#3F7A2A', null, 0, 'Where a pumpkin or melon grows: empty, or the fruit'],
+    ['c', 'Cocoa', '#8A5530', 'INK_SACK-3', 1, 'On the side of a jungle log'],
+    ['X', 'Cactus', '#2F8A3A', 'CACTUS', 1, 'On sand, nothing beside it'],
+    ['U', 'Sugar Cane', '#8EDB6A', 'SUGAR_CANE', 1, 'Next to water'],
+    ['N', 'Nether Wart', '#A52A2A', 'NETHER_STALK', 1, 'On soul sand'],
+    ['R', 'Red Mushroom', '#D23A3A', 'RED_MUSHROOM', 1, 'On mycelium or podzol'],
+    ['B', 'Brown Mushroom', '#9A6A4A', 'BROWN_MUSHROOM', 1, 'On mycelium or podzol'],
+    ['F', 'Sunflower', '#FFD21E', 'DOUBLE_PLANT', 1, 'Two blocks tall: leave the block above free'],
+    ['O', 'Moonflower', '#4AA8E0', 'MOONFLOWER', 1, ''],
+    ['E', 'Wild Rose', '#E0457A', 'WILD_ROSE', 1, 'Two blocks tall: leave the block above free'],
+  ];
+  const BY = Object.fromEntries(BLOCKS.map(b => [b[0], { code: b[0], label: b[1], color: b[2], item: b[3], per: b[4], tip: b[5] }]));
+  const ERASE = { code: NONE, label: 'Nothing (erase)', color: 'transparent', tip: 'Leaves the block as it is in the world' };
+
+  // Presets, the same patterns as GardenPresets.java: (x, layer, z) -> code or null
+  const rows = (crop, ground) => (x, l) => { const w = x % 9 === 4; return l === 0 ? (w ? 'w' : ground) : l === 1 ? (w ? null : crop) : null; };
+  const stems = stem => (x, l) => { const f = x % 3 === 0; return l === 0 ? (f ? 'd' : 'f') : l === 1 ? (f ? 'r' : stem) : null; };
+  const flowers = fl => (x, l) => (l === 0 ? 'd' : l === 1 ? fl : null);
+  const PRESETS = [
+    ['Wheat', 'Classic rows: farmland with water every 9th row, wheat on the rest', rows('W', 'f')],
+    ['Carrot', 'Classic rows: farmland with water every 9th row, carrot on the rest', rows('C', 'f')],
+    ['Potato', 'Classic rows: farmland with water every 9th row, potato on the rest', rows('P', 'f')],
+    ['Nether Wart', 'Classic rows: soul sand with water every 9th row, nether wart on the rest', rows('N', 'o')],
+    ['Melon', 'Stem rows in pairs on farmland, each with its own fruit row beside it (fruit on dirt)', stems('M')],
+    ['Pumpkin', 'Stem rows in pairs on farmland, each with its own fruit row beside it (fruit on dirt)', stems('K')],
+    ['Sugar Cane', 'Water every 3rd row with a cane row on each side of it, on dirt',
+      (x, l) => { const w = x % 3 === 1; return l === 0 ? (w ? 'w' : 'd') : l === 1 ? (w ? null : 'U') : null; }],
+    ['Cactus', 'Cactus in a checkerboard on sand: no two cacti side by side',
+      (x, l, z) => (l === 0 ? 'a' : l === 1 ? ((x + z) % 2 === 0 ? 'X' : '_') : null)],
+    ['Cocoa Beans', 'Jungle log walls 3 high with cocoa on both sides, and a walkway every 4th row',
+      (x, l) => { const m = x % 4; if (l === 0) return m === 1 ? 'J' : 'd'; if (l < 1 || l > 3) return null; return m === 1 ? 'J' : m === 3 ? '_' : 'c'; }],
+    ['Mushroom', 'Mycelium floor with alternating rows of red and brown mushrooms',
+      (x, l) => (l === 0 ? 'm' : l === 1 ? (x % 2 === 0 ? 'R' : 'B') : null)],
+    ['Sunflower', 'Sunflower on every block of a dirt floor (two blocks tall)', flowers('F')],
+    ['Moonflower', 'Moonflower on every block of a dirt floor', flowers('O')],
+    ['Wild Rose', 'Wild Rose on every block of a dirt floor (two blocks tall)', flowers('E')],
+  ];
+
+  // Plot numbers on the 5x5 garden, from GardenPlots.java (0 = the barn)
+  const GRID = [[21, 13, 9, 14, 22], [15, 5, 1, 6, 16], [10, 2, 0, 3, 11], [17, 7, 4, 8, 18], [23, 19, 12, 20, 24]];
+
+  /* ── run-length text, exactly like GardenLayouts.encode/decode ── */
+  function encode(cells) {
+    let s = '';
+    for (let i = 0; i < cells.length;) {
+      let j = i;
+      while (j < cells.length && cells[j] === cells[i]) j++;
+      if (j - i > 1) s += (j - i);
+      s += cells[i];
+      i = j;
+    }
+    return s;
+  }
+  function decode(s) {
+    const out = new Array(CELLS).fill(NONE);
+    let at = 0, n = 0;
+    for (let i = 0; i < s.length && at < CELLS; i++) {
+      let c = s[i];
+      if (c >= '0' && c <= '9') { n = n * 10 + (+c); continue; }
+      const run = Math.max(1, n);
+      n = 0;
+      if (c !== NONE && !BY[c]) c = NONE;
+      for (let k = 0; k < run && at < CELLS; k++) out[at++] = c;
+    }
+    return out;
+  }
+
+  /* ── state ── */
+  let file = load();          // the whole garden file (all profiles), as the mod writes it
+  let prof = '';              // which profile's layouts we're editing
+  let cur = 0;                // index of the layout being edited
+  let layer = 1;
+  let block = 'W';
+  let tool = 'paint';
+  let size = 1;
+  let rowMode = false;
+  let undo = [], redo = [];
+  let dirty = false;          // changed since the last send to / load from the mod
+  let modVersion = 0, modT = 0;
+  let cells = {};             // decoded layers of the current layout: {layer: array}
+
+  function load() {
+    try { const j = JSON.parse(localStorage.getItem(LOCAL) || 'null'); if (j && j.profiles) return j; } catch { /* broken copy */ }
+    return { projection: true, allLayers: true, layer: 1, profiles: {} };
+  }
+  function saveLocal() {
+    flush();
+    try { localStorage.setItem(LOCAL, JSON.stringify(Object.assign(file, { _dirty: dirty }))); } catch { /* full */ }
+  }
+  const P = () => (file.profiles[prof] = file.profiles[prof] || { layouts: [], plots: {} });
+  const L = () => P().layouts[cur] || null;
+
+  function openLayout(i) {
+    flush();
+    cur = Math.max(0, Math.min(i, P().layouts.length - 1));
+    cells = {};
+    const l = L();
+    if (l) for (const [k, v] of Object.entries(l.layers || {})) cells[k] = decode(v);
+    undo = []; redo = [];
+  }
+  /** Write the decoded layers back into the file (drops empty ones, like Layout.tidy). */
+  function flush() {
+    const l = L();
+    if (!l) return;
+    const layers = {};
+    for (const k of Object.keys(cells).map(Number).sort((a, b) => a - b)) {
+      if (cells[k].some(c => c !== NONE)) layers[k] = encode(cells[k]);
+    }
+    l.layers = layers;
+  }
+  const get = (ly, x, z) => (cells[ly] ? cells[ly][x + z * SIZE] : NONE);
+  function set(ly, x, z, c) {
+    if (x < 0 || z < 0 || x >= SIZE || z >= SIZE) return;
+    if (!cells[ly]) { if (c === NONE) return; cells[ly] = new Array(CELLS).fill(NONE); }
+    cells[ly][x + z * SIZE] = c;
+  }
+  const snapshot = () => JSON.stringify(cells);
+  function remember() { undo.push(snapshot()); if (undo.length > 40) undo.shift(); redo = []; }
+  function changed() { dirty = true; saveLocal(); drawAll(); }
+
+  function freeName(base) {
+    let n = base;
+    for (let i = 2; P().layouts.some(l => l.name === n); i++) n = base + ' ' + i;
+    return n;
+  }
+
+  /* ── drawing ── */
+  const cv = $('#cv'), ctx = cv.getContext('2d');
+  let px = 7;
+  function fit() {
+    const w = Math.min(672, cv.parentElement.clientWidth - 4);
+    px = Math.max(3, Math.floor(w / SIZE));
+    const dpr = window.devicePixelRatio || 1;
+    cv.style.width = cv.style.height = px * SIZE + 'px';
+    cv.width = cv.height = px * SIZE * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+  let preview = null; // rectangle being dragged: {x0,z0,x1,z1}
+  function draw() {
+    const W = px * SIZE;
+    ctx.fillStyle = '#11141b';
+    ctx.fillRect(0, 0, W, W);
+    const l = L();
+    if (!l) {
+      ctx.fillStyle = '#9ca3af'; ctx.font = '15px system-ui'; ctx.textAlign = 'center';
+      ctx.fillText('Make a layout (New, or Start from a crop) to begin', W / 2, W / 2);
+      return;
+    }
+    // the layer below, faded, so you can see what you're building on
+    const below = cells[layer - 1];
+    if (below) {
+      ctx.globalAlpha = 0.28;
+      for (let i = 0; i < CELLS; i++) { const c = below[i]; if (c !== NONE && c !== '_') { ctx.fillStyle = BY[c].color; ctx.fillRect((i % SIZE) * px, Math.floor(i / SIZE) * px, px, px); } }
+      ctx.globalAlpha = 1;
+    }
+    const here = cells[layer];
+    if (here) {
+      for (let i = 0; i < CELLS; i++) {
+        const c = here[i];
+        if (c === NONE) continue;
+        const x = (i % SIZE) * px, z = Math.floor(i / SIZE) * px;
+        if (c === '_') { ctx.strokeStyle = '#5b6383'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x + 1, z + 1); ctx.lineTo(x + px - 1, z + px - 1); ctx.stroke(); continue; }
+        ctx.fillStyle = BY[c].color; ctx.fillRect(x, z, px, px);
+      }
+    }
+    // grid: faint every block when zoomed in, stronger every 8
+    if (px >= 6) {
+      ctx.strokeStyle = '#ffffff0d'; ctx.lineWidth = 1; ctx.beginPath();
+      for (let i = 1; i < SIZE; i++) { if (i % 8) { ctx.moveTo(i * px + .5, 0); ctx.lineTo(i * px + .5, W); ctx.moveTo(0, i * px + .5); ctx.lineTo(W, i * px + .5); } }
+      ctx.stroke();
+    }
+    ctx.strokeStyle = '#ffffff22'; ctx.beginPath();
+    for (let i = 8; i < SIZE; i += 8) { ctx.moveTo(i * px + .5, 0); ctx.lineTo(i * px + .5, W); ctx.moveTo(0, i * px + .5); ctx.lineTo(W, i * px + .5); }
+    ctx.stroke();
+    if (preview) {
+      const [x0, x1] = [Math.min(preview.x0, preview.x1), Math.max(preview.x0, preview.x1)];
+      const [z0, z1] = [Math.min(preview.z0, preview.z1), Math.max(preview.z0, preview.z1)];
+      ctx.fillStyle = block === NONE ? '#e2585b44' : BY[block].color + '99';
+      ctx.fillRect(x0 * px, z0 * px, (x1 - x0 + 1) * px, (z1 - z0 + 1) * px);
+      ctx.strokeStyle = '#fff'; ctx.strokeRect(x0 * px + .5, z0 * px + .5, (x1 - x0 + 1) * px - 1, (z1 - z0 + 1) * px - 1);
+    }
+  }
+
+  function drawLayers() {
+    const used = new Set(Object.keys(cells).filter(k => cells[k].some(c => c !== NONE)).map(Number));
+    let h = '<span class="muted small">Layer</span>';
+    for (let i = MAX_LAYER; i >= MIN_LAYER; i--) {
+      if (i > 5 && !used.has(i) && i !== layer && i > Math.max(4, ...used) + 1) continue;
+      if (i < -2 && !used.has(i) && i !== layer && i < Math.min(-1, ...used) - 1) continue;
+      h += `<button data-layer="${i}" class="${i === layer ? 'on' : ''}${used.has(i) ? ' used' : ''}" title="${i === 0 ? 'Ground (Y ' + ((L() || {}).baseY || 66) + ')' : 'Y ' + (((L() || {}).baseY || 66) + i)}">${i === 0 ? '0 ground' : i === 1 ? '1 crop' : i}</button>`;
+    }
+    $('#layers').innerHTML = h;
+  }
+
+  function drawPalette() {
+    const groups = [['Ground and building', BLOCKS.slice(0, 17)], ['Crops', BLOCKS.slice(17)]];
+    $('#palette').innerHTML = groups.map(([t, list]) => `<div class="gd-pg"><div class="muted small">${t}</div>` +
+      list.map(b => `<button data-block="${esc(b[0])}" class="${block === b[0] ? 'on' : ''}" title="${esc(b[1])}"><i style="background:${b[2]}"></i>${esc(b[1])}</button>`).join('') + '</div>').join('') +
+      `<div class="gd-pg"><button data-block="." class="${block === NONE ? 'on' : ''}"><i class="erase"></i>Nothing (erase)</button></div>`;
+    const b = block === NONE ? ERASE : BY[block];
+    $('#tip').innerHTML = `<b>${esc(b.label)}</b>${b.tip ? ': ' + esc(b.tip) : ''}`;
+  }
+
+  function drawPlots() {
+    const p = P(), l = L();
+    const names = [...new Set(Object.values(p.plots))];
+    const hue = n => (names.indexOf(n) * 67) % 360;
+    $('#plots').innerHTML = GRID.map(row => row.map(n => {
+      if (n === 0) return '<div class="gd-plot barn">Barn</div>';
+      const a = p.plots[n];
+      const mine = l && a === l.name;
+      return `<button class="gd-plot${mine ? ' mine' : ''}${a ? ' set' : ''}" data-plot="${n}" ${a ? `style="--h:${hue(a)}"` : ''} title="Plot ${n}${a ? ': ' + esc(a) : ''}"><b>${n}</b><small>${a ? esc(a) : ''}</small></button>`;
+    }).join('')).join('');
+  }
+
+  function drawMats() {
+    const n = {};
+    for (const arr of Object.values(cells)) for (const c of arr) if (c !== NONE) n[c] = (n[c] || 0) + 1;
+    const items = {};
+    for (const [c, k] of Object.entries(n)) {
+      const b = BY[c];
+      if (!b || !b.item) continue;
+      items[b.item] = items[b.item] || { need: 0, blocks: [] };
+      items[b.item].need += b.per ? b.per * k : 0;
+      items[b.item].blocks.push(b.label);
+    }
+    if (items.WATER_BUCKET) items.WATER_BUCKET.need = 1;
+    const rows = Object.entries(items).sort((a, b) => b[1].need - a[1].need);
+    const total = Object.entries(n).filter(([c]) => c !== '_').reduce((a, [, k]) => a + k, 0);
+    $('#mats').innerHTML = rows.length ? `<table class="gd-mtable"><tbody>${rows.map(([id, r]) =>
+      `<tr><td><a href="../codex/#${encodeURIComponent(id)}">${esc(r.blocks.join(', '))}</a></td><td class="num">${U.num(r.need)}</td></tr>`).join('')}</tbody></table>
+      <p class="muted small">${U.num(total)} blocks planned over every layer.</p>` : '<p class="muted small">Nothing planned yet.</p>';
+  }
+
+  function drawTop() {
+    const p = P();
+    $('#layoutSel').innerHTML = p.layouts.length ? p.layouts.map((l, i) => `<option value="${i}"${i === cur ? ' selected' : ''}>${esc(l.name)}</option>`).join('') : '<option value="">No layouts yet</option>';
+    for (const b of document.querySelectorAll('[data-act=copy],[data-act=rename],[data-act=delete]')) b.disabled = !L();
+    $('#profName').textContent = prof;
+    const linked = ModSync.ready();
+    $('#profHint').textContent = !linked ? 'Saved in this browser' : dirty ? 'Not sent to the mod yet' : modT ? 'In step with the mod' : '';
+    const keys = Object.keys(file.profiles);
+    $('#profField').hidden = keys.length < 2 && keys.every(k => k === prof);
+    $('#profSel').innerHTML = [...new Set([prof, ...keys])].map(k => `<option${k === prof ? ' selected' : ''}>${esc(k)}</option>`).join('');
+    const send = document.querySelector('[data-gd=send]');
+    if (send) send.classList.toggle('ghost', !dirty);
+  }
+
+  function drawAll() { drawTop(); drawLayers(); drawPalette(); drawPlots(); drawMats(); draw(); }
+
+  /* ── editing ── */
+  function cellAt(e) {
+    const r = cv.getBoundingClientRect();
+    return [Math.floor((e.clientX - r.left) / (r.width / SIZE)), Math.floor((e.clientY - r.top) / (r.height / SIZE))];
+  }
+  function paintAt(x, z) {
+    const h = Math.floor(size / 2);
+    if (rowMode) { for (let zz = 0; zz < SIZE; zz++) for (let dx = -h; dx <= h; dx++) set(layer, x + dx, zz, block); return; }
+    for (let dz = -h; dz <= h; dz++) for (let dx = -h; dx <= h; dx++) set(layer, x + dx, z + dz, block);
+  }
+  function fillFrom(x, z) {
+    const from = get(layer, x, z);
+    if (from === block) return;
+    const seen = new Uint8Array(CELLS), st = [[x, z]];
+    while (st.length) {
+      const [a, b] = st.pop();
+      if (a < 0 || b < 0 || a >= SIZE || b >= SIZE || seen[a + b * SIZE] || get(layer, a, b) !== from) continue;
+      seen[a + b * SIZE] = 1;
+      set(layer, a, b, block);
+      st.push([a + 1, b], [a - 1, b], [a, b + 1], [a, b - 1]);
+    }
+  }
+  function line(x0, z0, x1, z1) { // so fast strokes don't leave gaps
+    const n = Math.max(Math.abs(x1 - x0), Math.abs(z1 - z0), 1);
+    for (let i = 0; i <= n; i++) paintAt(Math.round(x0 + (x1 - x0) * i / n), Math.round(z0 + (z1 - z0) * i / n));
+  }
+
+  let down = null;
+  cv.addEventListener('pointerdown', e => {
+    if (!L()) return;
+    e.preventDefault();
+    cv.setPointerCapture(e.pointerId);
+    const [x, z] = cellAt(e);
+    if (tool === 'pick') { pick(x, z); return; }
+    remember();
+    down = { x, z };
+    if (tool === 'paint') { paintAt(x, z); draw(); }
+    else if (tool === 'fill') { fillFrom(x, z); down = null; changed(); }
+    else if (tool === 'rect') { preview = { x0: x, z0: z, x1: x, z1: z }; draw(); }
+  });
+  cv.addEventListener('pointermove', e => {
+    const [x, z] = cellAt(e);
+    if (x >= 0 && z >= 0 && x < SIZE && z < SIZE && L()) {
+      const c = get(layer, x, z), b = c === NONE ? null : BY[c];
+      $('#hover').textContent = `x ${x}, z ${z}, layer ${layer}${b ? ' · ' + b.label : ''}`;
+    }
+    if (!down) return;
+    if (tool === 'paint') { line(down.x, down.z, x, z); down = { x, z }; draw(); }
+    else if (tool === 'rect') { preview.x1 = Math.max(0, Math.min(SIZE - 1, x)); preview.z1 = Math.max(0, Math.min(SIZE - 1, z)); draw(); }
+  });
+  const up = () => {
+    if (!down) return;
+    if (tool === 'rect' && preview) {
+      const [x0, x1] = [Math.min(preview.x0, preview.x1), Math.max(preview.x0, preview.x1)];
+      const [z0, z1] = [Math.min(preview.z0, preview.z1), Math.max(preview.z0, preview.z1)];
+      for (let z = z0; z <= z1; z++) for (let x = x0; x <= x1; x++) set(layer, x, z, block);
+      preview = null;
+    }
+    down = null;
+    changed();
+  };
+  cv.addEventListener('pointerup', up);
+  cv.addEventListener('pointercancel', up);
+  cv.addEventListener('pointerleave', () => { $('#hover').textContent = ''; });
+
+  function pick(x, z) {
+    for (let ly = layer; ly >= MIN_LAYER; ly--) { const c = get(ly, x, z); if (c !== NONE) { block = c; break; } }
+    setTool('paint');
+    drawPalette();
+  }
+  function setTool(t) {
+    tool = t;
+    for (const b of document.querySelectorAll('[data-tool]')) b.classList.toggle('on', b.dataset.tool === t);
+    cv.style.cursor = t === 'pick' ? 'copy' : 'crosshair';
+  }
+  function doUndo(from, to) {
+    if (!from.length) return;
+    to.push(snapshot());
+    cells = JSON.parse(from.pop());
+    changed();
+  }
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-tool],[data-layer],[data-block],[data-plot],[data-act]');
+    if (!t) return;
+    if (t.dataset.tool) setTool(t.dataset.tool);
+    else if (t.dataset.layer !== undefined) { layer = +t.dataset.layer; drawLayers(); draw(); }
+    else if (t.dataset.block !== undefined) { block = t.dataset.block; if (tool === 'pick') setTool('paint'); drawPalette(); }
+    else if (t.dataset.plot) {
+      const l = L();
+      if (!l) return toast('Make a layout first.');
+      const p = P(), n = t.dataset.plot;
+      if (p.plots[n] === l.name) delete p.plots[n]; else p.plots[n] = l.name;
+      changed();
+    } else act(t.dataset.act);
+  });
+
+  function act(a) {
+    const p = P(), l = L();
+    if (a === 'new') {
+      const name = prompt('Name for the new layout', freeName('Layout'));
+      if (!name || !name.trim()) return;
+      flush();
+      p.layouts.push({ name: freeName(name.trim()), baseY: 66, layers: {} });
+      openLayout(p.layouts.length - 1);
+      changed();
+    } else if (a === 'copy' && l) {
+      flush();
+      p.layouts.push({ name: freeName(l.name + ' copy'), baseY: l.baseY || 66, layers: Object.assign({}, l.layers) });
+      openLayout(p.layouts.length - 1);
+      changed();
+    } else if (a === 'rename' && l) {
+      const name = (prompt('New name', l.name) || '').trim();
+      if (!name || name === l.name) return;
+      if (p.layouts.some(x => x.name === name)) return toast('There is already a layout called that.');
+      for (const k of Object.keys(p.plots)) if (p.plots[k] === l.name) p.plots[k] = name;
+      l.name = name;
+      changed();
+    } else if (a === 'delete' && l) {
+      if (!confirm(`Delete "${l.name}"? Plots using it are cleared too. (The mod keeps its last 5 saved versions if you send this by mistake.)`)) return;
+      cells = {};
+      p.layouts.splice(cur, 1);
+      for (const k of Object.keys(p.plots)) if (p.plots[k] === l.name) delete p.plots[k];
+      openLayout(Math.max(0, cur - 1));
+      changed();
+    }
+  }
+
+  $('#layoutSel').addEventListener('change', e => { if (e.target.value !== '') { openLayout(+e.target.value); drawAll(); } });
+  $('#profSel').addEventListener('change', e => { flush(); prof = e.target.value; P(); openLayout(0); drawAll(); });
+  $('#sizeSel').addEventListener('change', e => { size = +e.target.value; });
+  $('#rowMode').addEventListener('change', e => { rowMode = e.target.checked; });
+  $('#undoBtn').addEventListener('click', () => doUndo(undo, redo));
+  $('#redoBtn').addEventListener('click', () => doUndo(redo, undo));
+  for (const [name, tip] of PRESETS) $('#presetSel').insertAdjacentHTML('beforeend', `<option title="${esc(tip)}">${esc(name)}</option>`);
+  $('#presetSel').addEventListener('change', e => {
+    const pr = PRESETS.find(x => x[0] === e.target.value);
+    e.target.value = '';
+    if (!pr) return;
+    let l = L();
+    if (!l) {
+      P().layouts.push({ name: freeName(pr[0]), baseY: 66, layers: {} });
+      openLayout(P().layouts.length - 1);
+      l = L();
+    } else if (Object.values(cells).some(a => a.some(c => c !== NONE)) && !confirm(`Replace layers -1 to 4 of "${l.name}" with the ${pr[0]} pattern?`)) return;
+    remember();
+    for (let ly = -1; ly <= 4; ly++) delete cells[ly];
+    for (let ly = -1; ly <= 4; ly++) for (let z = 0; z < SIZE; z++) for (let x = 0; x < SIZE; x++) {
+      const c = pr[2](x, ly, z);
+      if (c) set(ly, x, z, c);
+    }
+    layer = 1;
+    toast(pr[1]);
+    changed();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,select,textarea')) return;
+    const k = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); doUndo(e.shiftKey ? redo : undo, e.shiftKey ? undo : redo); }
+    else if ((e.ctrlKey || e.metaKey) && k === 'y') { e.preventDefault(); doUndo(redo, undo); }
+    else if (e.ctrlKey || e.metaKey || e.altKey) return;
+    else if (k === 'p') setTool('paint'); else if (k === 'r') setTool('rect'); else if (k === 'f') setTool('fill'); else if (k === 'i') setTool('pick');
+    else if (k === 'pageup' || k === ']') { layer = Math.min(MAX_LAYER, layer + 1); drawLayers(); draw(); }
+    else if (k === 'pagedown' || k === '[') { layer = Math.max(MIN_LAYER, layer - 1); drawLayers(); draw(); }
+  });
+
+  let toastT = 0;
+  function toast(msg) {
+    const t = $('#toast');
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3500);
+  }
+
+  /* ── the mod ── */
+  async function fromMod(quiet) {
+    try {
+      const r = await ModSync.get('account', 'garden', true);
+      modVersion = r.version; modT = r.t;
+      if (!r.data || !r.data.profiles) { if (!quiet) toast("The mod hasn't saved any garden layouts yet."); return; }
+      flush();
+      // keep the mod's other settings and profiles; take its copy of every profile
+      const mine = file.profiles;
+      file = r.data;
+      const want = ModSync.profile() || prof;
+      // layouts made here before logging in (kept under "Unknown") move to your profile
+      let moved = 0;
+      if (mine.Unknown && !file.profiles.Unknown && want !== 'Unknown' && (mine.Unknown.layouts || []).length) {
+        const tp = file.profiles[want] = file.profiles[want] || { layouts: [], plots: {} };
+        for (const l of mine.Unknown.layouts) if (!tp.layouts.some(x => x.name === l.name)) { tp.layouts.push(l); moved++; }
+        for (const [n, name] of Object.entries(mine.Unknown.plots || {})) if (!tp.plots[n]) tp.plots[n] = name;
+        delete mine.Unknown;
+      }
+      for (const [k, v] of Object.entries(mine)) if (!file.profiles[k]) file.profiles[k] = v;
+      if (file.profiles[want]) prof = want;
+      else if (!file.profiles[prof]) prof = Object.keys(file.profiles)[0] || want;
+      dirty = moved > 0;
+      openLayout(0);
+      saveLocal();
+      drawAll();
+      if (moved) toast(`Added ${moved} layout${moved === 1 ? '' : 's'} you made here to ${want}. Send to the mod when you're ready.`);
+      else if (!quiet) toast(`Loaded ${P().layouts.length} layout${P().layouts.length === 1 ? '' : 's'} from the mod (${ModSync.ago(r.t)}).`);
+    } catch (err) { toast(err.message); }
+  }
+  async function toMod() {
+    flush();
+    const mineP = JSON.parse(JSON.stringify(P()));
+    try {
+      const r = await ModSync.edit('account', 'garden', f => {
+        f = f && f.profiles ? f : { projection: true, allLayers: true, layer: 1, profiles: {} };
+        f.profiles[prof] = mineP;
+        return f;
+      });
+      modVersion = r.version; modT = Date.now() / 1000;
+      dirty = false;
+      saveLocal(); drawTop();
+      toast(`Sent to the mod. It shows up next time Minecraft starts.`);
+    } catch (err) { toast(err.message); }
+  }
+
+  ModSync.bar($('#modSync'), {
+    what: 'your garden layouts',
+    note: 'Layouts reach the game next time Minecraft starts.',
+    onLinked: () => { if (!dirty || !P().layouts.length) fromMod(true); else drawTop(); },
+    extra: el => {
+      el.innerHTML = `<button class="btn small ghost" data-gd="load">Load the mod's layouts</button><button class="btn small${dirty ? '' : ' ghost'}" data-gd="send">Send to the mod</button>`;
+      el.onclick = e => {
+        const b = e.target.closest('[data-gd]');
+        if (!b) return;
+        if (b.dataset.gd === 'load') { if (!dirty || confirm('Replace what you changed here with the mod\'s layouts?')) fromMod(false); }
+        else toMod();
+      };
+    },
+  });
+
+  /* ── start ── */
+  dirty = !!file._dirty;
+  delete file._dirty;
+  prof = ModSync.profile() || Object.keys(file.profiles)[0] || 'Unknown';
+  P();
+  openLayout(0);
+  const fromLink = new URLSearchParams(location.search).get('crop');
+  window.addEventListener('resize', () => fit());
+  drawAll();
+  fit();
+  if (fromLink) { const s = $('#presetSel'); s.value = fromLink; s.dispatchEvent(new Event('change')); }
+  window.GardenDesigner = { encode, decode, get file() { flush(); return file; } };
+})();

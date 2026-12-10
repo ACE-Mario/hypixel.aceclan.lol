@@ -1,0 +1,47 @@
+.gd-top { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; margin: 4px 0 14px; }
+.gd-top .field select { min-width: 180px; }
+.gd-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.gd-main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; align-items: start; }
+.gd-editor { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; min-width: 0; }
+.gd-tools { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 10px; }
+.gd-tools .field.inline { flex-direction: row; align-items: center; gap: 6px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { background: var(--card2); color: var(--muted); border: 0; padding: 6px 10px; cursor: pointer; font: inherit; font-size: 13px; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button.on { background: var(--accent); color: #160d2e; font-weight: 700; }
+.chk { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+.gd-layers { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-bottom: 10px; }
+.gd-layers button { background: var(--card2); color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; font: inherit; font-size: 12px; cursor: pointer; }
+.gd-layers button.used { color: var(--text); border-color: #4a5170; }
+.gd-layers button.on { background: var(--accent); color: #160d2e; border-color: var(--accent); font-weight: 700; }
+.gd-canvas-wrap { position: relative; display: flex; flex-direction: column; align-items: center; }
+#cv { touch-action: none; cursor: crosshair; border: 1px solid var(--line); border-radius: 4px; image-rendering: pixelated; }
+.gd-compass { align-self: flex-start; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.gd-hover { min-height: 1.4em; font-size: 12px; color: var(--muted); margin-top: 6px; font-family: ui-monospace, Consolas, monospace; }
+.gd-side { display: flex; flex-direction: column; gap: 4px; }
+.gd-side .section-h { margin: 6px 0 4px; }
+.gd-palette { display: flex; flex-direction: column; gap: 8px; }
+.gd-pg { display: flex; flex-wrap: wrap; gap: 4px; }
+.gd-pg > div { width: 100%; }
+.gd-palette button { display: inline-flex; align-items: center; gap: 5px; background: var(--card2); color: var(--text); border: 1px solid var(--line);
+  border-radius: 6px; padding: 3px 7px; font: inherit; font-size: 12px; cursor: pointer; }
+.gd-palette button.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.gd-palette i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid #0006; }
+.gd-palette i.erase { background: repeating-linear-gradient(45deg, #e2585b 0 2px, transparent 2px 5px); }
+.gd-tip { font-size: 12.5px; color: var(--muted); min-height: 2.4em; margin-top: 6px; }
+.gd-tip b { color: var(--text); }
+.gd-plots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.gd-plot { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; background: var(--card2);
+  color: var(--muted); border: 1px solid var(--line); border-radius: 6px; font: inherit; font-size: 11px; cursor: pointer; overflow: hidden; padding: 2px; }
+.gd-plot b { font-size: 13px; color: var(--text); }
+.gd-plot small { font-size: 9.5px; line-height: 1.1; text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gd-plot.set { background: hsl(var(--h) 35% 22%); border-color: hsl(var(--h) 45% 40%); color: hsl(var(--h) 60% 80%); }
+.gd-plot.mine { outline: 2px solid var(--accent); }
+.gd-plot.barn { background: #2a2216; color: #d8b36a; cursor: default; font-weight: 700; }
+.gd-mtable { width: 100%; border-collapse: collapse; font-size: 13px; }
+.gd-mtable td { padding: 3px 4px; border-bottom: 1px solid var(--line); }
+.gd-mtable .num { text-align: right; font-variant-numeric: tabular-nums; }
+.small { font-size: 12.5px; }
+.gd-toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--card2); border: 1px solid var(--line);
+  padding: 9px 14px; border-radius: 10px; box-shadow: 0 10px 30px #0008; z-index: 50; max-width: 90vw; }
+@media (max-width: 900px) { .gd-main { grid-template-columns: 1fr; } }
