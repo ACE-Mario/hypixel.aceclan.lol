@@ -500,13 +500,13 @@
       modVersion = r.version; modT = Date.now() / 1000;
       dirty = false;
       saveLocal(); drawTop();
-      toast(`Sent to the mod. It shows up next time Minecraft starts.`);
+      toast(`Sent to the mod. It shows up when Minecraft starts, or after /jerry sync now (mod 1.26.1+).`);
     } catch (err) { toast(err.message); }
   }
 
   ModSync.bar($('#modSync'), {
     what: 'your garden layouts',
-    note: 'Layouts reach the game next time Minecraft starts.',
+    note: 'Layouts reach the game when Minecraft starts, or after /jerry sync now on mod 1.26.1 or newer.',
     onLinked: () => { if (!dirty || !P().layouts.length) fromMod(true); else drawTop(); },
     extra: el => {
       el.innerHTML = `<button class="btn small ghost" data-gd="load">Load the mod's layouts</button><button class="btn small${dirty ? '' : ' ghost'}" data-gd="send">Send to the mod</button>`;

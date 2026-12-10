@@ -116,7 +116,7 @@ Tree.page({
   }
   ModSync.bar(host, {
     what: 'your HotM plan',
-    note: 'Plan changes reach the game next time Minecraft starts.',
+    note: 'Plan changes reach the game when Minecraft starts, or after /jerry sync now on mod 1.26.1 or newer.',
     onLinked: refresh,
     extra: el => {
       el.innerHTML = `<span class="ms-info muted">${U.esc(info)}</span>
