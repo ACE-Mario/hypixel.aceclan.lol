@@ -421,7 +421,18 @@ function islandName(k) {
 }
 const dur = s => s ? U.dur(s) : '';
 
+/* extract_recipes.py (mod 1.26.0) merges the wiki types into recipes.json with shorter field names; read both shapes. */
+const WIKI_ALIAS = { avg_chance: 'chance', overall_chance: 'chance', spawn_chance: 'chance', needs_adjacent: 'adj', growth_surface: 'surface', factory_level: 'level', yearly_stock: 'stock' };
+function wikiShape(r) {
+  if (r.src !== 'wiki' || r._n) return r;
+  const o = Object.assign({ _n: 1 }, r);
+  for (const [k, v] of Object.entries(WIKI_ALIAS)) if (o[k] === undefined && r[v] !== undefined) o[k] = r[v];
+  if (o.amount === undefined && r.out > 1) o.amount = String(r.out);
+  if (typeof o.yearly_stock === 'string') o.yearly_stock = o.yearly_stock.trim();
+  return o;
+}
 function recipeHTML(out, r, showOut) {
+  r = wikiShape(r);
   const head = showOut ? `<div class="cx-rout">${link(out, `${icon(out, 28)} ${named(out)}`)}${r.out > 1 ? ` <b>×${r.out}</b>` : ''}</div>` : '';
   const ins = inputsOf(r);
   const cost = recipeCost(r);
