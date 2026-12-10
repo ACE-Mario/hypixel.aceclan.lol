@@ -1,3 +1,9 @@
+/* Symbols from SkyBlock tooltips (❤ ❈ ❁ ✦ ⚚ ⸕ ☘ ...) from GNU Unifont, the font Minecraft itself falls back to.
+   Subset in shared/fonts/ace-symbols.woff2 (SIL OFL 1.1, see shared/fonts/README.md); only used for these characters. */
+@font-face { font-family: 'ACE Symbols'; src: url('../shared/fonts/ace-symbols.woff2') format('woff2'); font-display: swap;
+  unicode-range: U+0D60,U+0E51,U+0F15,U+16C3,U+16E4,U+16F7,U+1750,U+2023,U+204D,U+2051,U+210F,U+21F6,U+222E,U+2299,U+22B2,U+22B3,U+22D6,U+22D7,U+231B,U+238B,U+23E3,U+24B7,U+24C5,U+24C8,U+2588,U+259A,U+25B2,U+25B6,U+25C6,U+25CF,U+2600,U+2601,U+2602,U+2603,U+2604,U+2618,U+2620,U+2623,U+2624,U+262E,U+262F,U+263A,U+263D,U+2643,U+2646,U+2654,U+2666,U+2668,U+2682,U+2691,U+2693,U+2694,U+2699,U+269A,U+26B6,U+26C3,U+26CF,U+26E8,U+26FD,U+2708,U+270E,U+271C,U+2724,U+2726,U+2727,U+272A,U+272F,U+2730,U+273F,U+2741,U+2742,U+2743,U+2744,U+2748,U+274D,U+2763,U+2764,U+2765,U+278A,U+278B,U+278C,U+278D,U+278E,U+279C,U+27A4,U+2AFD,U+2E0E,U+2E15,U+2E19,U+2E2E; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", 'ACE Symbols', sans-serif; }
+h1, h2, .tab { font-family: 'Rajdhani', 'Segoe UI', "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", 'ACE Symbols', Arial, sans-serif; }
 /* ACE Codex */
 .cx-search { flex: 1; max-width: 520px; min-width: 240px; }
 .cx-search input { width: 100%; padding: 10px 14px; font-size: 1rem; }
@@ -42,9 +48,9 @@
 .cx-links { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; font-size: .88rem; justify-content: flex-end; }
 @media (max-width: 700px) { .cx-actions { align-items: flex-start; width: 100%; } .cx-links { justify-content: flex-start; } }
 
-.cx-cols { display: grid; grid-template-columns: minmax(260px, 330px) 1fr; gap: 16px; margin-top: 16px; align-items: start; }
+.cx-cols { display: grid; grid-template-columns: fit-content(460px) minmax(0, 1fr); gap: 16px; margin-top: 16px; align-items: start; }
 @media (max-width: 860px) { .cx-cols { grid-template-columns: 1fr; } }
-.cx-tip { background: #100818; border: 2px solid #2a0f5c; border-radius: 6px; padding: 10px 12px; font-family: Consolas, 'Courier New', monospace; font-size: .85rem; line-height: 1.45; overflow-wrap: anywhere; box-shadow: inset 0 0 0 1px #24004d; }
+.cx-tip { background: #100818; border: 2px solid #2a0f5c; border-radius: 6px; padding: 10px 12px; font-family: 'ACE Symbols', Consolas, 'Courier New', monospace; font-size: .82rem; line-height: 1.45; white-space: pre; overflow-x: auto; min-width: 240px; box-shadow: inset 0 0 0 1px #24004d; }
 .cx-tip-name { font-size: .95rem; margin-bottom: 4px; }
 .cx-box { margin-top: 12px; padding: 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); font-size: .9rem; }
 .cx-box h4 { margin: 0 0 6px; font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
@@ -98,3 +104,14 @@
 .k { display: inline-block; width: 12px; height: 3px; vertical-align: middle; }
 .k.hi { background: #ffd166; } .k.lo { background: #7cc4ff; }
 .linkbtn { background: none; border: 0; color: var(--accent); cursor: pointer; font: inherit; padding: 0; text-decoration: underline; }
+
+/* Tooltip lines keep the game's own line breaks (no second wrap) */
+.cx-tip > div { white-space: pre; }
+@media (max-width: 860px) { .cx-tip { font-size: .76rem; } }
+.cx-stonehead { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.cx-stonehead .cx-arrow { color: var(--muted); }
+.cx-stone { gap: 5px; }
+.cx-rline { font-size: .88rem; }
+.cx-rline.muted-ish { color: #b8bfcc; }
+.cx-rcost { color: var(--muted); font-size: .82rem; margin-left: 6px; }
+.cx-reforges { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 8px; }
