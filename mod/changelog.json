@@ -1,6 +1,14 @@
 {
   "versions": [
     {
+      "version": "1.26.3",
+      "date": "2026-12-10",
+      "notes": [
+        "ACE Codex tooltips are the full item tooltip now: name in its rarity colour and the item's real lore, like JEI/NEU",
+        "Tooltips draw on top of everything (icons no longer cover them) and end with one short line: R recipe · U usages · F pin"
+      ]
+    },
+    {
       "version": "1.26.2",
       "date": "2026-12-10",
       "notes": [
