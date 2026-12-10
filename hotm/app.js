@@ -79,14 +79,94 @@ const powderOf = m => {
   return { MITHRIL: get('mithril'), GEMSTONE: get('gemstone'), GLACITE: get('glacite') };
 };
 
+let hotmApi = null;
 Tree.page({
   data: '../data/hotm.json', storeKey: 'ace-hypixel.hotm.v1', node: 'mining', label: 'HotM',
   icons: { npi: ['COAL', 'EMERALD', 'DIAMOND'], api: ['COAL_BLOCK', 'EMERALD_BLOCK'], tierOn: 'EMERALD_BLOCK', tierOff: 'COAL_BLOCK' },
   title: 'Heart of the Mountain',
   presets: PRESETS, powderOf,
-  onRender: api => Gear.render(api),
+  onRender: api => { hotmApi = api; Gear.render(api); },
   onPreset: p => Gear.preset(p.id),
   best: p => Gear.best(p),   // "Best I can do": fits the build to your tier, tokens and powder
   presetScroll: '#gear',   // a preset changes the gear first, so show that
   onProfile: d => Gear.load(d),
 }).catch(err => { console.error(err); document.querySelector('#grid').innerHTML = '<p class="empty-note">Could not load the tree. Try refreshing.</p>'; });
+
+/* ---- the mod's HotM planner (/jerry hotm): same plan, through Jerry's settings sync ----
+   The mod keeps config/aceclan-hotm.json: {profiles: {<SkyBlock profile name>: {cur, plan, powder, tier, ...}}},
+   where plan only lists perks above your current level. Only this profile's "plan" is changed here. */
+(function modHotm() {
+  const host = document.getElementById('modSync');
+  const findProf = data => {
+    const want = ModSync.profile().toLowerCase();
+    const all = (data && data.profiles) || {};
+    const k = Object.keys(all).find(x => x.toLowerCase() === want);
+    return k ? [k, all[k]] : [null, null];
+  };
+  let info = '';
+  async function refresh() {
+    try {
+      const f = await ModSync.get('account', 'hotm');
+      const [, p] = findProf(f.data);
+      const n = p && p.plan ? Object.keys(p.plan).length : 0;
+      info = p ? `The mod has ${n} perk${n === 1 ? '' : 's'} planned${f.t ? ', saved ' + ModSync.ago(f.t) : ''}.` : "The mod has no HotM plan for this profile yet.";
+    } catch { info = ''; }
+    const el = host.querySelector('.ms-info');
+    if (el) el.textContent = info;
+  }
+  ModSync.bar(host, {
+    what: 'your HotM plan',
+    onLinked: refresh,
+    extra: el => {
+      el.innerHTML = `<span class="ms-info muted">${U.esc(info)}</span>
+        <button class="btn small" data-hm="load" title="Replace this plan with the one in the mod">Use the mod's plan</button>
+        <button class="btn small" data-hm="send" title="Put this plan in the mod">Send to the mod</button>`;
+    },
+  });
+  host.addEventListener('click', async e => {
+    const b = e.target.closest('[data-hm]');
+    if (!b || !hotmApi) return;
+    const s = hotmApi.state, perks = hotmApi.tree.perks;
+    b.disabled = true;
+    try {
+      if (b.dataset.hm === 'load') {
+        const f = await ModSync.get('account', 'hotm', true);
+        const [, p] = findProf(f.data);
+        if (!p) { info = 'The mod has no HotM plan for ' + ModSync.profile() + ' yet.'; return; }
+        for (const id of Object.keys(s.plan)) {
+          const cur = (p.cur || {})[id] || 0, want = (p.plan || {})[id] || 0;
+          s.plan[id] = Math.min(perks[id] ? perks[id].max : 0, Math.max(cur, want));
+          if (!s.fromProfile && p.levelsAt) s.cur[id] = cur;
+        }
+        if (p.tier && !s.fromProfile) s.tier = p.tier;
+        hotmApi.render();
+        info = "Loaded the mod's plan.";
+      } else {
+        await ModSync.edit('account', 'hotm', data => {
+          data = data && typeof data === 'object' ? data : {};
+          data.profiles = data.profiles || {};
+          let [k, p] = findProf(data);
+          if (!p) {
+            k = ModSync.profile();
+            p = data.profiles[k] = { cur: {}, plan: {}, powder: {}, tier: s.tier, levelsAt: 0, powderAt: 0, levelsFrom: '', powderFrom: '' };
+            for (const id of Object.keys(s.cur)) if (s.cur[id] > 0) p.cur[id] = s.cur[id];
+          }
+          const plan = {};
+          for (const id of Object.keys(s.plan)) {
+            const cur = (p.cur || {})[id] || 0;
+            if (s.plan[id] > cur) plan[id] = s.plan[id];
+          }
+          p.plan = plan;
+          return data;
+        });
+        info = 'Sent. It shows in /jerry hotm after the mod syncs.';
+      }
+    } catch (err) {
+      info = err.message;
+    } finally {
+      b.disabled = false;
+      const el = host.querySelector('.ms-info');
+      if (el) el.textContent = info;
+    }
+  });
+})();
