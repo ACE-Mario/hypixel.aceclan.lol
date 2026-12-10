@@ -26,6 +26,69 @@ function icon(a) {
 }
 const famKey = a => a.fam || a.id;
 
+/* ---------- prices: cheapest way to buy or make each accessory (Bazaar, lowest BIN, or its recipe) ---------- */
+const COIN = 'SKYBLOCK_COIN';
+let bazaar = null, lbin = null, recipes = null;
+function unit(id) {
+  if (id === COIN) return 1;
+  const b = bazaar && bazaar[id];
+  if (b && b.quick_status && b.quick_status.buyPrice > 0) return b.quick_status.buyPrice;
+  if (lbin && lbin[id] > 0) return lbin[id];
+  return null;
+}
+function stackOf(s) {
+  if (Array.isArray(s)) return s;
+  if (!s || typeof s !== 'string') return null;
+  const i = s.lastIndexOf(':'), n = i > 0 ? parseFloat(s.slice(i + 1)) : NaN;
+  return isNaN(n) ? [s, 1] : [s.slice(0, i), n];
+}
+function inputsOf(r) {
+  if (r.in && r.in.length) return r.in.map(stackOf).filter(Boolean);
+  const m = new Map();
+  for (const c of r.grid || []) { const x = stackOf(c); if (x) m.set(x[0], (m.get(x[0]) || 0) + x[1]); }
+  return [...m];
+}
+const MADE = { craft: 'Craft', forge: 'Forge', npc: 'NPC shop', trade: 'Trade', kat: 'Kat' };
+/** {v, how} cheapest known cost for an accessory, counting accessories you already own as free. */
+function costOf(a, own) {
+  if (!bazaar && !lbin) return null;
+  let best = null;
+  const take = (v, how) => { if (v > 0 && (!best || v < best.v)) best = { v, how }; };
+  const b = bazaar && bazaar[a.id];
+  if (b && b.quick_status && b.quick_status.buyPrice > 0) take(b.quick_status.buyPrice, 'Bazaar');
+  if (lbin && lbin[a.id] > 0) take(lbin[a.id], 'Auction');
+  for (const r of (recipes && recipes[a.id]) || []) {
+    if (!MADE[r.type]) continue;
+    let t = 0, ok = true;
+    for (const [id, n] of inputsOf(r)) {
+      if (own.has(id)) continue;           // the accessory you're upgrading from
+      const u = unit(id);
+      if (u === null) { ok = false; break; }
+      t += u * n;
+    }
+    if (ok && t > 0) take(t / Math.max(1, r.out || 1), MADE[r.type]);
+  }
+  return best;
+}
+function coins(n) {
+  if (!isFinite(n)) return '';
+  if (n >= 1e9) return (n / 1e9).toFixed(2).replace(/\.?0+$/, '') + 'B';
+  if (n >= 1e6) return (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M';
+  if (n >= 1e4) return (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'k';
+  return U.num(Math.round(n));
+}
+function parseCoins(s) {
+  const m = String(s || '').trim().toLowerCase().replace(/,/g, '').match(/^([\d.]+)\s*([kmb]?)$/);
+  if (!m) return 0;
+  return parseFloat(m[1]) * ({ k: 1e3, m: 1e6, b: 1e9 }[m[2]] || 1);
+}
+function loadPrices() {
+  const a = U.hypixel('/v2/skyblock/bazaar').then(j => { bazaar = j.products || {}; }).catch(() => { bazaar = bazaar || {}; });
+  const b = fetch('https://lb.tricked.pro/lowestbins').then(r => r.json()).then(j => { lbin = j; }).catch(() => { lbin = lbin || {}; });
+  const c = recipes ? null : fetch('../data/recipes.json').then(r => r.json()).then(j => { recipes = j.items || {}; }).catch(() => { recipes = {}; });
+  return Promise.all([a, b, c]).then(() => render());
+}
+
 /** What you own: id -> { tier, recomb, manual } */
 function owned() {
   const o = new Map();
@@ -57,7 +120,8 @@ function analyse() {
     const b = best.get(famKey(a));
     if (b && (b.a.rank || 0) >= (a.rank || 0)) continue; // you already have this or something better
     const gain = mpOf(a.id, a.tier) - (b ? mpOf(b.a.id, b.v.tier) : 0);
-    missing.push({ a, gain, from: b ? b.a : null });
+    const c = costOf(a, own);
+    missing.push({ a, gain, from: b ? b.a : null, cost: c, per: c && gain > 0 ? c.v / gain : null });
     const k = famKey(a);
     topOfLine.set(k, Math.max(topOfLine.get(k) || 0, gain));
   }
@@ -90,6 +154,7 @@ function matches(a) {
 const sorters = {
   gain: (x, y) => y.gain - x.gain || x.a.name.localeCompare(y.a.name),
   name: (x, y) => x.a.name.localeCompare(y.a.name),
+  cheap: (x, y) => (x.per === null || x.per === undefined ? Infinity : x.per) - (y.per === null || y.per === undefined ? Infinity : y.per) || y.gain - x.gain,
   tier: (x, y) => TIERS.indexOf(y.tier || y.a.tier) - TIERS.indexOf(x.tier || x.a.tier) || x.a.name.localeCompare(y.a.name),
 };
 
@@ -108,14 +173,17 @@ function renderMissing(r) {
   $('#count').textContent = `${rows.length} accessor${rows.length === 1 ? 'y' : 'ies'}`;
   if (!rows.length) { $('#list').innerHTML = '<p class="empty-note">Nothing missing with these filters. 🎉</p>'; return; }
   $('#list').innerHTML = `<div class="table-wrap"><table class="table acc-table">
-    <thead><tr><th>Accessory</th><th class="num">Magical Power</th><th>How to get it</th><th></th></tr></thead>
-    <tbody>${rows.map(({ a, gain, from }) => `<tr>
+    <thead><tr><th>Accessory</th><th class="num">Magical Power</th><th class="num">Cheapest</th><th class="num">Coins per MP</th><th>How to get it</th><th></th></tr></thead>
+    <tbody>${rows.map(({ a, gain, from, cost, per }) => `<tr>
       <td><div class="item-cell">${icon(a)} ${nameHTML(a)} <span class="muted">${tierName(a.tier)}</span></div>
         ${from ? `<div class="hint">Upgrades your ${U.esc(from.name)}</div>` : ''}</td>
       <td class="num"><b>+${gain}</b></td>
+      <td class="num nowrap">${cost ? `${coins(cost.v)}<div class="hint">${cost.how}</div>` : `<span class="muted">${bazaar || lbin ? '?' : '…'}</span>`}</td>
+      <td class="num nowrap">${per ? coins(per) : ''}</td>
       <td><div class="chips">${howChips(a)}</div></td>
       <td class="right nowrap">
-        ${(a.how || []).some(h => h === 'craft' || h === 'forge') ? `<a class="btn ghost small" href="../ironman/?item=${encodeURIComponent(a.id)}&qty=1" title="Plan every material in the Ironman planner">Plan</a>` : ''}
+        <a class="btn ghost small" href="../codex/#${encodeURIComponent(a.id)}" title="Recipes, where to get it and prices in the ACE Codex">Codex</a>
+        ${(a.how || []).some(h => h === 'craft' || h === 'forge') ? `<a class="btn ghost small" href="../ironman/?item=${encodeURIComponent(a.id)}&qty=1" title="Plan every material in the Craft Planner">Plan</a>` : ''}
         ${a.wiki ? `<a class="btn ghost small" href="${U.esc(a.wiki)}" target="_blank" rel="noopener">Wiki ↗</a>` : ''}
         <button class="btn ghost small" data-have="${U.esc(a.id)}" title="Mark this as owned">I have it</button>
       </td></tr>`).join('')}</tbody></table></div>`;
@@ -144,9 +212,39 @@ function renderOwned(r) {
     }).join('')}</tbody></table></div>`;
 }
 
+/** Spend a budget on the most Magical Power: in each upgrade line take the option with the best coins per MP,
+    then buy lines cheapest-per-MP first until the money runs out. */
+function renderBudget(r) {
+  const el = $('#budget');
+  if (!el) return;
+  if (!bazaar && !lbin) { el.querySelector('.bd-out').innerHTML = '<span class="muted">Loading prices…</span>'; return; }
+  const money = parseCoins(st.budget);
+  const lines = new Map();
+  for (const m of r.missing) {
+    if (!m.per || m.gain <= 0) continue;
+    const k = famKey(m.a), cur = lines.get(k);
+    if (!cur || m.per < cur.per) lines.set(k, m);
+  }
+  const all = [...lines.values()].sort((x, y) => x.per - y.per);
+  let left = money, mp = 0;
+  const pick = [];
+  for (const m of all) { if (m.cost.v <= left) { pick.push(m); left -= m.cost.v; mp += m.gain; } }
+  const out = el.querySelector('.bd-out');
+  if (!money) {
+    const cheap = all.slice(0, 5);
+    out.innerHTML = cheap.length ? `<span class="muted">Cheapest Magical Power right now:</span> ${cheap.map(m => `${nameHTML(m.a)} <span class="muted">${coins(m.per)}/MP</span>`).join(' · ')}` : '';
+    return;
+  }
+  out.innerHTML = pick.length ? `<div><b>+${U.num(mp)} Magical Power</b> for <b>${coins(money - left)}</b> coins (${coins(left)} left), ${pick.length} accessor${pick.length === 1 ? 'y' : 'ies'}:</div>
+    <ol class="bd-list">${pick.map(m => `<li>${icon(m.a)} <a href="../codex/#${encodeURIComponent(m.a.id)}">${nameHTML(m.a)}</a> <b>+${m.gain}</b>
+      <span class="muted">${coins(m.cost.v)} · ${m.cost.how}${m.from ? ' · upgrades ' + U.esc(m.from.name) : ''}</span></li>`).join('')}</ol>` :
+    '<span class="muted">Nothing priced fits in that budget.</span>';
+}
+
 function render() {
   const r = analyse();
   renderStats(r);
+  renderBudget(r);
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === st.tab));
   $('#nextWrap').hidden = st.tab !== 'missing';
   if (st.tab === 'owned') renderOwned(r); else renderMissing(r);
@@ -164,6 +262,11 @@ function bind() {
   $('#nextOnly').addEventListener('change', e => { st.f.next = e.target.checked; save(); render(); });
   $('#showRift').checked = !!st.f.rift;
   $('#showRift').addEventListener('change', e => { st.f.rift = e.target.checked; save(); render(); });
+  if ($('#budgetIn')) {
+    $('#budgetIn').value = st.budget || '';
+    let bt;
+    $('#budgetIn').addEventListener('input', e => { clearTimeout(bt); bt = setTimeout(() => { st.budget = e.target.value; save(); render(); }, 200); });
+  }
   let qt;
   $('#q').addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(render, 120); });
   $('#list').addEventListener('click', e => {
@@ -205,5 +308,7 @@ fetch('../data/accessories.json').then(r => r.json()).then(d => {
   all = d.accessories;
   byId = new Map(all.map(a => [a.id, a]));
   bind(); render();
+  loadPrices();
+  setInterval(() => { if (!document.hidden) loadPrices(); }, 5 * 60e3);
   U.profileBar($('#profileBar'), { what: 'your Accessory Bag', apply: applyProfile });
 }).catch(err => { $('#list').innerHTML = '<p class="empty-note">Could not load the accessory list. Try refreshing.</p>'; console.error(err); });
