@@ -317,7 +317,8 @@ const U = (() => {
   }
 
   // First visit to a tool page: send people to the login page, then bring them back.
-  if (!document.documentElement.hasAttribute('data-hub') && !login() && !skipped()) {
+  // Pages that don't use your profile (data-nologin, like the Codex) never send you there.
+  if (!document.documentElement.hasAttribute('data-hub') && !document.documentElement.hasAttribute('data-nologin') && !login() && !skipped()) {
     location.replace('../?next=' + encodeURIComponent(location.pathname + location.search));
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', userChip); else userChip();

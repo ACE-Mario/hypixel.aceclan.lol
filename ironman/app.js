@@ -1141,3 +1141,86 @@ if (state.plans.length && !plan()) state.active = state.plans[0].id;
 refresh();
 loadItemList();
 U.profileBar($('#profileBar'), { what: 'what you have', apply: applyProfile });
+
+/* ---------- the mod's own plan list, through Jerry's settings sync ----------
+   The mod keeps its plans in config/aceclan.json, synced as "plans": {planCode, planHidden, planActive, plans: [{name,
+   json, hidden}], ...}. A saved plan's json is the same {name, target, qty, items, craft} this page sends to Jerry.
+   Here you can put the plan you're looking at into that list, make the mod follow this page's live plan without
+   typing /jerry plan link, and open any of the mod's plans on this page. */
+(function modPlans() {
+  const host = document.getElementById('modSync');
+  if (!host || typeof ModSync === 'undefined') return;
+  let modList = [], msg = '';
+  const say = t => { msg = t; const el = host.querySelector('.ms-info'); if (el) el.textContent = t; };
+  async function reloadMod() {
+    try {
+      const f = await ModSync.get('account', 'plans');
+      modList = (f.data && f.data.plans) || [];
+      const linked = f.data && f.data.planCode && sync.code && f.data.planCode === sync.code;
+      msg = `${modList.length} plan${modList.length === 1 ? '' : 's'} in the mod${linked ? ', and it follows this page' : ''}.`;
+    } catch { modList = []; }
+    draw();
+  }
+  function draw() {
+    const el = host.querySelector('[data-ms=extra]');
+    if (!el) return;
+    el.innerHTML = `<span class="ms-info muted">${esc(msg)}</span>
+      <button class="btn small" data-mp="add" title="Save the plan you're looking at in the mod's plan list">Add this plan to the mod</button>
+      <button class="btn small ghost" data-mp="follow" title="The mod shows this page's live plan, no /jerry plan link needed">Show my web plan in game</button>
+      ${modList.length ? `<select data-mp="pick" aria-label="Open a plan from the mod"><option value="">Open a plan from the mod…</option>${modList.map((p, i) => {
+        let t = ''; try { const j = JSON.parse(p.json); t = j.target ? ` (${plainName(j.target)} ×${j.qty || 1})` : ''; } catch { /* not JSON */ }
+        return `<option value="${i}">${esc(p.name + t)}</option>`;
+      }).join('')}</select>` : ''}`;
+  }
+  ModSync.bar(host, { what: 'the mod\'s craft plans', onLinked: reloadMod, extra: () => setTimeout(draw) });
+  host.addEventListener('change', e => {
+    if (e.target.dataset.mp !== 'pick' || e.target.value === '') return;
+    const sp = modList[+e.target.value];
+    let j;
+    try { j = JSON.parse(sp.json); } catch { say("Couldn't read that plan."); return; }
+    if (!j.target) { say('That plan has no item to plan (it was made in the mod from a list).'); return; }
+    const existing = state.plans.find(p => p.target === j.target && p.qty === (j.qty || 1));
+    if (existing) state.active = existing.id;
+    else { const p = makePlan(sp.name || plainName(j.target)); p.target = j.target; p.qty = j.qty || 1; }
+    saveState(); renderPlans(); refresh();
+    say('Opened "' + (sp.name || j.target) + '".');
+  });
+  host.addEventListener('click', async e => {
+    const b = e.target.closest('[data-mp]');
+    if (!b || b.tagName === 'SELECT') return;
+    const p = plan();
+    b.disabled = true;
+    try {
+      if (b.dataset.mp === 'add') {
+        if (!p || !p.target || !last || last.missing.size) { say('Pick an item first, and wait for its recipes to load.'); return; }
+        const payload = planPayload(p, last);
+        delete payload.code;
+        payload.name = p.name;
+        await ModSync.edit('account', 'plans', data => {
+          data = data && typeof data === 'object' ? data : {};
+          data.plans = Array.isArray(data.plans) ? data.plans : [];
+          const at = data.plans.findIndex(x => x.name === p.name);
+          const sp = { name: p.name, json: JSON.stringify(payload), hidden: at >= 0 ? (data.plans[at].hidden || []) : [] };
+          if (at >= 0) data.plans[at] = sp;
+          else { if (data.plans.length >= 20) data.plans.shift(); data.plans.push(sp); }
+          data.planActive = at >= 0 ? at : data.plans.length - 1;   // and show it
+          return data;
+        });
+        say('Added "' + p.name + '" to the mod. It shows on your HUD after the mod syncs.');
+      } else if (b.dataset.mp === 'follow') {
+        if (!sync.code) sync.code = newCode();
+        sync.on = true; lastSent = ''; writeLS(SYNC_KEY, sync); renderIngame(); sendPlan(true);
+        await ModSync.edit('account', 'plans', data => {
+          data = data && typeof data === 'object' ? data : {};
+          data.planCode = sync.code;
+          data.planActive = -1;   // -1 = the website's live plan
+          return data;
+        });
+        say('Done: the mod follows this page\'s plan once it syncs.');
+      }
+      await reloadMod();
+    } catch (err) {
+      say(err.message);
+    } finally { b.disabled = false; }
+  });
+})();
