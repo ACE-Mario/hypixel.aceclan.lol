@@ -158,14 +158,19 @@ function skinHash(b64) {
   try { const j = JSON.parse(atob(b64)); return j.textures.SKIN.url.split('/').pop(); } catch { return null; }
 }
 function iconURL(id) {
+  const e = byId.get(id);
+  if (e && e[6]) return 'https://mc-heads.net/head/' + e[6] + '/64';
   const place = R && (R.npcs[id] || R.mobs[id]);
   if (place && place.skin) { const h = skinHash(place.skin); if (h) return 'https://mc-heads.net/head/' + h + '/64'; }
+  if (place) return '';
   const i = iconId(id);
   return (!localIcons || localIcons.has(iconFile(i))) ? '../icons/' + iconFile(i) : 'https://sky.coflnet.com/static/icon/' + encodeURIComponent(i);
 }
 function icon(id, size = 32) {
   const letter = esc((nameOf(id)[0] || '?').toUpperCase());
-  return `<span class="cx-ic" style="width:${size}px;height:${size}px"><img src="${iconURL(id)}" alt="" loading="lazy" width="${size}" height="${size}" data-id="${esc(id)}" data-letter="${letter}" onerror="iconFail(this)"></span>`;
+  const url = iconURL(id);
+  if (!url) return `<span class="cx-ic" style="width:${size}px;height:${size}px"><span class="cx-letter">${R.npcs[id] ? '🧑' : '👾'}</span></span>`;
+  return `<span class="cx-ic" style="width:${size}px;height:${size}px"><img src="${url}" alt="" loading="lazy" width="${size}" height="${size}" data-id="${esc(id)}" data-letter="${letter}" onerror="iconFail(this)"></span>`;
 }
 window.iconFail = img => {
   if (!img.dataset.tried) {
@@ -209,7 +214,7 @@ function coins(n) {
 function loadPrices() {
   const a = U.hypixel('/v2/skyblock/bazaar').then(j => { bazaar = j.products || {}; }).catch(() => { bazaar = bazaar || {}; });
   const b = getJSON('https://lb.tricked.pro/lowestbins').then(j => { lbin = j; }).catch(() => { lbin = lbin || {}; });
-  return Promise.all([a, b]).then(() => { if (current) renderPrices(current); });
+  return Promise.all([a, b]).then(() => { if (current) { renderPrices(current); if (tab && tab !== 'price') renderTab(current, tab); } });
 }
 
 /* ---------------- browse / search ---------------- */
@@ -569,6 +574,16 @@ async function priceHistory(id) {
     if (current !== id || !$('#chart')) return;
     const pts = j.map(p => ({ t: Date.parse(p.timestamp || p.time), v: bz ? p.buy : p.avg, lo: bz ? p.sell : p.min }))
       .filter(p => p.v > 0 && isFinite(p.t)).sort((a, b) => a.t - b.t);
+    if (!bz) {   // auction sales are lumpy hour to hour: show 6-hour blocks (median average sale, cheapest sale)
+      const blocks = new Map();
+      for (const p of pts) { const k = Math.floor(p.t / 216e5); if (!blocks.has(k)) blocks.set(k, []); blocks.get(k).push(p); }
+      pts.length = 0;
+      for (const [k, list] of blocks) {
+        const v = list.map(p => p.v).sort((a, b) => a - b);
+        pts.push({ t: k * 216e5 + 108e5, v: v[Math.floor(v.length / 2)], lo: Math.min(...list.map(p => p.lo || p.v)) });
+      }
+      pts.sort((a, b) => a.t - b.t);
+    }
     if (pts.length < 2) { el.innerHTML = '<span class="muted">No sales in the last week.</span>'; return; }
     const W = 640, H = 200, P = 34;
     const t0 = pts[0].t, t1 = pts[pts.length - 1].t;
@@ -581,7 +596,7 @@ async function priceHistory(id) {
       <text x="2" y="${y(hi) + 4}">${coins(hi)}</text><text x="2" y="${y(lo) + 4}">${coins(lo)}</text>
       <line x1="${P}" x2="${W}" y1="${y(hi)}" y2="${y(hi)}" class="grid"/><line x1="${P}" x2="${W}" y1="${y(lo)}" y2="${y(lo)}" class="grid"/>
       <path d="${path('lo')}" class="lo"/><path d="${path('v')}" class="hi"/></svg>
-      <div class="cx-note">${bz ? '<span class="k hi"></span> instant buy · <span class="k lo"></span> instant sell' : '<span class="k hi"></span> average sale · <span class="k lo"></span> cheapest sale'} · last 7 days (sky.coflnet.com)</div>`;
+      <div class="cx-note">${bz ? '<span class="k hi"></span> instant buy · <span class="k lo"></span> instant sell' : '<span class="k hi"></span> typical sale · <span class="k lo"></span> cheapest sale (6-hour blocks)'} · last 7 days (sky.coflnet.com)</div>`;
   } catch {
     if ($('#chart')) $('#chart').innerHTML = '<span class="muted">Couldn\'t load price history right now.</span>';
   }

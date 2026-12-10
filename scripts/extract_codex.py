@@ -11,6 +11,7 @@ Recipes, usages, NPC shops, mob drops and the rest come from data/recipes.json
 (scripts/extract_recipes.py), which the mod's item viewer reads too, so the site and the mod always agree.
 Pet tooltips are filled in at level 100 from NEU's petnums.json.
 """
+import base64
 import io
 import json
 import os
@@ -120,6 +121,17 @@ def fill_pet(lore, item_id, petnums):
     return [re.sub(r'\{([A-Z_0-9]+)\}', sub, line) for line in lore]
 
 
+def skin_hash(nbt):
+    m = re.search(r'Value:"([A-Za-z0-9+/=]+)"', nbt)
+    if not m:
+        return None
+    try:
+        j = json.loads(base64.b64decode(m.group(1) + '==').decode('utf-8', 'replace'))
+        return j['textures']['SKIN']['url'].rsplit('/', 1)[-1]
+    except Exception:
+        return None
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -160,7 +172,12 @@ def main():
                     break
         if group in ('npc', 'mob'):
             plain = re.sub(r'\s*\((NPC|Monster|Animal|Sea Creature|Boss|Miniboss)\)\s*$', '', plain, flags=re.I)
-        index.append([iid, plain, colour or 'f', rarity, kind.title(), group])
+        row = [iid, plain, colour or 'f', rarity, kind.title(), group]
+        if group in ('npc', 'mob'):   # their head, for the picture (mc-heads.net/head/<hash>)
+            h = skin_hash(d.get('nbttag') or '')
+            if h:
+                row.append(h)
+        index.append(row)
         entry = {'lore': lore}
         wiki = [u for u in d.get('info') or [] if isinstance(u, str) and u.startswith('http')]
         if wiki:
@@ -176,7 +193,7 @@ def main():
 
     index.sort(key=lambda r: (re.sub(r'^[^a-z0-9]+', '', r[1].lower()), r[0]))
     with open(os.path.join(out, 'index.json'), 'w', encoding='utf-8') as f:
-        json.dump({'v': 1, 'buckets': BUCKETS, 'cols': ['id', 'name', 'colour', 'rarity', 'type', 'group'],
+        json.dump({'v': 1, 'buckets': BUCKETS, 'cols': ['id', 'name', 'colour', 'rarity', 'type', 'group', 'skin (NPCs and mobs)'],
                    'items': index}, f, ensure_ascii=False, separators=(',', ':'))
     for i, b in enumerate(buckets):
         with open(os.path.join(out, 'lore', '%02d.json' % i), 'w', encoding='utf-8') as f:
