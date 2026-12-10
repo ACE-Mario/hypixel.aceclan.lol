@@ -1,20 +1,14 @@
 {
-  "version": "1.26.0",
-  "file": "ace-clan-hypixel-1.26.0.jar",
-  "sha256": "27c2ff8c13725dfa21eb4205002dd8f5f889a4e61b4da0aa8294eee05e2b48b1",
+  "version": "1.26.1",
+  "file": "ace-clan-hypixel-1.26.1.jar",
+  "sha256": "b49005179db1862addd78861095183a69a4e85ca9da2aae5840ce0ee352d9cff",
   "notes": [
-    "One Ace menu: press Y or type /jerry for tabs with everything (Trackers, Storage, Codex, Plan, Shards, Trophy, Accessories, HotM, Garden, Gear, Call, Settings)",
-    "ACE Codex (ACX): an item list beside every menu. R for recipe, U for usages, covering every NEU recipe type plus wiki chest loot, mutations, brewing and Hoppity. NPC shops, mob drops with 3D mob models, reforges, bookmarks (F) and sums in the search (64*160)",
-    "Search any chest from the Codex search box, and add any item to your craft plan",
-    "Middle-click an item to pull a stack from your sacks; shift+middle-click fills your inventory",
-    "\"You have X\" on item tooltips, counted across sacks, storage and inventory",
-    "Accessory Bag helper: missing talismans ranked by cheapest coins per Magical Power",
-    "HotM tree planner that adds the powder you still need to your plan HUD",
-    "Gear check: save armour, pet and equipment per activity and get a reminder (nothing swaps by itself)",
-    "Garden layout planner with a ghost projection to build from",
-    "Middle-click an NPC or mob in the Codex for a guide line that goes around obstacles",
-    "Settings sync through Jerry: plans and gear per Minecraft account, HUD and settings shared, last 5 versions kept",
-    "Up-to-date icons for every item, NPC and mob (no more paper copper ingots), and the mod has its own logo",
-    "Settings regrouped by what you're doing, with a search box; Escape goes back one step; one calm look everywhere"
+    "ACE Codex tooltips now show beside your inventory and menus (they were missing in 1.26.0)",
+    "Bookmarks (F) get their own list on the left of your inventory and menus, like JEI",
+    "Recipe viewer redone in the normal Minecraft menu look: grey panel, slots, crafting arrow and recipe-type tabs",
+    "Mob drops on one page per mob, with the drop chance in each item's tooltip; dungeon and Kuudra chests show all their loot on one page",
+    "Codex icons show how many you have (sacks, storage, inventory), plus a button to show only items you have",
+    "R and U work in the storage viewer",
+    "Garden layouts and HotM plans edited on the website apply in game without a restart"
   ]
 }
