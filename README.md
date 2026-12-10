@@ -2,7 +2,18 @@
 
 ACE Clan's Hypixel SkyBlock tools. This is a separate site from the main clan site (aceclan.lol).
 
-- `index.html`: landing page listing the tools
+- `index.html`: landing page, tools grouped into the site's five sections: Codex, Planners, My profile, Live, Mod.
+  `shared/nav.js` puts the same five sections in the top bar of every page, plus a row with the other tools of the
+  section you're in. Page addresses never move (the mod links to them). New tool: add it to `SECTIONS` in
+  `shared/nav.js` and to its section on the home page.
+- `codex/`: ACE Codex, a page for every item, NPC and mob (`codex/#ITEM_ID`, or `codex/?item=ITEM_ID`): tooltip, every way
+  to get it (crafting, forge, NPC shops with where the NPC stands, mob drops, Kat, trades, essence stars, gem slots, anvil,
+  runes, smelting, SkyMart, shop perks, mining, plus wiki-only ones like dungeon/Kuudra chests, Dark Auction, brewing,
+  mutations, Hoppity), what it's used in, reforge stones, live Bazaar / lowest BIN / NPC prices, the cheapest recipe at
+  today's prices, a week of price history (sky.coflnet.com) and "Add to craft plan" (opens `ironman/?item=`).
+  Same recipes as the mod's item viewer: both read `data/recipes.json` (`scripts/extract_recipes.py`). The Codex also
+  reads `data/codex/` (`python -I scripts/extract_codex.py <NEU repo folder or zip>`: names, groups, tooltips in 64
+  small files) and `data/codex/wiki.json` (wiki-sourced ways to get items NEU has no data for).
 - `ironman/`: Ironman Craft Planner. Breaks any item down to raw materials using recipes from the
   [NotEnoughUpdates item repo](https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO).
   Other tools link into it with `ironman/?item=ITEM_ID&qty=N`.
