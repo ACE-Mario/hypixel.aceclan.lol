@@ -1,6 +1,25 @@
 {
   "versions": [
     {
+      "version": "1.26.0",
+      "date": "2026-12-10",
+      "notes": [
+        "One Ace menu: press Y or type /jerry for tabs with everything (Trackers, Storage, Codex, Plan, Shards, Trophy, Accessories, HotM, Garden, Gear, Call, Settings)",
+        "ACE Codex (ACX): an item list beside every menu. R for recipe, U for usages, covering every NEU recipe type plus wiki chest loot, mutations, brewing and Hoppity. NPC shops, mob drops with 3D mob models, reforges, bookmarks (F) and sums in the search (64*160)",
+        "Search any chest from the Codex search box, and add any item to your craft plan",
+        "Middle-click an item to pull a stack from your sacks; shift+middle-click fills your inventory",
+        "\"You have X\" on item tooltips, counted across sacks, storage and inventory",
+        "Accessory Bag helper: missing talismans ranked by cheapest coins per Magical Power",
+        "HotM tree planner that adds the powder you still need to your plan HUD",
+        "Gear check: save armour, pet and equipment per activity and get a reminder (nothing swaps by itself)",
+        "Garden layout planner with a ghost projection to build from",
+        "Middle-click an NPC or mob in the Codex for a guide line that goes around obstacles",
+        "Settings sync through Jerry: plans and gear per Minecraft account, HUD and settings shared, last 5 versions kept",
+        "Up-to-date icons for every item, NPC and mob (no more paper copper ingots), and the mod has its own logo",
+        "Settings regrouped by what you're doing, with a search box; Escape goes back one step; one calm look everywhere"
+      ]
+    },
+    {
       "version": "1.25.0",
       "date": "2026-12-09",
       "notes": [
