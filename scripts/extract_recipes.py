@@ -1,7 +1,8 @@
 """Build data/recipes.json (the in-game recipe viewer of the Ace Clan Hypixel mod) from a NotEnoughUpdates-REPO checkout.
 
-usage: python -I scripts/extract_recipes.py <NEU-REPO folder> [out file]
-       (out file defaults to data/recipes.json next to this script's folder)
+usage: python -I scripts/extract_recipes.py <NEU-REPO folder> [out file] [ace_wiki_sources.json]
+       (out file defaults to data/recipes.json next to this script's folder; "-" for the default when giving
+       the third input. The wiki file adds the sources NEU doesn't have, see below.)
 
 Output (compact JSON):
   {
@@ -32,6 +33,15 @@ Output (compact JSON):
   rune (two runes of level N -> N+1 at the Runic Pedestal), furnace (vanilla smelting of ores and food).
   Left out: itemsOverlay (item data patches, no recipes).
   Coins are the ingredient SKYBLOCK_COIN, like the Ironman planner.
+  From the community wiki (optional third input, every recipe gets "src": "wiki"; additive, nothing else changes):
+    kuudra_chest   {"tier": Basic..Infernal, "chest": free|paid, "chance", "slot"?}       (paid needs that tier's key)
+    dungeon_chest  {"floor": F1..M7, "chest": Wood..Obsidian, "cost": coins to open (0 = free), "chance"}
+    dark_auction   {"min_bid", "chance"}
+    greenhouse_mutation {"in": crops needed next to it, "adj": ["2x Fire", ...] (all neighbours, by name), "surface": [..], "chance"}
+    brewing        {"in": [[base potion, 1], [ingredient, 1]], "unlock": collection}
+    chocolate_shop {"in": other items it costs, "chocolate": "2m", "level": factory level, "stock": per year}
+    faction_rabbit {"faction", "rarity"}                                                    (faction rabbits)
+    anvil / rune / furnace from the wiki file only when the item has none of that kind yet.
 """
 import json
 import os
@@ -39,7 +49,8 @@ import re
 import sys
 
 repo = sys.argv[1]
-out_path = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'recipes.json')
+wiki_path = sys.argv[3] if len(sys.argv) > 3 else None
+out_path = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] != '-' else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'recipes.json')
 
 SLOTS = ['A1', 'A2', 'A3', 'B1', 'B2', 'B3', 'C1', 'C2', 'C3']
 
@@ -179,7 +190,7 @@ def mob_model(render, name):
     # An invisible armour stand wearing a head is just the head: the icon shows that better
     if m['e'] == 'armor_stand' and m.get('inv') and set(m.get('eq', {})) <= {'head'} and not m.get('ride'):
         return None
-    if 'baby' not in m and re.search(r'baby', name or '', re.I) and m['e'] != 'player':
+    if 'baby' not in m and re.search(r'\bbaby\b', name or '', re.I) and m['e'] != 'player':
         m['baby'] = 1
     return m
 
@@ -454,6 +465,93 @@ for sid, st in stones.items():
                      'cost': st.get('reforgeCosts') or {}, 'ability': plain(ability) if ability else ''}
     for iid in ok_ids:
         fits.setdefault(iid, []).append(sid)
+
+
+# ── community wiki sources (optional third input) ──────────────────────────
+def wiki_merge(path):
+    with open(path, encoding='utf-8') as f:
+        w = json.load(f)
+    t = w.get('types') or {}
+    before = set(recipes)
+    added = 0
+
+    def num(v):
+        try:
+            n = float(str(v).replace(',', ''))
+            return int(n) if n == int(n) else n
+        except (TypeError, ValueError):
+            return 1
+
+    def put(iid, o):
+        nonlocal added
+        if not iid:
+            return
+        o['src'] = 'wiki'
+        add(iid, o)
+        added += 1
+
+    for tier, chests in ((t.get('kuudra_chest') or {}).get('tiers') or {}).items():
+        for chest, rows in chests.items():
+            for x in rows:
+                o = {'type': 'kuudra_chest', 'in': [], 'out': num(x.get('amount')), 'tier': tier, 'chest': chest}
+                for k in ('chance', 'slot'):
+                    if x.get(k):
+                        o[k] = str(x[k])
+                put(x.get('id'), o)
+    for floor, chests in ((t.get('dungeon_chest') or {}).get('floors') or {}).items():
+        for chest, rows in chests.items():
+            for x in rows:
+                o = {'type': 'dungeon_chest', 'in': [], 'out': num(x.get('amount')), 'floor': floor, 'chest': chest,
+                     'cost': num(x.get('cost') or 0)}
+                ch = x.get('avg_chance') or x.get('first_roll_chance')
+                if ch:
+                    o['chance'] = str(ch)
+                put(x.get('id'), o)
+    for x in (t.get('dark_auction') or {}).get('items') or []:
+        o = {'type': 'dark_auction', 'in': [], 'out': 1}
+        if x.get('min_bid'):
+            o['min_bid'] = str(x['min_bid'])
+        if x.get('overall_chance'):
+            o['chance'] = str(x['overall_chance'])
+        put(x.get('id'), o)
+    for x in (t.get('greenhouse_mutation') or {}).get('mutations') or []:
+        adj = x.get('needs_adjacent') or []
+        o = {'type': 'greenhouse_mutation', 'in': merge((a['id'], num(a.get('amount') or 1)) for a in adj if a.get('id')), 'out': 1,
+             'adj': ['%sx %s' % (a.get('amount') or 1, a.get('name') or a.get('id')) for a in adj],
+             'surface': x.get('growth_surface') or []}
+        if x.get('spawn_chance'):
+            o['chance'] = str(x['spawn_chance'])
+        put(x.get('id'), o)
+    for pot in (t.get('brewing') or {}).get('potions') or []:
+        for tr in pot.get('tiers') or []:
+            ins = [[i, 1] for i in (tr.get('base_id'), tr.get('ingredient_id')) if i]
+            o = {'type': 'brewing', 'in': ins, 'out': 1}
+            if pot.get('unlock'):
+                o['unlock'] = pot['unlock']
+            put(tr.get('potion_id'), o)
+    cf = t.get('chocolate_factory') or {}
+    for x in cf.get('chocolate_shop') or []:
+        o = {'type': 'chocolate_shop', 'in': merge((a['id'], 1) for a in x.get('also_costs') or [] if a.get('id')), 'out': 1,
+             'chocolate': str(x.get('chocolate') or ''), 'level': x.get('factory_level'), 'stock': str(x.get('yearly_stock') or '')}
+        put(x.get('id'), o)
+    for x in cf.get('faction_rabbits') or []:
+        put(x.get('id'), {'type': 'faction_rabbit', 'in': [], 'out': 1, 'faction': x.get('faction'), 'rarity': x.get('rarity')})
+    # Anvil books, runes and smelting: we already work these out; only fill gaps
+    kinds = {'anvil_books': 'anvil', 'runes': 'rune', 'rune_fusion': 'rune', 'smelting': 'furnace'}
+    for key, kind in kinds.items():
+        for x in (t.get('derived') or {}).get(key) or []:
+            out = x.get('output')
+            if not out or any(r.get('type') == kind for r in recipes.get(out, [])):
+                continue
+            ins = merge(stack(i) for i in x.get('inputs') or [])
+            if ins:
+                put(out, {'type': kind, 'in': ins, 'out': 1})
+    new = len(set(recipes) - before)
+    print('wiki: added', added, 'recipes;', new, 'items had no source before')
+
+
+if wiki_path:
+    wiki_merge(wiki_path)
 
 doc = {'v': 1, 'items': recipes, 'names': names, 'npcs': npcs, 'mobs': mobs, 'islands': islands,
        'reforges': reforges, 'fits': fits, 'vanilla': sorted(vanilla), 'blocks': blocks}
