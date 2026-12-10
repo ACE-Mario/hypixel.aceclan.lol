@@ -61,6 +61,10 @@
 
   main { padding: 50px 16px 60px; }
   .section-title { font-size: 1.6rem; letter-spacing: 3px; margin-bottom: 18px; }
+  .section-title small { font-family: system-ui, sans-serif; font-size: .9rem; letter-spacing: 0; color: #9ca3af; font-weight: 500; margin-left: 10px; }
+  .sec { margin-bottom: 44px; scroll-margin-top: 16px; }
+  .tool.big { flex-direction: row; flex-wrap: wrap; align-items: center; } .tool.big p { flex-basis: 100%; }
+  .tools:has(.big) { grid-template-columns: 1fr; }
   .tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
   .tool {
     display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 14px; text-decoration: none; color: inherit;
@@ -140,7 +144,19 @@
 </section>
 
 <main class="wrap" id="toolsView">
-  <h2 class="section-title">TOOLS</h2>
+  <section class="sec" id="codex">
+  <h2 class="section-title">CODEX <small>Look anything up.</small></h2>
+  <div class="tools">
+    <a class="tool big" href="codex/">
+      <div class="icon" aria-hidden="true">📖</div>
+      <h3>ACE Codex</h3>
+      <p>Every SkyBlock item: every way to make or get it, what it's used in, where the NPC or mob is, live Bazaar and AH prices, and one click to add it to your craft plan. Same data as the mod's item viewer.</p>
+      <span class="go">Open the Codex →</span>
+    </a>
+  </div>
+  </section>
+  <section class="sec" id="planners">
+  <h2 class="section-title">PLANNERS <small>Work out what to farm, craft and unlock.</small></h2>
   <div class="tools">
     <a class="tool" href="ironman/">
       <div class="icon" aria-hidden="true">⛏</div>
@@ -160,17 +176,23 @@
       <p>Line up your forges across every slot and see exactly when each one is ready to collect.</p>
       <span class="go">Open forge →</span>
     </a>
-    <a class="tool" href="events/">
-      <div class="icon" aria-hidden="true">⏰</div>
-      <h3>Event Timers</h3>
-      <p>Live countdowns to the Dark Auction, Jacob's Contests, Spooky Festival, Traveling Zoo and more.</p>
-      <span class="go">Open timers →</span>
+    <a class="tool" href="hotm/">
+      <div class="icon" aria-hidden="true">⛏️</div>
+      <h3>HotM Planner</h3>
+      <p>Plan your Heart of the Mountain from a build for gemstones, powder, mithril or glacite, with the powder and tokens it costs.</p>
+      <span class="go">Open HotM →</span>
     </a>
-    <a class="tool" href="mayor/">
-      <div class="icon" aria-hidden="true">🗳</div>
-      <h3>Mayor Tracker</h3>
-      <p>The current mayor, minister and perks, plus live vote counts during the election.</p>
-      <span class="go">Open mayor →</span>
+    <a class="tool" href="hotf/">
+      <div class="icon" aria-hidden="true">🌳</div>
+      <h3>HotF Planner</h3>
+      <p>Plan your Heart of the Forest on Galatea from a build for trees, whispers, hunting or fishing, with the whispers it costs.</p>
+      <span class="go">Open HotF →</span>
+    </a>
+    <a class="tool" href="garden/">
+      <div class="icon" aria-hidden="true">🌾</div>
+      <h3>Garden Layout Designer</h3>
+      <p>Paint your Garden plots block by block and layer by layer, then send them to the mod to see them projected in game.</p>
+      <span class="go">Open garden →</span>
     </a>
     <a class="tool" href="greenhouse/">
       <div class="icon" aria-hidden="true">🌱</div>
@@ -184,6 +206,23 @@
       <p>Track your shard levels, see how to get each one, and plan the fastest Ironman fusion path.</p>
       <span class="go">Open shards →</span>
     </a>
+    <a class="tool" href="uniques/">
+      <div class="icon" aria-hidden="true">🧮</div>
+      <h3>Unique Minions</h3>
+      <p>Count your unique minion crafts, see how many more you need for the next slot, and find the cheapest tiers to make.</p>
+      <span class="go">Open unique minions →</span>
+    </a>
+  </div>
+  </section>
+  <section class="sec" id="profile">
+  <h2 class="section-title">MY PROFILE <small>Reads your logged-in profile.</small></h2>
+  <div class="tools">
+    <a class="tool" href="progress/">
+      <div class="icon" aria-hidden="true">🧭</div>
+      <h3>What to Get Next</h3>
+      <p>Your next gear upgrade for mining, foraging, farming, fishing and combat, from what you own and the requirements you meet.</p>
+      <span class="go">Open what to get next →</span>
+    </a>
     <a class="tool" href="talismans/">
       <div class="icon" aria-hidden="true">💍</div>
       <h3>Talisman Tracker</h3>
@@ -196,35 +235,22 @@
       <p>See what you haven't donated, how much Museum XP each item is worth, and which are cheapest to make.</p>
       <span class="go">Open museum →</span>
     </a>
-    <a class="tool" href="uniques/">
-      <div class="icon" aria-hidden="true">🧮</div>
-      <h3>Unique Minions</h3>
-      <p>Count your unique minion crafts, see how many more you need for the next slot, and find the cheapest tiers to make.</p>
-      <span class="go">Open unique minions →</span>
+  </div>
+  </section>
+  <section class="sec" id="live">
+  <h2 class="section-title">LIVE <small>Right now in SkyBlock and the clan.</small></h2>
+  <div class="tools">
+    <a class="tool" href="events/">
+      <div class="icon" aria-hidden="true">⏰</div>
+      <h3>Event Timers</h3>
+      <p>Live countdowns to the Dark Auction, Jacob's Contests, Spooky Festival, Traveling Zoo and more.</p>
+      <span class="go">Open timers →</span>
     </a>
-    <a class="tool" href="progress/">
-      <div class="icon" aria-hidden="true">🧭</div>
-      <h3>What to Get Next</h3>
-      <p>Your next gear upgrade for mining, foraging, farming, fishing and combat, from what you own and the requirements you meet.</p>
-      <span class="go">Open what to get next →</span>
-    </a>
-    <a class="tool" href="hotm/">
-      <div class="icon" aria-hidden="true">⛏️</div>
-      <h3>HotM Planner</h3>
-      <p>Plan your Heart of the Mountain from a build for gemstones, powder, mithril or glacite, with the powder and tokens it costs.</p>
-      <span class="go">Open HotM →</span>
-    </a>
-    <a class="tool" href="hotf/">
-      <div class="icon" aria-hidden="true">🌳</div>
-      <h3>HotF Planner</h3>
-      <p>Plan your Heart of the Forest on Galatea from a build for trees, whispers, hunting or fishing, with the whispers it costs.</p>
-      <span class="go">Open HotF →</span>
-    </a>
-    <a class="tool" href="mod/">
-      <div class="icon" aria-hidden="true">🧩</div>
-      <h3>Ace Clan Hypixel Mod</h3>
-      <p>Download the clan's Fabric mod. It tracks your drops live with Jerry on Discord and shows everything in your sacks, ender chest, backpacks and island chests.</p>
-      <span class="go">Get the mod →</span>
+    <a class="tool" href="mayor/">
+      <div class="icon" aria-hidden="true">🗳</div>
+      <h3>Mayor Tracker</h3>
+      <p>The current mayor, minister and perks, plus live vote counts during the election.</p>
+      <span class="go">Open mayor →</span>
     </a>
     <a class="tool" href="drops/">
       <div class="icon" aria-hidden="true">📈</div>
@@ -239,6 +265,18 @@
       <span class="go">Open the map →</span>
     </a>
   </div>
+  </section>
+  <section class="sec" id="mod">
+  <h2 class="section-title">MOD <small>The clan's Fabric mod.</small></h2>
+  <div class="tools">
+    <a class="tool" href="mod/">
+      <div class="icon" aria-hidden="true">🧩</div>
+      <h3>Ace Clan Hypixel Mod</h3>
+      <p>Download the clan's Fabric mod. It tracks your drops live with Jerry on Discord and shows everything in your sacks, ender chest, backpacks and island chests.</p>
+      <span class="go">Get the mod →</span>
+    </a>
+  </div>
+  </section>
 
   <p class="apistatus" id="apiStatus" style="text-align:center;margin-top:30px !important"></p>
 </main>
@@ -247,7 +285,7 @@
   Not affiliated with Hypixel or Mojang.
 </footer>
 <script src="config.js"></script>
-<script src="shared/sb.js?v=20261209a"></script>
+<script src="shared/sb.js?v=20261210a"></script>
 <script>
 // Quick check that profile data can load (through the clan PC, which holds the Hypixel key).
 (function () {
@@ -332,5 +370,6 @@
   show(qp.has('login') || !!safeNext || (!U.login() && !U.skipped()));
 })();
 </script>
+<script src="shared/nav.js?v=20261210a"></script>
 </body>
 </html>
