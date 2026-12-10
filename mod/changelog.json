@@ -1,6 +1,13 @@
 {
   "versions": [
     {
+      "version": "1.26.4",
+      "date": "2026-12-10",
+      "notes": [
+        "Shorter key names in Controls so they fit: Storage viewer, ACX: Recipe, ACX: Usages, ACX: Bookmark, Ace menu, Quick call"
+      ]
+    },
+    {
       "version": "1.26.3",
       "date": "2026-12-10",
       "notes": [

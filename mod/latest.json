@@ -1,9 +1,8 @@
 {
-  "version": "1.26.3",
-  "file": "ace-clan-hypixel-1.26.3.jar",
-  "sha256": "c4795827271ea32d6615e73f308a73ddc66d084d066e5205495c48de07898ae7",
+  "version": "1.26.4",
+  "file": "ace-clan-hypixel-1.26.4.jar",
+  "sha256": "940472d0eb3cf9d6626f688fdab42bc5dccd9eae78686012f321d1718c2beb10",
   "notes": [
-    "ACE Codex tooltips are the full item tooltip now: name in its rarity colour and the item's real lore, like JEI/NEU",
-    "Tooltips draw on top of everything (icons no longer cover them) and end with one short line: R recipe · U usages · F pin"
+    "Shorter key names in Controls so they fit: Storage viewer, ACX: Recipe, ACX: Usages, ACX: Bookmark, Ace menu, Quick call"
   ]
 }
