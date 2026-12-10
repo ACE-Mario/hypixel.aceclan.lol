@@ -76,9 +76,13 @@ const U = (() => {
   const named = (c, text) => `<span class="mc" style="color:${MC[c] || MC.f}">${esc(text)}</span>`;
 
   /** Render a Minecraft §-formatted string as coloured HTML. */
+  /* Hypixel's 1.21 resource pack draws stat and mob-type icons as private-use characters (U+E000...), which no
+     normal font has. Swap them for the classic SkyBlock symbols (❤ Health, ❈ Defense, ❁ Strength...); unknown ones go. */
+  const PUA = {'\ue001':'⚔','\ue002':'๑','\ue003':'✎','\ue004':'✎','\ue005':'Ⓟ','\ue006':'❄','\ue007':'☠','\ue008':'❈','\ue009':'⚓','\ue00a':'☠','\ue00b':'⫽','\ue00c':'☂','\ue00d':'❁','\ue00e':'⛽','\ue00f':'▚','\ue010':'❤','\ue011':'❣','\ue012':'♨','\ue013':'✜','\ue014':'☄','\ue015':'⸕','\ue016':'▚','\ue017':'⇶','\ue018':'ൠ','\ue019':'ൠ','\ue01a':'✯','\ue01b':'❍','\ue01c':'✧','\ue01d':'⚶','\ue01e':'❁','\ue01f':'❤','\ue020':'ф','\ue021':'α','\ue022':'✦','\ue023':'∮','\ue024':'Ⓢ','\ue025':'⛃','\ue027':'❂','\ue028':'♨','\ue02a':'♔','\ue02b':'✿','\ue02c':'☣','\ue02d':'ᛷ','\ue02e':'⸙','\ue02f':'♦','\ue050':'❁','\ue051':'☘','\ue053':'☘','\ue054':'☘','\ue05b':'☘','\ue067':'⏣','\ue068':'⚚','\ue070':'✈','\ue071':'☮','\ue072':'⚓','\ue073':'♃','\ue074':'Ж','\ue075':'⚙','\ue076':'⚂','\ue077':'⌛','\ue078':'⊙','\ue079':'☃','\ue07a':'❄','\ue07b':'✰','\ue07c':'♨','\ue07d':'♆','\ue07e':'✿','\ue07f':'ൠ','\ue080':'⛨','\ue081':'☠','\ue082':'☽','\ue083':'⛏','\ue084':'༕','\ue085':'☠','\ue086':'⸙','\ue087':'☺','\ue088':'☁'};
+  const sym = s => String(s || '').replace(/[\ue000-\uf8ff]/g, c => PUA[c] || '');
   function mcText(s) {
     let color = MC[7], bold = false, out = '';
-    const parts = String(s || '').replace(/Â/g, '').split(/§([0-9a-fk-or])/i);
+    const parts = sym(s).replace(/Â/g, '').split(/§([0-9a-fk-or])/i);
     for (let i = 0; i < parts.length; i++) {
       if (i % 2) {
         const c = parts[i].toLowerCase();
@@ -89,7 +93,7 @@ const U = (() => {
     }
     return out;
   }
-  const plain = s => String(s || '').replace(/Â/g, '').replace(/§./g, '');
+  const plain = s => sym(s).replace(/Â/g, '').replace(/§./g, '');
 
   function readLS(key, fb) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fb; } catch { return fb; } }
   function writeLS(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch { /* storage unavailable */ } }
@@ -323,7 +327,7 @@ const U = (() => {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', userChip); else userChip();
 
-  return { esc, num, MC, countdown, dur, when, named, mcText, plain, readLS, writeLS, pretty, roman, apiKey, hypixel,
+  return { esc, num, MC, countdown, dur, when, named, mcText, plain, sym, readLS, writeLS, pretty, roman, apiKey, hypixel,
     login, setLogin, skipped, skipLogin, avatar, MODES, lookupPlayer, skyblockProfiles, userChip,
     myProfile, myGarden, myMuseum, apiError, changed, profileBar, nbtItems };
 })();
