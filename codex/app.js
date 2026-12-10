@@ -1,0 +1,672 @@
+'use strict';
+/* ACE Codex: a page for every SkyBlock item.
+   - ../data/codex/index.json   names, rarity, type and shelf of every item, NPC and mob (scripts/extract_codex.py)
+   - ../data/codex/lore/NN.json tooltip lines + wiki links, 64 small files (bucket() below = codex_bucket() there)
+   - ../data/recipes.json       every way to get every item, the same file the mod's item viewer reads
+                                (scripts/extract_recipes.py). Usages are worked out from it here.
+   - ../data/codex/wiki.json    optional: ways to get items NEU has no data for (Kuudra/dungeon chests, ...)
+   Prices: Hypixel Bazaar (public), lowest BIN from lb.tricked.pro, a week of history from sky.coflnet.com.
+   Pages are #ITEM_ID (also ?item=ITEM_ID, which the mod and other tools can link to). */
+
+const $ = (s, el = document) => el.querySelector(s);
+const esc = U.esc;
+const COIN = 'SKYBLOCK_COIN';
+const PAGE = 120;
+
+const GROUPS = [['all', 'All'], ['weapon', 'Weapons'], ['armor', 'Armour'], ['accessory', 'Accessories'], ['tool', 'Tools'],
+  ['pet', 'Pets'], ['minion', 'Minions'], ['book', 'Enchanted books'], ['item', 'Materials & other'], ['shard', 'Shards'],
+  ['cosmetic', 'Cosmetics'], ['npc', 'NPCs'], ['mob', 'Mobs']];
+const PET_TIERS = ['COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHIC'];
+const RARITY_COL = { COMMON: 'f', UNCOMMON: 'a', RARE: '9', EPIC: '5', LEGENDARY: '6', MYTHIC: 'd', DIVINE: 'b', SPECIAL: 'c',
+  'VERY SPECIAL': 'c', SUPREME: '4', ULTIMATE: '4', ADMIN: '4' };
+
+// Recipe types in data/recipes.json, in the order they show on a page (names match the mod's R/U tabs).
+const TYPES = {
+  craft: ['Crafting', '🛠'], forge: ['Forge', '🔥'], npc: ['NPC shop', '🛒'], trade: ['Trade', '🤝'], drop: ['Mob drop', '⚔'],
+  kat: ['Kat pet upgrade', '🐱'], stars: ['Essence stars', '✪'], gemslots: ['Gemstone slots', '💎'], anvil: ['Anvil', '⚒'],
+  rune: ['Rune fusing', '🔮'], furnace: ['Smelting', '♨'], mine: ['Mining', '⛏'], skymart: ['SkyMart (Garden)', '🌾'],
+  perk: ['Shop perk', '⭐'], dungeon_chest: ['Dungeon chest', '🗝'], kuudra_chest: ['Kuudra chest', '🦑'],
+  dark_auction: ['Dark Auction', '🕯'], greenhouse_mutation: ['Greenhouse mutation', '🌱'], brewing: ['Brewing', '⚗'],
+  chocolate_shop: ['Chocolate shop', '🍫'], faction_rabbit: ['Hoppity rabbit', '🐰'], anvil_combine: ['Anvil', '⚒'],
+  rune_fusion: ['Rune fusing', '🔮'], smelting: ['Smelting', '♨'], wiki: ['From the wiki', '📚'],
+};
+const typeName = t => (TYPES[t] || [U.pretty(t || 'other')])[0];
+const typeIcon = t => (TYPES[t] || [, '•'])[1];
+const typeOrder = t => { const i = Object.keys(TYPES).indexOf(t); return i < 0 ? 99 : i; };
+
+/* ---------------- data ---------------- */
+let IDX = [], byId = new Map(), R = null, usages = new Map(), wiki = {}, localIcons = null;
+const loreCache = new Map();
+
+function bucket(id) {   // same as codex_bucket() in scripts/extract_codex.py
+  let h = 0;
+  for (const ch of id) h = (Math.imul(h, 31) + ch.codePointAt(0)) >>> 0;
+  return h % 64;
+}
+async function getJSON(url, opt) {
+  const r = await fetch(url, opt);
+  if (!r.ok) throw new Error(url + ': HTTP ' + r.status);
+  return r.json();
+}
+function loreFor(id) {
+  const b = String(bucket(id)).padStart(2, '0');
+  if (!loreCache.has(b)) loreCache.set(b, getJSON('../data/codex/lore/' + b + '.json').catch(() => ({})));
+  return loreCache.get(b).then(m => m[id] || null);
+}
+
+const recipesOf = id => (R && R.items[id]) || [];
+const inputsOf = r => {
+  if (r.in && r.in.length) return r.in;
+  if (r.grid) {
+    const m = new Map();
+    for (const c of r.grid) { const s = stack(c); if (s) m.set(s[0], (m.get(s[0]) || 0) + s[1]); }
+    return [...m];
+  }
+  return [];
+};
+function stack(s) {
+  if (!s || typeof s !== 'string') return null;
+  const i = s.lastIndexOf(':');
+  if (i <= 0) return [s, 1];
+  const n = parseFloat(s.slice(i + 1));
+  return isNaN(n) ? [s, 1] : [s.slice(0, i), n];
+}
+function buildUsages() {
+  usages = new Map();
+  for (const [out, list] of Object.entries(R.items)) {
+    for (const r of list) {
+      const seen = new Set();
+      const ins = inputsOf(r).map(x => x[0]);
+      if (r.type === 'stars') for (const l of r.levels || []) for (const x of l[1] || []) ins.push(x[0]);
+      if (r.type === 'gemslots') for (const v of Object.values(r.slots || {})) for (const x of v) ins.push(x[0]);
+      for (const id of ins) {
+        if (id === COIN || seen.has(id) || id === out) continue;
+        seen.add(id);
+        if (!usages.has(id)) usages.set(id, []);
+        usages.get(id).push([out, r]);
+      }
+    }
+  }
+}
+
+
+/* Ways to get items that NEU has no data for, from the community wiki (/mnt/project-files/hypixel/ace_wiki_sources.json,
+   copied to data/codex/wiki.json). Once extract_recipes.py merges a type into data/recipes.json, the copy here is skipped. */
+const SAME_AS = { anvil_combine: 'anvil', rune_fusion: 'rune', smelting: 'furnace' };
+function addWiki(j) {
+  wiki = {};
+  const by = j.by_item || {};
+  for (const [id, list] of Object.entries(by)) {
+    const have = new Set(recipesOf(id).map(r => r.type));
+    const out = [];
+    for (const w of list) {
+      if (have.has(w.type) || have.has(SAME_AS[w.type])) continue;
+      const r = Object.assign({ wiki: true }, w);
+      r.in = (w.inputs || []).map(stack).filter(Boolean);
+      if (w.type === 'brewing') r.in = [w.base, w.ingredient].filter(Boolean).map(x => [x, 1]);
+      out.push(r);
+      for (const [i] of r.in) {
+        if (i === COIN || i === id) continue;
+        if (!usages.has(i)) usages.set(i, []);
+        if (!usages.get(i).some(x => x[0] === id && x[1].type === r.type)) usages.get(i).push([id, r]);
+      }
+    }
+    if (out.length) wiki[id] = out;
+  }
+  wikiTypes = j.types || {};
+}
+let wikiTypes = {};
+const wikiSrc = t => (wikiTypes[t] && wikiTypes[t].source) ? ` <a href="${esc(wikiTypes[t].source)}" target="_blank" rel="noopener" class="cx-src">wiki ↗</a>` : '';
+
+/* names, colours, icons */
+function nameOf(id) {
+  const e = byId.get(id);
+  if (e) return e[1];
+  const n = R && R.names && R.names[id];
+  if (Array.isArray(n)) return n[1];
+  if (typeof n === 'string') return U.plain(n);
+  if (id.startsWith('PERK:')) return U.pretty(id.split(':').pop());
+  return U.pretty(id);
+}
+function colourOf(id) {
+  const e = byId.get(id);
+  if (e) return e[2];
+  const n = R && R.names && R.names[id];
+  if (Array.isArray(n)) return n[0] || 'f';
+  if (typeof n === 'string') { const m = n.match(/§([0-9a-f])/); return m ? m[1] : 'f'; }
+  return 'f';
+}
+function petLabel(id) {   // "Blaze (Legendary)": every tier of a pet has the same name
+  const e = byId.get(id);
+  if (!e || e[5] !== 'pet') return '';
+  const t = id.split(';')[1];
+  return PET_TIERS[+t] ? ' (' + U.pretty(PET_TIERS[+t]) + ')' : '';
+}
+const named = (id, extra = '') => `<span style="color:${U.MC[colourOf(id)] || U.MC.f}">${esc(nameOf(id) + petLabel(id))}</span>${extra}`;
+
+const iconFile = id => id.replace(/[^A-Za-z0-9_]/g, c => '-' + c.charCodeAt(0) + '-') + '.png';
+function iconId(id) {
+  if (id === COIN) return 'GOLD_NUGGET';
+  const e = byId.get(id);
+  if (e && e[5] === 'book') return 'ENCHANTED_BOOK';
+  if (e && e[5] === 'pet') return 'PET_' + id.split(';')[0];
+  if (id.startsWith('PERK:')) return id.split(':')[1];
+  if (/^ESSENCE_/.test(id)) return id;
+  return id;
+}
+function skinHash(b64) {
+  try { const j = JSON.parse(atob(b64)); return j.textures.SKIN.url.split('/').pop(); } catch { return null; }
+}
+function iconURL(id) {
+  const place = R && (R.npcs[id] || R.mobs[id]);
+  if (place && place.skin) { const h = skinHash(place.skin); if (h) return 'https://mc-heads.net/head/' + h + '/64'; }
+  const i = iconId(id);
+  return (!localIcons || localIcons.has(iconFile(i))) ? '../icons/' + iconFile(i) : 'https://sky.coflnet.com/static/icon/' + encodeURIComponent(i);
+}
+function icon(id, size = 32) {
+  const letter = esc((nameOf(id)[0] || '?').toUpperCase());
+  return `<span class="cx-ic" style="width:${size}px;height:${size}px"><img src="${iconURL(id)}" alt="" loading="lazy" width="${size}" height="${size}" data-id="${esc(id)}" data-letter="${letter}" onerror="iconFail(this)"></span>`;
+}
+window.iconFail = img => {
+  if (!img.dataset.tried) {
+    img.dataset.tried = '1';
+    img.src = 'https://sky.coflnet.com/static/icon/' + encodeURIComponent(iconId(img.dataset.id));
+    return;
+  }
+  img.replaceWith(Object.assign(document.createElement('span'), { className: 'cx-letter', textContent: img.dataset.letter }));
+};
+const link = (id, inner) => `<a class="cx-link" href="#${encodeURIComponent(id)}">${inner}</a>`;
+function stackHTML(id, n, opt = {}) {
+  if (id === COIN) return `<span class="cx-stack coin">${icon(COIN, 24)}<b>${U.num(n)}</b> coins</span>`;
+  const p = priceOne(id);
+  const cost = opt.priced && p ? `<small class="cx-each">${coins(p.v * n)}</small>` : '';
+  return link(id, `<span class="cx-stack">${icon(id, 24)}${n !== 1 || opt.always ? `<b>${fmtN(n)}×</b>` : ''} ${named(id)}${cost}</span>`);
+}
+const fmtN = n => (n >= 1e4 ? U.num(n) : String(Math.round(n * 100) / 100));
+
+/* ---------------- prices ---------------- */
+let bazaar = null, lbin = null;
+function bzId(id) {
+  if (bazaar && bazaar[id]) return id;
+  const e = byId.get(id);
+  if (e && e[5] === 'book') { const [n, l] = id.split(';'); return 'ENCHANTMENT_' + n + '_' + l; }
+  return id;
+}
+function priceOne(id) {
+  if (id === COIN) return { v: 1, src: 'coins' };
+  const b = bazaar && bazaar[bzId(id)];
+  if (b && b.quick_status && b.quick_status.buyPrice > 0) return { v: b.quick_status.buyPrice, src: 'bz' };
+  if (lbin && lbin[id] > 0) return { v: lbin[id], src: 'ah' };
+  return null;
+}
+function coins(n) {
+  if (!isFinite(n)) return '';
+  if (n >= 1e9) return (n / 1e9).toFixed(2).replace(/\.?0+$/, '') + 'B';
+  if (n >= 1e6) return (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M';
+  if (n >= 1e4) return (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'k';
+  return U.num(n);
+}
+function loadPrices() {
+  const a = U.hypixel('/v2/skyblock/bazaar').then(j => { bazaar = j.products || {}; }).catch(() => { bazaar = bazaar || {}; });
+  const b = getJSON('https://lb.tricked.pro/lowestbins').then(j => { lbin = j; }).catch(() => { lbin = lbin || {}; });
+  return Promise.all([a, b]).then(() => { if (current) renderPrices(current); });
+}
+
+/* ---------------- browse / search ---------------- */
+let group = 'all', shown = PAGE, current = null;
+function norm(s) { return s.toLowerCase().replace(/[^a-z0-9 ]/g, ''); }
+function search() {
+  const q = norm($('#q').value.trim());
+  let list = IDX;
+  if (group !== 'all') list = list.filter(r => r[5] === group);
+  if (!q) return list;
+  const words = q.split(/\s+/);
+  const scored = [];
+  for (const r of list) {
+    const n = r.n || (r.n = norm(r[1] + ' ' + r[0].replace(/_/g, ' ')));
+    if (!words.every(w => n.includes(w))) continue;
+    const name = norm(r[1]);
+    scored.push([name === q ? 0 : name.startsWith(q) ? 1 : 2, name.length, r]);
+  }
+  scored.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  return scored.map(x => x[2]);
+}
+function renderBrowse() {
+  const counts = {};
+  for (const r of IDX) counts[r[5]] = (counts[r[5]] || 0) + 1;
+  $('#groups').innerHTML = GROUPS.map(([g, n]) =>
+    `<button class="chip ${g === group ? 'on' : ''}" data-g="${g}" role="tab" aria-selected="${g === group}">${n}<small>${U.num(g === 'all' ? IDX.length : counts[g] || 0)}</small></button>`).join('');
+  const list = search();
+  $('#results').innerHTML = list.length ? list.slice(0, shown).map(r => {
+    const got = recipesOf(r[0]).length + (wiki[r[0]] || []).length, used = (usages.get(r[0]) || []).length;
+    return `<a class="cx-card" href="#${encodeURIComponent(r[0])}">${icon(r[0], 32)}<span class="cx-card-t">${named(r[0])}
+      <small>${esc([r[3] && U.pretty(r[3]), r[4]].filter(Boolean).join(' ') || groupName(r[5]))}</small>
+      <small class="cx-card-n">${got ? got + ' way' + (got > 1 ? 's' : '') + ' to get' : ''}${got && used ? ' · ' : ''}${used ? 'used in ' + used : ''}</small></span></a>`;
+  }).join('') : '<p class="muted">Nothing matches that. Try fewer words, or the item\'s ID like HYPERION.</p>';
+  $('#more').hidden = list.length <= shown;
+  $('#more').textContent = `Show more (${U.num(list.length - shown)} left)`;
+}
+const groupName = g => (GROUPS.find(x => x[0] === g) || [, ''])[1];
+
+/* ---------------- item page ---------------- */
+async function showItem(id) {
+  current = id;
+  $('#browse').hidden = true;
+  const el = $('#item');
+  el.hidden = false;
+  const e = byId.get(id);
+  const isNpc = R.npcs[id], isMob = R.mobs[id];
+  const rec = recipesOf(id), use = usages.get(id) || [];
+  document.title = nameOf(id) + petLabel(id) + ' · ACE Codex';
+  const sub = isNpc ? 'NPC' : isMob ? 'Mob' : e ? [e[3] && U.pretty(e[3]), e[4] || groupName(e[5])].filter(Boolean).join(' ') : '';
+  el.innerHTML = `
+    <a class="cx-back" href="#">← All items</a>
+    <div class="cx-head">
+      ${icon(id, 64)}
+      <div class="cx-title">
+        <h2>${named(id)}</h2>
+        <div class="cx-sub">${sub ? `<span style="color:${U.MC[RARITY_COL[e[3]] || 'f']}">${esc(sub)}</span> · ` : ''}<code>${esc(id)}</code></div>
+        <div class="cx-prices" id="prices"></div>
+      </div>
+      <div class="cx-actions">
+        ${isNpc || isMob || id.startsWith('PERK:') ? '' : `<div class="cx-plan">
+          <label>Amount <input id="planQty" type="number" min="1" value="1"></label>
+          <button id="addPlan" class="btn">＋ Add to craft plan</button></div>`}
+        <div class="cx-links" id="links"></div>
+      </div>
+    </div>
+    <div class="cx-cols">
+      <div class="cx-left">
+        <div class="cx-tip" id="tip"><span class="muted">Loading tooltip…</span></div>
+        <div id="side"></div>
+      </div>
+      <div class="cx-right">
+        <nav class="cx-tabs" id="tabs"></nav>
+        <div id="panel"></div>
+      </div>
+    </div>`;
+  renderPrices(id);
+  renderSide(id);
+
+  const tabs = [];
+  if (isNpc) tabs.push(['sells', 'Sells', (R.sold.get(id) || []).length]);
+  if (isMob) tabs.push(['drops', 'Drops', (R.sold.get(id) || []).length]);
+  const w = wiki[id] || [];
+  if (!isNpc && !isMob) tabs.push(['get', 'How to get it', rec.length + w.length]);
+  if (use.length || !(isNpc || isMob)) tabs.push(['use', 'Used in', use.length]);
+  if (R.fits[id]) tabs.push(['reforge', 'Reforge stones', R.fits[id].length]);
+  if (R.reforges[id]) tabs.push(['stone', 'Reforge', 1]);
+  if (!isNpc && !isMob && !id.startsWith('PERK:')) tabs.push(['price', 'Price history', null]);
+  const want = tab && tabs.some(t => t[0] === tab) ? tab : (tabs.find(t => t[2]) || tabs[0])[0];
+  $('#tabs').innerHTML = tabs.map(([k, n, c]) => `<button data-tab="${k}" class="${k === want ? 'on' : ''}">${n}${c !== null ? `<small>${c}</small>` : ''}</button>`).join('');
+  renderTab(id, want);
+
+  const lore = await loreFor(id);
+  if (current !== id) return;
+  $('#tip').innerHTML = lore && lore.lore && lore.lore.length
+    ? `<div class="cx-tip-name">${U.mcText((e && e[2] ? '§' + e[2] : '') + nameOf(id))}</div>` + lore.lore.map(l => `<div>${U.mcText(l) || '&nbsp;'}</div>`).join('') +
+      (e && e[5] === 'pet' ? '<div class="cx-note">Numbers shown at level 100.</div>' : '')
+    : '<span class="muted">No tooltip for this one.</span>';
+  const links = [];
+  const wurl = (lore && lore.wiki && lore.wiki[0]) || 'https://hypixelskyblock.minecraft.wiki/w/Special:Search?search=' + encodeURIComponent(nameOf(id));
+  links.push(`<a href="${esc(wurl)}" target="_blank" rel="noopener">Wiki ↗</a>`);
+  if (lore && lore.req) links.push(`<span class="muted">Requires: ${U.mcText(lore.req.replace(/^Requires:?\s*/i, ''))}</span>`);
+  links.push(`<button class="linkbtn" id="copyLink">Copy link</button>`);
+  $('#links').innerHTML = links.join('');
+  const noSource = !rec.length && !w.length && !isNpc && !isMob;
+  if (noSource && want === 'get') renderTab(id, 'get', lore);
+}
+
+function renderPrices(id) {
+  const el = $('#prices');
+  if (!el || current !== id) return;
+  if (R.npcs[id] || R.mobs[id] || id.startsWith('PERK:')) { el.innerHTML = ''; return; }
+  if (!bazaar && !lbin) { el.innerHTML = '<span class="muted">Loading prices…</span>'; return; }
+  const out = [];
+  const b = bazaar && bazaar[bzId(id)];
+  if (b && b.quick_status) {
+    const q = b.quick_status;
+    out.push(`<span class="cx-price bz" title="Bazaar: instant buy / instant sell">Bazaar <b>${coins(q.buyPrice)}</b> buy · <b>${coins(q.sellPrice)}</b> sell <small>${U.num(Math.round(q.buyMovingWeek / 7))}/day traded</small></span>`);
+  }
+  if (lbin && lbin[id] > 0) out.push(`<span class="cx-price ah" title="Cheapest Buy It Now on the Auction House">Lowest BIN <b>${coins(lbin[id])}</b></span>`);
+  // NPC sell price from the Hypixel items list (loaded with the item list)
+  if (npcSell[id]) out.push(`<span class="cx-price npc" title="What NPCs pay for it">NPC sells for <b>${coins(npcSell[id])}</b></span>`);
+  // cheapest recipe, priced from its ingredients
+  let best = null;
+  for (const r of recipesOf(id)) {
+    if (!['craft', 'forge', 'npc', 'trade', 'kat', 'anvil', 'rune', 'furnace', 'skymart'].includes(r.type)) continue;
+    const c = recipeCost(r);
+    if (c !== null && (!best || c < best.c)) best = { c, t: r.type };
+  }
+  if (best) out.push(`<span class="cx-price craft" title="Cheapest recipe, buying every ingredient at today's prices">Make it for <b>${coins(best.c)}</b> <small>${esc(typeName(best.t))}</small></span>`);
+  el.innerHTML = out.join('') || '<span class="muted">Not sold on the Bazaar or Auction House right now.</span>';
+}
+let npcSell = {};
+function recipeCost(r) {
+  let t = 0;
+  for (const [i, n] of inputsOf(r)) { const p = priceOne(i); if (!p) return null; t += p.v * n; }
+  return t / Math.max(1, r.out || 1);
+}
+
+let tab = null;
+function renderTab(id, which, lore) {
+  tab = which;
+  for (const b of document.querySelectorAll('#tabs button')) b.classList.toggle('on', b.dataset.tab === which);
+  const p = $('#panel');
+  if (which === 'get') {
+    const list = recipesOf(id).slice();
+    for (const w of wiki[id] || []) list.push(w);
+    p.innerHTML = list.length ? grouped(list.map(r => [id, r]), false) : noSourceHTML(id, lore);
+    if (!list.length && lore === undefined) loreFor(id).then(l => { if (current === id && tab === 'get') p.innerHTML = noSourceHTML(id, l); });
+  } else if (which === 'use') {
+    const u = usages.get(id) || [];
+    p.innerHTML = u.length ? usesHTML(id, u) : '<p class="muted">Nothing uses this in a recipe.</p>';
+  } else if (which === 'sells' || which === 'drops') {
+    const list = (R.sold.get(id) || []);
+    p.innerHTML = list.length ? `<div class="cx-sells">${list.map(([out, r]) => sellRow(out, r, which)).join('')}</div>` : '<p class="muted">Nothing listed.</p>';
+  } else if (which === 'reforge') {
+    p.innerHTML = `<p class="muted">Reforge stones that work on this item (from the Reforge Anvil, plus the coins it costs).</p>` +
+      R.fits[id].map(s => stoneHTML(s, true)).join('');
+  } else if (which === 'stone') {
+    p.innerHTML = stoneHTML(id, false);
+  } else if (which === 'price') {
+    p.innerHTML = '<div id="chart" class="cx-chart"><span class="muted">Loading a week of prices…</span></div>';
+    priceHistory(id);
+  }
+}
+
+function grouped(pairs, showOut) {
+  const by = new Map();
+  for (const pr of pairs) { const t = pr[1].type; if (!by.has(t)) by.set(t, []); by.get(t).push(pr); }
+  const keys = [...by.keys()].sort((a, b) => typeOrder(a) - typeOrder(b));
+  return keys.map(t => `<section class="cx-rgroup"><h3>${typeIcon(t)} ${esc(typeName(t))} <small>${by.get(t).length}</small></h3>
+    <div class="cx-recipes">${by.get(t).map(([out, r]) => recipeHTML(out, r, showOut)).join('')}</div></section>`).join('');
+}
+function usesHTML(id, list) {
+  const types = [...new Set(list.map(x => x[1].type))].sort((a, b) => typeOrder(a) - typeOrder(b));
+  const f = usesFilter && types.includes(usesFilter) ? usesFilter : 'all';
+  const shownList = list.filter(x => f === 'all' || x[1].type === f);
+  shownList.sort((a, b) => nameOf(a[0]).localeCompare(nameOf(b[0])));
+  const bar = types.length > 1 ? `<div class="cx-chips small">${['all', ...types].map(t => `<button class="chip ${t === f ? 'on' : ''}" data-uf="${t}">${t === 'all' ? 'All' : esc(typeName(t))}<small>${t === 'all' ? list.length : list.filter(x => x[1].type === t).length}</small></button>`).join('')}</div>` : '';
+  const many = shownList.length > 60;
+  return bar + (many
+    ? `<div class="cx-uselist">${shownList.map(([out, r]) => `${link(out, `<span class="cx-use">${icon(out, 28)}<span>${named(out)}<small>${esc(typeName(r.type))} · needs ${fmtN(qtyIn(r, id))}</small></span></span>`)}`).join('')}</div>`
+    : grouped(shownList, true));
+}
+let usesFilter = 'all';
+function qtyIn(r, id) {
+  let n = 0;
+  for (const [i, c] of inputsOf(r)) if (i === id) n += c;
+  if (!n && r.type === 'stars') for (const l of r.levels || []) for (const [i, c] of l[1] || []) if (i === id) n += c;
+  if (!n && r.type === 'gemslots') for (const v of Object.values(r.slots || {})) for (const [i, c] of v) if (i === id) n += c;
+  return n;
+}
+
+function where(placeId, kind) {
+  const p = kind === 'npc' ? R.npcs[placeId] : R.mobs[placeId];
+  if (!p) return '';
+  const isl = islandName(p.island);
+  const xyz = p.x != null ? ` <span class="cx-xyz" title="Coordinates">${p.x}, ${p.y != null ? p.y + ', ' : ''}${p.z}</span>` : '';
+  return isl || xyz ? `<span class="cx-where">📍 ${esc(isl)}${xyz}</span>` : '';
+}
+function islandName(k) {
+  if (!k) return '';
+  const v = R.islands && R.islands[k];
+  return typeof v === 'string' ? v : v && v.name ? v.name : U.pretty(k);
+}
+const dur = s => s ? U.dur(s) : '';
+
+function recipeHTML(out, r, showOut) {
+  const head = showOut ? `<div class="cx-rout">${link(out, `${icon(out, 28)} ${named(out)}`)}${r.out > 1 ? ` <b>×${r.out}</b>` : ''}</div>` : '';
+  const ins = inputsOf(r);
+  const cost = recipeCost(r);
+  const costHTML = cost !== null && cost > 0 && r.type !== 'drop' ? `<div class="cx-cost">≈ ${coins(cost * (r.out || 1))} coins of ingredients${r.out > 1 ? ` (${coins(cost)} each)` : ''}</div>` : '';
+  const req = r.req ? `<div class="cx-req">Requires ${esc(r.req)}</div>` : '';
+  let body = '';
+  switch (r.type) {
+    case 'craft':
+      body = `<div class="cx-craft"><div class="cx-grid">${(r.grid || Array(9).fill('')).map(c => {
+        const s = stack(c);
+        return s ? link(s[0], `<span class="cx-slot" title="${esc(nameOf(s[0]))}">${icon(s[0], 32)}${s[1] > 1 ? `<i>${fmtN(s[1])}</i>` : ''}</span>`) : '<span class="cx-slot"></span>';
+      }).join('')}</div><span class="cx-arrow">→</span>${link(out, `<span class="cx-slot big">${icon(out, 40)}${r.out > 1 ? `<i>${r.out}</i>` : ''}</span>`)}</div>
+      ${r.supercraft === false ? '<div class="cx-note">Can\'t be supercrafted.</div>' : ''}<div class="cx-ins">${ins.map(([i, n]) => stackHTML(i, n, { priced: true, always: true })).join('')}</div>`;
+      break;
+    case 'forge': case 'kat':
+      body = `<div class="cx-ins">${ins.map(([i, n]) => stackHTML(i, n, { priced: true })).join('')}</div>
+        ${r.time ? `<div class="cx-time">⏱ ${dur(r.time)}${r.type === 'forge' ? ' in the Forge' : ' with Kat'}</div>` : ''}`;
+      break;
+    case 'npc': case 'skymart':
+      body = `<div class="cx-ins">${ins.map(([i, n]) => stackHTML(i, n)).join('')}</div>
+        ${r.npc ? `<div class="cx-from">from ${link(r.npc, named(r.npc))} ${where(r.npc, 'npc')}</div>` : r.type === 'skymart' ? '<div class="cx-from">SkyMart on the Garden (Sam)</div>' : ''}`;
+      break;
+    case 'drop': {
+      const m = R.mobs[r.mobId] || {};
+      const stats = [m.level && 'Level ' + m.level, m.coins && U.num(m.coins) + ' coins',
+        m.combat_xp && U.num(m.combat_xp) + ' Combat XP', m.fishing_xp && U.num(m.fishing_xp) + ' Fishing XP'].filter(Boolean).join(' · ');
+      body = `<div class="cx-drop">${r.mobId ? link(r.mobId, `${icon(r.mobId, 28)} ${named(r.mobId)}`) : esc(r.mob || '')}
+        ${r.chance ? `<span class="cx-chance">${esc(r.chance)}</span>` : ''}${r.out > 1 ? ` <b>×${r.out}</b>` : ''}</div>
+        ${where(r.mobId, 'mob')}${stats ? `<div class="cx-note">${esc(stats)}</div>` : ''}${m.req && m.req.length ? `<div class="cx-req">Needs ${esc([].concat(m.req).join(', '))}</div>` : ''}`;
+      break;
+    }
+    case 'trade': case 'anvil': case 'rune': case 'furnace':
+      body = `<div class="cx-ins">${ins.map(([i, n]) => stackHTML(i, n, { priced: true, always: r.type !== 'trade' })).join('')}</div>
+        <div class="cx-note">${{ trade: 'Trade it in the trades menu.', anvil: 'Combine two in an Anvil.', rune: 'Fuse two at the Runic Pedestal.', furnace: 'Smelt in a furnace.' }[r.type]}${r.min ? ` Trade ${r.min}–${r.max || r.min} at a time.` : ''}</div>`;
+      break;
+    case 'stars': {
+      const ess = r.essence || (ins[0] && ins[0][0]);
+      let total = 0;
+      body = `<table class="cx-table"><tr><th>Star</th><th>${ess ? link(ess, named(ess)) : 'Essence'}</th><th>Also</th><th>Total essence</th></tr>${(r.levels || []).map((l, i) => {
+        total += l[0];
+        return `<tr><td>${'✪'.repeat(i + 1)}</td><td>${U.num(l[0])}</td><td>${(l[1] || []).map(([id, n]) => id === COIN ? coins(n) + ' coins' : stackHTML(id, n)).join(' ') || '—'}</td><td>${U.num(total)}</td></tr>`;
+      }).join('')}</table><div class="cx-note">Upgrade at an Essence shop / the anvil in the Dungeon Hub.</div>`;
+      break;
+    }
+    case 'gemslots':
+      body = `<table class="cx-table"><tr><th>Slot</th><th>Unlock cost</th></tr>${Object.entries(r.slots || {}).map(([s, c]) =>
+        `<tr><td>${esc(U.pretty(s.replace(/_\d+$/, '')))}</td><td>${c.length ? c.map(([id, n]) => id === COIN ? coins(n) + ' coins' : stackHTML(id, n, { always: true })).join(' ') : '<span class="muted">Free / unlocked</span>'}</td></tr>`).join('')}</table>`;
+      break;
+    case 'mine': {
+      const b = (R.blocks || {})[r.block] || {};
+      body = `<div class="cx-note"><b>${esc(b.name || U.pretty(r.block || ''))}</b>${b.power ? ` · Breaking Power ${b.power}` : ''}${b.strength ? ` · Block Strength ${U.num(b.strength)}` : ''}</div>
+        ${(b.where || b.islands || []).length ? `<div class="cx-where">📍 ${esc((b.where || b.islands).map(islandName).join(', '))}</div>` : ''}`;
+      break;
+    }
+    case 'perk': {
+      body = `<div class="cx-note">${r.shop ? link(r.shop, named(r.shop)) + ' shop' : 'Shop'} perk, ${(r.levels || []).length} level${(r.levels || []).length === 1 ? '' : 's'}: ${(r.levels || []).map(n => U.num(n)).join(' / ')} (${U.num((r.levels || []).reduce((a, b) => a + b, 0))} in all)</div>`;
+      break;
+    }
+    case 'dungeon_chest':
+      body = `<div class="cx-drop"><b>${esc(r.floor || '')}</b> ${esc(r.chest || '')} chest${r.amount && r.amount !== '1' ? ` <b>×${esc(r.amount)}</b>` : ''}
+        ${r.avg_chance ? `<span class="cx-chance" title="Average chance per run">${esc(r.avg_chance)}</span>` : ''}</div>
+        <div class="cx-note">${r.cost ? 'Opening costs ' + coins(+r.cost) + ' coins.' : 'Free to open.'}${wikiSrc(r.type)}</div>`;
+      break;
+    case 'kuudra_chest':
+      body = `<div class="cx-drop"><b>${esc(r.tier || '')}</b> tier, ${r.chest === 'paid' ? 'paid chest (needs a Kuudra Key)' : 'free chest'}${r.amount && r.amount !== '1' ? ` <b>×${esc(r.amount)}</b>` : ''}
+        ${r.chance ? `<span class="cx-chance">${esc(r.chance)}</span>` : ''}</div>${r.slot ? `<div class="cx-note">${esc(r.slot)}${wikiSrc(r.type)}</div>` : `<div class="cx-note">${wikiSrc(r.type)}</div>`}`;
+      break;
+    case 'dark_auction':
+      body = `<div class="cx-drop">Dark Auction${r.overall_chance ? ` <span class="cx-chance" title="Chance it's in a given auction">${esc(r.overall_chance)}</span>` : ''}</div>
+        <div class="cx-note">${r.min_bid ? 'Starting bid ' + esc(r.min_bid) + ' coins.' : ''}${wikiSrc(r.type)}</div>`;
+      break;
+    case 'greenhouse_mutation':
+      body = `<div class="cx-note">Grows next to: ${esc((r.needs_adjacent || []).join(', ') || '?')}</div>
+        ${(r.growth_surface || []).length ? `<div class="cx-note">On: ${esc(r.growth_surface.join(', '))}</div>` : ''}
+        ${r.spawn_chance ? `<div><span class="cx-chance">${esc(r.spawn_chance)} a cycle</span></div>` : ''}<a href="../greenhouse/">Plan it in the Greenhouse Planner →</a>`;
+      break;
+    case 'brewing':
+      body = `<div class="cx-ins">${ins.map(([i, n]) => stackHTML(i, n)).join('')}</div><div class="cx-note">Brewing stand: add the ingredient to the base potion.${wikiSrc(r.type)}</div>
+        ${r.unlock ? `<div class="cx-req">Unlocked at ${esc(r.unlock)}</div>` : ''}`;
+      break;
+    case 'chocolate_shop':
+      body = `<div class="cx-note">Hoppity's Chocolate Factory shop: <b>${esc(r.chocolate || '?')}</b> chocolate${r.factory_level ? `, factory level ${esc(r.factory_level)}` : ''}${r.yearly_stock ? `, ${esc(r.yearly_stock)} a year` : ''}.</div>
+        ${(r.also_costs || []).length ? `<div class="cx-note">Also: ${esc(r.also_costs.join(', '))}</div>` : ''}`;
+      break;
+    case 'faction_rabbit':
+      body = `<div class="cx-note">Found during Hoppity's Hunt${r.faction ? ` (${esc(r.faction)} faction` : ''}${r.rarity ? `, ${esc(r.rarity)})` : r.faction ? ')' : ''}.${wikiSrc('chocolate_factory')}</div>`;
+      break;
+    case 'anvil_combine': case 'rune_fusion': case 'smelting':
+      body = `<div class="cx-ins">${ins.map(([i, n]) => stackHTML(i, n, { priced: true, always: true })).join('')}</div>
+        <div class="cx-note">${{ anvil_combine: 'Combine two in an Anvil.', rune_fusion: 'Fuse two at the Runic Pedestal.', smelting: 'Smelt in a furnace.' }[r.type]}</div>`;
+      break;
+    case 'wiki':
+      body = `<div class="cx-note">${esc(r.text || r.how || '')}</div>${ins.length ? `<div class="cx-ins">${ins.map(([i, n]) => stackHTML(i, n)).join('')}</div>` : ''}
+        ${r.chance ? `<div class="cx-chance">${esc(r.chance)}</div>` : ''}${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">Wiki ↗</a>` : ''}`;
+      break;
+    default:
+      body = `<div class="cx-ins">${ins.map(([i, n]) => stackHTML(i, n)).join('')}</div>`;
+  }
+  return `<div class="cx-recipe">${head}${body}${req}${costHTML}</div>`;
+}
+function sellRow(out, r, which) {
+  const ins = inputsOf(r);
+  return link(out, `<span class="cx-sell">${icon(out, 28)}<span>${named(out)}${r.out > 1 ? ` ×${r.out}` : ''}
+    <small>${which === 'drops' ? esc(r.chance || '') : ins.map(([i, n]) => i === COIN ? coins(n) + ' coins' : fmtN(n) + '× ' + esc(nameOf(i))).join(', ')}</small></span></span>`);
+}
+function stoneHTML(stone, short) {
+  const s = R.reforges[stone];
+  if (!s) return '';
+  const rar = Object.keys(s.stats || {});
+  const row = r => Object.entries(s.stats[r] || {}).map(([k, v]) => `+${v} ${U.pretty(k)}`).join(', ');
+  return `<div class="cx-recipe">${link(stone, `${icon(stone, 28)} ${named(stone)}`)} → <b>${esc(s.name || '')}</b> <span class="muted">for ${esc(s.types || '')}</span>
+    ${s.ability ? `<div class="cx-note">${U.mcText(s.ability)}</div>` : ''}
+    ${short ? `<div class="cx-note">${esc(row(rar[rar.length - 1] || 'LEGENDARY'))} at ${esc(U.pretty(rar[rar.length - 1] || ''))}</div>` :
+      `<table class="cx-table"><tr><th>Rarity</th><th>Stats</th><th>Cost</th></tr>${rar.map(r => `<tr><td style="color:${U.MC[RARITY_COL[r]]}">${U.pretty(r)}</td><td>${esc(row(r))}</td><td>${s.cost && s.cost[r] ? coins(s.cost[r]) : ''}</td></tr>`).join('')}</table>`}</div>`;
+}
+function noSourceHTML(id, lore) {
+  const e = byId.get(id);
+  const lines = (lore && lore.lore || []).map(U.plain);
+  // NEU's own tooltips sometimes list sources ("Sources:" on books, "Found in", "Obtained from"...)
+  const hints = [];
+  const si = lines.findIndex(l => /^Sources?:/i.test(l.trim()));
+  if (si >= 0) for (let i = si + 1; i < lines.length && lines[i].trim().startsWith('-'); i++) hints.push(lines[i].trim().replace(/^-\s*/, ''));
+  for (const l of lines) if (/(found in|obtained|dropped by|purchas|rewarded|reward from|caught|bought from)/i.test(l) && !hints.includes(l.trim())) hints.push(l.trim());
+  const label = e && e[5] === 'cosmetic' ? 'Shop, event or Auction House only' :
+    e && e[5] === 'book' ? 'Enchanting table, experiments, the Bazaar or drops (see the tooltip)' : 'Source unknown in the item data';
+  return `<div class="cx-recipe"><b>${esc(label)}</b>
+    ${hints.length ? `<ul class="cx-hints">${hints.map(h => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
+    <div class="cx-note">NEU's data has no recipe for this. Check the wiki link at the top for more.</div></div>`;
+}
+function renderSide(id) {
+  const out = [];
+  const n = R.npcs[id], m = R.mobs[id];
+  if (n || m) {
+    const p = n || m;
+    out.push(`<div class="cx-box"><h4>Where</h4>${where(id, n ? 'npc' : 'mob') || '<span class="muted">Not listed.</span>'}
+      ${m ? `<div class="cx-note">${[m.level && 'Level ' + m.level, m.coins && U.num(m.coins) + ' coins', m.combat_xp && U.num(m.combat_xp) + ' Combat XP', m.fishing_xp && U.num(m.fishing_xp) + ' Fishing XP'].filter(Boolean).join(' · ')}</div>` : ''}
+      ${p.island ? `<a href="../map/">Open the clan map →</a>` : ''}</div>`);
+  }
+  $('#side').innerHTML = out.join('');
+}
+
+/* coflnet price history: a small SVG line chart (average per point) */
+async function priceHistory(id) {
+  const el = $('#chart');
+  const bz = bazaar && bazaar[bzId(id)];
+  const url = bz ? `https://sky.coflnet.com/api/bazaar/${encodeURIComponent(bzId(id))}/history/week`
+    : `https://sky.coflnet.com/api/item/price/${encodeURIComponent(id)}/history/week`;
+  try {
+    const j = await getJSON(url);
+    if (current !== id || !$('#chart')) return;
+    const pts = j.map(p => ({ t: Date.parse(p.timestamp || p.time), v: bz ? p.buy : p.avg, lo: bz ? p.sell : p.min }))
+      .filter(p => p.v > 0 && isFinite(p.t)).sort((a, b) => a.t - b.t);
+    if (pts.length < 2) { el.innerHTML = '<span class="muted">No sales in the last week.</span>'; return; }
+    const W = 640, H = 200, P = 34;
+    const t0 = pts[0].t, t1 = pts[pts.length - 1].t;
+    const vs = pts.flatMap(p => [p.v, p.lo]).filter(v => v > 0).sort((a, b) => a - b);
+    const lo = vs[Math.floor(vs.length * 0.02)], hi = vs[Math.floor(vs.length * 0.98)] || vs[vs.length - 1];
+    const x = t => P + (t - t0) / (t1 - t0 || 1) * (W - P - 6);
+    const y = v => H - 18 - (Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo || 1) * (H - 30);
+    const path = k => pts.filter(p => p[k] > 0).map((p, i) => (i ? 'L' : 'M') + x(p.t).toFixed(1) + ' ' + y(p[k]).toFixed(1)).join(' ');
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="cx-svg" role="img" aria-label="Price over the last week">
+      <text x="2" y="${y(hi) + 4}">${coins(hi)}</text><text x="2" y="${y(lo) + 4}">${coins(lo)}</text>
+      <line x1="${P}" x2="${W}" y1="${y(hi)}" y2="${y(hi)}" class="grid"/><line x1="${P}" x2="${W}" y1="${y(lo)}" y2="${y(lo)}" class="grid"/>
+      <path d="${path('lo')}" class="lo"/><path d="${path('v')}" class="hi"/></svg>
+      <div class="cx-note">${bz ? '<span class="k hi"></span> instant buy · <span class="k lo"></span> instant sell' : '<span class="k hi"></span> average sale · <span class="k lo"></span> cheapest sale'} · last 7 days (sky.coflnet.com)</div>`;
+  } catch {
+    if ($('#chart')) $('#chart').innerHTML = '<span class="muted">Couldn\'t load price history right now.</span>';
+  }
+}
+
+/* ---------------- routing + events ---------------- */
+function route() {
+  const qp = new URLSearchParams(location.search);
+  if (qp.get('item')) { const id = qp.get('item').toUpperCase(); history.replaceState(null, '', location.pathname + '#' + encodeURIComponent(id)); }
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (id && (byId.has(id) || recipesOf(id).length || usages.has(id) || wiki[id])) { tab = null; usesFilter = 'all'; showItem(id); scrollTo(0, 0); return; }
+  current = null;
+  document.title = 'ACE Codex · every SkyBlock item · ACE Hypixel';
+  $('#item').hidden = true;
+  $('#browse').hidden = false;
+  renderBrowse();
+}
+function bind() {
+  let t;
+  $('#q').addEventListener('input', () => {
+    clearTimeout(t);
+    t = setTimeout(() => { shown = PAGE; if (current) location.hash = ''; else renderBrowse(); }, 120);
+  });
+  $('#q').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const r = search()[0]; if (r) location.hash = encodeURIComponent(r[0]); }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && document.activeElement !== $('#q') && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('#q').focus(); $('#q').select(); }
+  });
+  $('#groups').addEventListener('click', e => {
+    const b = e.target.closest('[data-g]'); if (!b) return;
+    group = b.dataset.g; shown = PAGE; renderBrowse();
+  });
+  $('#more').addEventListener('click', () => { shown += PAGE * 2; renderBrowse(); });
+  $('#item').addEventListener('click', e => {
+    const tb = e.target.closest('[data-tab]');
+    if (tb) { renderTab(current, tb.dataset.tab); return; }
+    const uf = e.target.closest('[data-uf]');
+    if (uf) { usesFilter = uf.dataset.uf; renderTab(current, 'use'); return; }
+    if (e.target.id === 'addPlan') {
+      const qty = Math.max(1, parseInt($('#planQty').value, 10) || 1);
+      location.href = '../ironman/?item=' + encodeURIComponent(current) + '&qty=' + qty;
+      return;
+    }
+    if (e.target.id === 'copyLink') {
+      const url = location.origin + location.pathname + '#' + encodeURIComponent(current);
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast('Link copied.'), () => toast(url));
+    }
+  });
+  window.addEventListener('hashchange', route);
+}
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (t.hidden = true), 3000); }
+
+async function start() {
+  bind();
+  fetch('../icons/index.json').then(r => r.ok ? r.json() : []).catch(() => []).then(l => { localIcons = new Set(l); });
+  try {
+    const [idx, rec] = await Promise.all([getJSON('../data/codex/index.json'), getJSON('../data/recipes.json')]);
+    IDX = idx.items;
+    for (const r of IDX) byId.set(r[0], r);
+    R = rec;
+    R.npcs = R.npcs || {}; R.mobs = R.mobs || {}; R.reforges = R.reforges || {}; R.fits = R.fits || {}; R.items = R.items || {};
+    // what each NPC sells / each mob drops
+    R.sold = new Map();
+    for (const [out, list] of Object.entries(R.items)) for (const r of list) {
+      const k = r.npc || r.mobId;
+      if (!k) continue;
+      if (!R.sold.has(k)) R.sold.set(k, []);
+      R.sold.get(k).push([out, r]);
+    }
+    buildUsages();
+  } catch (err) {
+    $('#status').textContent = "Couldn't load the Codex data. Try refreshing. (" + err.message + ')';
+    return;
+  }
+  getJSON('../data/codex/wiki.json').then(j => { addWiki(j); if (current) route(); else renderBrowse(); }).catch(() => {});
+  // NPC sell prices come from Hypixel's public item list
+  U.hypixel('/v2/resources/skyblock/items').then(j => {
+    for (const i of j.items || []) if (i.npc_sell_price) npcSell[i.id] = i.npc_sell_price;
+    if (current) renderPrices(current);
+  }).catch(() => {});
+  $('#status').hidden = true;
+  route();
+  loadPrices();
+  setInterval(loadPrices, 5 * 60e3);
+}
+start();
