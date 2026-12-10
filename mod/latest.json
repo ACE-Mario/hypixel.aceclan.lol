@@ -1,8 +1,9 @@
 {
-  "version": "1.26.2",
-  "file": "ace-clan-hypixel-1.26.2.jar",
-  "sha256": "ad2576fefaf6b39aa3f7bc3240dbc704c2fe0ead58f52dcdcfecd9db31ea3096",
+  "version": "1.26.3",
+  "file": "ace-clan-hypixel-1.26.3.jar",
+  "sha256": "c4795827271ea32d6615e73f308a73ddc66d084d066e5205495c48de07898ae7",
   "notes": [
-    "ACE Codex search no longer darkens your menu while you type. Double-click the search box to highlight matching items (yellow border while on), like JEI; double-click again to stop"
+    "ACE Codex tooltips are the full item tooltip now: name in its rarity colour and the item's real lore, like JEI/NEU",
+    "Tooltips draw on top of everything (icons no longer cover them) and end with one short line: R recipe · U usages · F pin"
   ]
 }
