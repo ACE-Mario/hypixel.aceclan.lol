@@ -53,7 +53,7 @@
     attributionControl: true, zoomControl: true, inertia: true, fadeAnimation: true, zoomAnimation: true
   });
   map.attributionControl.setPrefix(false);
-  map.attributionControl.addAttribution('Island maps: <a href="https://github.com/dediamondpro/skyguide" target="_blank" rel="noopener">SkyGuide</a> (<a href="SKYGUIDE-LICENSE.txt">GPL-3.0</a>), Glacite Tunnels: <a href="https://hypixelskyblock.minecraft.wiki/" target="_blank" rel="noopener">Hypixel SkyBlock Wiki</a> · Not affiliated with Hypixel');
+  map.attributionControl.addAttribution('Island maps: <a href="https://github.com/dediamondpro/skyguide" target="_blank" rel="noopener">SkyGuide</a> (<a href="SKYGUIDE-LICENSE.txt">GPL-3.0</a>), Glacite Tunnels, Golemforge, Deep Caverns: <a href="https://hypixelskyblock.minecraft.wiki/" target="_blank" rel="noopener">Hypixel SkyBlock Wiki</a> · Not affiliated with Hypixel');
 
   var world = null;
   var overlays = {};
