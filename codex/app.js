@@ -49,6 +49,7 @@ async function getJSON(url, opt) {
   return r.json();
 }
 function loreFor(id) {
+  if (!id) return Promise.resolve(null);
   const b = String(bucket(id)).padStart(2, '0');
   if (!loreCache.has(b)) loreCache.set(b, getJSON('../data/codex/lore/' + b + '.json').catch(() => ({})));
   return loreCache.get(b).then(m => m[id] || null);
@@ -121,9 +122,9 @@ const wikiSrc = t => (wikiTypes[t] && wikiTypes[t].source) ? ` <a href="${esc(wi
 /* names, colours, icons */
 function nameOf(id) {
   const e = byId.get(id);
-  if (e) return e[1];
+  if (e) return U.sym(e[1]);
   const n = R && R.names && R.names[id];
-  if (Array.isArray(n)) return n[1];
+  if (Array.isArray(n)) return U.sym(n[1]);
   if (typeof n === 'string') return U.plain(n);
   if (id.startsWith('PERK:')) return U.pretty(id.split(':').pop());
   return U.pretty(id);
@@ -214,7 +215,7 @@ function coins(n) {
 function loadPrices() {
   const a = U.hypixel('/v2/skyblock/bazaar').then(j => { bazaar = j.products || {}; }).catch(() => { bazaar = bazaar || {}; });
   const b = getJSON('https://lb.tricked.pro/lowestbins').then(j => { lbin = j; }).catch(() => { lbin = lbin || {}; });
-  return Promise.all([a, b]).then(() => { if (current) { renderPrices(current); if (tab && tab !== 'price') renderTab(current, tab); } });
+  return Promise.all([a, b]).then(() => { if (current) { renderPrices(current); if (tab && tab !== 'price' && document.querySelector(`#tabs [data-tab="${tab}"]`)) renderTab(current, tab); } });
 }
 
 /* ---------------- browse / search ---------------- */
@@ -298,7 +299,7 @@ async function showItem(id) {
   if (isMob) tabs.push(['drops', 'Drops', (R.sold.get(id) || []).length]);
   const w = wiki[id] || [];
   if (!isNpc && !isMob) tabs.push(['get', 'How to get it', rec.length + w.length]);
-  if (use.length || !(isNpc || isMob)) tabs.push(['use', 'Used in', use.length]);
+  if (use.length) tabs.push(['use', 'Used in', use.length]);
   if (R.fits[id]) tabs.push(['reforge', 'Reforge stones', R.fits[id].length]);
   if (R.reforges[id]) tabs.push(['stone', 'Reforge', 1]);
   if (!isNpc && !isMob && !id.startsWith('PERK:')) tabs.push(['price', 'Price history', null]);
@@ -335,15 +336,20 @@ function renderPrices(id) {
   }
   if (!(b && b.quick_status) && lbin && lbin[id] > 0) out.push(`<span class="cx-price ah" title="Cheapest Buy It Now on the Auction House">Lowest BIN <b>${coins(lbin[id])}</b></span>`);
   // NPC sell price from the Hypixel items list (loaded with the item list)
-  if (npcSell[id]) out.push(`<span class="cx-price npc" title="What NPCs pay for it">NPC sells for <b>${coins(npcSell[id])}</b></span>`);
+  if (npcSell[id]) out.push(`<span class="cx-price npc" title="What an NPC pays you for one">Sell to NPC <b>${coins(npcSell[id])}</b></span>`);
   // cheapest recipe, priced from its ingredients
   let best = null;
   for (const r of recipesOf(id)) {
     if (!['craft', 'forge', 'npc', 'trade', 'kat', 'anvil', 'rune', 'furnace', 'skymart'].includes(r.type)) continue;
     const c = recipeCost(r);
-    if (c !== null && (!best || c < best.c)) best = { c, t: r.type };
+    if (c !== null && (!best || c < best.c)) best = { c, t: r.type, r };
   }
-  if (best) out.push(`<span class="cx-price craft" title="Cheapest recipe, buying every ingredient at today's prices">Make it for <b>${coins(best.c)}</b> <small>${esc(typeName(best.t))}</small></span>`);
+  if (best) {
+    // say what it's made from when that's short ("Stone Blade + 8 Scarf Fragment"), so a fragged/upgraded item is clear
+    const ins = inputsOf(best.r).filter(([i]) => i !== COIN);
+    const from = ins.length && ins.length <= 3 ? ': ' + ins.map(([i, n]) => (n !== 1 ? fmtN(n) + '× ' : '') + nameOf(i)).join(' + ') : '';
+    out.push(`<span class="cx-price craft" title="Cheapest recipe, buying every ingredient at today's prices">Make it for <b>${coins(best.c)}</b> <small>${esc(typeName(best.t) + from)}</small></span>`);
+  }
   el.innerHTML = out.join('') || '<span class="muted">Not sold on the Bazaar or Auction House right now.</span>';
 }
 let npcSell = {};
@@ -370,8 +376,8 @@ function renderTab(id, which, lore) {
     const list = (R.sold.get(id) || []);
     p.innerHTML = list.length ? `<div class="cx-sells">${list.map(([out, r]) => sellRow(out, r, which)).join('')}</div>` : '<p class="muted">Nothing listed.</p>';
   } else if (which === 'reforge') {
-    p.innerHTML = `<p class="muted">Reforge stones that work on this item (from the Reforge Anvil, plus the coins it costs).</p>` +
-      R.fits[id].map(s => stoneHTML(s, true)).join('');
+    p.innerHTML = `<p class="muted">Reforge stones that work on this item: what each gives at this item's rarity, and with a Recombobulator, plus the coins the Reforge Anvil charges.</p><div class="cx-reforges">` +
+      (R.fits[id] || []).map(s => stoneHTML(s, id)).join('') + '</div>';
   } else if (which === 'stone') {
     p.innerHTML = stoneHTML(id, false);
   } else if (which === 'price') {
@@ -538,15 +544,31 @@ function sellRow(out, r, which) {
   return link(out, `<span class="cx-sell">${icon(out, 28)}<span>${named(out)}${r.out > 1 ? ` ×${r.out}` : ''}
     <small>${which === 'drops' ? esc(r.chance || '') : ins.map(([i, n]) => i === COIN ? coins(n) + ' coins' : fmtN(n) + '× ' + esc(nameOf(i))).join(', ')}</small></span></span>`);
 }
-function stoneHTML(stone, short) {
+const RARITY_ORDER = ['COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHIC', 'DIVINE'];
+/** A reforge stone. With forItem, only the stats at that item's rarity and one up (recombobulated), and what it costs. */
+function stoneHTML(stone, forItem) {
   const s = R.reforges[stone];
   if (!s) return '';
   const rar = Object.keys(s.stats || {});
   const row = r => Object.entries(s.stats[r] || {}).map(([k, v]) => `+${v} ${U.pretty(k)}`).join(', ');
-  return `<div class="cx-recipe">${link(stone, `${icon(stone, 28)} ${named(stone)}`)} → <b>${esc(s.name || '')}</b> <span class="muted">for ${esc(s.types || '')}</span>
-    ${s.ability ? `<div class="cx-note">${U.mcText(s.ability)}</div>` : ''}
-    ${short ? `<div class="cx-note">${esc(row(rar[rar.length - 1] || 'LEGENDARY'))} at ${esc(U.pretty(rar[rar.length - 1] || ''))}</div>` :
-      `<table class="cx-table"><tr><th>Rarity</th><th>Stats</th><th>Cost</th></tr>${rar.map(r => `<tr><td style="color:${U.MC[RARITY_COL[r]]}">${U.pretty(r)}</td><td>${esc(row(r))}</td><td>${s.cost && s.cost[r] ? coins(s.cost[r]) : ''}</td></tr>`).join('')}</table>`}</div>`;
+  const cost = r => (s.cost && s.cost[r] ? `<span class="cx-rcost">${coins(s.cost[r])} coins</span>` : '');
+  const rname = r => `<span style="color:${U.MC[RARITY_COL[r]] || U.MC.f}">${U.pretty(r)}</span>`;
+  const head = `<div class="cx-stonehead">${link(stone, `${icon(stone, 28)} ${named(stone)}`)}<span class="cx-arrow">→</span><b>${esc(s.name || '')}</b>
+    <span class="muted">${esc(String(s.types || '').split('/').map(t => { t = U.pretty(t); return t.charAt(0).toUpperCase() + t.slice(1); }).join(' / '))}</span></div>`;
+  let body;
+  if (forItem) {
+    const e = byId.get(forItem);
+    const r0 = e && RARITY_ORDER.includes(e[3]) ? e[3] : null;
+    const r1 = r0 ? RARITY_ORDER[RARITY_ORDER.indexOf(r0) + 1] : null;
+    const lines = [];
+    if (r0 && s.stats[r0]) lines.push(`<div class="cx-rline">${rname(r0)}: ${esc(row(r0)) || '<span class="muted">no stats</span>'} ${cost(r0)}</div>`);
+    if (r1 && s.stats[r1]) lines.push(`<div class="cx-rline muted-ish">With a Recombobulator (${rname(r1)}): ${esc(row(r1))} ${cost(r1)}</div>`);
+    if (!lines.length && rar.length) lines.push(`<div class="cx-rline">${rname(rar[rar.length - 1])}: ${esc(row(rar[rar.length - 1]))}</div>`);
+    body = lines.join('');
+  } else {
+    body = `<table class="cx-table"><tr><th>Rarity</th><th>Stats</th><th>Cost</th></tr>${rar.map(r => `<tr><td>${rname(r)}</td><td>${esc(row(r))}</td><td>${s.cost && s.cost[r] ? coins(s.cost[r]) : ''}</td></tr>`).join('')}</table>`;
+  }
+  return `<div class="cx-recipe cx-stone">${head}${s.ability ? `<div class="cx-note">${U.mcText(s.ability)}</div>` : ''}${body}</div>`;
 }
 function noSourceHTML(id, lore) {
   const e = byId.get(id);
