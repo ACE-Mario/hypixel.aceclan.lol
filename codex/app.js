@@ -333,7 +333,7 @@ function renderPrices(id) {
     const q = b.quick_status;
     out.push(`<span class="cx-price bz" title="Bazaar: instant buy / instant sell">Bazaar <b>${coins(q.buyPrice)}</b> buy · <b>${coins(q.sellPrice)}</b> sell <small>${U.num(Math.round(q.buyMovingWeek / 7))}/day traded</small></span>`);
   }
-  if (lbin && lbin[id] > 0) out.push(`<span class="cx-price ah" title="Cheapest Buy It Now on the Auction House">Lowest BIN <b>${coins(lbin[id])}</b></span>`);
+  if (!(b && b.quick_status) && lbin && lbin[id] > 0) out.push(`<span class="cx-price ah" title="Cheapest Buy It Now on the Auction House">Lowest BIN <b>${coins(lbin[id])}</b></span>`);
   // NPC sell price from the Hypixel items list (loaded with the item list)
   if (npcSell[id]) out.push(`<span class="cx-price npc" title="What NPCs pay for it">NPC sells for <b>${coins(npcSell[id])}</b></span>`);
   // cheapest recipe, priced from its ingredients
