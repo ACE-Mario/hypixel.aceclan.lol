@@ -1,14 +1,8 @@
 {
-  "version": "1.26.1",
-  "file": "ace-clan-hypixel-1.26.1.jar",
-  "sha256": "b49005179db1862addd78861095183a69a4e85ca9da2aae5840ce0ee352d9cff",
+  "version": "1.26.2",
+  "file": "ace-clan-hypixel-1.26.2.jar",
+  "sha256": "ad2576fefaf6b39aa3f7bc3240dbc704c2fe0ead58f52dcdcfecd9db31ea3096",
   "notes": [
-    "ACE Codex tooltips now show beside your inventory and menus (they were missing in 1.26.0)",
-    "Bookmarks (F) get their own list on the left of your inventory and menus, like JEI",
-    "Recipe viewer redone in the normal Minecraft menu look: grey panel, slots, crafting arrow and recipe-type tabs",
-    "Mob drops on one page per mob, with the drop chance in each item's tooltip; dungeon and Kuudra chests show all their loot on one page",
-    "Codex icons show how many you have (sacks, storage, inventory), plus a button to show only items you have",
-    "R and U work in the storage viewer",
-    "Garden layouts and HotM plans edited on the website apply in game without a restart"
+    "ACE Codex search no longer darkens your menu while you type. Double-click the search box to highlight matching items (yellow border while on), like JEI; double-click again to stop"
   ]
 }

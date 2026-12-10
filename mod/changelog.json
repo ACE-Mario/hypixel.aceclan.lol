@@ -1,6 +1,13 @@
 {
   "versions": [
     {
+      "version": "1.26.2",
+      "date": "2026-12-10",
+      "notes": [
+        "ACE Codex search no longer darkens your menu while you type. Double-click the search box to highlight matching items (yellow border while on), like JEI; double-click again to stop"
+      ]
+    },
+    {
       "version": "1.26.1",
       "date": "2026-12-10",
       "notes": [
