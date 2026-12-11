@@ -133,8 +133,10 @@ const U = (() => {
       if (!r.ok || j.success === false) throw fail(j, r.status);
       return j;
     }
-    if (!apiKey()) throw fail({ cause: "The clan PC that loads profile data is offline right now. Try again later." }, 503);
-    return direct(path, apiKey());
+    const offline = () => fail({ cause: "The clan PC that loads profile data is offline right now. Try again later." }, 503);
+    if (!apiKey()) throw offline();
+    // A network failure here (no connection, blocked) would only say "Failed to fetch": give the same clear message.
+    try { return await direct(path, apiKey()); } catch (e) { throw e.status ? e : offline(); }
   }
 
   /* ---------- login (Minecraft name + SkyBlock profile, saved in this browser) ---------- */
