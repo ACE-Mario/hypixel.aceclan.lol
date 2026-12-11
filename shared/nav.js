@@ -51,7 +51,7 @@
     .sec-sub a:hover { color: #e8e8e8; background: #20242f; }
     .sec-sub a.on { color: #e8e8e8; background: #2a2440; }
     @media (max-width: 640px) { .sitebar-inner, .nav { flex-wrap: wrap; } .sitebar nav, .nav nav { width: 100%; justify-content: flex-start; }
-      .sec-links { gap: 12px; overflow-x: auto; flex-wrap: nowrap; } .sec-links a { font-size: .75rem; letter-spacing: .5px; white-space: nowrap; } }
+      .sec-links { gap: 12px; overflow-x: auto; flex-wrap: nowrap; } nav .sec-links a { font-size: .75rem; letter-spacing: .5px; white-space: nowrap; } }
   `;
   document.head.append(css);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', draw); else draw();

@@ -31,12 +31,12 @@ function itemTable(players, seconds, { limit = 0 } = {}) {
   if (!rows.length) return '<p class="empty-note">Nothing yet.</p>';
   const multi = names.length > 1;
   const top = rows[0][1] || 1;
-  return `<table class="table drops-t"><thead><tr><th>Item</th>${multi ? names.map(n => `<th class="num">${face(n)}</th>`).join('') : ''}
+  return `<div class="table-wrap"><table class="table drops-t"><thead><tr><th>Item</th>${multi ? names.map(n => `<th class="num">${face(n)}</th>`).join('') : ''}
     <th class="num">${multi ? 'Total' : 'Count'}</th>${seconds ? '<th class="num">Per hour</th>' : ''}<th class="barcell"></th></tr></thead><tbody>
     ${rows.map(([k, v]) => `<tr><td>${U.esc(k)}</td>${multi ? names.map(n => `<td class="num">${players[n][k] ? U.num(players[n][k]) : '<span class="muted">–</span>'}</td>`).join('') : ''}
       <td class="num"><b>${U.num(v)}</b></td>${seconds ? `<td class="num">${fmtRate(perHour(v, seconds))}</td>` : ''}
       <td class="barcell"><div class="bar"><span style="width:${(v / top * 100).toFixed(1)}%"></span></div></td></tr>`).join('')}
-    </tbody></table>${more ? `<p class="hint">and ${more} more items</p>` : ''}`;
+    </tbody></table></div>${more ? `<p class="hint">and ${more} more items</p>` : ''}`;
 }
 
 function face(name) {
@@ -114,7 +114,7 @@ function render() {
       }
     }
     parts.push(`<h3 class="section-h">Past sessions</h3>
-      <table class="table"><thead><tr><th>When</th><th class="num">Length</th><th>Players</th><th>Top items (per hour)</th><th class="num">Items</th><th></th></tr></thead><tbody>
+      <div class="table-wrap"><table class="table"><thead><tr><th>When</th><th class="num">Length</th><th>Players</th><th>Top items (per hour)</th><th class="num">Items</th><th></th></tr></thead><tbody>
       ${past.map(({ s, p }) => {
         const len = sessionLen(s, now), items = merge(Object.values(p)), open = st.open.has(s.id);
         const tops = headline(items).map(([k, v]) => {
@@ -125,7 +125,7 @@ function render() {
           <td>${Object.keys(p).map(face).join(' ')}</td><td><div class="chips">${tops}</div></td>
           <td class="num">${U.num(sum(items))}</td><td><button class="btn ghost small" data-open="${U.esc(s.id)}">${open ? 'Hide' : 'All items'}</button></td></tr>
           ${open ? `<tr class="sub"><td colspan="6">${itemTable(p, len)}</td></tr>` : ''}`;
-      }).join('')}</tbody></table>
+      }).join('')}</tbody></table></div>
       <p class="hint">${past.length > 1 ? '★ marks the best rate any session got for that item. ' : ''}Rates use the whole session length, start to stop.</p>`);
   }
 
