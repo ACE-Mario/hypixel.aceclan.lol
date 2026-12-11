@@ -146,6 +146,18 @@ function petLabel(id) {   // "Blaze (Legendary)": every tier of a pet has the sa
 const named = (id, extra = '') => `<span style="color:${U.MC[colourOf(id)] || U.MC.f}">${esc(nameOf(id) + petLabel(id))}</span>${extra}`;
 
 const iconFile = id => id.replace(/[^A-Za-z0-9_]/g, c => '-' + c.charCodeAt(0) + '-') + '.png';
+/* Variants with no icon of their own use the base item's: STAINED_GLASS-15 -> STAINED_GLASS:15 (how icons/ names
+   damage values) or STAINED_GLASS, POTION_SPEED;5 -> POTION, ICE_RUNE;3 -> RUNE, ATTRIBUTE_SHARD_X;1 -> ATTRIBUTE_SHARD. */
+function iconFallbacks(i) {
+  const out = [];
+  const m = i.match(/^(.+)-(\d+)$/);
+  if (m) out.push(m[1] + ':' + m[2], m[1]);
+  if (i.includes(';')) out.push(i.split(';')[0]);
+  if (/^POTION_/.test(i)) out.push('POTION');
+  if (/^ATTRIBUTE_SHARD_/.test(i)) out.push('ATTRIBUTE_SHARD');
+  if (/_RUNE;\d+$/.test(i)) out.push('RUNE');
+  return out;
+}
 function iconId(id) {
   if (id === COIN) return 'GOLD_NUGGET';
   const e = byId.get(id);
@@ -165,7 +177,9 @@ function iconURL(id) {
   if (place && place.skin) { const h = skinHash(place.skin); if (h) return 'https://mc-heads.net/head/' + h + '/64'; }
   if (place) return '';
   const i = iconId(id);
-  return (!localIcons || localIcons.has(iconFile(i))) ? '../icons/' + iconFile(i) : 'https://sky.coflnet.com/static/icon/' + encodeURIComponent(i);
+  if (!localIcons || localIcons.has(iconFile(i))) return '../icons/' + iconFile(i);
+  const alt = iconFallbacks(i).find(a => localIcons.has(iconFile(a)));
+  return alt ? '../icons/' + iconFile(alt) : 'https://sky.coflnet.com/static/icon/' + encodeURIComponent(i);
 }
 function icon(id, size = 32) {
   const letter = esc((nameOf(id)[0] || '?').toUpperCase());
@@ -220,7 +234,8 @@ function loadPrices() {
 
 /* ---------------- browse / search ---------------- */
 let group = 'all', shown = PAGE, current = null;
-function norm(s) { return s.toLowerCase().replace(/[^a-z0-9 ]/g, ''); }
+// "_" counts as a space so IDs typed with underscores (ender_pearl) find the item too
+function norm(s) { return s.toLowerCase().replace(/_/g, ' ').replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' '); }
 function search() {
   const q = norm($('#q').value.trim());
   let list = IDX;
@@ -229,12 +244,13 @@ function search() {
   const words = q.split(/\s+/);
   const scored = [];
   for (const r of list) {
-    const n = r.n || (r.n = norm(r[1] + ' ' + r[0].replace(/_/g, ' ')));
+    const n = r.n || (r.n = norm(r[1] + ' ' + r[0]));
     if (!words.every(w => n.includes(w))) continue;
     const name = norm(r[1]);
-    scored.push([name === q ? 0 : name.startsWith(q) ? 1 : 2, name.length, r]);
+    // shorter names first, but tiers of one thing (Sharpness I..VII, pet rarities) stay in order by their ID
+    scored.push([name === q ? 0 : name.startsWith(q) ? 1 : 2, name.replace(/\b([ivx]+|\d+)\b/g, '').length, r]);
   }
-  scored.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  scored.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2][0].localeCompare(b[2][0], undefined, { numeric: true }));
   return scored.map(x => x[2]);
 }
 function renderBrowse() {
@@ -494,7 +510,9 @@ function recipeHTML(out, r, showOut) {
       break;
     }
     case 'perk': {
-      body = `<div class="cx-note">${r.shop ? link(r.shop, named(r.shop)) + ' shop' : 'Shop'} perk, ${(r.levels || []).length} level${(r.levels || []).length === 1 ? '' : 's'}: ${(r.levels || []).map(n => U.num(n)).join(' / ')} (${U.num((r.levels || []).reduce((a, b) => a + b, 0))} in all)</div>`;
+      // essence shops link to the essence; event shops (shop: "Spooky Festival") are just a name
+      const shop = !r.shop ? 'Shop' : known(r.shop) ? link(r.shop, named(r.shop)) + ' shop' : esc(r.shop) + ' shop';
+      body = `<div class="cx-note">${shop} perk, ${(r.levels || []).length} level${(r.levels || []).length === 1 ? '' : 's'}: ${(r.levels || []).map(n => U.num(n)).join(' / ')} (${U.num((r.levels || []).reduce((a, b) => a + b, 0))} in all)</div>`;
       break;
     }
     case 'dungeon_chest':
@@ -636,11 +654,15 @@ async function priceHistory(id) {
 }
 
 /* ---------------- routing + events ---------------- */
+const known = id => byId.has(id) || recipesOf(id).length || usages.has(id) || wiki[id];
 function route() {
   const qp = new URLSearchParams(location.search);
   if (qp.get('item')) { const id = qp.get('item').toUpperCase(); history.replaceState(null, '', location.pathname + '#' + encodeURIComponent(id)); }
-  const id = decodeURIComponent(location.hash.slice(1));
-  if (id && (byId.has(id) || recipesOf(id).length || usages.has(id) || wiki[id])) { tab = null; usesFilter = 'all'; showItem(id); scrollTo(0, 0); return; }
+  let id = '';
+  try { id = decodeURIComponent(location.hash.slice(1)).trim(); } catch { /* bad % escape: show the list */ }
+  // typed links like #hyperion or #ender_pearl
+  if (id && !known(id) && known(id.toUpperCase())) { history.replaceState(null, '', location.pathname + location.search + '#' + encodeURIComponent(id.toUpperCase())); id = id.toUpperCase(); }
+  if (id && known(id)) { tab = null; usesFilter = 'all'; showItem(id); scrollTo(0, 0); return; }
   current = null;
   document.title = 'ACE Codex · every SkyBlock item · ACE Hypixel';
   $('#item').hidden = true;
@@ -693,6 +715,12 @@ async function start() {
     for (const r of IDX) byId.set(r[0], r);
     R = rec;
     R.npcs = R.npcs || {}; R.mobs = R.mobs || {}; R.reforges = R.reforges || {}; R.fits = R.fits || {}; R.items = R.items || {};
+    // NPCs and mobs in the item list that recipes.json has no place for (Duncan, Odawa, mayor mobs...) still get
+    // an NPC / mob page (Sells / Drops tabs) instead of an item page with a price chart and "Add to craft plan".
+    for (const r of IDX) {
+      if (r[5] === 'npc' && !R.npcs[r[0]]) R.npcs[r[0]] = {};
+      if (r[5] === 'mob' && !R.mobs[r[0]]) R.mobs[r[0]] = {};
+    }
     // what each NPC sells / each mob drops
     R.sold = new Map();
     for (const [out, list] of Object.entries(R.items)) for (const r of list) {
