@@ -42,10 +42,12 @@ function render(data) {
         return `<div class="cand">
           <div class="top-row"><b>${i === 0 ? '👑 ' : ''}${U.esc(c.name)}</b><span class="muted nowrap">${U.num(c.votes || 0)} votes · ${pct.toFixed(1)}%</span></div>
           <div class="bar ${i === 0 ? 'full' : ''}"><span style="width:${pct}%"></span></div>
-          <div class="chips">${(c.perks || []).map(p => `<span class="chip ${p.minister ? 'req' : ''}" title="${U.esc(U.plain(p.description))}">${U.esc(U.plain(p.name))}</span>`).join('')}</div>
+          <div class="chips">${(c.perks || []).map((p, j) => `<button type="button" class="chip ${p.minister ? 'req' : ''}" data-perk="${i}.${j}" title="${U.esc(U.plain(p.description))}">${U.esc(U.plain(p.name))}</button>`).join('')}</div>
+          <div class="perk-desc" hidden></div>
         </div>`;
       }).join('')}</div>
-      <p class="hint">Hover a perk to see what it does.${live ? ' Vote counts update every few minutes.' : ''}</p>`);
+      <p class="hint">${matchMedia('(hover: none)').matches ? 'Tap' : 'Hover or click'} a perk to see what it does.${live ? ' Vote counts update every few minutes.' : ''}</p>`);
+    shownCands = cands;
   }
   document.getElementById('content').innerHTML = parts.join('');
   document.getElementById('updated').textContent = data.lastUpdated ? `API updated ${U.when(data.lastUpdated / 1000)}.` : '';
@@ -53,6 +55,21 @@ function render(data) {
 }
 
 let hasLive = false;
+let shownCands = [];
+
+// Phones can't hover, so a tap (or click) on a candidate's perk shows what it does under the perks.
+document.getElementById('content').addEventListener('click', e => {
+  const b = e.target.closest('[data-perk]'); if (!b) return;
+  const [i, j] = b.dataset.perk.split('.').map(Number);
+  const perk = ((shownCands[i] || {}).perks || [])[j]; if (!perk) return;
+  const box = b.closest('.cand').querySelector('.perk-desc');
+  const again = b.classList.contains('on');
+  b.closest('.chips').querySelectorAll('.chip.on').forEach(x => x.classList.remove('on'));
+  if (again) { box.hidden = true; return; }
+  b.classList.add('on');
+  box.innerHTML = `<b>${U.mcText(perk.name)}</b><div>${U.mcText(perk.description)}</div>`;
+  box.hidden = false;
+});
 function tick() {
   const now = SB.now();
   const end = nextYearly(ELECTION_END, now);

@@ -247,6 +247,8 @@ button.chip:hover { border-color: var(--muted); color: var(--text); }
 .mayor-card h3 { margin: 0 0 4px; font-size: 24px; font-family: 'Rajdhani', 'Segoe UI', Arial, sans-serif; }
 .perk { padding: 10px 0; border-top: 1px solid var(--line); }
 .perk:first-of-type { border-top: 0; }
+.chip.on { border-color: var(--accent); color: var(--text); }
+.perk-desc { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: var(--bg2); font-size: 13px; }
 .perk b { display: block; margin-bottom: 2px; }
 .perk div { font-size: 14px; }
 .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
