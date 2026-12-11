@@ -114,17 +114,19 @@
     onAdd: function () {
       var d = L.DomUtil.create('div', 'box coords');
       d.id = 'coords';
-      d.innerHTML = 'Move over the map<small>for coordinates</small>';
+      d.innerHTML = (matchMedia('(hover: none)').matches ? 'Tap the map' : 'Move over the map') + '<small>for coordinates</small>';
       return d;
     }
   });
   new Coords({ position: 'bottomleft' }).addTo(map);
-  map.on('mousemove', function (e) {
+  function showCoords(e) {
     var hit = islandAt(e.latlng);
     $('coords').innerHTML = hit
       ? 'x ' + Math.round(hit.x) + ' · z ' + Math.round(hit.z) + '<small>' + esc(hit.isl.name) + '</small>'
       : '—<small>Not on an island</small>';
-  });
+  }
+  map.on('mousemove', showCoords);
+  map.on('click', showCoords);  // phones have no mouse to move
 
   // ── players ───────────────────────────────────────────────────────────
   var players = [];
