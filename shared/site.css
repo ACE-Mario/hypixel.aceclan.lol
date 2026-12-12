@@ -289,6 +289,11 @@ button.chip:hover { border-color: var(--muted); color: var(--text); }
 .minion-top h3 { margin: 0 auto 4px 0; font-size: 17px; min-width: 140px; }
 .minion-gear select { max-width: 220px; }
 .minion-stats { display: flex; flex-wrap: wrap; gap: 6px 22px; padding-top: 8px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.field.chk { flex-direction: row; align-items: center; gap: 6px; padding-bottom: 8px; color: var(--text); font-size: 13px; }
+.seg .btn.on { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.island-box { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; }
+.best-table td { vertical-align: top; }
+.best-table .chip { margin: 0; }
 
 /* picture view of the recipe tree (Ironman planner) */
 .seg { display: inline-flex; gap: 0; }
