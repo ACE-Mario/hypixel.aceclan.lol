@@ -2,8 +2,2660 @@
  "v": 1,
  "skill": "hunting",
  "name": "Hunting",
- "icon": "BOW",
+ "icon": "LEASH",
  "updated": "2026-12-12",
- "sources": [],
- "stats": []
+ "sources": [
+  [
+   "Wiki: Hunting Fortune",
+   "https://hypixelskyblock.minecraft.wiki/w/Hunting_Fortune"
+  ],
+  [
+   "Wiki: Hunting Wisdom",
+   "https://hypixelskyblock.minecraft.wiki/w/Hunting_Wisdom"
+  ],
+  [
+   "Wiki: Pull",
+   "https://hypixelskyblock.minecraft.wiki/w/Pull"
+  ],
+  [
+   "Wiki: Charm Chance",
+   "https://hypixelskyblock.minecraft.wiki/w/Charm_Chance"
+  ],
+  [
+   "Wiki: Hunting",
+   "https://hypixelskyblock.minecraft.wiki/w/Hunting"
+  ]
+ ],
+ "setup": {
+  "stats": [
+   "hunting_fortune",
+   "hunting_wisdom",
+   "pull",
+   "charm_chance"
+  ],
+  "variants": "water",
+  "extra": [
+   {
+    "id": "small_black_hole",
+    "name": "Small Pocket Black Hole",
+    "kind": "item",
+    "phase": "Early",
+    "items": [
+     "SMALL_POCKET_BLACK_HOLE"
+    ],
+    "gain": 0,
+    "gain_text": "needed to hunt Combat shards (with a Huntaxe)",
+    "have": {
+     "item": [
+      "SMALL_POCKET_BLACK_HOLE",
+      "MEDIUM_POCKET_BLACK_HOLE",
+      "LARGE_POCKET_BLACK_HOLE"
+     ]
+    },
+    "cost": {
+     "coins": 100000,
+     "items": {
+      "FIG_LOG": 64
+     }
+    },
+    "source": "npc",
+    "ironman": "Albert (Galatea) for 100k coins + 64 Fig Log. Buy a Huntaxe from Alan first.",
+    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Small_Pocket_Black_Hole"
+   },
+   {
+    "id": "abysmal_lasso",
+    "name": "Abysmal Lasso",
+    "kind": "item",
+    "phase": "Early",
+    "items": [
+     "ABYSMAL_LASSO"
+    ],
+    "gain": 0,
+    "gain_text": "needed to hunt Forest shards",
+    "have": {
+     "item": [
+      "ABYSMAL_LASSO",
+      "VINERIP_LASSO",
+      "ENTANGLER_LASSO",
+      "EVERSTRETCH_LASSO"
+     ]
+    },
+    "source": "quest",
+    "ironman": "Free from Auryon during David's hunting lessons, or craft from 5 Vinesap.",
+    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Abysmal_Lasso"
+   },
+   {
+    "id": "hunting_toolkit",
+    "name": "Hunting Toolkit",
+    "kind": "item",
+    "phase": "Mid",
+    "items": [
+     "HUNTING_TOOLKIT"
+    ],
+    "gain": 0,
+    "gain_text": "swap between your net, lasso, black hole and huntaxe fast",
+    "have": {
+     "item": [
+      "HUNTING_TOOLKIT"
+     ]
+    },
+    "cost": {
+     "coins": 1000000
+    },
+    "source": "npc",
+    "ironman": "David Hunterborough sells it for 1M coins.",
+    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hunting_Toolkit"
+   },
+   {
+    "id": "accretion_artifact",
+    "name": "Accretion Talisman / Ring / Artifact",
+    "kind": "accessory",
+    "phase": "Mid",
+    "items": [
+     "ACCRETION_ARTIFACT"
+    ],
+    "gain": 0,
+    "gain_text": "Black Hole captures 5% / 10% / 15% faster",
+    "have": {
+     "item": [
+      "ACCRETION_TALISMAN",
+      "ACCRETION_RING",
+      "ACCRETION_ARTIFACT"
+     ]
+    },
+    "req": [
+     {
+      "coll": "RUBY_VEILSHROOM",
+      "min": 3
+     }
+    ],
+    "source": "craft",
+    "ironman": "Craft: Talisman at Ruby Veilshroom III (2 Enchanted Helix Log + 2 Enchanted Ruby Veilshroom), upgrade to the Artifact at Ruby Veilshroom VII.",
+    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Accretion_Artifact"
+   },
+   {
+    "id": "hunters_pressure",
+    "name": "Hunter's Pressure X (Python Shard)",
+    "kind": "other",
+    "phase": "Mid",
+    "icon": "SHARD_PYTHON",
+    "items": [
+     "ATTRIBUTE_SHARD_HUNTERS_PRESSURE;1"
+    ],
+    "gain": 0,
+    "gain_text": "Black Holes capture up to 50% faster",
+    "req": [
+     {
+      "skill": "HUNTING",
+      "min": 10
+     }
+    ],
+    "have": {
+     "any": [
+      {
+       "all": [
+        {
+         "path": "member.attributes.stacks.hunters_pressure",
+         "min": 48
+        }
+       ]
+      },
+      {
+       "manual": "Hunter's Pressure is level X (maxed) in your Attribute Menu"
+      }
+     ]
+    },
+    "cost": {
+     "items": {
+      "ATTRIBUTE_SHARD_HUNTERS_PRESSURE;1": 48
+     }
+    },
+    "source": "other",
+    "ironman": "Fuse Viper + an Uncommon-or-better Combat shard, then syphon 48 Python shards.",
+    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Python_Shard"
+   },
+   {
+    "id": "hunters_suppress",
+    "name": "Hunter's Suppress X (Basilisk Shard)",
+    "kind": "other",
+    "phase": "Mid",
+    "icon": "SHARD_BASILISK",
+    "items": [
+     "ATTRIBUTE_SHARD_HUNTERS_SUPPRESS;1"
+    ],
+    "gain": 0,
+    "gain_text": "Lassos drain stamina up to 20% faster",
+    "req": [
+     {
+      "skill": "HUNTING",
+      "min": 15
+     }
+    ],
+    "have": {
+     "any": [
+      {
+       "all": [
+        {
+         "path": "member.attributes.stacks.hunters_suppress",
+         "min": 32
+        }
+       ]
+      },
+      {
+       "manual": "Hunter's Suppress is level X (maxed) in your Attribute Menu"
+      }
+     ]
+    },
+    "cost": {
+     "items": {
+      "ATTRIBUTE_SHARD_HUNTERS_SUPPRESS;1": 32
+     }
+    },
+    "source": "other",
+    "ironman": "Fuse King Cobra + a Rare-or-better Combat shard, then syphon 32 Basilisk shards.",
+    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Basilisk_Shard"
+   },
+   {
+    "id": "hunters_fang",
+    "name": "Hunter's Fang X (Viper Shard)",
+    "kind": "other",
+    "phase": "Mid",
+    "icon": "SHARD_VIPER",
+    "items": [
+     "ATTRIBUTE_SHARD_HUNTERS_FANGS;1"
+    ],
+    "gain": 0,
+    "gain_text": "Huntaxes get up to 10% more stats from the weapon inside",
+    "req": [
+     {
+      "skill": "HUNTING",
+      "min": 5
+     }
+    ],
+    "have": {
+     "any": [
+      {
+       "all": [
+        {
+         "path": "member.attributes.stacks.hunters_fang",
+         "min": 64
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "path": "member.attributes.stacks.hunters_fangs",
+         "min": 64
+        }
+       ]
+      },
+      {
+       "manual": "Hunter's Fang is level X (maxed) in your Attribute Menu"
+      }
+     ]
+    },
+    "cost": {
+     "items": {
+      "ATTRIBUTE_SHARD_HUNTERS_FANGS;1": 64
+     }
+    },
+    "source": "other",
+    "ironman": "Fuse Cuboa + a Combat shard (or Kiara's shop), then syphon 64 Viper shards.",
+    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Viper_Shard"
+   },
+   {
+    "id": "forest_trap",
+    "name": "Forest Trap X (Mossybit Shard)",
+    "kind": "other",
+    "phase": "Mid",
+    "icon": "SHARD_MOSSYBIT",
+    "items": [
+     "ATTRIBUTE_SHARD_FOREST_TRAP;1"
+    ],
+    "gain": 0,
+    "gain_text": "Huntraps catch Forest shards faster",
+    "req": [
+     {
+      "skill": "HUNTING",
+      "min": 5
+     }
+    ],
+    "have": {
+     "any": [
+      {
+       "all": [
+        {
+         "path": "member.attributes.stacks.forest_trap",
+         "min": 64
+        }
+       ]
+      },
+      {
+       "manual": "Forest Trap is level X (maxed) in your Attribute Menu"
+      }
+     ]
+    },
+    "cost": {
+     "items": {
+      "ATTRIBUTE_SHARD_FOREST_TRAP;1": 64
+     }
+    },
+    "source": "other",
+    "ironman": "Fuse Tadgang + a Forest shard, or trap Mossybits in Murkwater Loch; syphon 64.",
+    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Mossybit_Shard"
+   },
+   {
+    "id": "combat_trap",
+    "name": "Combat Trap X (Dustybit Shard)",
+    "kind": "other",
+    "phase": "Mid",
+    "icon": "SHARD_DUSTYBIT",
+    "items": [
+     "ATTRIBUTE_SHARD_COMBAT_TRAP;1"
+    ],
+    "gain": 0,
+    "gain_text": "Huntraps catch Combat shards faster",
+    "req": [
+     {
+      "skill": "HUNTING",
+      "min": 5
+     }
+    ],
+    "have": {
+     "any": [
+      {
+       "all": [
+        {
+         "path": "member.attributes.stacks.combat_trap",
+         "min": 64
+        }
+       ]
+      },
+      {
+       "manual": "Combat Trap is level X (maxed) in your Attribute Menu"
+      }
+     ]
+    },
+    "cost": {
+     "items": {
+      "ATTRIBUTE_SHARD_COMBAT_TRAP;1": 64
+     }
+    },
+    "source": "other",
+    "ironman": "Fuse Tadgang + a Combat shard, or trap Dustybits on Spring Path / Torrhus Springs; syphon 64.",
+    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dustybit_Shard"
+   }
+  ]
+ },
+ "stats": [
+  {
+   "id": "hunting_fortune",
+   "name": "Hunting Fortune",
+   "aliases": [
+    "hf",
+    "hunter_fortune",
+    "hunter fortune",
+    "hunting fortune",
+    "shard fortune"
+   ],
+   "symbol": "☘",
+   "colour": "d",
+   "about": "More shards from every hunt (nets, lassos, black holes, traps, salts, charms). Most sources don't count inside the Critter Safari.",
+   "variants": [
+    {
+     "id": "water",
+     "name": "Water shards (Fishing Net)",
+     "icon": "GIGANTIC_FISHING_NET"
+    },
+    {
+     "id": "forest",
+     "name": "Forest shards (Lasso)",
+     "icon": "EVERSTRETCH_LASSO"
+    },
+    {
+     "id": "combat",
+     "name": "Combat shards (Black Hole)",
+     "icon": "LARGE_POCKET_BLACK_HOLE"
+    },
+    {
+     "id": "safari",
+     "name": "Critter Safari",
+     "icon": "SAFARI_BELT"
+    }
+   ],
+   "steps": [
+    {
+     "id": "hunting_skill",
+     "name": "Hunting skill levels",
+     "kind": "level",
+     "phase": "Early",
+     "icon": "LEASH",
+     "items": [],
+     "gain": 50,
+     "levels": {
+      "max": 50,
+      "now": {
+       "skill": "HUNTING"
+      },
+      "gain": 1
+     },
+     "only": [
+      "water",
+      "forest",
+      "combat"
+     ],
+     "source": "level",
+     "ironman": "Hunt shards with nets, lassos and black holes, syphon/fuse shards, and do Critter Safari runs. Same on Ironman.",
+     "note": "Not counted inside the Critter Safari.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hunting"
+    },
+    {
+     "id": "davids_cloak",
+     "name": "David's Cloak (Attribute Stacks milestones)",
+     "kind": "equipment",
+     "phase": "Early",
+     "items": [
+      "DAVIDS_CLOAK"
+     ],
+     "gain": 30,
+     "gain_text": "+1 per Attribute Stacks milestone, +30 at milestone XXX",
+     "only": [
+      "water",
+      "forest",
+      "combat"
+     ],
+     "have": {
+      "any": [
+       {
+        "manual": "David's Cloak is at Attribute Stacks Milestone XXX (30)"
+       }
+      ]
+     },
+     "req": [
+      {
+       "item": [
+        "DAVIDS_CLOAK"
+       ]
+      }
+     ],
+     "source": "quest",
+     "ironman": "Free from David Hunterborough in Tangleburg (Galatea) after his hunting lessons. Milestones come from syphoning shards and levelling attributes.",
+     "note": "Wear it in the cloak slot. Milestone I is 5 stacks; each later milestone needs more syphoned shards.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/David%27s_Cloak"
+    },
+    {
+     "id": "medium_net",
+     "name": "Medium Fishing Net",
+     "kind": "item",
+     "phase": "Early",
+     "slot": "tool:net",
+     "items": [
+      "MEDIUM_FISHING_NET"
+     ],
+     "gain": 2.5,
+     "only": [
+      "water"
+     ],
+     "req": [
+      {
+       "coll": "SEA_LUMIES",
+       "min": 5
+      }
+     ],
+     "have": {
+      "item": [
+       "MEDIUM_FISHING_NET"
+      ]
+     },
+     "cost": {
+      "items": {
+       "BASIC_FISHING_NET": 1,
+       "FLEXBONE": 8,
+       "ENCHANTED_SEA_LUMIES": 8,
+       "STURDY_BONE": 32
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft after Sea Lumies V: Basic Fishing Net + 8 Flexbone + 8 Enchanted Sea Lumies + 32 Sturdy Bone.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Medium_Fishing_Net"
+    },
+    {
+     "id": "entangler_lasso",
+     "name": "Entangler Lasso",
+     "kind": "item",
+     "phase": "Early",
+     "slot": "tool:lasso",
+     "items": [
+      "ENTANGLER_LASSO"
+     ],
+     "gain": 2.5,
+     "only": [
+      "forest"
+     ],
+     "req": [
+      {
+       "coll": "VINESAP",
+       "min": 4
+      }
+     ],
+     "have": {
+      "item": [
+       "ENTANGLER_LASSO"
+      ]
+     },
+     "cost": {
+      "items": {
+       "VINERIP_LASSO": 1,
+       "MANGCORE": 1,
+       "VINESAP": 96
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft after Vinesap IV: Vinerip Lasso + 1 Mangcore + 96 Vinesap.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Entangler_Lasso"
+    },
+    {
+     "id": "medium_black_hole",
+     "name": "Medium Pocket Black Hole",
+     "kind": "item",
+     "phase": "Early",
+     "slot": "tool:blackhole",
+     "items": [
+      "MEDIUM_POCKET_BLACK_HOLE"
+     ],
+     "gain": 2.5,
+     "only": [
+      "combat"
+     ],
+     "have": {
+      "item": [
+       "MEDIUM_POCKET_BLACK_HOLE",
+       "LARGE_POCKET_BLACK_HOLE"
+      ]
+     },
+     "cost": {
+      "coins": 1000000,
+      "items": {
+       "SMALL_POCKET_BLACK_HOLE": 1,
+       "ENCHANTED_MANGROVE_LOG": 64,
+       "ENCHANTED_OBSIDIAN": 64
+      }
+     },
+     "source": "npc",
+     "ironman": "Albert (Galatea) sells it for 1M coins + 64 Enchanted Mangrove Log + 64 Enchanted Obsidian + your Small Pocket Black Hole.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Medium_Pocket_Black_Hole"
+    },
+    {
+     "id": "decent_karma",
+     "name": "Decent Karma X (Newt Shard)",
+     "kind": "other",
+     "phase": "Early",
+     "icon": "SHARD_NEWT",
+     "items": [
+      "ATTRIBUTE_SHARD_DECENT_KARMA;1"
+     ],
+     "gain": 20,
+     "gain_text": "+20 on Common shards. The Karma attributes each cover one shard rarity, so only one counts per hunt",
+     "only": [
+      "water",
+      "forest",
+      "combat"
+     ],
+     "have": {
+      "any": [
+       {
+        "all": [
+         {
+          "path": "member.attributes.stacks.decent_karma",
+          "min": 96
+         }
+        ]
+       },
+       {
+        "manual": "Decent Karma is level X (maxed) in your Attribute Menu"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ATTRIBUTE_SHARD_DECENT_KARMA;1": 96
+      }
+     },
+     "source": "other",
+     "ironman": "Fuse Axolotl + a Water shard at the Fusion Machine (Fusion House, Galatea), then syphon 96 Newt shards.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Newt_Shard"
+    },
+    {
+     "id": "good_karma",
+     "name": "Good Karma X (Salamander Shard)",
+     "kind": "other",
+     "phase": "Early",
+     "icon": "SHARD_SALAMANDER",
+     "items": [
+      "ATTRIBUTE_SHARD_GOOD_KARMA;1"
+     ],
+     "gain": 0,
+     "gain_text": "+20 on Uncommon shards (in place of Decent Karma, so not added to the total)",
+     "only": [
+      "water",
+      "forest",
+      "combat"
+     ],
+     "req": [
+      {
+       "skill": "HUNTING",
+       "min": 5
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "all": [
+         {
+          "path": "member.attributes.stacks.good_karma",
+          "min": 64
+         }
+        ]
+       },
+       {
+        "manual": "Good Karma is level X (maxed) in your Attribute Menu"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ATTRIBUTE_SHARD_GOOD_KARMA;1": 64
+      }
+     },
+     "source": "other",
+     "ironman": "Fuse Newt + a Water shard, then syphon 64 Salamander shards.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Salamander_Shard"
+    },
+    {
+     "id": "hunters_luck",
+     "name": "Hunter's Luck (Heart of the Forest)",
+     "kind": "perk",
+     "phase": "Mid",
+     "icon": "ENCHANTED_MANGROVE_LOG",
+     "items": [],
+     "gain": 50,
+     "levels": {
+      "max": 50,
+      "now": {
+       "path": "member.skill_tree.nodes.foraging.hunters_luck"
+      },
+      "gain": 1,
+      "cost": [
+       {
+        "text": "1 Token of the Forest"
+       },
+       {
+        "text": "33 Forest Whispers"
+       },
+       {
+        "text": "84 Forest Whispers"
+       },
+       {
+        "text": "172 Forest Whispers"
+       },
+       {
+        "text": "309 Forest Whispers"
+       },
+       {
+        "text": "506 Forest Whispers"
+       },
+       {
+        "text": "776 Forest Whispers"
+       },
+       {
+        "text": "1,131 Forest Whispers"
+       },
+       {
+        "text": "1,584 Forest Whispers"
+       },
+       {
+        "text": "2,150 Forest Whispers"
+       },
+       {
+        "text": "2,840 Forest Whispers"
+       },
+       {
+        "text": "3,669 Forest Whispers"
+       },
+       {
+        "text": "4,651 Forest Whispers"
+       },
+       {
+        "text": "5,800 Forest Whispers"
+       },
+       {
+        "text": "7,131 Forest Whispers"
+       },
+       {
+        "text": "8,658 Forest Whispers"
+       },
+       {
+        "text": "10,396 Forest Whispers"
+       },
+       {
+        "text": "12,359 Forest Whispers"
+       },
+       {
+        "text": "14,564 Forest Whispers"
+       },
+       {
+        "text": "17,025 Forest Whispers"
+       },
+       {
+        "text": "19,758 Forest Whispers"
+       },
+       {
+        "text": "22,778 Forest Whispers"
+       },
+       {
+        "text": "26,102 Forest Whispers"
+       },
+       {
+        "text": "29,744 Forest Whispers"
+       },
+       {
+        "text": "33,722 Forest Whispers"
+       },
+       {
+        "text": "38,050 Forest Whispers"
+       },
+       {
+        "text": "42,747 Forest Whispers"
+       },
+       {
+        "text": "47,827 Forest Whispers"
+       },
+       {
+        "text": "53,307 Forest Whispers"
+       },
+       {
+        "text": "59,204 Forest Whispers"
+       },
+       {
+        "text": "65,536 Forest Whispers"
+       },
+       {
+        "text": "72,317 Forest Whispers"
+       },
+       {
+        "text": "79,566 Forest Whispers"
+       },
+       {
+        "text": "87,300 Forest Whispers"
+       },
+       {
+        "text": "95,536 Forest Whispers"
+       },
+       {
+        "text": "104,290 Forest Whispers"
+       },
+       {
+        "text": "113,581 Forest Whispers"
+       },
+       {
+        "text": "123,426 Forest Whispers"
+       },
+       {
+        "text": "133,841 Forest Whispers"
+       },
+       {
+        "text": "144,846 Forest Whispers"
+       },
+       {
+        "text": "156,457 Forest Whispers"
+       },
+       {
+        "text": "168,693 Forest Whispers"
+       },
+       {
+        "text": "181,571 Forest Whispers"
+       },
+       {
+        "text": "195,110 Forest Whispers"
+       },
+       {
+        "text": "209,326 Forest Whispers"
+       },
+       {
+        "text": "224,240 Forest Whispers"
+       },
+       {
+        "text": "239,867 Forest Whispers"
+       },
+       {
+        "text": "256,228 Forest Whispers"
+       },
+       {
+        "text": "273,340 Forest Whispers"
+       },
+       {
+        "text": "291,222 Forest Whispers"
+       }
+      ]
+     },
+     "only": [
+      "water",
+      "forest",
+      "combat"
+     ],
+     "req": [
+      {
+       "hotf": true,
+       "min": 3
+      }
+     ],
+     "source": "upgrade",
+     "ironman": "Heart of the Forest tier 3 perk. Level 1 costs a Token of the Forest, levels 2 to 50 cost about 3.7M Forest Whispers in total (Tree Gifts, Starlyn Contests).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Forest"
+    },
+    {
+     "id": "turbo_net",
+     "name": "Turbo Fishing Net",
+     "kind": "item",
+     "phase": "Mid",
+     "slot": "tool:net",
+     "items": [
+      "TURBO_FISHING_NET"
+     ],
+     "gain": 2.5,
+     "gain_text": "+5 on Water shards (+2.5 over the Medium net)",
+     "only": [
+      "water"
+     ],
+     "req": [
+      {
+       "coll": "SEA_LUMIES",
+       "min": 9
+      }
+     ],
+     "have": {
+      "item": [
+       "TURBO_FISHING_NET"
+      ]
+     },
+     "cost": {
+      "items": {
+       "MEDIUM_FISHING_NET": 1,
+       "FLEXBONE": 32,
+       "ENCHANTED_SEA_LUMIES": 32,
+       "STURDY_BONE": 128
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft after Sea Lumies IX: Medium Fishing Net + 32 Flexbone + 32 Enchanted Sea Lumies + 128 Sturdy Bone.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Turbo_Fishing_Net"
+    },
+    {
+     "id": "everstretch_lasso",
+     "name": "Everstretch Lasso",
+     "kind": "item",
+     "phase": "Mid",
+     "slot": "tool:lasso",
+     "items": [
+      "EVERSTRETCH_LASSO"
+     ],
+     "gain": 2.5,
+     "gain_text": "+5 on Forest shards (+2.5 over Entangler)",
+     "only": [
+      "forest"
+     ],
+     "req": [
+      {
+       "coll": "VINESAP",
+       "min": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "EVERSTRETCH_LASSO"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ENTANGLER_LASSO": 1,
+       "ENCHANTED_VINESAP": 3,
+       "MANGCORE": 8
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft after Vinesap VI: Entangler Lasso + 3 Enchanted Vinesap + 8 Mangcore.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Everstretch_Lasso"
+    },
+    {
+     "id": "sticky_net",
+     "name": "Sticky reforge on your net (Extremely Mild Adhesive)",
+     "kind": "reforge",
+     "phase": "Mid",
+     "items": [
+      "EXTREMELY_MILD_ADHESIVE"
+     ],
+     "gain": 2.5,
+     "only": [
+      "water"
+     ],
+     "have": {
+      "reforge": "sticky",
+      "on": [
+       "BASIC_FISHING_NET",
+       "MEDIUM_FISHING_NET",
+       "TURBO_FISHING_NET",
+       "GIGANTIC_FISHING_NET"
+      ]
+     },
+     "cost": {
+      "coins": 100000,
+      "items": {
+       "MIRIA_COUPON": 100
+      }
+     },
+     "source": "npc",
+     "ironman": "Miria (Torrhus Canyon) sells the stone for 100 Miria's Coupons; apply it at the Reforge Anvil (100k coins). Needs Mining X.",
+     "note": "Also gives Pull (see Pull).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Extremely_Mild_Adhesive"
+    },
+    {
+     "id": "safari_belt",
+     "name": "Safari Belt (Haunted Biome milestones)",
+     "kind": "equipment",
+     "phase": "Mid",
+     "items": [
+      "SAFARI_BELT"
+     ],
+     "gain": 30,
+     "gain_text": "+1 to +5 per Haunted Biome milestone, +30 at milestone X",
+     "req": [
+      {
+       "skill": "HUNTING",
+       "min": 15
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "manual": "Safari Belt is at Haunted Biome Milestone X (10)"
+       }
+      ]
+     },
+     "source": "npc",
+     "ironman": "Free from Andrea at the Critter Safari Entrance (Torrhus Canyon). Catch Critters in the Haunted biome of the Critter Safari to raise its milestones.",
+     "note": "Counts inside the Critter Safari too. The Safari needs Hunting 15.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Safari_Belt"
+    },
+    {
+     "id": "hunting_hotspot",
+     "name": "Hunting Hotspot (Safari Essence Shop)",
+     "kind": "perk",
+     "phase": "Mid",
+     "icon": "ESSENCE_SAFARI",
+     "items": [
+      "ESSENCE_SAFARI"
+     ],
+     "gain": 25,
+     "gain_text": "+5 per level, +25 at V, inside the highlighted zone",
+     "only": [
+      "safari"
+     ],
+     "levels": {
+      "max": 5,
+      "now": {
+       "any": [
+        {
+         "path": "member.player_data.perks.hunting_hotspot"
+        }
+       ]
+      },
+      "gain": 5,
+      "cost": [
+       {
+        "items": {
+         "ESSENCE_SAFARI": 200
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_SAFARI": 400
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_SAFARI": 600
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_SAFARI": 800
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_SAFARI": 1000
+        }
+       }
+      ]
+     },
+     "source": "shop",
+     "ironman": "Archie's Safari Essence Shop: 3,000 Safari Essence for all five levels (Essence from catching Critters).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Safari_Essence"
+    },
+    {
+     "id": "great_karma",
+     "name": "Great Karma X (Lizard King Shard)",
+     "kind": "other",
+     "phase": "Mid",
+     "icon": "SHARD_LIZARD_KING",
+     "items": [
+      "ATTRIBUTE_SHARD_GREAT_KARMA;1"
+     ],
+     "gain": 0,
+     "gain_text": "+10 on Rare shards (in place of Decent Karma, so not added to the total)",
+     "only": [
+      "water",
+      "forest",
+      "combat"
+     ],
+     "req": [
+      {
+       "skill": "HUNTING",
+       "min": 10
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "all": [
+         {
+          "path": "member.attributes.stacks.great_karma",
+          "min": 48
+         }
+        ]
+       },
+       {
+        "manual": "Great Karma is level X (maxed) in your Attribute Menu"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ATTRIBUTE_SHARD_GREAT_KARMA;1": 48
+      }
+     },
+     "source": "other",
+     "ironman": "Fuse Lizard + an Uncommon-or-better Water shard, then syphon 48 Lizard King shards.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Lizard_King_Shard"
+    },
+    {
+     "id": "excellent_karma",
+     "name": "Excellent Karma X (Leviathan Shard)",
+     "kind": "other",
+     "phase": "Mid",
+     "icon": "SHARD_LEVIATHAN",
+     "items": [
+      "ATTRIBUTE_SHARD_EXCELLENT_KARMA;1"
+     ],
+     "gain": 0,
+     "gain_text": "+10 on Epic shards (in place of Decent Karma, so not added to the total)",
+     "only": [
+      "water",
+      "forest",
+      "combat"
+     ],
+     "req": [
+      {
+       "skill": "HUNTING",
+       "min": 15
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "all": [
+         {
+          "path": "member.attributes.stacks.excellent_karma",
+          "min": 32
+         }
+        ]
+       },
+       {
+        "manual": "Excellent Karma is level X (maxed) in your Attribute Menu"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ATTRIBUTE_SHARD_EXCELLENT_KARMA;1": 32
+      }
+     },
+     "source": "other",
+     "ironman": "Fuse Lizard + a Rare-or-better Water shard, then syphon 32 Leviathan shards.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Leviathan_Shard"
+    },
+    {
+     "id": "hunters_grasp",
+     "name": "Hunter's Grasp X (King Cobra Shard)",
+     "kind": "other",
+     "phase": "Mid",
+     "icon": "SHARD_KING_COBRA",
+     "items": [
+      "ATTRIBUTE_SHARD_HUNTERS_GRASP;1"
+     ],
+     "gain": 0,
+     "gain_text": "+10% Hunting Fortune while using Black Holes (+13% with both Echoes)",
+     "only": [
+      "combat"
+     ],
+     "req": [
+      {
+       "skill": "HUNTING",
+       "min": 10
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "all": [
+         {
+          "path": "member.attributes.stacks.hunters_grasp",
+          "min": 48
+         }
+        ]
+       },
+       {
+        "manual": "Hunter's Grasp is level X (maxed) in your Attribute Menu"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ATTRIBUTE_SHARD_HUNTERS_GRASP;1": 48
+      }
+     },
+     "source": "other",
+     "ironman": "Fuse Python + an Uncommon-or-better Combat shard, then syphon 48 King Cobra shards.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/King_Cobra_Shard"
+    },
+    {
+     "id": "large_black_hole",
+     "name": "Large Pocket Black Hole",
+     "kind": "item",
+     "phase": "Mid",
+     "slot": "tool:blackhole",
+     "items": [
+      "LARGE_POCKET_BLACK_HOLE"
+     ],
+     "gain": 2.5,
+     "gain_text": "+5 on Combat shards (+2.5 over Medium)",
+     "only": [
+      "combat"
+     ],
+     "req": [
+      {
+       "coll": "RUBY_VEILSHROOM",
+       "min": 8
+      }
+     ],
+     "have": {
+      "item": [
+       "LARGE_POCKET_BLACK_HOLE"
+      ]
+     },
+     "cost": {
+      "items": {
+       "MEDIUM_POCKET_BLACK_HOLE": 1,
+       "VEILSHROOM_BUNCH": 2,
+       "HELIXIS": 5,
+       "BOTTLED_MISCHIEF": 8
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft after Ruby Veilshroom VIII: Medium Pocket Black Hole + 2 Veilshroom Bunch + 5 Helixis + 8 Bottled Mischief.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Large_Pocket_Black_Hole"
+    },
+    {
+     "id": "hunters_karma",
+     "name": "Hunter's Karma X (Megalith Shard)",
+     "kind": "other",
+     "phase": "Late",
+     "icon": "SHARD_MEGALITH",
+     "items": [
+      "ATTRIBUTE_SHARD_HUNTER_KARMA;1"
+     ],
+     "gain": 10,
+     "gain_text": "+1 per level, +10 at X (+13 with both Echoes)",
+     "only": [
+      "water",
+      "forest",
+      "combat"
+     ],
+     "req": [
+      {
+       "skill": "HUNTING",
+       "min": 20
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "all": [
+         {
+          "path": "member.attributes.stacks.hunter_karma",
+          "min": 24
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "path": "member.attributes.stacks.hunters_karma",
+          "min": 24
+         }
+        ]
+       },
+       {
+        "manual": "Hunter's Karma is level X (maxed) in your Attribute Menu"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ATTRIBUTE_SHARD_HUNTER_KARMA;1": 24
+      }
+     },
+     "source": "other",
+     "ironman": "Fuse Tortoise + an Epic-or-better Water shard, then syphon 24 Megalith shards.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Megalith_Shard"
+    },
+    {
+     "id": "echo_of_hunter",
+     "name": "Echo of Hunter X (Sea Serpent Shard)",
+     "kind": "other",
+     "phase": "Late",
+     "icon": "SHARD_SEA_SERPENT",
+     "items": [
+      "ATTRIBUTE_SHARD_ECHO_OF_HUNTER;1"
+     ],
+     "gain": 2,
+     "gain_text": "Hunter attributes +20%: +2 from Hunter's Karma X, +2% on Hunter's Grasp",
+     "only": [
+      "water",
+      "forest",
+      "combat"
+     ],
+     "req": [
+      {
+       "skill": "HUNTING",
+       "min": 15
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "all": [
+         {
+          "path": "member.attributes.stacks.echo_of_hunter",
+          "min": 32
+         }
+        ]
+       },
+       {
+        "manual": "Echo of Hunter is level X (maxed) in your Attribute Menu"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ATTRIBUTE_SHARD_ECHO_OF_HUNTER;1": 32
+      }
+     },
+     "source": "other",
+     "ironman": "Fuse Moray Eel + a Rare-or-better Water shard, then syphon 32 Sea Serpent shards.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sea_Serpent_Shard"
+    },
+    {
+     "id": "echo_of_echoes",
+     "name": "Echo of Echoes X (Tiamat Shard)",
+     "kind": "other",
+     "phase": "Late",
+     "icon": "SHARD_TIAMAT",
+     "items": [
+      "ATTRIBUTE_SHARD_ECHO_OF_ECHOES;1"
+     ],
+     "gain": 1,
+     "gain_text": "Echo of Hunter +50%: about +1 more from Hunter's Karma",
+     "only": [
+      "water",
+      "forest",
+      "combat"
+     ],
+     "req": [
+      {
+       "skill": "HUNTING",
+       "min": 20
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "all": [
+         {
+          "path": "member.attributes.stacks.echo_of_echoes",
+          "min": 24
+         }
+        ]
+       },
+       {
+        "manual": "Echo of Echoes is level X (maxed) in your Attribute Menu"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ATTRIBUTE_SHARD_ECHO_OF_ECHOES;1": 24
+      }
+     },
+     "source": "other",
+     "ironman": "Fuse Caiman + an Epic-or-better Combat shard, then syphon 24 Tiamat shards.",
+     "note": "Also boosts Echo of Wisdom (Hunting Wisdom) and every other Echo attribute.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tiamat_Shard"
+    },
+    {
+     "id": "gigantic_net",
+     "name": "Gigantic Fishing Net",
+     "kind": "item",
+     "phase": "Late",
+     "slot": "tool:net",
+     "items": [
+      "GIGANTIC_FISHING_NET"
+     ],
+     "gain": 5,
+     "gain_text": "+10 on Water shards (+5 over Turbo)",
+     "only": [
+      "water"
+     ],
+     "req": [
+      {
+       "coll": "SEA_LUMIES",
+       "min": 10
+      }
+     ],
+     "have": {
+      "item": [
+       "GIGANTIC_FISHING_NET"
+      ]
+     },
+     "cost": {
+      "items": {
+       "TURBO_FISHING_NET": 1,
+       "REINFORCED_NETTING": 1,
+       "SUBLIME_SILK": 32,
+       "FLEXBONE": 64,
+       "ENCHANTED_SEA_LUMIES": 128
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft after Sea Lumies X: Turbo Fishing Net + Reinforced Netting + 32 Sublime Silk + 64 Flexbone + 128 Enchanted Sea Lumies.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Gigantic_Fishing_Net"
+    },
+    {
+     "id": "majestic_belt",
+     "name": "Majestic reforge on the Safari Belt (Morning Dew)",
+     "kind": "reforge",
+     "phase": "Late",
+     "items": [
+      "MORNING_DEW"
+     ],
+     "gain": 4,
+     "gain_text": "+0.5 (Common) to +4 (Mythic belt)",
+     "have": {
+      "reforge": "majestic",
+      "on": [
+       "SAFARI_BELT"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_SAFARI": 2500
+      }
+     },
+     "source": "shop",
+     "ironman": "Archie's Safari Essence Shop (Critter Safari Entrance) for 2,500 Safari Essence; apply at the Reforge Anvil.",
+     "note": "Also +4 Hunting Wisdom and +50 Speed in the Critter Safari. Best once the belt is Mythic.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Morning_Dew"
+    },
+    {
+     "id": "eagle_pet",
+     "name": "Eagle's Advantage (Eagle Pet)",
+     "kind": "pet",
+     "phase": "Late",
+     "icon": "ESSENCE_SAFARI",
+     "items": [
+      "EAGLE;4"
+     ],
+     "gain": 2.5,
+     "gain_text": "+2.5 per Legendary Eagle in the Safari, up to +10 with 4 players",
+     "only": [
+      "safari"
+     ],
+     "levels": {
+      "max": 5,
+      "now": {
+       "any": [
+        {
+         "path": "member.player_data.perks.eagles_advantage"
+        }
+       ]
+      },
+      "gain": [
+       0,
+       0,
+       0,
+       0,
+       2.5
+      ],
+      "cost": [
+       {
+        "items": {
+         "ESSENCE_SAFARI": 500
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_SAFARI": 1000
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_SAFARI": 1500
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_SAFARI": 2000
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_SAFARI": 2500
+        }
+       }
+      ]
+     },
+     "source": "shop",
+     "ironman": "Archie's Safari Essence Shop: 7,500 Safari Essence in total for Legendary. The pet only works inside the Critter Safari.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Eagle_Pet"
+    },
+    {
+     "id": "burning_kuudra_core",
+     "name": "Burning Kuudra Core",
+     "kind": "accessory",
+     "phase": "Late",
+     "slot": "acc:kuudra_core",
+     "items": [
+      "BURNING_KUUDRA_CORE"
+     ],
+     "gain": 1,
+     "only": [
+      "water",
+      "forest",
+      "combat"
+     ],
+     "have": {
+      "item": [
+       "BURNING_KUUDRA_CORE",
+       "FIERY_KUUDRA_CORE",
+       "INFERNAL_KUUDRA_CORE"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Kuudra Paid Chest drop (about 1 in 240 Burning, 1 in 125 Infernal). Keep them all: 4 make a Fiery core.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Burning_Kuudra_Core"
+    },
+    {
+     "id": "fiery_kuudra_core",
+     "name": "Fiery Kuudra Core",
+     "kind": "accessory",
+     "phase": "Late",
+     "slot": "acc:kuudra_core",
+     "items": [
+      "FIERY_KUUDRA_CORE"
+     ],
+     "gain": 1,
+     "only": [
+      "water",
+      "forest",
+      "combat"
+     ],
+     "have": {
+      "item": [
+       "FIERY_KUUDRA_CORE",
+       "INFERNAL_KUUDRA_CORE"
+      ]
+     },
+     "cost": {
+      "items": {
+       "BURNING_KUUDRA_CORE": 4
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from 4 Burning Kuudra Cores.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fiery_Kuudra_Core"
+    },
+    {
+     "id": "infernal_kuudra_core",
+     "name": "Infernal Kuudra Core",
+     "kind": "accessory",
+     "phase": "End",
+     "slot": "acc:kuudra_core",
+     "items": [
+      "INFERNAL_KUUDRA_CORE"
+     ],
+     "gain": 1,
+     "only": [
+      "water",
+      "forest",
+      "combat"
+     ],
+     "have": {
+      "item": [
+       "INFERNAL_KUUDRA_CORE"
+      ]
+     },
+     "cost": {
+      "items": {
+       "FIERY_KUUDRA_CORE": 4
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from 4 Fiery Kuudra Cores (16 Burning in all).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Infernal_Kuudra_Core"
+    },
+    {
+     "id": "critter_bestiary",
+     "name": "Max the Bestiary of the Critter you hunt",
+     "kind": "other",
+     "phase": "End",
+     "icon": "BOOK_AND_QUILL",
+     "items": [],
+     "gain": 10,
+     "gain_text": "up to +10, only against that mob",
+     "only": [
+      "water",
+      "forest",
+      "combat"
+     ],
+     "have": {
+      "manual": "Maxed the Bestiary of the Critter you hunt most"
+     },
+     "source": "other",
+     "ironman": "Keep hunting that Critter; same on Ironman.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bestiary"
+    },
+    {
+     "id": "starborn_cake",
+     "name": "Starborn Century Cake",
+     "kind": "consumable",
+     "phase": "End",
+     "items": [
+      "EPOCH_CAKE_STARBORN"
+     ],
+     "gain": 1,
+     "only": [
+      "water",
+      "forest",
+      "combat"
+     ],
+     "have": {
+      "manual": "Ate a Starborn Century Cake in the last 48 hours"
+     },
+     "source": "event",
+     "ironman": "Raffle of the Century (minor reward), Simon every 100 SkyBlock years, or a Century Cake bundle/gift bag. Place it on your island and eat it every 48 h.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Century_Cake"
+    },
+    {
+     "id": "desert_temple",
+     "name": "Desert Starborn Temple (Will + Benefactor)",
+     "kind": "other",
+     "phase": "End",
+     "icon": "ENCHANTED_HELIX_LOG",
+     "items": [],
+     "gain": 0,
+     "gain_text": "varies with how many Benefactors there are; doubled while you are one",
+     "only": [
+      "water",
+      "forest",
+      "combat"
+     ],
+     "have": {
+      "manual": "Solved the Desert Temple puzzles on Torrhus Canyon"
+     },
+     "cost": {
+      "coins": 70000,
+      "items": {
+       "ENCHANTED_HELIX_LOG": 2
+      }
+     },
+     "source": "other",
+     "ironman": "Solve both Desert Temple puzzles (Torrhus Canyon). Benefactor: 70k coins + 2 Enchanted Helix Log per day.",
+     "note": "Benefactor also makes Black Holes and Huntraps 25% faster.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Desert_Temple"
+    },
+    {
+     "id": "starborn",
+     "name": "Starborn X (Sun Fish Shard)",
+     "kind": "other",
+     "phase": "End",
+     "icon": "SHARD_SUN_FISH",
+     "items": [
+      "ATTRIBUTE_SHARD_STARBORN;1"
+     ],
+     "gain": 0,
+     "gain_text": "Starborn Temple effects +10%",
+     "only": [
+      "water",
+      "forest",
+      "combat"
+     ],
+     "req": [
+      {
+       "skill": "HUNTING",
+       "min": 20
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "all": [
+         {
+          "path": "member.attributes.stacks.starborn",
+          "min": 24
+         }
+        ]
+       },
+       {
+        "manual": "Starborn is level X (maxed) in your Attribute Menu"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ATTRIBUTE_SHARD_STARBORN;1": 24
+      }
+     },
+     "source": "other",
+     "ironman": "Fuse for it at the Fusion Machine, then syphon 24 Sun Fish shards (5 needed per fusion).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sun_Fish_Shard"
+    }
+   ]
+  },
+  {
+   "id": "hunting_wisdom",
+   "name": "Hunting Wisdom",
+   "aliases": [
+    "hw",
+    "hunt wisdom",
+    "hunting xp"
+   ],
+   "symbol": "☯",
+   "colour": "3",
+   "about": "Hunting XP x (1 + Hunting Wisdom / 100).",
+   "steps": [
+    {
+     "id": "booster_cookie",
+     "name": "Booster Cookie",
+     "kind": "consumable",
+     "phase": "Early",
+     "items": [
+      "BOOSTER_COOKIE"
+     ],
+     "gain": 25,
+     "have": {
+      "any": [
+       {
+        "path": "member.profile.cookie_buff_active"
+       },
+       {
+        "manual": "Booster Cookie buff is active"
+       }
+      ]
+     },
+     "cost": {
+      "gems": 325
+     },
+     "source": "shop",
+     "ironman": "Community Shop (Elizabeth) for 325 Gems; one free per profile from the Security Hall quest. No Bazaar needed.",
+     "note": "Wisdom from the cookie applies to every skill.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Booster_Cookie"
+    },
+    {
+     "id": "davids_cloak_hw",
+     "name": "David's Cloak (Attribute Menu milestones)",
+     "kind": "equipment",
+     "phase": "Early",
+     "items": [
+      "DAVIDS_CLOAK"
+     ],
+     "gain": 5,
+     "gain_text": "+1 at milestones VI, XI, XVI, XXI and XXVI",
+     "req": [
+      {
+       "item": [
+        "DAVIDS_CLOAK"
+       ]
+      }
+     ],
+     "have": {
+      "manual": "David's Cloak is at Attribute Menu Milestone XXVI (26)"
+     },
+     "source": "quest",
+     "ironman": "Free from David Hunterborough (Tangleburg). Attribute Menu milestones come from unlocking new attributes (syphon one shard of each kind).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/David%27s_Cloak"
+    },
+    {
+     "id": "hunt_wisdom",
+     "name": "Hunt Wisdom X (Leatherback Shard)",
+     "kind": "other",
+     "phase": "Mid",
+     "icon": "SHARD_LEATHERBACK",
+     "items": [
+      "ATTRIBUTE_SHARD_HUNT_WISDOM;1"
+     ],
+     "gain": 5,
+     "gain_text": "+0.5 per level, +5 at X",
+     "req": [
+      {
+       "skill": "HUNTING",
+       "min": 15
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "all": [
+         {
+          "path": "member.attributes.stacks.hunt_wisdom",
+          "min": 32
+         }
+        ]
+       },
+       {
+        "manual": "Hunt Wisdom is level X (maxed) in your Attribute Menu"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ATTRIBUTE_SHARD_HUNT_WISDOM;1": 32
+      }
+     },
+     "source": "other",
+     "ironman": "Fuse Shellwise + a Rare-or-better Water shard, then syphon 32 Leatherback shards.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Leatherback_Shard"
+    },
+    {
+     "id": "hw_booster_common",
+     "name": "Common Hunting Wisdom Boosters on Foraging gear",
+     "kind": "upgrade",
+     "phase": "Mid",
+     "items": [
+      "HUNTING_WISDOM_BOOSTER_COMMON"
+     ],
+     "gain": 7,
+     "gain_text": "+1 per armor piece, +2 on your axe, +0.5 per equipment piece (4 armor + axe + cloak + belt = +7)",
+     "have": {
+      "manual": "Common Hunting Wisdom Booster on all 4 Foraging armor pieces, your axe, cloak and belt"
+     },
+     "cost": {
+      "coins": 1750000,
+      "items": {
+       "ESSENCE_FOREST": 1750
+      }
+     },
+     "source": "shop",
+     "ironman": "Rosemary's Forest Essence Shop (Murkwater Outpost), 250 Forest Essence each; apply in an Anvil for 250k coins each.",
+     "note": "One booster per piece. A booster on one Safari Belt applies to all of them.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Common_Hunting_Wisdom_Booster"
+    },
+    {
+     "id": "safari_belt_hw",
+     "name": "Safari Belt (Cavern Biome milestones)",
+     "kind": "equipment",
+     "phase": "Mid",
+     "items": [
+      "SAFARI_BELT"
+     ],
+     "gain": 5,
+     "gain_text": "+1 at Cavern milestones I, III, V, VII and IX",
+     "req": [
+      {
+       "skill": "HUNTING",
+       "min": 15
+      }
+     ],
+     "have": {
+      "manual": "Safari Belt is at Cavern Biome Milestone IX (9)"
+     },
+     "source": "npc",
+     "ironman": "Free from Andrea (Critter Safari Entrance). Catch Critters in the Cavern biome of the Critter Safari.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Safari_Belt"
+    },
+    {
+     "id": "majestic_belt",
+     "name": "Majestic reforge on the Safari Belt (Morning Dew)",
+     "kind": "reforge",
+     "phase": "Late",
+     "items": [
+      "MORNING_DEW"
+     ],
+     "gain": 4,
+     "gain_text": "+4 on a Mythic belt, less on lower rarities",
+     "have": {
+      "reforge": "majestic",
+      "on": [
+       "SAFARI_BELT"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_SAFARI": 2500
+      }
+     },
+     "source": "shop",
+     "ironman": "Archie's Safari Essence Shop for 2,500 Safari Essence; apply at the Reforge Anvil.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Morning_Dew"
+    },
+    {
+     "id": "hw_booster_uncommon",
+     "name": "Uncommon Hunting Wisdom Booster Upgrades",
+     "kind": "upgrade",
+     "phase": "Late",
+     "items": [
+      "HUNTING_WISDOM_BOOSTER_UNCOMMON"
+     ],
+     "gain": 6,
+     "gain_text": "on top of the Common ones: +1 per armor piece, +1 on the axe, +0.5 per equipment piece (+6)",
+     "req": [
+      {
+       "manual": "Common boosters applied first"
+      }
+     ],
+     "have": {
+      "manual": "Uncommon Hunting Wisdom Booster Upgrade on all 4 Foraging armor pieces, your axe, cloak and belt"
+     },
+     "cost": {
+      "coins": 1750000,
+      "items": {
+       "FIGSTONE": 7,
+       "MANGCORE": 7,
+       "HELIXIS": 7
+      }
+     },
+     "source": "npc",
+     "ironman": "Galatea shop for 1 Figstone + 1 Mangcore + 1 Helixis each; apply in an Anvil for 250k coins over a Common booster.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Uncommon_Hunting_Wisdom_Booster_Upgrade"
+    },
+    {
+     "id": "axed_perk",
+     "name": "Axed (Forest Essence Shop)",
+     "kind": "perk",
+     "phase": "Late",
+     "icon": "ESSENCE_FOREST",
+     "items": [
+      "ESSENCE_FOREST"
+     ],
+     "gain": 0.06,
+     "gain_text": "+2% to stats on your axe (+0.06 from a boosted axe)",
+     "have": {
+      "any": [
+       {
+        "path": "member.player_data.perks.axed"
+       },
+       {
+        "manual": "Bought Axed from Rosemary"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_FOREST": 5000
+      }
+     },
+     "source": "shop",
+     "ironman": "Rosemary's Forest Essence Shop for 5,000 Forest Essence.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Forest_Essence"
+    },
+    {
+     "id": "echo_of_wisdom",
+     "name": "Echo of Wisdom X (Wyvern Shard)",
+     "kind": "other",
+     "phase": "Late",
+     "icon": "SHARD_WYVERN",
+     "items": [
+      "ATTRIBUTE_SHARD_ECHO_OF_WISDOM;1"
+     ],
+     "gain": 1,
+     "gain_text": "Wisdom attributes +20%: +1 from Hunt Wisdom X",
+     "req": [
+      {
+       "skill": "HUNTING",
+       "min": 20
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "all": [
+         {
+          "path": "member.attributes.stacks.echo_of_wisdom",
+          "min": 24
+         }
+        ]
+       },
+       {
+        "manual": "Echo of Wisdom is level X (maxed) in your Attribute Menu"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ATTRIBUTE_SHARD_ECHO_OF_WISDOM;1": 24
+      }
+     },
+     "source": "other",
+     "ironman": "Fuse Komodo Dragon + an Epic-or-better Forest shard, then syphon 24 Wyvern shards.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wyvern_Shard"
+    },
+    {
+     "id": "echo_of_echoes",
+     "name": "Echo of Echoes X (Tiamat Shard)",
+     "kind": "other",
+     "phase": "Late",
+     "icon": "SHARD_TIAMAT",
+     "items": [
+      "ATTRIBUTE_SHARD_ECHO_OF_ECHOES;1"
+     ],
+     "gain": 0.5,
+     "gain_text": "Echo of Wisdom +50%: +0.5 more",
+     "req": [
+      {
+       "skill": "HUNTING",
+       "min": 20
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "all": [
+         {
+          "path": "member.attributes.stacks.echo_of_echoes",
+          "min": 24
+         }
+        ]
+       },
+       {
+        "manual": "Echo of Echoes is level X (maxed) in your Attribute Menu"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ATTRIBUTE_SHARD_ECHO_OF_ECHOES;1": 24
+      }
+     },
+     "source": "other",
+     "ironman": "Fuse Caiman + an Epic-or-better Combat shard, then syphon 24 Tiamat shards.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tiamat_Shard"
+    },
+    {
+     "id": "celestial_mason_jar",
+     "name": "Celestial Mason Jar in your God Potion",
+     "kind": "consumable",
+     "phase": "End",
+     "items": [
+      "CELESTIAL_MASON_JAR"
+     ],
+     "gain": 3,
+     "gain_text": "+3 Global Wisdom (every skill)",
+     "have": {
+      "manual": "Celestial Mason Jar mixin is active"
+     },
+     "cost": {
+      "items": {
+       "FEAST_FLASK": 4
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from 4 Feast Flasks (Harvest Feast milestones, up to 8 a feast) + a Glass Bottle, then brew it into a God Potion.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Celestial_Mason_Jar"
+    },
+    {
+     "id": "amateur_hour",
+     "name": "Amateur Hour (Safari Essence Shop)",
+     "kind": "perk",
+     "phase": "End",
+     "icon": "ESSENCE_SAFARI",
+     "items": [
+      "ESSENCE_SAFARI"
+     ],
+     "gain": 10,
+     "gain_text": "+1 per level, +10 at X, only inside the Critter Safari",
+     "levels": {
+      "max": 10,
+      "now": {
+       "any": [
+        {
+         "path": "member.player_data.perks.amateur_hour"
+        }
+       ]
+      },
+      "gain": 1,
+      "cost": [
+       {
+        "items": {
+         "ESSENCE_SAFARI": 50
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_SAFARI": 100
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_SAFARI": 150
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_SAFARI": 200
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_SAFARI": 250
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_SAFARI": 300
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_SAFARI": 350
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_SAFARI": 400
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_SAFARI": 450
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_SAFARI": 500
+        }
+       }
+      ]
+     },
+     "source": "shop",
+     "ironman": "Archie's Safari Essence Shop: 2,750 Safari Essence for all ten levels.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Safari_Essence"
+    }
+   ]
+  },
+  {
+   "id": "pull",
+   "name": "Pull",
+   "aliases": [
+    "net pull",
+    "fishing net pull"
+   ],
+   "symbol": "⇜",
+   "colour": "b",
+   "about": "Which water creatures your Fishing Net can catch, and how fast it pulls them in.",
+   "cap": 130,
+   "steps": [
+    {
+     "id": "basic_net",
+     "name": "Basic Fishing Net",
+     "kind": "item",
+     "phase": "Early",
+     "slot": "tool:net",
+     "items": [
+      "BASIC_FISHING_NET"
+     ],
+     "gain": 5,
+     "have": {
+      "item": [
+       "BASIC_FISHING_NET",
+       "MEDIUM_FISHING_NET",
+       "TURBO_FISHING_NET",
+       "GIGANTIC_FISHING_NET"
+      ]
+     },
+     "source": "quest",
+     "ironman": "Free from Jaeger during David's hunting lessons; also craftable at Sea Lumies I.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fishing_Nets"
+    },
+    {
+     "id": "medium_net",
+     "name": "Medium Fishing Net",
+     "kind": "item",
+     "phase": "Early",
+     "slot": "tool:net",
+     "items": [
+      "MEDIUM_FISHING_NET"
+     ],
+     "gain": 20,
+     "gain_text": "25 Pull (+20)",
+     "req": [
+      {
+       "coll": "SEA_LUMIES",
+       "min": 5
+      }
+     ],
+     "have": {
+      "item": [
+       "MEDIUM_FISHING_NET"
+      ]
+     },
+     "cost": {
+      "items": {
+       "BASIC_FISHING_NET": 1,
+       "FLEXBONE": 8,
+       "ENCHANTED_SEA_LUMIES": 8,
+       "STURDY_BONE": 32
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft after Sea Lumies V: Basic Fishing Net + 8 Flexbone + 8 Enchanted Sea Lumies + 32 Sturdy Bone.",
+     "note": "Needed for Flipflopper and Seashine.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Medium_Fishing_Net"
+    },
+    {
+     "id": "sticky_net",
+     "name": "Sticky reforge (Extremely Mild Adhesive)",
+     "kind": "reforge",
+     "phase": "Mid",
+     "items": [
+      "EXTREMELY_MILD_ADHESIVE"
+     ],
+     "gain": 15,
+     "gain_text": "+5 (Uncommon) to +15 (Legendary net), +20 if Mythic",
+     "have": {
+      "reforge": "sticky",
+      "on": [
+       "BASIC_FISHING_NET",
+       "MEDIUM_FISHING_NET",
+       "TURBO_FISHING_NET",
+       "GIGANTIC_FISHING_NET"
+      ]
+     },
+     "cost": {
+      "coins": 100000,
+      "items": {
+       "MIRIA_COUPON": 100
+      }
+     },
+     "source": "npc",
+     "ironman": "Miria (Torrhus Canyon) for 100 Miria's Coupons; apply at the Reforge Anvil (100k). Needs Mining X.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Extremely_Mild_Adhesive"
+    },
+    {
+     "id": "turbo_net",
+     "name": "Turbo Fishing Net",
+     "kind": "item",
+     "phase": "Mid",
+     "slot": "tool:net",
+     "items": [
+      "TURBO_FISHING_NET"
+     ],
+     "gain": 25,
+     "gain_text": "50 Pull (+25)",
+     "req": [
+      {
+       "coll": "SEA_LUMIES",
+       "min": 9
+      }
+     ],
+     "have": {
+      "item": [
+       "TURBO_FISHING_NET"
+      ]
+     },
+     "cost": {
+      "items": {
+       "MEDIUM_FISHING_NET": 1,
+       "FLEXBONE": 32,
+       "ENCHANTED_SEA_LUMIES": 32,
+       "STURDY_BONE": 128
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft after Sea Lumies IX: Medium Fishing Net + 32 Flexbone + 32 Enchanted Sea Lumies + 128 Sturdy Bone.",
+     "note": "Needed for Spike and Water Snake.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Turbo_Fishing_Net"
+    },
+    {
+     "id": "eelastic",
+     "name": "Eelastic X (Eel Shard)",
+     "kind": "other",
+     "phase": "Mid",
+     "icon": "SHARD_EEL",
+     "items": [
+      "ATTRIBUTE_SHARD_EELASTIC;1"
+     ],
+     "gain": 10,
+     "gain_text": "+1 per level, +10 at X",
+     "req": [
+      {
+       "skill": "HUNTING",
+       "min": 10
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "all": [
+         {
+          "path": "member.attributes.stacks.eelastic",
+          "min": 48
+         }
+        ]
+       },
+       {
+        "manual": "Eelastic is level X (maxed) in your Attribute Menu"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ATTRIBUTE_SHARD_EELASTIC;1": 48
+      }
+     },
+     "source": "other",
+     "ironman": "Net Eels in Moonglade Marsh water (or buy Eel shards from Kiara's shop), then syphon 48 Eel shards.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Eel_Shard"
+    },
+    {
+     "id": "gigantic_net",
+     "name": "Gigantic Fishing Net",
+     "kind": "item",
+     "phase": "Late",
+     "slot": "tool:net",
+     "items": [
+      "GIGANTIC_FISHING_NET"
+     ],
+     "gain": 50,
+     "gain_text": "100 Pull (+50)",
+     "req": [
+      {
+       "coll": "SEA_LUMIES",
+       "min": 10
+      }
+     ],
+     "have": {
+      "item": [
+       "GIGANTIC_FISHING_NET"
+      ]
+     },
+     "cost": {
+      "items": {
+       "TURBO_FISHING_NET": 1,
+       "REINFORCED_NETTING": 1,
+       "SUBLIME_SILK": 32,
+       "FLEXBONE": 64,
+       "ENCHANTED_SEA_LUMIES": 128
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft after Sea Lumies X: Turbo Fishing Net + Reinforced Netting + 32 Sublime Silk + 64 Flexbone + 128 Enchanted Sea Lumies.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Gigantic_Fishing_Net"
+    },
+    {
+     "id": "recomb_net",
+     "name": "Recombobulate the Gigantic net",
+     "kind": "upgrade",
+     "phase": "End",
+     "items": [
+      "RECOMBOBULATOR_3000"
+     ],
+     "gain": 5,
+     "gain_text": "Sticky goes from +15 to +20",
+     "have": {
+      "attr": "rarity_upgrades",
+      "on": [
+       "GIGANTIC_FISHING_NET"
+      ]
+     },
+     "cost": {
+      "items": {
+       "RECOMBOBULATOR_3000": 1
+      }
+     },
+     "source": "drop",
+     "ironman": "Catacombs reward chests (Obsidian/Bedrock, F1 to F7) or 250 kills of a Dungeon boss collection.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Recombobulator_3000"
+    }
+   ]
+  },
+  {
+   "id": "charm_chance",
+   "name": "Charm Chance",
+   "aliases": [
+    "charm",
+    "cc",
+    "charming"
+   ],
+   "symbol": "❣",
+   "colour": "d",
+   "about": "Chance to capture a mob's shard when you kill it (charming). Shards gained use your Hunting Fortune.",
+   "cap": 100,
+   "variants": [
+    {
+     "id": "land",
+     "name": "Land mobs (Lushlilac)",
+     "icon": "LUSHLILAC"
+    },
+    {
+     "id": "sea",
+     "name": "Sea Creatures",
+     "icon": "OCEANDY"
+    },
+    {
+     "id": "dungeon",
+     "name": "Catacombs mobs",
+     "icon": "CANDYCOMB"
+    }
+   ],
+   "steps": [
+    {
+     "id": "hunting_skill",
+     "name": "Hunting skill levels",
+     "kind": "level",
+     "phase": "Early",
+     "icon": "LEASH",
+     "items": [],
+     "gain": 2,
+     "gain_text": "+0.04% per level, +2% at 50",
+     "levels": {
+      "max": 50,
+      "now": {
+       "skill": "HUNTING"
+      },
+      "gain": 0.04
+     },
+     "source": "level",
+     "ironman": "Hunt and fuse shards; same on Ironman.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hunting"
+    },
+    {
+     "id": "lushlilac",
+     "name": "Lushlilac",
+     "kind": "consumable",
+     "phase": "Early",
+     "slot": "food:lushlilac",
+     "items": [
+      "LUSHLILAC"
+     ],
+     "gain": 0.5,
+     "gain_text": "+0.5% for 8 hours",
+     "have": {
+      "manual": "A Lushlilac buff is active"
+     },
+     "source": "other",
+     "ironman": "Pick Lushlilac bushes around Moonglade Marsh (Birries also drop it).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Lushlilac",
+     "only": [
+      "land"
+     ]
+    },
+    {
+     "id": "lushlilac_bonbon",
+     "name": "Lushlilac Bonbon",
+     "kind": "consumable",
+     "phase": "Early",
+     "slot": "food:lushlilac",
+     "items": [
+      "LUSHLILAC_BONBON"
+     ],
+     "gain": 0.125,
+     "gain_text": "+0.625% for its duration",
+     "req": [
+      {
+       "coll": "LUSHLILAC",
+       "min": 1
+      }
+     ],
+     "have": {
+      "manual": "A Lushlilac Bonbon buff is active"
+     },
+     "cost": {
+      "items": {
+       "LUSHLILAC": 4,
+       "SEA_LUMIES": 4
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft after Lushlilac I: 4 Lushlilac + 4 Sea Lumies.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Lushlilac_Bonbon",
+     "only": [
+      "land"
+     ]
+    },
+    {
+     "id": "prime_lushlilac_bonbon",
+     "name": "Prime Lushlilac Bonbon",
+     "kind": "consumable",
+     "phase": "Mid",
+     "slot": "food:lushlilac",
+     "items": [
+      "PRIME_LUSHLILAC_BONBON"
+     ],
+     "gain": 0.125,
+     "gain_text": "+0.75%",
+     "req": [
+      {
+       "coll": "LUSHLILAC",
+       "min": 3
+      }
+     ],
+     "have": {
+      "manual": "A Prime Lushlilac Bonbon buff is active"
+     },
+     "cost": {
+      "items": {
+       "LUSHLILAC": 12,
+       "SEA_LUMIES": 64
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft after Lushlilac III: 12 Lushlilac + 64 Sea Lumies.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Prime_Lushlilac_Bonbon",
+     "only": [
+      "land"
+     ]
+    },
+    {
+     "id": "exalted_lushlilac_bonbon",
+     "name": "Exalted Lushlilac Bonbon",
+     "kind": "consumable",
+     "phase": "Mid",
+     "slot": "food:lushlilac",
+     "items": [
+      "EXALTED_LUSHLILAC_BONBON"
+     ],
+     "gain": 0.25,
+     "gain_text": "+1% for 24 hours",
+     "req": [
+      {
+       "coll": "LUSHLILAC",
+       "min": 5
+      }
+     ],
+     "have": {
+      "manual": "An Exalted Lushlilac Bonbon buff is active"
+     },
+     "cost": {
+      "items": {
+       "LUSHLILAC": 64,
+       "ENCHANTED_SEA_LUMIES": 4
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft after Lushlilac V: 64 Lushlilac + 4 Enchanted Sea Lumies.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Exalted_Lushlilac_Bonbon",
+     "only": [
+      "land"
+     ]
+    },
+    {
+     "id": "tasty",
+     "name": "Tasty (Forest Essence Shop)",
+     "kind": "perk",
+     "phase": "Mid",
+     "icon": "ESSENCE_FOREST",
+     "items": [
+      "ESSENCE_FOREST"
+     ],
+     "gain": 0.1,
+     "gain_text": "berry items +10% stronger: Exalted Bonbon 1% -> 1.1%",
+     "levels": {
+      "max": 5,
+      "now": {
+       "any": [
+        {
+         "path": "member.player_data.perks.tasty"
+        }
+       ]
+      },
+      "gain": 0.02,
+      "cost": [
+       {
+        "items": {
+         "ESSENCE_FOREST": 125
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_FOREST": 250
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_FOREST": 500
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_FOREST": 1000
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_FOREST": 1500
+        }
+       }
+      ]
+     },
+     "source": "shop",
+     "ironman": "Rosemary's Forest Essence Shop: 3,375 Forest Essence for all five levels.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Forest_Essence",
+     "only": [
+      "land"
+     ]
+    },
+    {
+     "id": "oceandy",
+     "name": "Oceandy",
+     "kind": "consumable",
+     "phase": "Mid",
+     "only": [
+      "sea"
+     ],
+     "items": [
+      "OCEANDY"
+     ],
+     "gain": 1.25,
+     "gain_text": "+1.25% on Sea Creatures for 12 hours",
+     "req": [
+      {
+       "coll": "LUSHLILAC",
+       "min": 2
+      }
+     ],
+     "have": {
+      "manual": "An Oceandy buff is active"
+     },
+     "cost": {
+      "items": {
+       "LUSHLILAC": 4,
+       "WET_WATER": 4
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft after Lushlilac II: 4 Lushlilac + 4 Wet Water.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Oceandy"
+    },
+    {
+     "id": "brine_tonic",
+     "name": "Brine Tonic",
+     "kind": "consumable",
+     "phase": "Mid",
+     "only": [
+      "sea"
+     ],
+     "items": [
+      "BRINE_TONIC"
+     ],
+     "gain": 1.25,
+     "gain_text": "+2.5% on Galatea Sea Creatures (Moonglade Marsh, Torrhus Canyon) for 24 hours",
+     "have": {
+      "manual": "A Brine Tonic buff is active"
+     },
+     "cost": {
+      "items": {
+       "SEA_BRINE": 1,
+       "LUSHLILAC": 32,
+       "WET_WATER": 32
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft: 1 Sea Brine + 32 Lushlilac + 32 Wet Water.",
+     "note": "Some Galatea Sea Creature shards can only be had by charming.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Brine_Tonic"
+    },
+    {
+     "id": "candycomb",
+     "name": "Candycomb",
+     "kind": "consumable",
+     "phase": "Mid",
+     "only": [
+      "dungeon"
+     ],
+     "items": [
+      "CANDYCOMB"
+     ],
+     "gain": 1.25,
+     "gain_text": "+1.25% on Catacombs mobs for 12 hours",
+     "have": {
+      "manual": "A Candycomb buff is active"
+     },
+     "source": "drop",
+     "ironman": "Found in Dungeon secrets on every Catacombs floor.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Candycomb"
+    },
+    {
+     "id": "charmed",
+     "name": "Charmed X (Naga Shard)",
+     "kind": "other",
+     "phase": "Late",
+     "icon": "SHARD_NAGA",
+     "items": [
+      "ATTRIBUTE_SHARD_CHARMED;1"
+     ],
+     "gain": 0.5,
+     "gain_text": "+0.05% per level, +0.5% at X",
+     "req": [
+      {
+       "skill": "HUNTING",
+       "min": 20
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "all": [
+         {
+          "path": "member.attributes.stacks.charmed",
+          "min": 24
+         }
+        ]
+       },
+       {
+        "manual": "Charmed is level X (maxed) in your Attribute Menu"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ATTRIBUTE_SHARD_CHARMED;1": 24
+      }
+     },
+     "source": "other",
+     "ironman": "Fuse Sea Serpent + an Epic-or-better Water shard, then syphon 24 Naga shards.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Naga_Shard"
+    }
+   ]
+  }
+ ]
 }
