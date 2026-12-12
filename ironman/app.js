@@ -301,6 +301,133 @@ async function refresh() {
 }
 function status(s) { $('#status').textContent = s; }
 
+/* ---------- coins mode, unlocks, sources, forge schedule (shared/craft.js) ---------- */
+const coinMode = () => Craft.mode.get() === 'coins';
+let unl = null;          // what the profile has unlocked (Craft.unlocks)
+let forgeSetup = null;   // { tier, slots, qf } from the profile
+let moltenNow = null;    // Cole's Molten Forge on right now?
+Craft.moltenForge().then(m => { moltenNow = m; if (last && m) render(last); });
+/** Cheapest coins for one: buy it, or make it with its cheapest recipe from cheapest parts. {v, how, ri} */
+const cheapMemo = new Map();
+function cheapest(id, seen = new Set()) {
+  if (id === COIN) return { v: 1, how: 'coins' };
+  if (cheapMemo.has(id)) return cheapMemo.get(id);
+  const b = Craft.buy(id);
+  let best = b ? { v: b.v, how: b.src } : { v: Infinity, how: '' };
+  const inf = info.get(id);
+  if (inf && !seen.has(id) && !inf.vanilla) {
+    seen.add(id);
+    inf.recipes.forEach((r, ri) => {
+      if (r.type === 'set') return;
+      let t = r.coins;
+      for (const i of r.inputs) t += cheapest(i.id, seen).v * i.count;
+      t /= r.count || 1;
+      if (t < best.v) best = { v: t, how: 'make', ri };
+    });
+    seen.delete(id);
+  }
+  if (!seen.size) cheapMemo.set(id, best);
+  return best;
+}
+/** Make vs buy for one item: { buy, make, ri (cheapest recipe) } in coins (Infinity when unknown). */
+function makeOrBuy(id) {
+  const b = Craft.buy(id);
+  const inf = info.get(id);
+  let make = Infinity, ri = 0;
+  if (inf) inf.recipes.forEach((r, i) => {
+    if (r.type === 'set') return;
+    let t = r.coins;
+    for (const x of r.inputs) t += cheapest(x.id).v * x.count;
+    t /= r.count || 1;
+    if (t < make) { make = t; ri = i; }
+  });
+  return { buy: b ? b.v : Infinity, src: b && b.src, make, ri };
+}
+/** Coins mode: buy what's cheaper to buy, make the rest with its cheapest recipe. Runs again as new recipes load. */
+async function cheapestPath() {
+  const p = plan(); if (!p || !last) return;
+  await Craft.prices();
+  for (let round = 0; round < 6; round++) {
+    cheapMemo.clear();
+    let changed = false;
+    for (const n of treeNodes(last.root)) {
+      if (n.depth === 0 || n.coin || !info.get(n.id) || !info.get(n.id).recipes.length) continue;
+      const m = makeOrBuy(n.id);
+      if (!isFinite(m.buy) && !isFinite(m.make)) continue;
+      const wantRaw = m.buy <= m.make;
+      if (p.raw[n.id] !== wantRaw) { p.raw[n.id] = wantRaw; changed = true; }
+      if (!wantRaw && (p.choice[n.id] || 0) !== m.ri) { p.choice[n.id] = m.ri; changed = true; }
+    }
+    saveState();
+    if (!changed) break;
+    await refresh();
+  }
+  toast('Set every step to the cheapest way: buy or make.');
+}
+
+/** How to get a raw material, from data/recipes.json (loaded the first time it's needed). */
+let srcData = null, srcLoading = false;
+function loadSources() {
+  if (srcData || srcLoading) return;
+  srcLoading = true;
+  fetch('../data/recipes.json').then(r => r.json()).then(d => { srcData = d; if (last) render(last); }).catch(() => { srcData = { items: {} }; });
+}
+function sourceOf(id) {
+  if (!srcData || id === COIN) return '';
+  const rs = srcData.items[id] || [];
+  const isl = k => (srcData.islands || {})[k] || '';
+  const out = [];
+  const mine = rs.find(r => r.type === 'mine');
+  if (mine) {
+    const b = (srcData.blocks || {})[mine.block] || {};
+    out.push('Mine ' + (b.name || U.pretty(mine.block)) + (b.where && b.where.length ? ' (' + b.where.map(isl).filter(Boolean).slice(0, 2).join(', ') + ')' : ''));
+  }
+  const npcs = rs.filter(r => r.type === 'npc' && r.npc);
+  if (npcs.length) {
+    const r = npcs[0], n = (srcData.npcs || {})[r.npc] || {};
+    const c = (r.in || []).find(x => x[0] === COIN);
+    out.push('Buy from ' + (n.name || U.pretty(r.npc)) + (n.island ? ' (' + isl(n.island) + ')' : '') + (c ? ' for ' + coins(c[1] / (r.out || 1)) + ' each' : ''));
+  }
+  const drops = rs.filter(r => r.type === 'drop');
+  if (drops.length) {
+    const names = [...new Set(drops.map(r => r.mob))];
+    out.push('Drop: ' + names.slice(0, 3).join(', ') + (names.length > 3 ? ` +${names.length - 3} more` : ''));
+  }
+  const other = { dungeon_chest: 'Dungeon chests', kuudra_chest: 'Kuudra chests', greenhouse_mutation: 'Greenhouse mutation', dark_auction: 'Dark Auction',
+    brewing: 'Brewing', chocolate_shop: 'Chocolate Factory shop', skymart: 'SkyMart', trade: 'Trade', furnace: 'Smelt' };
+  for (const [t, label] of Object.entries(other)) {
+    const r = rs.filter(x => x.type === t);
+    if (!r.length) continue;
+    if (t === 'dungeon_chest') out.push(label + ' ' + [...new Set(r.map(x => x.floor))].slice(0, 4).join(', '));
+    else if (t === 'kuudra_chest') out.push(label + ' (' + [...new Set(r.map(x => x.tier))].join(', ') + ')');
+    else out.push(label);
+  }
+  return out.slice(0, 3).join(' · ');
+}
+
+/** Forge steps of the plan fitted into your forge slots (each waits for the forge parts it uses). */
+function forgeSettings() {
+  const f = readLS('ace-hypixel.forge.v2', null);
+  const slots = f && f.slots ? f.slots : forgeSetup ? forgeSetup.slots : 2;
+  const qf = f && f.qf !== undefined ? f.qf : forgeSetup ? forgeSetup.qf : 0;
+  const cole = f && f.cole ? f.cole === 'on' || (f.cole === 'auto' && moltenNow === true) : moltenNow === true;
+  return { slots, cut: Math.min(100, Craft.quickForgePct(qf) + (cole ? 25 : 0)) };
+}
+function forgeSchedule(p, res) {
+  const fs = forgeSettings();
+  const forges = res.steps.filter(s => s.recipe.type === 'forge' && !p.done[s.id]);
+  if (!forges.length) return null;
+  const ids = new Set(forges.map(s => s.id));
+  const jobs = [];
+  // deepest first: a forge's parts come before it in the steps list
+  for (const s of forges) {
+    const after = s.recipe.inputs.map(i => i.id).filter(id => ids.has(id));
+    for (let k = 0; k < s.crafts; k++) jobs.push({ key: s.id, dur: s.recipe.duration * (1 - fs.cut / 100), after });
+  }
+  const placed = Craft.schedule(jobs, Array(fs.slots).fill(0));
+  return { span: Math.max(...placed.map(j => j.end)), slots: fs.slots, cut: fs.cut, forges, jobs: placed.length };
+}
+
 /* ---------- render ---------- */
 function renderPlans() {
   const sel = $('#planSelect');
@@ -324,7 +451,7 @@ function render(res) {
   // target header
   $('#targetName').innerHTML = `${num(p.qty)}× ${nameHTML(p.target)}`;
   const tInf = info.get(p.target);
-  $('#targetReq').innerHTML = tInf ? tInf.req.map(r => `<span class="chip req">🔒 ${esc(r)}</span>`).join('') : '';
+  $('#targetReq').innerHTML = tInf ? tInf.req.map(reqChip).join('') : '';
   $('#targetWiki').hidden = isCustom(p.target);
   $('#editCustom').hidden = !state.custom.some(c => c.id === p.target);
   $('#targetWiki').href = (tInf && tInf.wiki) || 'https://hypixelskyblock.minecraft.wiki/w/Special:Search?search=' + encodeURIComponent(plainName(p.target));
@@ -347,7 +474,25 @@ function render(res) {
     stat('Raw materials done', `${doneTypes} / ${itemTypes}`),
     stat('Crafts done', `${stepsDone} / ${res.steps.length}`, res.steps.length ? stepsDone / res.steps.length * 100 : 100),
     res.coins ? stat('Coins saved', `${coins(coinHave)} / ${coins(res.coins)}`, coinHave / res.coins * 100) : stat('Coins needed', '0'),
-    res.forge ? stat('Forge time', dur(res.forge)) : '',
+    (() => {
+      if (!res.forge) return '';
+      const fsch = forgeSchedule(p, res);
+      return fsch ? stat(`Forge time (${fsch.slots} slots)`, dur(fsch.span)) + `<div class="stat-note"><span class="muted">${fsch.jobs} forge${fsch.jobs > 1 ? 's' : ''}, ${dur(res.forge)} back to back${fsch.cut ? `, ${+fsch.cut.toFixed(1)}% faster with Quick Forge` : ''}.</span>
+        <a class="btn ghost small" href="../forge/?queue=${encodeURIComponent(fsch.forges.map(s => s.id + ':' + s.out).join(','))}">Send to Forge Planner</a></div>` : stat('Forge time', dur(res.forge));
+    })(),
+    coinMode() && Craft.loaded() ? (() => {
+      let left = 0, unknown = 0;
+      for (const [id, q] of res.raw) {
+        if (id === COIN) continue;
+        const l = Math.max(0, q - (p.have[id] || 0));
+        if (!l) continue;
+        const b = Craft.buy(id);
+        if (b) left += b.v * l; else unknown++;
+      }
+      const t = Craft.buy(p.target);
+      return stat('Cost of what\'s left', coins(left + Math.max(0, res.coins - (p.have[COIN] || 0))) + (unknown ? `<small class="muted"> +${unknown} unpriced</small>` : ''))
+        + (t ? stat('Or buy it', coins(t.v * p.qty) + `<small class="muted"> ${Craft.src(t.src)}</small>`) : '');
+    })() : '',
     res.kat ? stat('Kat upgrade time', dur(res.kat)) : '',
   ].join('') + (loading ? '' : '');
 
@@ -491,7 +636,7 @@ function compactForms(p) {
 function formsRow(p, r) {
   const { list, worth } = r.forms;
   const inputs = list.map(([id, mult]) => `<label title="Each one is ${num(mult)} ${esc(r.name)}">${esc(plainName(id))} <input type="number" min="0" value="${p.have[id] || ''}" placeholder="0" data-have="${esc(id)}" data-focus="raw:${esc(id)}" aria-label="Have ${esc(plainName(id))}"></label>`).join('');
-  return `<tr class="gem-sub ${r.left === 0 ? 'done' : ''}"><td colspan="5"><div class="gem-tiers">
+  return `<tr class="gem-sub ${r.left === 0 ? 'done' : ''}"><td colspan="6"><div class="gem-tiers">
     <span class="muted">You have:</span> ${inputs}
     <span class="muted">= <b>${num(worth)}</b> ${esc(r.name)} in total</span>
   </div></td></tr>`;
@@ -516,17 +661,20 @@ function renderRaw(p, res) {
   }
   rows.sort((a, b) => (a.id === COIN ? -1 : b.id === COIN ? 1 : 0) || (a.left === 0) - (b.left === 0) || a.name.localeCompare(b.name));
   const shown = state.hideDone ? rows.filter(r => r.left > 0) : rows;
+  const priced = coinMode() && Craft.loaded();
+  loadSources();
   const body = shown.map(r => {
     const inf = info.get(r.id);
     const pct = r.q ? Math.min(100, r.h / r.q * 100) : 100;
     const breakBtn = inf && inf.recipes.length
       ? `<button class="btn ghost small" data-act="expand" data-id="${esc(r.id)}" title="This item can be crafted. Show its ingredients instead">Break down</button>` : '';
     return `<tr class="${r.left === 0 ? 'done' : ''}">
-      <td><div class="item-cell">${nameHTML(r.id)} ${wikiLink(r.id)} ${breakBtn}</div></td>
+      <td><div class="item-cell">${nameHTML(r.id)} ${wikiLink(r.id)} ${breakBtn}</div>${(src => src ? `<div class="ing src">${esc(src)}</div>` : '')(sourceOf(r.id))}</td>
       <td class="num">${num(r.q)}</td>
       <td class="num">${r.forms ? `<b title="Everything below, counted as ${esc(r.name)}">${num(r.forms.worth)}</b>` : `<input type="number" min="0" value="${p.have[r.id] || ''}" placeholder="0" data-have="${esc(r.id)}" data-focus="raw:${esc(r.id)}" aria-label="Have ${esc(r.name)}">`}</td>
       <td class="num">${r.left ? num(r.left) : '✓'}</td>
       <td class="barcell"><div class="bar ${pct >= 100 ? 'full' : ''}"><span style="width:${pct}%"></span></div></td>
+      ${priced ? `<td class="num">${r.id === COIN ? coins(r.left) : (b => b && r.left ? `${coins(b.v * r.left)}<div class="ing">${coins(b.v)} · ${Craft.src(b.src)}</div>` : r.left ? '<span class="muted">?</span>' : '–')(Craft.buy(r.id))}</td>` : ''}
     </tr>${r.forms ? formsRow(p, r) : ''}`;
   }).join('');
   $('#tab-raw').innerHTML = `
@@ -535,7 +683,7 @@ function renderRaw(p, res) {
       <span>${U.login() ? 'Filled in from your profile, including items in your Forge. Type over any amount (minion and island chests aren\'t in the API).' : 'Type how many you have of each item. Everything is saved in this browser.'}</span>
     </div>
     <table class="table">
-      <thead><tr><th>Item</th><th class="num">Needed</th><th class="num">Have</th><th class="num">Left</th><th class="barcell">Progress</th></tr></thead>
+      <thead><tr><th>Item</th><th class="num">Needed</th><th class="num">Have</th><th class="num">Left</th><th class="barcell">Progress</th>${priced ? '<th class="num">Cost to buy</th>' : ''}</tr></thead>
       <tbody>${body || `<tr><td colspan="5" class="muted">${rows.length ? 'Everything is gathered! 🎉' : 'Loading…'}</td></tr>`}</tbody>
     </table>`;
 }
@@ -548,12 +696,27 @@ function recipeLabel(r) {
   if (r.coins) ins.push(coins(r.coins) + ' coins');
   return `${RTYPE[r.type][0]}: ${ins.join(', ')}${r.count > 1 ? ` → ${num(r.count)}` : ''}`;
 }
+function reqChip(r) {
+  const c = unl ? unl.check(r) : { ok: null };
+  return c.ok === true ? `<span class="chip ok" title="Unlocked">✓ ${esc(r)}</span>`
+    : `<span class="chip req ${c.ok === false ? 'lock' : ''}" ${c.have ? `title="You have ${esc(c.have)}"` : ''}>🔒 ${esc(r)}</span>`;
+}
+function priceChip(n) {
+  const m = makeOrBuy(n.id);
+  const p = plan();
+  const left = Math.max(0, n.qty - (n.raw ? (p && p.have[n.id]) || 0 : n.used || 0));
+  if (!isFinite(m.buy) && !isFinite(m.make)) return '';
+  const canMake = n.hasRecipe && isFinite(m.make);
+  if (!canMake) return isFinite(m.buy) ? `<span class="chip coin" title="${Craft.src(m.src)} price">${coins(m.buy * left)}</span>` : '';
+  const buyBetter = m.buy <= m.make;
+  return `<span class="chip coin ${buyBetter ? 'warn' : ''}" title="Buy: ${isFinite(m.buy) ? coins(m.buy) + ' each (' + Craft.src(m.src) + ')' : 'no price'} · Make: ${coins(m.make)} each">${buyBetter ? (n.raw ? 'buy ' : 'cheaper to buy: ') + coins(m.buy * left) : 'make ' + coins(m.make * left) + (isFinite(m.buy) ? ', saves ' + coins((m.buy - m.make) * left) : '')}</span>`;
+}
 function nodeHTML(p, n) {
   const kids = n.children.length > 0;
   const open = kids && isOpen(n);
   const chips = [];
   if (n.loading) chips.push('<span class="chip">loading…</span>');
-  if (n.raw) chips.push(`<span class="chip raw">${n.coin ? 'save up' : n.cyc ? 'raw (loop)' : 'gather'}</span>`);
+  if (n.raw) chips.push(`<span class="chip raw">${n.coin ? 'save up' : n.cyc ? 'raw (loop)' : coinMode() && Craft.buy(n.id) ? 'buy' : 'gather'}</span>`);
   if (n.recipe) {
     const [label, cls] = RTYPE[n.recipe.type];
     let t = `${label} ×${num(n.crafts)}`;
@@ -563,8 +726,9 @@ function nodeHTML(p, n) {
     if (n.extra > 0) chips.push(`<span class="chip" title="Leftover from rounding up crafts">+${num(n.extra)} spare</span>`);
   }
   const inf = info.get(n.id);
-  if (inf) for (const r of inf.req) chips.push(`<span class="chip req">🔒 ${esc(r)}</span>`);
+  if (inf) for (const r of inf.req) chips.push(reqChip(r));
   if (n.used) chips.push(`<span class="covered">✓ ${num(n.used)} from inventory</span>`);
+  if (coinMode() && Craft.loaded() && !n.coin && n.depth > 0) chips.push(priceChip(n));
   if (n.made) chips.push('<span class="covered" title="You ticked this step, so its ingredients aren\'t counted">✓ made</span>');
   if (n.raw && (p.have[n.id] || 0) >= (last && last.raw.get(n.id) || Infinity)) chips.push('<span class="covered">✓ gathered</span>');
 
@@ -683,6 +847,7 @@ function renderTreeHTML(p, res, pic) {
       </span>
       <button class="btn ghost small" data-act="openall">Expand all</button>
       <button class="btn ghost small" data-act="closeall">Collapse all</button>
+      ${coinMode() ? '<button class="btn small" data-act="cheapest" title="Buy whatever is cheaper to buy, make the rest the cheapest way">Cheapest way</button>' : ''}
       ${pic ? `<span class="seg">
         <button class="btn ghost small" data-zoom="-1" title="Zoom out">−</button>
         <button class="btn ghost small" data-zoom="0" title="Reset zoom" id="zoomLabel">${Math.round(treeZoom * 100)}%</button>
@@ -696,11 +861,15 @@ function renderTreeHTML(p, res, pic) {
 }
 
 function renderReq(p, res) {
-  const list = [...res.reqs].sort((a, b) => a[0].localeCompare(b[0]));
+  const list = [...res.reqs].map(([r, ids]) => ({ r, ids, c: unl ? unl.check(r) : { ok: null } }))
+    .sort((a, b) => (a.c.ok === false ? 0 : a.c.ok === null ? 1 : 2) - (b.c.ok === false ? 0 : b.c.ok === null ? 1 : 2) || a.r.localeCompare(b.r));
+  const okN = list.filter(x => x.c.ok === true).length, noN = list.filter(x => x.c.ok === false).length;
   $('#tab-req').innerHTML = list.length ? `
-    <div class="toolbar"><span>Unlocks you need before you can craft everything in this plan.</span></div>
-    <div class="cards">${list.map(([r, ids]) => `
-      <div class="card"><h3>🔒 ${esc(r)}</h3>
+    <div class="toolbar"><span>${unl ? `<b>${okN} of ${list.length}</b> unlocked${noN ? `, <b class="neg">${noN} still locked</b>` : ''}. Checked against your collections, slayers, HotM and reputation.`
+      : 'Unlocks you need before you can craft everything in this plan. Log in to see which ones you already have.'}</span></div>
+    <div class="cards">${list.map(({ r, ids, c }) => `
+      <div class="card req-card ${c.ok === true ? 'ok' : c.ok === false ? 'no' : ''}"><h3>${c.ok === true ? '✓' : '🔒'} ${esc(r)}</h3>
+        ${c.ok === false && c.have ? `<div class="ing">You have: ${esc(c.have)}</div>` : ''}
         <div class="muted">Needed for: ${[...ids].map(nameHTML).join(', ')}</div></div>`).join('')}
     </div>` : '<p class="muted">No collection, slayer or HotM requirements were found for this plan.</p>';
 }
@@ -882,6 +1051,7 @@ function bind() {
     const act = a.dataset.act, id = a.dataset.id;
     if (act === 'expand') { p.raw[id] = false; saveState(); refresh(); }
     if (act === 'stop') { p.raw[id] = true; saveState(); refresh(); }
+    if (act === 'cheapest') { cheapestPath(); return; }
     if (act === 'openall' || act === 'closeall') {
       (function walk(n) { if (n.children.length) { openState.set(n.key, act === 'openall'); n.children.forEach(walk); } })(last.root);
       render(last);
@@ -1095,6 +1265,7 @@ async function profileItems(d) {
   return counts;
 }
 async function applyProfile(d, fresh) {
+  try { unl = await Craft.unlocks(d); forgeSetup = Craft.forgeSetup(d); } catch (e) { console.warn(e); }
   const counts = await profileItems(d);
   if (!counts) return 'Your Inventory API is off, so items can\'t be read. Turn it on in SkyBlock Menu → Settings → API Settings';
   const n = Object.keys(counts).length;
@@ -1122,6 +1293,22 @@ if (state.plans.length && !plan()) state.active = state.plans[0].id;
 (function openLinkedItem() {
   const qp = new URLSearchParams(location.search);
   const raw = qp.get('item');
+  const many = qp.get('items');
+  if (many) {
+    // ironman/?items=ID:qty,ID:qty&name=Forge%20queue -> one custom set holding them all
+    const items = many.split(',').map(x => { const [id, n] = x.split(':'); return { id: (id || '').trim().toUpperCase(), count: Math.max(1, parseInt(n, 10) || 1) }; }).filter(i => /^[A-Z0-9_;:\-]+$/.test(i.id));
+    history.replaceState(null, '', location.pathname);
+    if (!items.length) return;
+    const name = (qp.get('name') || 'Linked set').slice(0, 60);
+    let c = state.custom.find(x => x.name === name);
+    if (c) c.items = items;
+    else { c = { id: 'CUSTOM_' + Date.now().toString(36).toUpperCase(), name, items }; state.custom.push(c); }
+    registerCustom(c); renderPresets();
+    const p = state.plans.find(x => x.target === c.id) || makePlan(name);
+    p.target = c.id; p.qty = 1; state.active = p.id; state.tab = 'raw';
+    saveState();
+    return;
+  }
   if (!raw) return;
   const id = raw.trim().toUpperCase();
   const qty = Math.max(1, parseInt(qp.get('qty'), 10) || 1);
@@ -1138,6 +1325,8 @@ if (state.plans.length && !plan()) state.active = state.plans[0].id;
   state.tab = 'raw';
   saveState();
 })();
+Craft.mode.switcher($('#modeSwitch'), () => { cheapMemo.clear(); if (coinMode()) Craft.prices().then(() => { cheapMemo.clear(); if (last) render(last); }); if (last) render(last); });
+if (coinMode()) Craft.prices().then(() => { cheapMemo.clear(); if (last) render(last); });
 refresh();
 loadItemList();
 U.profileBar($('#profileBar'), { what: 'what you have', apply: applyProfile });
