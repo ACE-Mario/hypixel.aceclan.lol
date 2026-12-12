@@ -1,0 +1,15 @@
+{
+ "_about": "Shape-only fixture for scripts/test_max_engine.js: a tiny made-up profile member, garden and decoded items.",
+ "member": {
+  "player_data": { "experience": { "SKILL_FARMING": 80000000, "SKILL_RUNECRAFTING": 100 }, "unlocked_coll_tiers": ["WHEAT_5", "WHEAT_9", "INK_SACK:3_4"],
+                   "perks": { "some_flag": 0 } },
+  "jacobs_contest": { "perks": { "farming_level_cap": 3 } },
+  "pets_data": { "pets": [ { "type": "ELEPHANT", "tier": "EPIC", "exp": 30000000, "heldItem": "PET_ITEM_TIER_BOOST" } ] },
+  "inventory": { "sacks_counts": { "WHEAT": 1200 } },
+  "skill_tree": { "experience": { "mining": 200000 } }
+ },
+ "garden": { "crop_upgrades_levels": { "WHEAT": 4 } },
+ "items": [
+  { "id": "THEORETICAL_HOE_WHEAT_2", "count": 1, "ea": { "id": "THEORETICAL_HOE_WHEAT_2", "enchantments": { "harvesting": 5 }, "modifier": "blessed" } }
+ ]
+}
