@@ -4,6 +4,7082 @@
  "name": "Combat",
  "icon": "DIAMOND_SWORD",
  "updated": "2026-12-12",
- "sources": [],
- "stats": []
+ "sources": [
+  [
+   "Wiki: Health",
+   "https://hypixelskyblock.minecraft.wiki/w/Health"
+  ],
+  [
+   "Wiki: Defense",
+   "https://hypixelskyblock.minecraft.wiki/w/Defense"
+  ],
+  [
+   "Wiki: True Defense",
+   "https://hypixelskyblock.minecraft.wiki/w/True_Defense"
+  ],
+  [
+   "Wiki: Strength",
+   "https://hypixelskyblock.minecraft.wiki/w/Strength"
+  ],
+  [
+   "Wiki: Crit Damage",
+   "https://hypixelskyblock.minecraft.wiki/w/Crit_Damage"
+  ],
+  [
+   "Wiki: Crit Chance",
+   "https://hypixelskyblock.minecraft.wiki/w/Crit_Chance"
+  ],
+  [
+   "Wiki: Attack Speed",
+   "https://hypixelskyblock.minecraft.wiki/w/Attack_Speed"
+  ],
+  [
+   "Wiki: Ferocity",
+   "https://hypixelskyblock.minecraft.wiki/w/Ferocity"
+  ],
+  [
+   "Wiki: Intelligence",
+   "https://hypixelskyblock.minecraft.wiki/w/Intelligence"
+  ],
+  [
+   "Wiki: Ability Damage",
+   "https://hypixelskyblock.minecraft.wiki/w/Ability_Damage"
+  ],
+  [
+   "Wiki: Magic Find",
+   "https://hypixelskyblock.minecraft.wiki/w/Magic_Find"
+  ],
+  [
+   "Wiki: Speed",
+   "https://hypixelskyblock.minecraft.wiki/w/Speed"
+  ],
+  [
+   "Wiki: Vitality",
+   "https://hypixelskyblock.minecraft.wiki/w/Vitality"
+  ],
+  [
+   "Wiki: Mending",
+   "https://hypixelskyblock.minecraft.wiki/w/Mending"
+  ],
+  [
+   "Wiki: Combat Wisdom",
+   "https://hypixelskyblock.minecraft.wiki/w/Combat_Wisdom"
+  ],
+  [
+   "Wiki: Essence Shops",
+   "https://hypixelskyblock.minecraft.wiki/w/Essence_Shops"
+  ],
+  [
+   "Wiki: Tuning Points",
+   "https://hypixelskyblock.minecraft.wiki/w/Tuning_Points"
+  ],
+  [
+   "SkyCrypt stat bonus tables (API perk keys)",
+   "https://github.com/SkyCryptWebsite/SkyCrypt"
+  ]
+ ],
+ "kind": "skill",
+ "stats": [
+  {
+   "id": "health",
+   "name": "Health",
+   "aliases": [
+    "hp",
+    "max health"
+   ],
+   "symbol": "❤",
+   "colour": "c",
+   "about": "Your max HP. More Health = you survive bigger hits (Effective HP = Health x (1 + Defense/100)).",
+   "steps": [
+    {
+     "id": "skill_farming",
+     "name": "Farming skill",
+     "kind": "level",
+     "phase": "Early",
+     "items": [
+      "DIAMOND_HOE"
+     ],
+     "gain": 242,
+     "gain_text": "+242 Health at Farming 60",
+     "levels": {
+      "max": 60,
+      "now": {
+       "skill": "FARMING"
+      },
+      "gain": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       3,
+       3,
+       3,
+       3,
+       3,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ]
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: level Farming by doing it.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Farming"
+    },
+    {
+     "id": "skill_fishing",
+     "name": "Fishing skill",
+     "kind": "level",
+     "phase": "Early",
+     "items": [
+      "FISHING_ROD"
+     ],
+     "gain": 192,
+     "gain_text": "+192 Health at Fishing 50",
+     "levels": {
+      "max": 50,
+      "now": {
+       "skill": "FISHING"
+      },
+      "gain": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       3,
+       3,
+       3,
+       3,
+       3,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ]
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: level Fishing by doing it.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fishing"
+    },
+    {
+     "id": "skill_carpentry",
+     "name": "Carpentry skill",
+     "kind": "level",
+     "phase": "Early",
+     "items": [],
+     "gain": 50,
+     "gain_text": "+50 Health at Carpentry 50",
+     "levels": {
+      "max": 50,
+      "now": {
+       "skill": "CARPENTRY"
+      },
+      "gain": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: level Carpentry by doing it.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Carpentry"
+    },
+    {
+     "id": "sb_level_50",
+     "name": "SkyBlock Level 50",
+     "kind": "level",
+     "phase": "Early",
+     "items": [
+      "BOOK_OF_PROGRESSION"
+     ],
+     "gain": 250,
+     "gain_text": "+5 Health per level (levels 1-50)",
+     "have": {
+      "path": "member.leveling.experience",
+      "min": 5000
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: SkyBlock XP comes from tasks in the SkyBlock Menu > SkyBlock Leveling (collections, skills, slayers, museum, bestiary...).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/SkyBlock_Levels"
+    },
+    {
+     "id": "sb_level_100",
+     "name": "SkyBlock Level 100",
+     "kind": "level",
+     "phase": "Early",
+     "items": [
+      "BOOK_OF_PROGRESSION"
+     ],
+     "gain": 250,
+     "gain_text": "+5 Health per level (levels 51-100)",
+     "have": {
+      "path": "member.leveling.experience",
+      "min": 10000
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: SkyBlock XP comes from tasks in the SkyBlock Menu > SkyBlock Leveling (collections, skills, slayers, museum, bestiary...).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/SkyBlock_Levels"
+    },
+    {
+     "id": "armor_leaflet",
+     "name": "Leaflet Armor",
+     "kind": "armor",
+     "phase": "Early",
+     "items": [
+      "LEAFLET_HELMET",
+      "LEAFLET_CHESTPLATE",
+      "LEAFLET_LEGGINGS",
+      "LEAFLET_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 195,
+     "gain_text": "+195 for the full set",
+     "req": [
+      {
+       "coll": "LOG",
+       "min": 2
+      }
+     ],
+     "have": {
+      "item": [
+       "LEAFLET_HELMET",
+       "LEAFLET_CHESTPLATE",
+       "LEAFLET_LEGGINGS",
+       "LEAFLET_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "craft",
+     "ironman": "Craft from Oak Logs (Oak Log collection II).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Leaflet_Armor"
+    },
+    {
+     "id": "armor_growth",
+     "name": "Helmet of Growth Armor",
+     "kind": "armor",
+     "phase": "Early",
+     "items": [
+      "GROWTH_HELMET",
+      "GROWTH_CHESTPLATE",
+      "GROWTH_LEGGINGS",
+      "GROWTH_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 85,
+     "gain_text": "+280 for the full set",
+     "req": [
+      {
+       "coll": "LOG_2:1",
+       "min": 9
+      }
+     ],
+     "have": {
+      "item": [
+       "GROWTH_HELMET",
+       "GROWTH_CHESTPLATE",
+       "GROWTH_LEGGINGS",
+       "GROWTH_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "craft",
+     "ironman": "Craft from Enchanted Dark Oak Logs (Dark Oak Log collection IX).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Growth_Armor"
+    },
+    {
+     "id": "armor_salmon",
+     "name": "Salmon Armor",
+     "kind": "armor",
+     "phase": "Early",
+     "items": [
+      "SALMON_HELMET",
+      "SALMON_CHESTPLATE",
+      "SALMON_LEGGINGS",
+      "SALMON_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 150,
+     "gain_text": "+430 for the full set",
+     "req": [
+      {
+       "coll": "RAW_FISH:1",
+       "min": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "SALMON_HELMET",
+       "SALMON_CHESTPLATE",
+       "SALMON_LEGGINGS",
+       "SALMON_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "craft",
+     "ironman": "Craft from 24 Enchanted Raw Salmon (Raw Salmon collection VI).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Salmon_Armor"
+    },
+    {
+     "id": "armor_zombie",
+     "name": "Zombie Armor",
+     "kind": "armor",
+     "phase": "Early",
+     "items": [
+      "ZOMBIE_HAT",
+      "ZOMBIE_CHESTPLATE",
+      "ZOMBIE_LEGGINGS",
+      "ZOMBIE_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 50,
+     "gain_text": "+480 for the full set",
+     "req": [
+      {
+       "coll": "ROTTEN_FLESH",
+       "min": 8
+      }
+     ],
+     "have": {
+      "item": [
+       "ZOMBIE_HAT",
+       "ZOMBIE_CHESTPLATE",
+       "ZOMBIE_LEGGINGS",
+       "ZOMBIE_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "craft",
+     "ironman": "Craft from Enchanted Rotten Flesh and Zombie's Hearts (Rotten Flesh collection VIII).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Zombie_Armor"
+    },
+    {
+     "id": "growth",
+     "name": "Growth on all 4 armor pieces",
+     "kind": "enchant",
+     "phase": "Early",
+     "items": [
+      "ENCHANTED_BOOK"
+     ],
+     "gain": 420,
+     "gain_text": "+15 Health per level per piece (Growth VII x4 = +420; Growth V x4 = +300)",
+     "have": {
+      "enchant": "growth",
+      "min": 6
+     },
+     "source": "craft",
+     "ironman": "Growth I-V from the Enchantment Table; VI from Grand+ Experiments; VII is an ultra-rare Supreme+ Experiments drop.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Growth"
+    },
+    {
+     "id": "slayer_zombie",
+     "name": "Zombie Slayer levels",
+     "kind": "level",
+     "phase": "Early",
+     "items": [
+      "REVENANT_FLESH"
+     ],
+     "gain": 34,
+     "gain_text": "+34 Health at Zombie Slayer 9",
+     "levels": {
+      "max": 9,
+      "now": {
+       "slayer": "zombie"
+      },
+      "gain": [
+       2,
+       2,
+       3,
+       3,
+       4,
+       4,
+       5,
+       5,
+       6
+      ]
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: kill Revenant Horrors (Maddox the Slayer, Hub).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Zombie_Slayer"
+    },
+    {
+     "id": "cata_10",
+     "name": "Catacombs level 10",
+     "kind": "level",
+     "phase": "Early",
+     "items": [],
+     "gain": 20,
+     "gain_text": "+2 Health per Catacombs level (1-10)",
+     "have": {
+      "path": "member.dungeons.dungeon_types.catacombs.experience",
+      "min": 4385
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: run the Catacombs.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Catacombs"
+    },
+    {
+     "id": "armor_mastiff",
+     "name": "Mastiff Armor",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "MASTIFF_HELMET",
+      "MASTIFF_CHESTPLATE",
+      "MASTIFF_LEGGINGS",
+      "MASTIFF_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 920,
+     "gain_text": "+1400 for the full set",
+     "req": [
+      {
+       "slayer": "wolf",
+       "min": 5
+      }
+     ],
+     "have": {
+      "item": [
+       "MASTIFF_HELMET",
+       "MASTIFF_CHESTPLATE",
+       "MASTIFF_LEGGINGS",
+       "MASTIFF_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "craft",
+     "ironman": "Craft at Wolf Slayer 5 from Golden Teeth (Sven drops), Enchanted Gold and Enchanted Fig Logs, on top of Armor of the Pack.",
+     "note": "Mastiff also turns Health into Crit Damage.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Mastiff_Armor"
+    },
+    {
+     "id": "hpb_armor",
+     "name": "Hot + Fuming Potato Books on armor",
+     "kind": "upgrade",
+     "phase": "Mid",
+     "items": [
+      "HOT_POTATO_BOOK",
+      "FUMING_POTATO_BOOK"
+     ],
+     "gain": 240,
+     "gain_text": "+4 Health per book per piece (10 Hot + 5 Fuming on each of 4 pieces)",
+     "have": {
+      "attr": "hot_potato_count",
+      "min": 15
+     },
+     "source": "craft",
+     "ironman": "Hot Potato Books: craft from Enchanted Baked Potatoes (Potato collection IX) and Paper/Sugar Cane. Fuming Potato Books drop from dungeon chests and Kuudra.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hot_Potato_Book"
+    },
+    {
+     "id": "slayer_wolf",
+     "name": "Wolf Slayer levels",
+     "kind": "level",
+     "phase": "Mid",
+     "items": [
+      "WOLF_TOOTH"
+     ],
+     "gain": 12,
+     "gain_text": "+12 Health at Wolf Slayer 9",
+     "levels": {
+      "max": 9,
+      "now": {
+       "slayer": "wolf"
+      },
+      "gain": [
+       0,
+       2,
+       0,
+       2,
+       0,
+       3,
+       0,
+       0,
+       5
+      ]
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: kill Sven Packmasters.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wolf_Slayer"
+    },
+    {
+     "id": "slayer_enderman",
+     "name": "Enderman Slayer levels",
+     "kind": "level",
+     "phase": "Mid",
+     "items": [
+      "NULL_SPHERE"
+     ],
+     "gain": 15,
+     "gain_text": "+15 Health at Enderman Slayer 9",
+     "levels": {
+      "max": 9,
+      "now": {
+       "slayer": "enderman"
+      },
+      "gain": [
+       1,
+       0,
+       2,
+       0,
+       3,
+       0,
+       4,
+       0,
+       5
+      ]
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: kill Voidgloom Seraphs.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Enderman_Slayer"
+    },
+    {
+     "id": "bestiary",
+     "name": "Bestiary milestones",
+     "kind": "level",
+     "phase": "Mid",
+     "items": [],
+     "gain": 368,
+     "gain_text": "+1 Health per milestone (a milestone = 10 family tiers)",
+     "levels": {
+      "max": 368,
+      "now": {
+       "path": "member.bestiary.milestone.last_claimed_milestone"
+      },
+      "gain": 1
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: kill mobs of every family; claim milestones in the Bestiary menu.",
+     "note": "The Health page says +2 per milestone; the Bestiary page says +1. Using +1.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bestiary"
+    },
+    {
+     "id": "cata_20",
+     "name": "Catacombs level 20",
+     "kind": "level",
+     "phase": "Mid",
+     "items": [],
+     "gain": 20,
+     "gain_text": "+2 Health per Catacombs level (11-20)",
+     "have": {
+      "path": "member.dungeons.dungeon_types.catacombs.experience",
+      "min": 135640
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: run the Catacombs.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Catacombs"
+    },
+    {
+     "id": "perk_permanent_health",
+     "name": "Forbidden Health (Wither Essence Shop)",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [
+      "ESSENCE_WITHER"
+     ],
+     "gain": 10,
+     "gain_text": "+10 Health at level 5",
+     "levels": {
+      "max": 5,
+      "now": {
+       "path": "member.player_data.perks.permanent_health"
+      },
+      "gain": [
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "cost": [
+       {
+        "items": {
+         "ESSENCE_WITHER": 100
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_WITHER": 250
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_WITHER": 500
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_WITHER": 1000
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_WITHER": 1500
+        }
+       }
+      ]
+     },
+     "source": "shop",
+     "ironman": "Wither Essence from Catacombs chests (F4+) and salvaging dungeon gear; spend it at Malik in the Dungeon Hub.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Essence_Shops"
+    },
+    {
+     "id": "neck_lava_shell",
+     "name": "Lava Shell Necklace",
+     "kind": "equipment",
+     "phase": "Mid",
+     "items": [
+      "LAVA_SHELL_NECKLACE"
+     ],
+     "slot": "necklace",
+     "gain": 100,
+     "gain_text": "+100",
+     "have": {
+      "item": [
+       "LAVA_SHELL_NECKLACE"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Drop from Lava Sea Creatures (Lava Blaze/Pigman) when fishing in the Crimson Isle lava; also in Trophy fishing rewards.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Lava_Shell_Necklace"
+    },
+    {
+     "id": "pet_blue_whale",
+     "name": "Legendary Blue Whale pet",
+     "kind": "pet",
+     "phase": "Mid",
+     "icon": "PET_BLUE_WHALE",
+     "items": [
+      "BLUE_WHALE;4"
+     ],
+     "slot": "pet",
+     "gain": 200,
+     "gain_text": "+200 Health at level 100",
+     "have": {
+      "pet": "BLUE_WHALE",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "other",
+     "ironman": "Oringo (Traveling Zoo event) sells it; level it up yourself.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blue_Whale_Pet"
+    },
+    {
+     "id": "accessory_power",
+     "name": "Accessory power: Protected",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [],
+     "gain": 290,
+     "gain_text": "+290 Health at 750 Magical Power (Protected); grows with Magical Power",
+     "have": {
+      "path": "member.accessory_bag_storage.highest_magical_power",
+      "min": 750
+     },
+     "source": "npc",
+     "ironman": "Same on Ironman: talk to Maxwell (Thaumaturgist, Hub) once your Accessory Bag has accessories. More accessories = more Magical Power = bigger numbers.",
+     "note": "Every new unique accessory raises Magical Power. Use the Magical Power optimizer (talismans page) for the cheapest next accessories.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Accessory_Power"
+    },
+    {
+     "id": "tuning",
+     "name": "Tuning points into Health",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [],
+     "gain": 375,
+     "gain_text": "+5 Health per point; 75 points at 750 Magical Power",
+     "have": {
+      "path": "member.accessory_bag_storage.highest_magical_power",
+      "min": 750
+     },
+     "source": "npc",
+     "ironman": "Same on Ironman: Maxwell > Stats Tuning. 1 point per 10 Magical Power.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tuning_Points"
+    },
+    {
+     "id": "sb_level_200",
+     "name": "SkyBlock Level 200",
+     "kind": "level",
+     "phase": "Mid",
+     "items": [
+      "BOOK_OF_PROGRESSION"
+     ],
+     "gain": 500,
+     "gain_text": "+5 Health per level (levels 101-200)",
+     "have": {
+      "path": "member.leveling.experience",
+      "min": 20000
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: SkyBlock XP comes from tasks in the SkyBlock Menu > SkyBlock Leveling (collections, skills, slayers, museum, bestiary...).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/SkyBlock_Levels"
+    },
+    {
+     "id": "armor_wolfhound",
+     "name": "Wolfhound Armor",
+     "kind": "armor",
+     "phase": "Late",
+     "items": [
+      "WOLFHOUND_HELMET",
+      "WOLFHOUND_CHESTPLATE",
+      "WOLFHOUND_LEGGINGS",
+      "WOLFHOUND_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 400,
+     "gain_text": "+1800 for the full set",
+     "req": [
+      {
+       "slayer": "wolf",
+       "min": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "WOLFHOUND_HELMET",
+       "WOLFHOUND_CHESTPLATE",
+       "WOLFHOUND_LEGGINGS",
+       "WOLFHOUND_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "craft",
+     "ironman": "Craft at Wolf Slayer 7: upgrade Mastiff with Figstone, Mangcore, Golden Teeth and a Red Claw Egg.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wolfhound_Armor"
+    },
+    {
+     "id": "slayer_blaze",
+     "name": "Blaze Slayer levels",
+     "kind": "level",
+     "phase": "Late",
+     "items": [
+      "DERELICT_ASHE"
+     ],
+     "gain": 25,
+     "gain_text": "+25 Health at Blaze Slayer 9",
+     "levels": {
+      "max": 9,
+      "now": {
+       "slayer": "blaze"
+      },
+      "gain": [
+       3,
+       0,
+       4,
+       0,
+       5,
+       0,
+       6,
+       0,
+       7
+      ]
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: kill Inferno Demonlords on the Crimson Isle.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blaze_Slayer"
+    },
+    {
+     "id": "cata_30",
+     "name": "Catacombs level 30",
+     "kind": "level",
+     "phase": "Late",
+     "items": [],
+     "gain": 20,
+     "gain_text": "+2 Health per Catacombs level (21-30)",
+     "have": {
+      "path": "member.dungeons.dungeon_types.catacombs.experience",
+      "min": 3084640
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: run the Catacombs.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Catacombs"
+    },
+    {
+     "id": "neck_rift",
+     "name": "Rift Necklace",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "RIFT_NECKLACE_OUTSIDE"
+     ],
+     "slot": "necklace",
+     "gain": 50,
+     "gain_text": "+150",
+     "have": {
+      "item": [
+       "RIFT_NECKLACE_OUTSIDE"
+      ]
+     },
+     "source": "quest",
+     "ironman": "Elise in the Rift: secure all Rift Timecharms. Stats grow per Timecharm.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Rift_Necklace"
+    },
+    {
+     "id": "cloak_annihilation",
+     "name": "Annihilation Cloak",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "ANNIHILATION_CLOAK"
+     ],
+     "slot": "cloak",
+     "gain": 80,
+     "gain_text": "+80",
+     "req": [
+      {
+       "slayer": "blaze",
+       "min": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "ANNIHILATION_CLOAK",
+       "STARRED_ANNIHILATION_CLOAK"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft at Blaze Slayer 6 (upgrade from Destruction Cloak).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Annihilation_Cloak"
+    },
+    {
+     "id": "molten_belt",
+     "name": "Molten Belt",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "MOLTEN_BELT"
+     ],
+     "slot": "belt",
+     "gain": 30,
+     "gain_text": "+30",
+     "have": {
+      "item": [
+       "MOLTEN_BELT"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Kuudra paid chests.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Molten_Belt"
+    },
+    {
+     "id": "molten_bracelet",
+     "name": "Molten Bracelet",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "MOLTEN_BRACELET"
+     ],
+     "slot": "gloves",
+     "gain": 30,
+     "gain_text": "+30",
+     "have": {
+      "item": [
+       "MOLTEN_BRACELET"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Kuudra paid chests.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Molten_Bracelet"
+    },
+    {
+     "id": "pet_kuudra",
+     "name": "Legendary Kuudra pet",
+     "kind": "pet",
+     "phase": "Late",
+     "icon": "PET_KUUDRA",
+     "items": [
+      "KUUDRA;4"
+     ],
+     "slot": "pet",
+     "gain": 200,
+     "gain_text": "+400 Health at level 100",
+     "have": {
+      "pet": "KUUDRA",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "other",
+     "ironman": "Kuudra Collection reward; upgrade rarity with Kuudra Chunks.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Kuudra_Pet"
+    },
+    {
+     "id": "sb_level_300",
+     "name": "SkyBlock Level 300",
+     "kind": "level",
+     "phase": "Late",
+     "items": [
+      "BOOK_OF_PROGRESSION"
+     ],
+     "gain": 500,
+     "gain_text": "+5 Health per level (levels 201-300)",
+     "have": {
+      "path": "member.leveling.experience",
+      "min": 30000
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: SkyBlock XP comes from tasks in the SkyBlock Menu > SkyBlock Leveling (collections, skills, slayers, museum, bestiary...).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/SkyBlock_Levels"
+    },
+    {
+     "id": "carrolyn",
+     "name": "Carrolyn exports (8 crops)",
+     "kind": "other",
+     "phase": "Late",
+     "items": [],
+     "gain": 40,
+     "gain_text": "+5 Health per export (8 exports)",
+     "have": {
+      "manual": "All 8 Carrolyn exports done"
+     },
+     "source": "quest",
+     "ironman": "Give Carrolyn (Scarleton, Crimson Isle) 3,000 of each exportable item: Exportable Carrots, Expired Pumpkin, Supreme Chocolate Bar, Fine Flour, Half-Eaten Mushroom, Warty, Prickly Kiss, Potted Cactus.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Carrolyn"
+    },
+    {
+     "id": "perk_blessing_of_time",
+     "name": "Blessing of Time (Sun Gecko Essence Shop)",
+     "kind": "perk",
+     "phase": "Late",
+     "items": [],
+     "gain": 15,
+     "gain_text": "+5 Health per level (3 levels)",
+     "have": {
+      "manual": "Blessing of Time III bought"
+     },
+     "source": "shop",
+     "ironman": "Sun Gecko Essence from the Sun Gecko in the Rift (Timecharm rewards); 155 essence for all 3 levels.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Essence_Shops%2FSun_Gecko"
+    },
+    {
+     "id": "ninef_network",
+     "name": "9f™ Network relays",
+     "kind": "other",
+     "phase": "Late",
+     "items": [],
+     "gain": 18,
+     "gain_text": "+2 to +18 Health as you repair relays",
+     "have": {
+      "manual": "All 9 relays repaired"
+     },
+     "source": "quest",
+     "ironman": "Same on Ironman: find and fix the 9 Abiphone relays in the Dwarven Mines.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/9f%E2%84%A2_Network"
+    },
+    {
+     "id": "spotlite",
+     "name": "Spotlite",
+     "kind": "consumable",
+     "phase": "Late",
+     "items": [
+      "SPOTLITE"
+     ],
+     "gain": 25,
+     "gain_text": "+5 Health each, up to 5",
+     "have": {
+      "manual": "Eaten 5 Spotlites"
+     },
+     "source": "drop",
+     "ironman": "Craft a Discrite at Timite 4 and keep it in your inventory/Time Pocket for 300 hours; it turns into a Spotlite. Eat up to 5.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spotlite"
+    },
+    {
+     "id": "armor_infernal_fervor",
+     "name": "Infernal Fervor Armor",
+     "kind": "armor",
+     "phase": "End",
+     "items": [
+      "INFERNAL_FERVOR_HELMET",
+      "INFERNAL_FERVOR_CHESTPLATE",
+      "INFERNAL_FERVOR_LEGGINGS",
+      "INFERNAL_FERVOR_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 254,
+     "gain_text": "+2054 for the full set",
+     "req": [
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.infernal",
+       "min": 1
+      }
+     ],
+     "have": {
+      "item": [
+       "INFERNAL_FERVOR_HELMET",
+       "INFERNAL_FERVOR_CHESTPLATE",
+       "INFERNAL_FERVOR_LEGGINGS",
+       "INFERNAL_FERVOR_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "upgrade",
+     "ironman": "Kuudra paid chests (Fervor pieces), then prestige Hot > Burning > Fiery > Infernal at the Crimson Isle blacksmith with Kuudra Teeth and Heavy Pearls.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fervor_Armor"
+    },
+    {
+     "id": "cata_40",
+     "name": "Catacombs level 40",
+     "kind": "level",
+     "phase": "End",
+     "items": [],
+     "gain": 20,
+     "gain_text": "+2 Health per Catacombs level (31-40)",
+     "have": {
+      "path": "member.dungeons.dungeon_types.catacombs.experience",
+      "min": 51559640
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: run the Catacombs.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Catacombs"
+    },
+    {
+     "id": "cata_50",
+     "name": "Catacombs level 50",
+     "kind": "level",
+     "phase": "End",
+     "items": [],
+     "gain": 20,
+     "gain_text": "+2 Health per Catacombs level (41-50)",
+     "have": {
+      "path": "member.dungeons.dungeon_types.catacombs.experience",
+      "min": 569809640
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: run the Catacombs.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Catacombs"
+    },
+    {
+     "id": "pet_subzero_wisp",
+     "name": "Legendary Subzero Wisp pet",
+     "kind": "pet",
+     "phase": "End",
+     "icon": "PET_SUBZERO_WISP",
+     "items": [
+      "SUBZERO_WISP;4"
+     ],
+     "slot": "pet",
+     "gain": 200,
+     "gain_text": "+600 Health at level 100",
+     "have": {
+      "pet": "SUBZERO_WISP",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "other",
+     "ironman": "Craft the Wisp pet at Blaze Slayer 1, then evolve it (Droplet > Frost > Glacial > Subzero) with Blaze Slayer drops.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wisp_Pet"
+    },
+    {
+     "id": "gems_ruby",
+     "name": "Perfect Rubies in your armor",
+     "kind": "upgrade",
+     "phase": "End",
+     "items": [
+      "PERFECT_RUBY_GEM"
+     ],
+     "gain": 96,
+     "gain_text": "+24 per Perfect Ruby in a Legendary piece (about +96 for one slot on each of 4 pieces)",
+     "have": {
+      "manual": "Every armor piece has a Perfect Ruby in its Ruby/Combat slot"
+     },
+     "source": "craft",
+     "ironman": "Mine Ruby in the Crystal Hollows (Jungle/Fairy Grotto), refine Fine > Flawless > Perfect; unlock slots with the item's gem slot cost.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Gemstone_Slots"
+    },
+    {
+     "id": "sb_level_400",
+     "name": "SkyBlock Level 400",
+     "kind": "level",
+     "phase": "End",
+     "items": [
+      "BOOK_OF_PROGRESSION"
+     ],
+     "gain": 500,
+     "gain_text": "+5 Health per level (levels 301-400)",
+     "have": {
+      "path": "member.leveling.experience",
+      "min": 40000
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: SkyBlock XP comes from tasks in the SkyBlock Menu > SkyBlock Leveling (collections, skills, slayers, museum, bestiary...).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/SkyBlock_Levels"
+    },
+    {
+     "id": "sb_level_500",
+     "name": "SkyBlock Level 500",
+     "kind": "level",
+     "phase": "End",
+     "items": [
+      "BOOK_OF_PROGRESSION"
+     ],
+     "gain": 500,
+     "gain_text": "+5 Health per level (levels 401-500)",
+     "have": {
+      "path": "member.leveling.experience",
+      "min": 50000
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: SkyBlock XP comes from tasks in the SkyBlock Menu > SkyBlock Leveling (collections, skills, slayers, museum, bestiary...).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/SkyBlock_Levels"
+    },
+    {
+     "id": "reaper_pepper",
+     "name": "Reaper Peppers",
+     "kind": "consumable",
+     "phase": "End",
+     "items": [
+      "REAPER_PEPPER"
+     ],
+     "gain": 5,
+     "gain_text": "+1 Health each, up to 5",
+     "have": {
+      "path": "member.player_data.reaper_peppers_eaten",
+      "min": 5
+     },
+     "source": "drop",
+     "ironman": "Very rare drop from Inferno Minions on Hypergolic fuel (1 in 458,182 items).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Reaper_Pepper"
+    },
+    {
+     "id": "necrons_ladder",
+     "name": "Necron's Ladder",
+     "kind": "consumable",
+     "phase": "End",
+     "items": [
+      "NECRONS_LADDER"
+     ],
+     "gain": 1,
+     "gain_text": "+1 Health (also +1 Magic Find, +1 Intelligence)",
+     "have": {
+      "manual": "Used a completed Necron's Ladder"
+     },
+     "source": "shop",
+     "ironman": "Regalia Room (Shen's Regalia) for 75M when it rotates in; fill it with 3 Necron's Handles from F7 chests, then eat it.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Necron's_Ladder"
+    }
+   ]
+  },
+  {
+   "id": "defense",
+   "name": "Defense",
+   "aliases": [
+    "def",
+    "armor"
+   ],
+   "symbol": "❈",
+   "colour": "a",
+   "about": "Cuts damage you take: Defense / (Defense + 100). 300 Defense = 75% less damage.",
+   "steps": [
+    {
+     "id": "skill_mining",
+     "name": "Mining skill",
+     "kind": "level",
+     "phase": "Early",
+     "items": [
+      "DIAMOND_PICKAXE"
+     ],
+     "gain": 106,
+     "gain_text": "+106 Defense at Mining 60",
+     "levels": {
+      "max": 60,
+      "now": {
+       "skill": "MINING"
+      },
+      "gain": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ]
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: level Mining by doing it.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Mining"
+    },
+    {
+     "id": "armor_hardened_diamond",
+     "name": "Hardened Diamond Armor",
+     "kind": "armor",
+     "phase": "Early",
+     "items": [
+      "HARDENED_DIAMOND_HELMET",
+      "HARDENED_DIAMOND_CHESTPLATE",
+      "HARDENED_DIAMOND_LEGGINGS",
+      "HARDENED_DIAMOND_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 330,
+     "gain_text": "+330 for the full set",
+     "req": [
+      {
+       "coll": "DIAMOND",
+       "min": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "HARDENED_DIAMOND_HELMET",
+       "HARDENED_DIAMOND_CHESTPLATE",
+       "HARDENED_DIAMOND_LEGGINGS",
+       "HARDENED_DIAMOND_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "craft",
+     "ironman": "Craft from Enchanted Diamonds (Diamond collection VII).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hardened_Diamond_Armor"
+    },
+    {
+     "id": "protection",
+     "name": "Protection on all 4 armor pieces",
+     "kind": "enchant",
+     "phase": "Early",
+     "items": [
+      "ENCHANTED_BOOK"
+     ],
+     "gain": 120,
+     "gain_text": "+4 Defense per level (Protection VII = +30 per piece, x4 = +120; V x4 = +80)",
+     "have": {
+      "enchant": "protection",
+      "min": 6
+     },
+     "source": "craft",
+     "ironman": "Protection I-V from the Enchantment Table; VI from Experiments (Grand+); VII from Supreme+ Experiments.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Protection"
+    },
+    {
+     "id": "armor_emerald",
+     "name": "Emerald Armor",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "EMERALD_ARMOR_HELMET",
+      "EMERALD_ARMOR_CHESTPLATE",
+      "EMERALD_ARMOR_LEGGINGS",
+      "EMERALD_ARMOR_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 210,
+     "gain_text": "+540 for the full set",
+     "req": [
+      {
+       "coll": "EMERALD",
+       "min": 9
+      }
+     ],
+     "have": {
+      "item": [
+       "EMERALD_ARMOR_HELMET",
+       "EMERALD_ARMOR_CHESTPLATE",
+       "EMERALD_ARMOR_LEGGINGS",
+       "EMERALD_ARMOR_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "craft",
+     "ironman": "Craft from Enchanted Emerald Blocks (Emerald collection IX). Its bonus grows with your Emerald collection.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Emerald_Armor"
+    },
+    {
+     "id": "hpb_armor",
+     "name": "Hot + Fuming Potato Books on armor",
+     "kind": "upgrade",
+     "phase": "Mid",
+     "items": [
+      "HOT_POTATO_BOOK",
+      "FUMING_POTATO_BOOK"
+     ],
+     "gain": 120,
+     "gain_text": "+2 Defense per book per piece (10 Hot + 5 Fuming on each of 4 pieces)",
+     "have": {
+      "attr": "hot_potato_count",
+      "min": 15
+     },
+     "source": "craft",
+     "ironman": "Hot Potato Books: craft from Enchanted Baked Potatoes (Potato collection IX) and Paper/Sugar Cane. Fuming Potato Books drop from dungeon chests and Kuudra.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hot_Potato_Book"
+    },
+    {
+     "id": "perk_permanent_defense",
+     "name": "Forbidden Defense (Wither Essence Shop)",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [
+      "ESSENCE_WITHER"
+     ],
+     "gain": 5,
+     "gain_text": "+5 Defense at level 5",
+     "levels": {
+      "max": 5,
+      "now": {
+       "path": "member.player_data.perks.permanent_defense"
+      },
+      "gain": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "cost": [
+       {
+        "items": {
+         "ESSENCE_WITHER": 100
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_WITHER": 250
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_WITHER": 500
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_WITHER": 1000
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_WITHER": 1500
+        }
+       }
+      ]
+     },
+     "source": "shop",
+     "ironman": "Wither Essence from Catacombs chests (F4+) and salvaging dungeon gear; spend it at Malik in the Dungeon Hub.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Essence_Shops"
+    },
+    {
+     "id": "belt_dojo_black",
+     "name": "Black Belt",
+     "kind": "equipment",
+     "phase": "Mid",
+     "items": [
+      "DOJO_BLACK_BELT"
+     ],
+     "slot": "belt",
+     "gain": 25,
+     "gain_text": "+25",
+     "have": {
+      "item": [
+       "DOJO_BLACK_BELT"
+      ]
+     },
+     "source": "quest",
+     "ironman": "Dojo on the Crimson Isle: reach 7,000 total Dojo points.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dojo"
+    },
+    {
+     "id": "neck_bone",
+     "name": "Bone Necklace",
+     "kind": "equipment",
+     "phase": "Mid",
+     "items": [
+      "BONE_NECKLACE"
+     ],
+     "slot": "necklace",
+     "gain": 35,
+     "gain_text": "+35",
+     "have": {
+      "item": [
+       "BONE_NECKLACE",
+       "STARRED_BONE_NECKLACE"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from Soul String, Spirit Bones and a Spirit Wing (Catacombs F4 drops).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bone_Necklace"
+    },
+    {
+     "id": "pet_rock",
+     "name": "Legendary Rock pet",
+     "kind": "pet",
+     "phase": "Mid",
+     "icon": "PET_ROCK",
+     "items": [
+      "ROCK;4"
+     ],
+     "slot": "pet",
+     "gain": 200,
+     "gain_text": "+200 Defense at level 100",
+     "have": {
+      "pet": "ROCK",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "other",
+     "ironman": "Old Man Limestone sells a Common Rock pet for 500 coins; upgrade the rarity at Kat and level it to 100.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Rock_Pet"
+    },
+    {
+     "id": "accessory_power",
+     "name": "Accessory power: Protected",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [],
+     "gain": 266,
+     "gain_text": "+266 Defense at 750 Magical Power (Protected); grows with Magical Power",
+     "have": {
+      "path": "member.accessory_bag_storage.highest_magical_power",
+      "min": 750
+     },
+     "source": "npc",
+     "ironman": "Same on Ironman: talk to Maxwell (Thaumaturgist, Hub) once your Accessory Bag has accessories. More accessories = more Magical Power = bigger numbers.",
+     "note": "Every new unique accessory raises Magical Power. Use the Magical Power optimizer (talismans page) for the cheapest next accessories.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Accessory_Power"
+    },
+    {
+     "id": "tuning",
+     "name": "Tuning points into Defense",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [],
+     "gain": 75,
+     "gain_text": "+1 Defense per point; 75 points at 750 Magical Power",
+     "have": {
+      "path": "member.accessory_bag_storage.highest_magical_power",
+      "min": 750
+     },
+     "source": "npc",
+     "ironman": "Same on Ironman: Maxwell > Stats Tuning. 1 point per 10 Magical Power.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tuning_Points"
+    },
+    {
+     "id": "armor_goldor",
+     "name": "Goldor's Armor",
+     "kind": "armor",
+     "phase": "Late",
+     "items": [
+      "TANK_WITHER_HELMET",
+      "TANK_WITHER_CHESTPLATE",
+      "TANK_WITHER_LEGGINGS",
+      "TANK_WITHER_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 320,
+     "gain_text": "+860 for the full set",
+     "req": [
+      {
+       "floor": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "TANK_WITHER_HELMET",
+       "TANK_WITHER_CHESTPLATE",
+       "TANK_WITHER_LEGGINGS",
+       "TANK_WITHER_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "drop",
+     "ironman": "Goldor's Armor: Floor 7 chests (Necron's Armor line, Tank pieces) or craft from Wither Catalysts + Goldor's fragments.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Goldor's_Armor"
+    },
+    {
+     "id": "belt_implosion",
+     "name": "Implosion Belt",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "IMPLOSION_BELT"
+     ],
+     "slot": "belt",
+     "gain": 45,
+     "gain_text": "+70",
+     "req": [
+      {
+       "coll": "SULPHUR_ORE",
+       "min": 9
+      }
+     ],
+     "have": {
+      "item": [
+       "IMPLOSION_BELT"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from Match-Sticks and Enchanted Sulphur Cubes (Sulphur collection IX).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Implosion_Belt"
+    },
+    {
+     "id": "cloak_annihilation",
+     "name": "Annihilation Cloak",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "ANNIHILATION_CLOAK"
+     ],
+     "slot": "cloak",
+     "gain": 20,
+     "gain_text": "+20",
+     "req": [
+      {
+       "slayer": "blaze",
+       "min": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "ANNIHILATION_CLOAK",
+       "STARRED_ANNIHILATION_CLOAK"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft at Blaze Slayer 6 (upgrade from Destruction Cloak).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Annihilation_Cloak"
+    },
+    {
+     "id": "gloves_flaming_fist",
+     "name": "Flaming Fist",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "FLAMING_FIST"
+     ],
+     "slot": "gloves",
+     "gain": 20,
+     "gain_text": "+20",
+     "have": {
+      "item": [
+       "FLAMING_FIST"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Drop from Barbarian Duke X (Crimson Isle).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Flaming_Fist"
+    },
+    {
+     "id": "perk_blessing_of_time",
+     "name": "Blessing of Time (Sun Gecko Essence Shop)",
+     "kind": "perk",
+     "phase": "Late",
+     "items": [],
+     "gain": 6,
+     "gain_text": "+2 Defense per level (3 levels)",
+     "have": {
+      "manual": "Blessing of Time III bought"
+     },
+     "source": "shop",
+     "ironman": "Sun Gecko Essence from the Sun Gecko in the Rift (Timecharm rewards); 155 essence for all 3 levels.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Essence_Shops%2FSun_Gecko"
+    },
+    {
+     "id": "festering_maggot",
+     "name": "Festering Maggots",
+     "kind": "consumable",
+     "phase": "Late",
+     "items": [
+      "FESTERING_MAGGOT"
+     ],
+     "gain": 5,
+     "gain_text": "+1 Defense each, up to 5",
+     "have": {
+      "manual": "Eaten 5 Festering Maggots"
+     },
+     "source": "drop",
+     "ironman": "Drop from Revenant Horror T4/T5 (0.1%, Zombie Slayer 6).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Festering_Maggot"
+    },
+    {
+     "id": "armor_perfect_13",
+     "name": "Perfect Armor - Tier XIII",
+     "kind": "armor",
+     "phase": "End",
+     "items": [
+      "PERFECT_HELMET_13",
+      "PERFECT_CHESTPLATE_13",
+      "PERFECT_LEGGINGS_13",
+      "PERFECT_BOOTS_13"
+     ],
+     "slot": "armor",
+     "gain": 600,
+     "gain_text": "+1460 for the full set",
+     "req": [
+      {
+       "coll": "DIAMOND",
+       "min": 9
+      }
+     ],
+     "have": {
+      "item": [
+       "PERFECT_HELMET_13",
+       "PERFECT_CHESTPLATE_13",
+       "PERFECT_LEGGINGS_13",
+       "PERFECT_BOOTS_13"
+      ],
+      "min": 4
+     },
+     "source": "craft",
+     "ironman": "Craft Perfect Armor Tier I from Enchanted Diamond Blocks (Diamond collection IX), upgrade to XII with Refined Diamonds, then XIII with Perfectly Cut Diamonds (Diamond Essence Shop).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Perfect_Armor"
+    },
+    {
+     "id": "gems_amethyst",
+     "name": "Perfect Amethysts in your armor",
+     "kind": "upgrade",
+     "phase": "End",
+     "items": [
+      "PERFECT_AMETHYST_GEM"
+     ],
+     "gain": 96,
+     "gain_text": "+24 per Perfect Amethyst in a Legendary piece (about +96 for one slot on each piece)",
+     "have": {
+      "manual": "Every armor piece has a Perfect Amethyst in its Amethyst/Combat slot"
+     },
+     "source": "craft",
+     "ironman": "Mine Amethyst in the Crystal Hollows (Jungle), refine to Perfect.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Gemstone_Slots"
+    }
+   ]
+  },
+  {
+   "id": "true_defense",
+   "name": "True Defense",
+   "aliases": [
+    "td",
+    "truedef"
+   ],
+   "symbol": "❂",
+   "colour": "f",
+   "about": "Cuts True Damage (Watcher, Livid, Kuudra and Blaze Slayer hits ignore normal Defense).",
+   "steps": [
+    {
+     "id": "acc_blaze_talisman",
+     "name": "Blaze Talisman",
+     "kind": "accessory",
+     "phase": "Early",
+     "items": [
+      "BLAZE_TALISMAN"
+     ],
+     "gain": 3,
+     "gain_text": "+3",
+     "have": {
+      "item": [
+       "BLAZE_TALISMAN"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from Blaze Rods (Blaze Rod collection).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blaze_Talisman"
+    },
+    {
+     "id": "armor_glacite",
+     "name": "Glacite Armor",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "GLACITE_HELMET",
+      "GLACITE_CHESTPLATE",
+      "GLACITE_LEGGINGS",
+      "GLACITE_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 30,
+     "gain_text": "+30 for the full set",
+     "have": {
+      "item": [
+       "GLACITE_HELMET",
+       "GLACITE_CHESTPLATE",
+       "GLACITE_LEGGINGS",
+       "GLACITE_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "drop",
+     "ironman": "Drop from Glacite mobs in the Glacite Tunnels (Dwarven Mines).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Glacite_Armor"
+    },
+    {
+     "id": "true_protection",
+     "name": "True Protection on your chestplate",
+     "kind": "enchant",
+     "phase": "Mid",
+     "items": [
+      "ENCHANTED_BOOK"
+     ],
+     "gain": 5,
+     "gain_text": "+5",
+     "have": {
+      "enchant": "true_protection",
+      "min": 1
+     },
+     "source": "npc",
+     "ironman": "Buy from Old Shaman Nyko (Crimson Isle) for 900k coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/True_Protection"
+    },
+    {
+     "id": "pet_mithril_golem",
+     "name": "Legendary Mithril Golem pet",
+     "kind": "pet",
+     "phase": "Mid",
+     "icon": "PET_MITHRIL_GOLEM",
+     "items": [
+      "MITHRIL_GOLEM;4"
+     ],
+     "slot": "pet",
+     "gain": 50,
+     "gain_text": "+50 True Defense at level 100",
+     "have": {
+      "pet": "MITHRIL_GOLEM",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "other",
+     "ironman": "Craft at Mithril collection III with Mithril and an Enchanted Egg; upgrade rarity at Kat.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Mithril_Golem_Pet"
+    },
+    {
+     "id": "slayer_blaze",
+     "name": "Blaze Slayer levels",
+     "kind": "level",
+     "phase": "Late",
+     "items": [
+      "DERELICT_ASHE"
+     ],
+     "gain": 3,
+     "gain_text": "+3 True Defense at Blaze Slayer 9",
+     "levels": {
+      "max": 9,
+      "now": {
+       "slayer": "blaze"
+      },
+      "gain": [
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       2,
+       0
+      ]
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: kill Inferno Demonlords on the Crimson Isle.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blaze_Slayer"
+    },
+    {
+     "id": "armor_sorrow",
+     "name": "Sorrow Armor",
+     "kind": "armor",
+     "phase": "Late",
+     "items": [
+      "SORROW_HELMET",
+      "SORROW_CHESTPLATE",
+      "SORROW_LEGGINGS",
+      "SORROW_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 210,
+     "gain_text": "+240 for the full set",
+     "req": [
+      {
+       "hotm": true,
+       "min": 5
+      }
+     ],
+     "have": {
+      "item": [
+       "SORROW_HELMET",
+       "SORROW_CHESTPLATE",
+       "SORROW_LEGGINGS",
+       "SORROW_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "craft",
+     "ironman": "Craft from Sorrow (Ghost drop in the Dwarven Mines Mist), needs HotM 5.",
+     "note": "Sorrow is a mining set: great True Defense, no Health.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sorrow_Armor"
+    },
+    {
+     "id": "gloves_demonslayer",
+     "name": "Demonslayer Gauntlet",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "DEMONLORD_GAUNTLET"
+     ],
+     "slot": "gloves",
+     "gain": 20,
+     "gain_text": "+20",
+     "req": [
+      {
+       "slayer": "blaze",
+       "min": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "DEMONLORD_GAUNTLET"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft at Blaze Slayer 7 (Inferno Demonlord drops).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Demonslayer_Gauntlet"
+    },
+    {
+     "id": "cloak_golden_fleece",
+     "name": "Golden Fleece",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "GOLDEN_FLEECE"
+     ],
+     "slot": "cloak",
+     "gain": 10,
+     "gain_text": "+10",
+     "have": {
+      "item": [
+       "GOLDEN_FLEECE"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from Shimmering Wool, a Braided Griffin Feather, Enchanted Wool and Enchanted Gold Blocks.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Golden_Fleece"
+    },
+    {
+     "id": "neck_rift",
+     "name": "Rift Necklace",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "RIFT_NECKLACE_OUTSIDE"
+     ],
+     "slot": "necklace",
+     "gain": 4,
+     "gain_text": "+4",
+     "have": {
+      "item": [
+       "RIFT_NECKLACE_OUTSIDE"
+      ]
+     },
+     "source": "quest",
+     "ironman": "Elise in the Rift: secure all Rift Timecharms. Stats grow per Timecharm.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Rift_Necklace"
+    },
+    {
+     "id": "acc_burststopper",
+     "name": "Burststopper Artifact",
+     "kind": "accessory",
+     "phase": "Late",
+     "items": [
+      "BURSTSTOPPER_ARTIFACT",
+      "BURSTSTOPPER_TALISMAN"
+     ],
+     "gain": 3,
+     "gain_text": "+3 (Talisman +2)",
+     "have": {
+      "item": [
+       "BURSTSTOPPER_ARTIFACT"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft at Blaze Slayer 7 (Talisman at Blaze 3).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Burststopper_Artifact"
+    },
+    {
+     "id": "acc_anguish",
+     "name": "Anguish Artifact",
+     "kind": "accessory",
+     "phase": "Late",
+     "items": [
+      "ANGUISH_ARTIFACT"
+     ],
+     "gain": 1.5,
+     "gain_text": "+1.5 (also +1.5 Magic Find)",
+     "have": {
+      "item": [
+       "ANGUISH_ARTIFACT"
+      ]
+     },
+     "source": "other",
+     "ironman": "Anguish line from the Bestiary (Talisman > Ring > Artifact).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Anguish_Artifact"
+    },
+    {
+     "id": "acc_test_bucket",
+     "name": "Test Bucket Please Ignore",
+     "kind": "accessory",
+     "phase": "End",
+     "items": [
+      "TEST_BUCKET_PLEASE_IGNORE"
+     ],
+     "gain": 0.5,
+     "gain_text": "+0.5",
+     "have": {
+      "item": [
+       "TEST_BUCKET_PLEASE_IGNORE"
+      ]
+     },
+     "source": "other",
+     "ironman": "See the wiki page for how it is obtained.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Test_Bucket_Please_Ignore"
+    },
+    {
+     "id": "gems_opal",
+     "name": "Perfect Opals in your armor",
+     "kind": "upgrade",
+     "phase": "End",
+     "items": [
+      "PERFECT_OPAL_GEM"
+     ],
+     "gain": 44,
+     "gain_text": "+11 per Perfect Opal in a Legendary piece (about +44 for one per piece)",
+     "have": {
+      "manual": "Every armor piece has a Perfect Opal"
+     },
+     "source": "craft",
+     "ironman": "Mine Opal in the Glacite Tunnels / Crimson Isle, refine to Perfect.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Gemstone_Slots"
+    }
+   ]
+  },
+  {
+   "id": "strength",
+   "name": "Strength",
+   "aliases": [
+    "str"
+   ],
+   "symbol": "❁",
+   "colour": "c",
+   "about": "Raises melee and arrow damage: damage x (1 + Strength/100).",
+   "steps": [
+    {
+     "id": "skill_foraging",
+     "name": "Foraging skill",
+     "kind": "level",
+     "phase": "Early",
+     "items": [
+      "DIAMOND_AXE"
+     ],
+     "gain": 100,
+     "gain_text": "+100 Strength by Foraging 57",
+     "levels": {
+      "max": 60,
+      "now": {
+       "skill": "FORAGING"
+      },
+      "gain": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       0,
+       0,
+       0
+      ]
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: level Foraging by doing it.",
+     "note": "The Strength page lists +100 at Foraging 57; the game caps the bonus there.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Foraging"
+    },
+    {
+     "id": "sb_level_50",
+     "name": "SkyBlock Level 50",
+     "kind": "level",
+     "phase": "Early",
+     "items": [
+      "BOOK_OF_PROGRESSION"
+     ],
+     "gain": 10,
+     "gain_text": "+1 Strength per 5 levels (levels 1-50)",
+     "have": {
+      "path": "member.leveling.experience",
+      "min": 5000
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: SkyBlock XP comes from tasks in the SkyBlock Menu > SkyBlock Leveling (collections, skills, slayers, museum, bestiary...).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/SkyBlock_Levels"
+    },
+    {
+     "id": "sb_level_100",
+     "name": "SkyBlock Level 100",
+     "kind": "level",
+     "phase": "Early",
+     "items": [
+      "BOOK_OF_PROGRESSION"
+     ],
+     "gain": 10,
+     "gain_text": "+1 Strength per 5 levels (levels 51-100)",
+     "have": {
+      "path": "member.leveling.experience",
+      "min": 10000
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: SkyBlock XP comes from tasks in the SkyBlock Menu > SkyBlock Leveling (collections, skills, slayers, museum, bestiary...).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/SkyBlock_Levels"
+    },
+    {
+     "id": "w_prismarine_blade",
+     "name": "Prismarine Blade",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "PRISMARINE_BLADE"
+     ],
+     "slot": "weapon",
+     "gain": 25,
+     "gain_text": "+25",
+     "req": [
+      {
+       "coll": "PRISMARINE_SHARD",
+       "min": 2
+      }
+     ],
+     "have": {
+      "item": [
+       "PRISMARINE_BLADE"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft at Prismarine Shard collection II.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Prismarine_Blade"
+    },
+    {
+     "id": "w_zombie_sword",
+     "name": "Zombie Sword",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "ZOMBIE_SWORD"
+     ],
+     "slot": "weapon",
+     "gain": 25,
+     "gain_text": "+50",
+     "req": [
+      {
+       "coll": "ROTTEN_FLESH",
+       "min": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "ZOMBIE_SWORD"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft at Rotten Flesh collection VII.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Zombie_Sword"
+    },
+    {
+     "id": "w_aote",
+     "name": "Aspect of the End",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "ASPECT_OF_THE_END"
+     ],
+     "slot": "weapon",
+     "gain": 50,
+     "gain_text": "+100",
+     "req": [
+      {
+       "coll": "ENDER_PEARL",
+       "min": 8
+      }
+     ],
+     "have": {
+      "item": [
+       "ASPECT_OF_THE_END"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from Enchanted Eye of Ender + Enchanted Diamond (Ender Pearl collection VIII).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Aspect_of_the_End"
+    },
+    {
+     "id": "armor_mercenary",
+     "name": "Mercenary Armor",
+     "kind": "armor",
+     "phase": "Early",
+     "items": [
+      "MERCENARY_HELMET",
+      "MERCENARY_CHESTPLATE",
+      "MERCENARY_LEGGINGS",
+      "MERCENARY_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 40,
+     "gain_text": "+40 for the full set",
+     "have": {
+      "item": [
+       "MERCENARY_HELMET",
+       "MERCENARY_CHESTPLATE",
+       "MERCENARY_LEGGINGS",
+       "MERCENARY_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "npc",
+     "ironman": "Buy from Rosetta in the Hub (Combat 4+).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Mercenary_Armor"
+    },
+    {
+     "id": "pet_spider",
+     "name": "Legendary Spider pet",
+     "kind": "pet",
+     "phase": "Early",
+     "icon": "PET_SPIDER",
+     "items": [
+      "SPIDER;4"
+     ],
+     "slot": "pet",
+     "gain": 50,
+     "gain_text": "+50 Strength at level 100",
+     "have": {
+      "pet": "SPIDER",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "other",
+     "ironman": "Craft at String collection III with an Enchanted Egg; upgrade rarity at Kat.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spider_Pet"
+    },
+    {
+     "id": "w_golem_sword",
+     "name": "Golem Sword",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "GOLEM_SWORD"
+     ],
+     "slot": "weapon",
+     "gain": 25,
+     "gain_text": "+125",
+     "req": [
+      {
+       "coll": "IRON_INGOT",
+       "min": 8
+      }
+     ],
+     "have": {
+      "item": [
+       "GOLEM_SWORD"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft at Iron Ingot collection VIII.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Golem_Sword"
+    },
+    {
+     "id": "w_yeti_sword",
+     "name": "Yeti Sword",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "YETI_SWORD"
+     ],
+     "slot": "weapon",
+     "gain": 45,
+     "gain_text": "+170",
+     "have": {
+      "item": [
+       "YETI_SWORD"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft with True Ice (Ice collection) and Yeti drops (Jerry's Workshop, Season of Jerry).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Yeti_Sword"
+    },
+    {
+     "id": "hpb_weapon",
+     "name": "Hot + Fuming Potato Books on your weapon",
+     "kind": "upgrade",
+     "phase": "Mid",
+     "items": [
+      "HOT_POTATO_BOOK",
+      "FUMING_POTATO_BOOK"
+     ],
+     "gain": 30,
+     "gain_text": "+2 Strength per book (10 Hot + 5 Fuming)",
+     "have": {
+      "attr": "hot_potato_count",
+      "min": 15
+     },
+     "source": "craft",
+     "ironman": "Hot Potato Books: craft from Enchanted Baked Potatoes (Potato collection IX) and Paper/Sugar Cane. Fuming Potato Books drop from dungeon chests and Kuudra.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hot_Potato_Book"
+    },
+    {
+     "id": "armor_blaze",
+     "name": "Blaze Armor",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "BLAZE_HELMET",
+      "BLAZE_CHESTPLATE",
+      "BLAZE_LEGGINGS",
+      "BLAZE_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 80,
+     "gain_text": "+120 for the full set",
+     "req": [
+      {
+       "coll": "BLAZE_ROD",
+       "min": 8
+      }
+     ],
+     "have": {
+      "item": [
+       "BLAZE_HELMET",
+       "BLAZE_CHESTPLATE",
+       "BLAZE_LEGGINGS",
+       "BLAZE_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "craft",
+     "ironman": "Craft at Blaze Rod collection VIII.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blaze_Armor"
+    },
+    {
+     "id": "cloak_destruction",
+     "name": "Destruction Cloak",
+     "kind": "equipment",
+     "phase": "Mid",
+     "items": [
+      "DESTRUCTION_CLOAK"
+     ],
+     "slot": "cloak",
+     "gain": 20,
+     "gain_text": "+20",
+     "req": [
+      {
+       "slayer": "blaze",
+       "min": 5
+      }
+     ],
+     "have": {
+      "item": [
+       "DESTRUCTION_CLOAK"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft at Blaze Slayer 5.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Destruction_Cloak"
+    },
+    {
+     "id": "belt_scoville",
+     "name": "Scoville Belt",
+     "kind": "equipment",
+     "phase": "Mid",
+     "items": [
+      "SCOVILLE_BELT"
+     ],
+     "slot": "belt",
+     "gain": 15,
+     "gain_text": "+15",
+     "have": {
+      "item": [
+       "SCOVILLE_BELT"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft with Compact Ooze and a Rekindled Ember Fragment (Crimson Isle).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Scoville_Belt"
+    },
+    {
+     "id": "gloves_contagion",
+     "name": "Gauntlet of Contagion",
+     "kind": "equipment",
+     "phase": "Mid",
+     "items": [
+      "GAUNTLET_OF_CONTAGION"
+     ],
+     "slot": "gloves",
+     "gain": 15,
+     "gain_text": "+15",
+     "req": [
+      {
+       "coll": "MYCEL",
+       "min": 9
+      }
+     ],
+     "have": {
+      "item": [
+       "GAUNTLET_OF_CONTAGION"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft at Mycelium collection IX.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Gauntlet_of_Contagion"
+    },
+    {
+     "id": "pet_baby_yeti",
+     "name": "Legendary Baby Yeti pet",
+     "kind": "pet",
+     "phase": "Mid",
+     "icon": "PET_BABY_YETI",
+     "items": [
+      "BABY_YETI;4"
+     ],
+     "slot": "pet",
+     "gain": 25,
+     "gain_text": "+75 Strength at level 100",
+     "have": {
+      "pet": "BABY_YETI",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "other",
+     "ironman": "Drop from Yeti (Jerry's Workshop, Season of Jerry fishing).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Baby_Yeti_Pet"
+    },
+    {
+     "id": "acc_shark_tooth",
+     "name": "Shark Tooth Necklace line",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "RAZOR_SHARP_SHARK_TOOTH_NECKLACE"
+     ],
+     "gain": 10,
+     "gain_text": "+10 at Razor-sharp (+2 per tier)",
+     "have": {
+      "item": [
+       "RAZOR_SHARP_SHARK_TOOTH_NECKLACE"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from shark teeth (Fishing Festival sharks): Raggedy > Dull > Honed > Sharp > Razor-sharp.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Razor-sharp_Shark_Tooth_Necklace"
+    },
+    {
+     "id": "acc_beastslayer",
+     "name": "Beastslayer's Codex",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "BEASTSLAYERS_CODEX"
+     ],
+     "gain": 1,
+     "gain_text": "+1 (also +1 Magic Find)",
+     "have": {
+      "item": [
+       "BEASTSLAYERS_CODEX"
+      ]
+     },
+     "source": "other",
+     "ironman": "See its wiki page (Hunting).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Beastslayer's_Codex"
+    },
+    {
+     "id": "accessory_power",
+     "name": "Accessory power: Warrior or Commando",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [],
+     "gain": 207,
+     "gain_text": "+207 Strength at 750 Magical Power (Warrior or Commando); grows with Magical Power",
+     "have": {
+      "path": "member.accessory_bag_storage.highest_magical_power",
+      "min": 750
+     },
+     "source": "npc",
+     "ironman": "Same on Ironman: talk to Maxwell (Thaumaturgist, Hub) once your Accessory Bag has accessories. More accessories = more Magical Power = bigger numbers.",
+     "note": "Every new unique accessory raises Magical Power. Use the Magical Power optimizer (talismans page) for the cheapest next accessories.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Accessory_Power"
+    },
+    {
+     "id": "tuning",
+     "name": "Tuning points into Strength",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [],
+     "gain": 75,
+     "gain_text": "+1 Strength per point; 75 points at 750 Magical Power",
+     "have": {
+      "path": "member.accessory_bag_storage.highest_magical_power",
+      "min": 750
+     },
+     "source": "npc",
+     "ironman": "Same on Ironman: Maxwell > Stats Tuning. 1 point per 10 Magical Power.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tuning_Points"
+    },
+    {
+     "id": "perk_permanent_strength",
+     "name": "Forbidden Strength (Wither Essence Shop)",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [
+      "ESSENCE_WITHER"
+     ],
+     "gain": 5,
+     "gain_text": "+5 Strength at level 5",
+     "levels": {
+      "max": 5,
+      "now": {
+       "path": "member.player_data.perks.permanent_strength"
+      },
+      "gain": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "cost": [
+       {
+        "items": {
+         "ESSENCE_WITHER": 100
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_WITHER": 250
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_WITHER": 500
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_WITHER": 1000
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_WITHER": 1500
+        }
+       }
+      ]
+     },
+     "source": "shop",
+     "ironman": "Wither Essence from Catacombs chests (F4+) and salvaging dungeon gear; spend it at Malik in the Dungeon Hub.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Essence_Shops"
+    },
+    {
+     "id": "perk_catacombs_strength",
+     "name": "Strength Essence (Undead Essence Shop)",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [
+      "ESSENCE_UNDEAD"
+     ],
+     "gain": 50,
+     "gain_text": "+50 Strength at level 5",
+     "levels": {
+      "max": 5,
+      "now": {
+       "path": "member.player_data.perks.catacombs_strength"
+      },
+      "gain": [
+       10,
+       10,
+       10,
+       10,
+       10
+      ],
+      "cost": [
+       {
+        "items": {
+         "ESSENCE_UNDEAD": 1000
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_UNDEAD": 4000
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_UNDEAD": 6000
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_UNDEAD": 8000
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_UNDEAD": 10000
+        }
+       }
+      ]
+     },
+     "source": "shop",
+     "ironman": "Undead Essence from every Catacombs run and salvaging; spend it at Malik in the Dungeon Hub.",
+     "note": "Only inside the Catacombs.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Essence_Shops"
+    },
+    {
+     "id": "sb_level_200",
+     "name": "SkyBlock Level 200",
+     "kind": "level",
+     "phase": "Mid",
+     "items": [
+      "BOOK_OF_PROGRESSION"
+     ],
+     "gain": 20,
+     "gain_text": "+1 Strength per 5 levels (levels 101-200)",
+     "have": {
+      "path": "member.leveling.experience",
+      "min": 20000
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: SkyBlock XP comes from tasks in the SkyBlock Menu > SkyBlock Leveling (collections, skills, slayers, museum, bestiary...).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/SkyBlock_Levels"
+    },
+    {
+     "id": "w_last_breath",
+     "name": "Last Breath",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "LAST_BREATH"
+     ],
+     "slot": "weapon",
+     "gain": 10,
+     "gain_text": "+180",
+     "req": [
+      {
+       "floor": 5
+      }
+     ],
+     "have": {
+      "item": [
+       "LAST_BREATH"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Catacombs Floor 5 reward chests.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Last_Breath"
+    },
+    {
+     "id": "rf_withered",
+     "name": "Withered reforge on your weapon",
+     "kind": "reforge",
+     "phase": "Late",
+     "items": [
+      "WITHER_BLOOD"
+     ],
+     "gain": 135,
+     "gain_text": "+135 Strength on a Legendary sword",
+     "have": {
+      "reforge": "withered"
+     },
+     "source": "upgrade",
+     "ironman": "Reforge stones come from the source on the stone's wiki page; apply them at a Reforge Anvil (Hub Blacksmith). Basic reforges roll at the Blacksmith for coins.",
+     "note": "Numbers are for Legendary swords.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wither_Blood"
+    },
+    {
+     "id": "armor_necron",
+     "name": "Necron's Armor",
+     "kind": "armor",
+     "phase": "Late",
+     "items": [
+      "POWER_WITHER_HELMET",
+      "POWER_WITHER_CHESTPLATE",
+      "POWER_WITHER_LEGGINGS",
+      "POWER_WITHER_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 40,
+     "gain_text": "+160 for the full set",
+     "req": [
+      {
+       "floor": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "POWER_WITHER_HELMET",
+       "POWER_WITHER_CHESTPLATE",
+       "POWER_WITHER_LEGGINGS",
+       "POWER_WITHER_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "drop",
+     "ironman": "Catacombs Floor 7 chests (Necron's Armor pieces).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Necron's_Armor"
+    },
+    {
+     "id": "rf_ancient",
+     "name": "Ancient reforge on all 4 armor pieces",
+     "kind": "reforge",
+     "phase": "Late",
+     "items": [
+      "PRECURSOR_GEAR"
+     ],
+     "gain": 100,
+     "gain_text": "+25 Strength per Legendary piece",
+     "have": {
+      "reforge": "ancient"
+     },
+     "source": "upgrade",
+     "ironman": "Reforge stones come from the source on the stone's wiki page; apply them at a Reforge Anvil (Hub Blacksmith). Basic reforges roll at the Blacksmith for coins.",
+     "note": "Numbers are for Legendary armor.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Precursor_Gear"
+    },
+    {
+     "id": "cloak_annihilation",
+     "name": "Annihilation Cloak",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "ANNIHILATION_CLOAK"
+     ],
+     "slot": "cloak",
+     "gain": 5,
+     "gain_text": "+25",
+     "req": [
+      {
+       "slayer": "blaze",
+       "min": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "ANNIHILATION_CLOAK",
+       "STARRED_ANNIHILATION_CLOAK"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft at Blaze Slayer 6 (upgrade from Destruction Cloak).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Annihilation_Cloak"
+    },
+    {
+     "id": "molten_belt",
+     "name": "Molten Belt",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "MOLTEN_BELT"
+     ],
+     "slot": "belt",
+     "gain": 5,
+     "gain_text": "+20",
+     "have": {
+      "item": [
+       "MOLTEN_BELT"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Kuudra paid chests.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Molten_Belt"
+    },
+    {
+     "id": "neck_rift",
+     "name": "Rift Necklace",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "RIFT_NECKLACE_OUTSIDE"
+     ],
+     "slot": "necklace",
+     "gain": 25,
+     "gain_text": "+25",
+     "have": {
+      "item": [
+       "RIFT_NECKLACE_OUTSIDE"
+      ]
+     },
+     "source": "quest",
+     "ironman": "Elise in the Rift: secure all Rift Timecharms. Stats grow per Timecharm.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Rift_Necklace"
+    },
+    {
+     "id": "rf_equipment_str",
+     "name": "Strengthened reforge on all 4 equipment pieces",
+     "kind": "reforge",
+     "phase": "Late",
+     "items": [
+      "SEARING_STONE"
+     ],
+     "gain": 24,
+     "gain_text": "+6 Strength per Legendary piece",
+     "have": {
+      "reforge": "strengthened"
+     },
+     "source": "upgrade",
+     "ironman": "Reforge stones come from the source on the stone's wiki page; apply them at a Reforge Anvil (Hub Blacksmith). Basic reforges roll at the Blacksmith for coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Searing_Stone"
+    },
+    {
+     "id": "acc_burststopper",
+     "name": "Burststopper Artifact",
+     "kind": "accessory",
+     "phase": "Late",
+     "items": [
+      "BURSTSTOPPER_ARTIFACT",
+      "BURSTSTOPPER_TALISMAN"
+     ],
+     "gain": 2,
+     "gain_text": "+2 (Talisman +1)",
+     "have": {
+      "item": [
+       "BURSTSTOPPER_ARTIFACT"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft at Blaze Slayer 7 (Talisman at Blaze 3).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Burststopper_Artifact"
+    },
+    {
+     "id": "slayer_blaze",
+     "name": "Blaze Slayer levels",
+     "kind": "level",
+     "phase": "Late",
+     "items": [
+      "DERELICT_ASHE"
+     ],
+     "gain": 3,
+     "gain_text": "+3 Strength at Blaze Slayer 9",
+     "levels": {
+      "max": 9,
+      "now": {
+       "slayer": "blaze"
+      },
+      "gain": [
+       0,
+       1,
+       0,
+       0,
+       0,
+       2,
+       0,
+       0,
+       0
+      ]
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: kill Inferno Demonlords on the Crimson Isle.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blaze_Slayer"
+    },
+    {
+     "id": "perk_blessing_of_time",
+     "name": "Blessing of Time (Sun Gecko Essence Shop)",
+     "kind": "perk",
+     "phase": "Late",
+     "items": [],
+     "gain": 6,
+     "gain_text": "+2 Strength per level (3 levels)",
+     "have": {
+      "manual": "Blessing of Time III bought"
+     },
+     "source": "shop",
+     "ironman": "Sun Gecko Essence from the Sun Gecko in the Rift (Timecharm rewards); 155 essence for all 3 levels.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Essence_Shops%2FSun_Gecko"
+    },
+    {
+     "id": "sb_level_300",
+     "name": "SkyBlock Level 300",
+     "kind": "level",
+     "phase": "Late",
+     "items": [
+      "BOOK_OF_PROGRESSION"
+     ],
+     "gain": 20,
+     "gain_text": "+1 Strength per 5 levels (levels 201-300)",
+     "have": {
+      "path": "member.leveling.experience",
+      "min": 30000
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: SkyBlock XP comes from tasks in the SkyBlock Menu > SkyBlock Leveling (collections, skills, slayers, museum, bestiary...).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/SkyBlock_Levels"
+    },
+    {
+     "id": "w_flower_of_truth",
+     "name": "Flower of Truth",
+     "kind": "item",
+     "phase": "End",
+     "items": [
+      "FLOWER_OF_TRUTH"
+     ],
+     "slot": "weapon",
+     "gain": 120,
+     "gain_text": "+300",
+     "req": [
+      {
+       "floor": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "FLOWER_OF_TRUTH"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft with an Ancient Rose (Catacombs Floor 6 chests).",
+     "note": "Huge Strength but a weak weapon: pick Hyperion/Terminator for real damage.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Flower_of_Truth"
+    },
+    {
+     "id": "armor_infernal_crimson",
+     "name": "Infernal Crimson Armor",
+     "kind": "armor",
+     "phase": "End",
+     "items": [
+      "INFERNAL_CRIMSON_HELMET",
+      "INFERNAL_CRIMSON_CHESTPLATE",
+      "INFERNAL_CRIMSON_LEGGINGS",
+      "INFERNAL_CRIMSON_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 144,
+     "gain_text": "+304 for the full set",
+     "have": {
+      "item": [
+       "INFERNAL_CRIMSON_HELMET",
+       "INFERNAL_CRIMSON_CHESTPLATE",
+       "INFERNAL_CRIMSON_LEGGINGS",
+       "INFERNAL_CRIMSON_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "upgrade",
+     "ironman": "Kuudra paid chests (Crimson pieces), then prestige Hot > Burning > Fiery > Infernal on the Crimson Isle with Kuudra Teeth and Heavy Pearls.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Crimson_Armor"
+    },
+    {
+     "id": "gloves_manticore",
+     "name": "Manticore Claw",
+     "kind": "equipment",
+     "phase": "End",
+     "items": [
+      "MANTICORE_CLAW"
+     ],
+     "slot": "gloves",
+     "gain": 5,
+     "gain_text": "+20",
+     "have": {
+      "item": [
+       "MANTICORE_CLAW"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft with a Manti-core, Enchanted Ancient Claws and Enchanted Gold Blocks (Diana / Mythological Ritual).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Manticore_Claw"
+    },
+    {
+     "id": "pet_jade_dragon",
+     "name": "Legendary Jade Dragon pet",
+     "kind": "pet",
+     "phase": "End",
+     "icon": "PET_JADE_DRAGON",
+     "items": [
+      "JADE_DRAGON;4"
+     ],
+     "slot": "pet",
+     "gain": 25,
+     "gain_text": "+100 Strength at level 100",
+     "have": {
+      "pet": "JADE_DRAGON",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "other",
+     "ironman": "Buy the Jade Dragon Egg in the Dragon's Lair (Galatea), then level it to 100 to hatch it.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Jade_Dragon_Pet"
+    },
+    {
+     "id": "gems_jasper",
+     "name": "Perfect Jaspers in your gear",
+     "kind": "upgrade",
+     "phase": "End",
+     "items": [
+      "PERFECT_JASPER_GEM"
+     ],
+     "gain": 52,
+     "gain_text": "+13 per Perfect Jasper in a Legendary item (about +52 for 4 slots)",
+     "have": {
+      "manual": "Your weapon/armor Jasper slots hold Perfect Jaspers"
+     },
+     "source": "craft",
+     "ironman": "Mine Jasper in the Crystal Hollows Fairy Grotto (Butterflies also drop Rough Jasper) and refine to Perfect.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Gemstone_Slots"
+    },
+    {
+     "id": "sb_level_400",
+     "name": "SkyBlock Level 400",
+     "kind": "level",
+     "phase": "End",
+     "items": [
+      "BOOK_OF_PROGRESSION"
+     ],
+     "gain": 20,
+     "gain_text": "+1 Strength per 5 levels (levels 301-400)",
+     "have": {
+      "path": "member.leveling.experience",
+      "min": 40000
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: SkyBlock XP comes from tasks in the SkyBlock Menu > SkyBlock Leveling (collections, skills, slayers, museum, bestiary...).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/SkyBlock_Levels"
+    },
+    {
+     "id": "sb_level_500",
+     "name": "SkyBlock Level 500",
+     "kind": "level",
+     "phase": "End",
+     "items": [
+      "BOOK_OF_PROGRESSION"
+     ],
+     "gain": 20,
+     "gain_text": "+1 Strength per 5 levels (levels 401-500)",
+     "have": {
+      "path": "member.leveling.experience",
+      "min": 50000
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: SkyBlock XP comes from tasks in the SkyBlock Menu > SkyBlock Leveling (collections, skills, slayers, museum, bestiary...).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/SkyBlock_Levels"
+    }
+   ]
+  },
+  {
+   "id": "crit_damage",
+   "name": "Crit Damage",
+   "aliases": [
+    "cd",
+    "critdmg",
+    "crit dmg"
+   ],
+   "symbol": "☠",
+   "colour": "9",
+   "about": "How much extra damage a critical hit does. Base 50%.",
+   "steps": [
+    {
+     "id": "slayer_spider",
+     "name": "Spider Slayer levels",
+     "kind": "level",
+     "phase": "Early",
+     "items": [
+      "TARANTULA_WEB"
+     ],
+     "gain": 16,
+     "gain_text": "+16 Crit Damage at Spider Slayer 9",
+     "levels": {
+      "max": 9,
+      "now": {
+       "slayer": "spider"
+      },
+      "gain": [
+       1,
+       1,
+       1,
+       1,
+       2,
+       2,
+       2,
+       3,
+       3
+      ]
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: kill Tarantula Broodfathers (Maddox, Hub).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spider_Slayer"
+    },
+    {
+     "id": "w_tarantula_fang",
+     "name": "Tarantula Fang",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "TARANTULA_FANG"
+     ],
+     "slot": "weapon",
+     "gain": 20,
+     "gain_text": "+20",
+     "req": [
+      {
+       "slayer": "spider",
+       "min": 4
+      }
+     ],
+     "have": {
+      "item": [
+       "TARANTULA_FANG"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft at Spider Slayer 4.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tarantula_Fang"
+    },
+    {
+     "id": "critical",
+     "name": "Critical on your sword",
+     "kind": "enchant",
+     "phase": "Early",
+     "items": [
+      "ENCHANTED_BOOK"
+     ],
+     "gain": 100,
+     "gain_text": "+10 per level to V (+50), VI +70, VII +100",
+     "have": {
+      "enchant": "critical",
+      "min": 6
+     },
+     "source": "craft",
+     "ironman": "Critical I-V from the Enchantment Table; Critical VI drops (see its wiki page); upgrade VI to VII with a Pointy Eye.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Critical"
+    },
+    {
+     "id": "armor_skeleton_grunt",
+     "name": "Skeleton Grunt Armor",
+     "kind": "armor",
+     "phase": "Early",
+     "items": [
+      "SKELETON_GRUNT_HELMET",
+      "SKELETON_GRUNT_CHESTPLATE",
+      "SKELETON_GRUNT_LEGGINGS",
+      "SKELETON_GRUNT_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 60,
+     "gain_text": "+60 for the full set",
+     "have": {
+      "item": [
+       "SKELETON_GRUNT_HELMET",
+       "SKELETON_GRUNT_CHESTPLATE",
+       "SKELETON_GRUNT_LEGGINGS",
+       "SKELETON_GRUNT_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "drop",
+     "ironman": "Drop from Skeleton Grunts in the Catacombs.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Skeleton_Grunt_Armor"
+    },
+    {
+     "id": "slayer_wolf",
+     "name": "Wolf Slayer levels",
+     "kind": "level",
+     "phase": "Mid",
+     "items": [
+      "WOLF_TOOTH"
+     ],
+     "gain": 3,
+     "gain_text": "+3 Crit Damage at Wolf Slayer 9",
+     "levels": {
+      "max": 9,
+      "now": {
+       "slayer": "wolf"
+      },
+      "gain": [
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       2,
+       0,
+       0
+      ]
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: kill Sven Packmasters.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wolf_Slayer"
+    },
+    {
+     "id": "w_sword_of_bad_health",
+     "name": "Sword of Bad Health",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "SWORD_OF_BAD_HEALTH"
+     ],
+     "slot": "weapon",
+     "gain": 30,
+     "gain_text": "+50",
+     "have": {
+      "item": [
+       "SWORD_OF_BAD_HEALTH"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Drop from Blazes, Bezal, Wither Skeletons and Wither Spectres on the Crimson Isle (Combat 22).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sword_of_Bad_Health"
+    },
+    {
+     "id": "rf_suspicious",
+     "name": "Suspicious / Spicy reforge on your sword",
+     "kind": "reforge",
+     "phase": "Mid",
+     "items": [
+      "SUSPICIOUS_VIAL"
+     ],
+     "gain": 85,
+     "gain_text": "+85 (Suspicious) or +80 (Spicy) on a Legendary sword",
+     "have": {
+      "reforge": "suspicious"
+     },
+     "source": "upgrade",
+     "ironman": "Reforge stones come from the source on the stone's wiki page; apply them at a Reforge Anvil (Hub Blacksmith). Basic reforges roll at the Blacksmith for coins.",
+     "note": "Numbers are for Legendary swords.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Suspicious_Vial"
+    },
+    {
+     "id": "armor_shadow_assassin",
+     "name": "Shadow Assassin Armor",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "SHADOW_ASSASSIN_HELMET",
+      "SHADOW_ASSASSIN_CHESTPLATE",
+      "SHADOW_ASSASSIN_LEGGINGS",
+      "SHADOW_ASSASSIN_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 40,
+     "gain_text": "+100 for the full set",
+     "req": [
+      {
+       "floor": 5
+      }
+     ],
+     "have": {
+      "item": [
+       "SHADOW_ASSASSIN_HELMET",
+       "SHADOW_ASSASSIN_CHESTPLATE",
+       "SHADOW_ASSASSIN_LEGGINGS",
+       "SHADOW_ASSASSIN_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "drop",
+     "ironman": "Catacombs Floor 5 chests.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Shadow_Assassin_Armor"
+    },
+    {
+     "id": "rf_fierce",
+     "name": "Fierce reforge on all 4 armor pieces",
+     "kind": "reforge",
+     "phase": "Mid",
+     "items": [],
+     "gain": 72,
+     "gain_text": "+18 per Legendary piece",
+     "have": {
+      "reforge": "fierce"
+     },
+     "source": "upgrade",
+     "ironman": "Reforge stones come from the source on the stone's wiki page; apply them at a Reforge Anvil (Hub Blacksmith). Basic reforges roll at the Blacksmith for coins.",
+     "note": "Numbers are for Legendary armor.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Reforging"
+    },
+    {
+     "id": "cloak_destruction",
+     "name": "Destruction Cloak",
+     "kind": "equipment",
+     "phase": "Mid",
+     "items": [
+      "DESTRUCTION_CLOAK"
+     ],
+     "slot": "cloak",
+     "gain": 20,
+     "gain_text": "+20",
+     "req": [
+      {
+       "slayer": "blaze",
+       "min": 5
+      }
+     ],
+     "have": {
+      "item": [
+       "DESTRUCTION_CLOAK"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft at Blaze Slayer 5.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Destruction_Cloak"
+    },
+    {
+     "id": "pet_tiger",
+     "name": "Legendary Tiger pet",
+     "kind": "pet",
+     "phase": "Mid",
+     "icon": "PET_TIGER",
+     "items": [
+      "TIGER;4"
+     ],
+     "slot": "pet",
+     "gain": 50,
+     "gain_text": "+50 Crit Damage at level 100",
+     "have": {
+      "pet": "TIGER",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "other",
+     "ironman": "Oringo sells it during the Traveling Zoo event; level it to 100.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tiger_Pet"
+    },
+    {
+     "id": "acc_red_claw",
+     "name": "Red Claw Artifact",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "RED_CLAW_ARTIFACT",
+      "RED_CLAW_RING",
+      "RED_CLAW_TALISMAN"
+     ],
+     "gain": 5,
+     "gain_text": "+5 (Ring +3, Talisman +1)",
+     "have": {
+      "item": [
+       "RED_CLAW_ARTIFACT"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from Sven drops: Talisman at Wolf 1, Ring at Wolf 5, Artifact at Wolf 6.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Red_Claw_Artifact"
+    },
+    {
+     "id": "accessory_power",
+     "name": "Accessory power: Commando",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [],
+     "gain": 207,
+     "gain_text": "+207 Crit Damage at 750 Magical Power (Commando); grows with Magical Power",
+     "have": {
+      "path": "member.accessory_bag_storage.highest_magical_power",
+      "min": 750
+     },
+     "source": "npc",
+     "ironman": "Same on Ironman: talk to Maxwell (Thaumaturgist, Hub) once your Accessory Bag has accessories. More accessories = more Magical Power = bigger numbers.",
+     "note": "Every new unique accessory raises Magical Power. Use the Magical Power optimizer (talismans page) for the cheapest next accessories.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Accessory_Power"
+    },
+    {
+     "id": "tuning",
+     "name": "Tuning points into Crit Damage",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [],
+     "gain": 75,
+     "gain_text": "+1 Crit Damage per point; 75 points at 750 Magical Power",
+     "have": {
+      "path": "member.accessory_bag_storage.highest_magical_power",
+      "min": 750
+     },
+     "source": "npc",
+     "ironman": "Same on Ironman: Maxwell > Stats Tuning. 1 point per 10 Magical Power.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tuning_Points"
+    },
+    {
+     "id": "perk_catacombs_crit_damage",
+     "name": "Critical Essence (Undead Essence Shop)",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [
+      "ESSENCE_UNDEAD"
+     ],
+     "gain": 50,
+     "gain_text": "+50 Crit Damage at level 5",
+     "levels": {
+      "max": 5,
+      "now": {
+       "path": "member.player_data.perks.catacombs_crit_damage"
+      },
+      "gain": [
+       10,
+       10,
+       10,
+       10,
+       10
+      ],
+      "cost": [
+       {
+        "items": {
+         "ESSENCE_UNDEAD": 1000
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_UNDEAD": 3000
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_UNDEAD": 10000
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_UNDEAD": 20000
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_UNDEAD": 50000
+        }
+       }
+      ]
+     },
+     "source": "shop",
+     "ironman": "Undead Essence from every Catacombs run and salvaging; spend it at Malik in the Dungeon Hub.",
+     "note": "Only inside the Catacombs.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Essence_Shops"
+    },
+    {
+     "id": "w_giant_cleaver",
+     "name": "Giant Cleaver",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "GIANT_CLEAVER"
+     ],
+     "slot": "weapon",
+     "gain": 70,
+     "gain_text": "+120",
+     "have": {
+      "item": [
+       "GIANT_CLEAVER"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Buy from Ophelia (Dungeon Hub) after the Super and Hyper Cleaver.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Giant_Cleaver"
+    },
+    {
+     "id": "armor_maxor",
+     "name": "Maxor's Armor",
+     "kind": "armor",
+     "phase": "Late",
+     "items": [
+      "SPEED_WITHER_HELMET",
+      "SPEED_WITHER_CHESTPLATE",
+      "SPEED_WITHER_LEGGINGS",
+      "SPEED_WITHER_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 80,
+     "gain_text": "+180 for the full set",
+     "req": [
+      {
+       "floor": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "SPEED_WITHER_HELMET",
+       "SPEED_WITHER_CHESTPLATE",
+       "SPEED_WITHER_LEGGINGS",
+       "SPEED_WITHER_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "drop",
+     "ironman": "Maxor's Armor: Catacombs Floor 7 chests.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Maxor's_Armor"
+    },
+    {
+     "id": "armor_terror",
+     "name": "Terror Armor",
+     "kind": "armor",
+     "phase": "Late",
+     "items": [
+      "TERROR_HELMET",
+      "TERROR_CHESTPLATE",
+      "TERROR_LEGGINGS",
+      "TERROR_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 20,
+     "gain_text": "+200 for the full set",
+     "have": {
+      "item": [
+       "TERROR_HELMET",
+       "TERROR_CHESTPLATE",
+       "TERROR_LEGGINGS",
+       "TERROR_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "drop",
+     "ironman": "Kuudra paid chests (Terror pieces).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Terror_Armor"
+    },
+    {
+     "id": "cloak_annihilation",
+     "name": "Annihilation Cloak",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "ANNIHILATION_CLOAK"
+     ],
+     "slot": "cloak",
+     "gain": 5,
+     "gain_text": "+25",
+     "req": [
+      {
+       "slayer": "blaze",
+       "min": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "ANNIHILATION_CLOAK",
+       "STARRED_ANNIHILATION_CLOAK"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft at Blaze Slayer 6 (upgrade from Destruction Cloak).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Annihilation_Cloak"
+    },
+    {
+     "id": "belt_primordial",
+     "name": "The Primordial",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "THE_PRIMORDIAL"
+     ],
+     "slot": "belt",
+     "gain": 20,
+     "gain_text": "+20",
+     "req": [
+      {
+       "slayer": "spider",
+       "min": 8
+      }
+     ],
+     "have": {
+      "item": [
+       "THE_PRIMORDIAL",
+       "STARRED_THE_PRIMORDIAL"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft at Spider Slayer 8.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/The_Primordial"
+    },
+    {
+     "id": "gloves_demonslayer",
+     "name": "Demonslayer Gauntlet",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "DEMONLORD_GAUNTLET"
+     ],
+     "slot": "gloves",
+     "gain": 25,
+     "gain_text": "+25",
+     "req": [
+      {
+       "slayer": "blaze",
+       "min": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "DEMONLORD_GAUNTLET"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft at Blaze Slayer 7 (Inferno Demonlord drops).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Demonslayer_Gauntlet"
+    },
+    {
+     "id": "rf_menacing",
+     "name": "Menacing reforge on all 4 equipment pieces",
+     "kind": "reforge",
+     "phase": "Late",
+     "items": [],
+     "gain": 16,
+     "gain_text": "+4 per Legendary piece",
+     "have": {
+      "reforge": "menacing"
+     },
+     "source": "upgrade",
+     "ironman": "Reforge stones come from the source on the stone's wiki page; apply them at a Reforge Anvil (Hub Blacksmith). Basic reforges roll at the Blacksmith for coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Reforging"
+    },
+    {
+     "id": "pet_enderman",
+     "name": "Mythic Enderman pet",
+     "kind": "pet",
+     "phase": "Late",
+     "icon": "PET_ENDERMAN",
+     "items": [
+      "ENDERMAN;5"
+     ],
+     "slot": "pet",
+     "gain": 25,
+     "gain_text": "+75 Crit Damage at level 100",
+     "have": {
+      "pet": "ENDERMAN",
+      "rarity": "MYTHIC",
+      "min": 100
+     },
+     "source": "other",
+     "ironman": "Drop from Endermen in The End; upgrade rarity at Kat; Mythic needs an upgrade item (see wiki).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Enderman_Pet"
+    },
+    {
+     "id": "vial_of_venom",
+     "name": "Vials of Venom",
+     "kind": "consumable",
+     "phase": "Late",
+     "items": [
+      "VIAL_OF_VENOM"
+     ],
+     "gain": 5,
+     "gain_text": "+1 Crit Damage each, up to 5",
+     "have": {
+      "manual": "Drank 5 Vials of Venom"
+     },
+     "source": "drop",
+     "ironman": "Drop from Tarantula Broodfather T4/T5 (0.1%, Spider Slayer 6).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Vial_of_Venom"
+    },
+    {
+     "id": "w_terminator",
+     "name": "Terminator",
+     "kind": "item",
+     "phase": "End",
+     "items": [
+      "TERMINATOR"
+     ],
+     "slot": "weapon",
+     "gain": 130,
+     "gain_text": "+250",
+     "req": [
+      {
+       "slayer": "enderman",
+       "min": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "TERMINATOR"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft at Enderman Slayer 7 with a Judgement Core, Null Blades and Tessellated Ender Pearls (Voidgloom drops).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Terminator"
+    },
+    {
+     "id": "armor_infernal_terror",
+     "name": "Infernal Terror Armor",
+     "kind": "armor",
+     "phase": "End",
+     "items": [
+      "INFERNAL_TERROR_HELMET",
+      "INFERNAL_TERROR_CHESTPLATE",
+      "INFERNAL_TERROR_LEGGINGS",
+      "INFERNAL_TERROR_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 304,
+     "gain_text": "+504 for the full set",
+     "have": {
+      "item": [
+       "INFERNAL_TERROR_HELMET",
+       "INFERNAL_TERROR_CHESTPLATE",
+       "INFERNAL_TERROR_LEGGINGS",
+       "INFERNAL_TERROR_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "upgrade",
+     "ironman": "Prestige Terror Hot > Burning > Fiery > Infernal on the Crimson Isle with Kuudra Teeth and Heavy Pearls.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Terror_Armor"
+    },
+    {
+     "id": "gems_onyx",
+     "name": "Perfect Onyx in your gear",
+     "kind": "upgrade",
+     "phase": "End",
+     "items": [
+      "PERFECT_ONYX_GEM"
+     ],
+     "gain": 40,
+     "gain_text": "+10 per Perfect Onyx in a Legendary item (about +40 for 4 slots)",
+     "have": {
+      "manual": "Your Onyx slots hold Perfect Onyx"
+     },
+     "source": "craft",
+     "ironman": "Onyx comes from the Glacite Tunnels; refine to Perfect.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Gemstone_Slots"
+    }
+   ]
+  },
+  {
+   "id": "crit_chance",
+   "name": "Crit Chance",
+   "aliases": [
+    "cc",
+    "crit"
+   ],
+   "symbol": "☣",
+   "colour": "9",
+   "about": "Chance that a hit is a critical hit. Base 30%; 100% means every hit crits.",
+   "cap": 100,
+   "steps": [
+    {
+     "id": "skill_combat",
+     "name": "Combat skill",
+     "kind": "level",
+     "phase": "Early",
+     "items": [
+      "DIAMOND_SWORD"
+     ],
+     "gain": 30,
+     "gain_text": "+30 Crit Chance at Combat 60",
+     "levels": {
+      "max": 60,
+      "now": {
+       "skill": "COMBAT"
+      },
+      "gain": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: level Combat by doing it.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Combat"
+    },
+    {
+     "id": "armor_spider_hat",
+     "name": "Spider Hat",
+     "kind": "armor",
+     "phase": "Early",
+     "items": [
+      "SPIDER_HAT"
+     ],
+     "gain": 25,
+     "gain_text": "+25, only good early",
+     "req": [
+      {
+       "coll": "SPIDER_EYE",
+       "min": 3
+      }
+     ],
+     "have": {
+      "item": [
+       "SPIDER_HAT"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from 8 Spider Eyes (Spider Eye collection III).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spider_Hat"
+    },
+    {
+     "id": "w_tactician",
+     "name": "Tactician's Sword",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "TACTICIAN_SWORD"
+     ],
+     "slot": "weapon",
+     "gain": 20,
+     "gain_text": "+20",
+     "have": {
+      "item": [
+       "TACTICIAN_SWORD"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Buy from Master Tactician Funk (Dungeon Hub).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tactician's_Sword"
+    },
+    {
+     "id": "rf_sharp",
+     "name": "Sharp reforge on your sword",
+     "kind": "reforge",
+     "phase": "Early",
+     "items": [],
+     "gain": 20,
+     "gain_text": "+20 on a Legendary sword (Hasty +50 on a bow)",
+     "have": {
+      "reforge": "sharp"
+     },
+     "source": "upgrade",
+     "ironman": "Reforge stones come from the source on the stone's wiki page; apply them at a Reforge Anvil (Hub Blacksmith). Basic reforges roll at the Blacksmith for coins.",
+     "note": "Numbers are for Legendary swords.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Reforging"
+    },
+    {
+     "id": "pet_spider",
+     "name": "Legendary Spider pet",
+     "kind": "pet",
+     "phase": "Early",
+     "icon": "PET_SPIDER",
+     "items": [
+      "SPIDER;4"
+     ],
+     "slot": "pet",
+     "gain": 10,
+     "gain_text": "+10 Crit Chance at level 100",
+     "have": {
+      "pet": "SPIDER",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "other",
+     "ironman": "Craft at String collection III with an Enchanted Egg; upgrade rarity at Kat.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spider_Pet"
+    },
+    {
+     "id": "neck_bone",
+     "name": "Bone Necklace",
+     "kind": "equipment",
+     "phase": "Mid",
+     "items": [
+      "BONE_NECKLACE"
+     ],
+     "slot": "necklace",
+     "gain": 3,
+     "gain_text": "+3",
+     "have": {
+      "item": [
+       "BONE_NECKLACE",
+       "STARRED_BONE_NECKLACE"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from Soul String, Spirit Bones and a Spirit Wing (Catacombs F4 drops).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bone_Necklace"
+    },
+    {
+     "id": "pet_skeleton",
+     "name": "Legendary Skeleton pet",
+     "kind": "pet",
+     "phase": "Mid",
+     "icon": "PET_SKELETON",
+     "items": [
+      "SKELETON;4"
+     ],
+     "slot": "pet",
+     "gain": 5,
+     "gain_text": "+15 Crit Chance at level 100",
+     "have": {
+      "pet": "SKELETON",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "other",
+     "ironman": "Craft at Bone collection III with an Enchanted Egg; upgrade rarity at Kat.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Skeleton_Pet"
+    },
+    {
+     "id": "accessory_power",
+     "name": "Accessory power: Fortuitous",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [],
+     "gain": 106,
+     "gain_text": "+106 Crit Chance at 750 Magical Power (Fortuitous); grows with Magical Power",
+     "have": {
+      "path": "member.accessory_bag_storage.highest_magical_power",
+      "min": 750
+     },
+     "source": "npc",
+     "ironman": "Same on Ironman: talk to Maxwell (Thaumaturgist, Hub) once your Accessory Bag has accessories. More accessories = more Magical Power = bigger numbers.",
+     "note": "Every new unique accessory raises Magical Power. Use the Magical Power optimizer (talismans page) for the cheapest next accessories.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Accessory_Power"
+    },
+    {
+     "id": "tuning",
+     "name": "Tuning points into Crit Chance",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [],
+     "gain": 15,
+     "gain_text": "+0.2 Crit Chance per point; 75 points at 750 Magical Power",
+     "have": {
+      "path": "member.accessory_bag_storage.highest_magical_power",
+      "min": 750
+     },
+     "source": "npc",
+     "ironman": "Same on Ironman: Maxwell > Stats Tuning. 1 point per 10 Magical Power.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tuning_Points"
+    },
+    {
+     "id": "w_livid_dagger",
+     "name": "Livid Dagger",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "LIVID_DAGGER"
+     ],
+     "slot": "weapon",
+     "gain": 80,
+     "gain_text": "+100",
+     "req": [
+      {
+       "floor": 5
+      }
+     ],
+     "have": {
+      "item": [
+       "LIVID_DAGGER"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Catacombs Floor 5 chests.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Livid_Dagger"
+    },
+    {
+     "id": "rf_ancient",
+     "name": "Ancient reforge on all 4 armor pieces",
+     "kind": "reforge",
+     "phase": "Late",
+     "items": [
+      "PRECURSOR_GEAR"
+     ],
+     "gain": 48,
+     "gain_text": "+12 per Legendary piece",
+     "have": {
+      "reforge": "ancient"
+     },
+     "source": "upgrade",
+     "ironman": "Reforge stones come from the source on the stone's wiki page; apply them at a Reforge Anvil (Hub Blacksmith). Basic reforges roll at the Blacksmith for coins.",
+     "note": "Numbers are for Legendary armor.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Precursor_Gear"
+    },
+    {
+     "id": "rf_waxed",
+     "name": "Waxed reforge on all 4 equipment pieces",
+     "kind": "reforge",
+     "phase": "Late",
+     "items": [
+      "BLAZE_WAX"
+     ],
+     "gain": 24,
+     "gain_text": "+6 per Legendary piece",
+     "have": {
+      "reforge": "waxed"
+     },
+     "source": "upgrade",
+     "ironman": "Reforge stones come from the source on the stone's wiki page; apply them at a Reforge Anvil (Hub Blacksmith). Basic reforges roll at the Blacksmith for coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blaze_Wax"
+    },
+    {
+     "id": "overload",
+     "name": "Overload V on your bow",
+     "kind": "enchant",
+     "phase": "Late",
+     "items": [
+      "ENCHANTED_BOOK"
+     ],
+     "gain": 5,
+     "gain_text": "+5 Crit Chance and +5 Crit Damage (bows only)",
+     "have": {
+      "enchant": "overload",
+      "min": 5
+     },
+     "source": "drop",
+     "ironman": "Overload I from Catacombs Floor 5 chests; combine to V.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Overload"
+    }
+   ]
+  },
+  {
+   "id": "attack_speed",
+   "name": "Attack Speed",
+   "aliases": [
+    "as",
+    "atk speed",
+    "bonus attack speed"
+   ],
+   "symbol": "⚔",
+   "colour": "e",
+   "about": "Lets you hit faster (up to 2x at 100). Mostly matters for melee clicks and Terminator-style shortbows.",
+   "cap": 100,
+   "steps": [
+    {
+     "id": "w_pooch_sword",
+     "name": "Pooch Sword",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "POOCH_SWORD"
+     ],
+     "slot": "weapon",
+     "gain": 5,
+     "gain_text": "+5",
+     "have": {
+      "item": [
+       "POOCH_SWORD"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from a Shaman Sword, Golden Teeth (Sven drops), Figstone and Grizzly Salmon.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pooch_Sword"
+    },
+    {
+     "id": "rf_fast",
+     "name": "Fast reforge on your sword",
+     "kind": "reforge",
+     "phase": "Mid",
+     "items": [],
+     "gain": 50,
+     "gain_text": "+50 on a Legendary sword (Dirty gives +15 with Ferocity)",
+     "have": {
+      "reforge": "fast"
+     },
+     "source": "upgrade",
+     "ironman": "Reforge stones come from the source on the stone's wiki page; apply them at a Reforge Anvil (Hub Blacksmith). Basic reforges roll at the Blacksmith for coins.",
+     "note": "Numbers are for Legendary swords.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Reforging"
+    },
+    {
+     "id": "armor_thermodynamic",
+     "name": "Thermodynamic Armor",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "THERMODYNAMIC_HELMET",
+      "THERMODYNAMIC_CHESTPLATE",
+      "THERMODYNAMIC_LEGGINGS",
+      "THERMODYNAMIC_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 20,
+     "gain_text": "+20 for the full set (also +100 Speed)",
+     "have": {
+      "item": [
+       "THERMODYNAMIC_HELMET",
+       "THERMODYNAMIC_CHESTPLATE",
+       "THERMODYNAMIC_LEGGINGS",
+       "THERMODYNAMIC_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "craft",
+     "ironman": "Upgrade Speedster Armor with Cane Knots and Enchanted Sugar Cane (Garden).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Thermodynamic_Armor"
+    },
+    {
+     "id": "acc_speed_relic",
+     "name": "Speed Relic",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "SPEED_RELIC"
+     ],
+     "gain": 1,
+     "gain_text": "+1 Attack Speed",
+     "have": {
+      "item": [
+       "SPEED_RELIC"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Upgrade the Speed Artifact (Sugar Cane collection line).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Speed_Relic"
+    },
+    {
+     "id": "pet_hound",
+     "name": "Legendary Hound pet",
+     "kind": "pet",
+     "phase": "Mid",
+     "icon": "PET_HOUND",
+     "items": [
+      "HOUND;4"
+     ],
+     "slot": "pet",
+     "gain": 25,
+     "gain_text": "+25 Attack Speed at level 100",
+     "have": {
+      "pet": "HOUND",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "other",
+     "ironman": "Get a Hound pet (see wiki); upgrade rarity at Kat with Weak Wolf Catalysts (Sven drops).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hound_Pet"
+    },
+    {
+     "id": "tuning",
+     "name": "Tuning points into Attack Speed",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [],
+     "gain": 22.5,
+     "gain_text": "+0.3 Attack Speed per point; 75 points at 750 Magical Power",
+     "have": {
+      "path": "member.accessory_bag_storage.highest_magical_power",
+      "min": 750
+     },
+     "source": "npc",
+     "ironman": "Same on Ironman: Maxwell > Stats Tuning. 1 point per 10 Magical Power.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tuning_Points"
+    },
+    {
+     "id": "w_livid_dagger",
+     "name": "Livid Dagger",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "LIVID_DAGGER"
+     ],
+     "slot": "weapon",
+     "gain": 45,
+     "gain_text": "+50",
+     "req": [
+      {
+       "floor": 5
+      }
+     ],
+     "have": {
+      "item": [
+       "LIVID_DAGGER"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Catacombs Floor 5 chests.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Livid_Dagger"
+    },
+    {
+     "id": "w_zombie_soldier_cutlass",
+     "name": "Zombie Soldier Cutlass",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "ZOMBIE_SOLDIER_CUTLASS"
+     ],
+     "slot": "weapon",
+     "gain": 50,
+     "gain_text": "+100",
+     "have": {
+      "item": [
+       "ZOMBIE_SOLDIER_CUTLASS"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Drops from Zombie Soldiers in the Catacombs (2.5%).",
+     "note": "Pure attack speed pick; for damage most players keep a stronger weapon.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Zombie_Soldier_Cutlass"
+    },
+    {
+     "id": "pet_black_cat",
+     "name": "Legendary Black Cat pet",
+     "kind": "pet",
+     "phase": "Late",
+     "icon": "PET_BLACK_CAT",
+     "items": [
+      "BLACK_CAT;4"
+     ],
+     "slot": "pet",
+     "gain": 15,
+     "gain_text": "+40 Attack Speed at level 100",
+     "have": {
+      "pet": "BLACK_CAT",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "other",
+     "ironman": "Fear Mongerer (Spooky Festival) for 2,000 Purple Candy.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Black_Cat_Pet"
+    },
+    {
+     "id": "gloves_manticore",
+     "name": "Manticore Claw",
+     "kind": "equipment",
+     "phase": "End",
+     "items": [
+      "MANTICORE_CLAW"
+     ],
+     "slot": "gloves",
+     "gain": 2.5,
+     "gain_text": "+2.5 (also +4 Ferocity)",
+     "have": {
+      "item": [
+       "MANTICORE_CLAW"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft with a Manti-core, Enchanted Ancient Claws and Enchanted Gold Blocks (Diana / Mythological Ritual).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Manticore_Claw"
+    },
+    {
+     "id": "pet_golden_dragon",
+     "name": "Legendary Golden Dragon pet",
+     "kind": "pet",
+     "phase": "End",
+     "icon": "PET_GOLDEN_DRAGON",
+     "items": [
+      "GOLDEN_DRAGON;4"
+     ],
+     "slot": "pet",
+     "gain": 10,
+     "gain_text": "+50 Attack Speed at level 100",
+     "have": {
+      "pet": "GOLDEN_DRAGON",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "other",
+     "ironman": "Golden Dragon Egg: 500M coins, 50 Enchanted Gold Blocks and 5 Perfect gems at the egg NPC, then hatch it.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Golden_Dragon_Pet"
+    }
+   ]
+  },
+  {
+   "id": "ferocity",
+   "name": "Ferocity",
+   "aliases": [
+    "fero"
+   ],
+   "symbol": "⫽",
+   "colour": "c",
+   "about": "Chance per hit to strike again: every 100 Ferocity is one guaranteed extra hit.",
+   "steps": [
+    {
+     "id": "pet_ocelot",
+     "name": "Legendary Ocelot pet",
+     "kind": "pet",
+     "phase": "Early",
+     "icon": "PET_OCELOT",
+     "items": [
+      "OCELOT;4"
+     ],
+     "slot": "pet",
+     "gain": 10,
+     "gain_text": "+10 Ferocity at level 100",
+     "have": {
+      "pet": "OCELOT",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "other",
+     "ironman": "Craft at Jungle Log collection; upgrade rarity at Kat.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ocelot_Pet"
+    },
+    {
+     "id": "rf_dirty",
+     "name": "Dirty reforge on your sword",
+     "kind": "reforge",
+     "phase": "Mid",
+     "items": [
+      "DIRT_BOTTLE"
+     ],
+     "gain": 12,
+     "gain_text": "+12 on a Legendary sword (also +15 Attack Speed)",
+     "have": {
+      "reforge": "dirty"
+     },
+     "source": "upgrade",
+     "ironman": "Reforge stones come from the source on the stone's wiki page; apply them at a Reforge Anvil (Hub Blacksmith). Basic reforges roll at the Blacksmith for coins.",
+     "note": "Numbers are for Legendary swords.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bottle_of_Sand"
+    },
+    {
+     "id": "armor_werewolf",
+     "name": "Werewolf Armor",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "WEREWOLF_HELMET",
+      "WEREWOLF_CHESTPLATE",
+      "WEREWOLF_LEGGINGS",
+      "WEREWOLF_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 40,
+     "gain_text": "+40 for the full set",
+     "have": {
+      "item": [
+       "WEREWOLF_HELMET",
+       "WEREWOLF_CHESTPLATE",
+       "WEREWOLF_LEGGINGS",
+       "WEREWOLF_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "craft",
+     "ironman": "Craft from Werewolf Skins (Werewolf, Spooky Festival sea creature).",
+     "note": "Most players keep a stronger set; slot Ferocity in with reforges instead.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Werewolf_Armor"
+    },
+    {
+     "id": "pet_tiger",
+     "name": "Legendary Tiger pet",
+     "kind": "pet",
+     "phase": "Mid",
+     "icon": "PET_TIGER",
+     "items": [
+      "TIGER;4"
+     ],
+     "slot": "pet",
+     "gain": 15,
+     "gain_text": "+25 Ferocity at level 100",
+     "have": {
+      "pet": "TIGER",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "other",
+     "ironman": "Oringo sells it during the Traveling Zoo event; level it to 100.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tiger_Pet"
+    },
+    {
+     "id": "w_flaming_flay",
+     "name": "Flaming Flay",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "FLAMING_FLAY"
+     ],
+     "slot": "weapon",
+     "gain": 25,
+     "gain_text": "+25",
+     "have": {
+      "item": [
+       "FLAMING_FLAY"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from a Soul Whip (Lord Jawbus drop), Braided Griffin Feather, Brimstone Handle and Hotspot/Lava Water Orbs.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Flaming_Flay"
+    },
+    {
+     "id": "vicious",
+     "name": "Vicious V on your weapon",
+     "kind": "enchant",
+     "phase": "Late",
+     "items": [
+      "ENCHANTED_BOOK"
+     ],
+     "gain": 5,
+     "gain_text": "+3/+4/+5 at III/IV/V",
+     "have": {
+      "enchant": "vicious",
+      "min": 5
+     },
+     "source": "drop",
+     "ironman": "Vicious III from the Dark Auction (Sirius); combine books up to V.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Vicious"
+    },
+    {
+     "id": "w_hyperion",
+     "name": "Hyperion",
+     "kind": "item",
+     "phase": "End",
+     "items": [
+      "HYPERION"
+     ],
+     "slot": "weapon",
+     "gain": 5,
+     "gain_text": "+30 (Valkyrie +60)",
+     "req": [
+      {
+       "floor": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "HYPERION"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft a Necron Blade (Necron Handle, F7 chests) with 8 Giant Fragments; Hyperion/Valkyrie/Astraea/Scylla all have Ferocity.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hyperion"
+    },
+    {
+     "id": "w_valkyrie",
+     "name": "Valkyrie",
+     "kind": "item",
+     "phase": "End",
+     "items": [
+      "VALKYRIE"
+     ],
+     "slot": "weapon",
+     "gain": 30,
+     "gain_text": "+60",
+     "req": [
+      {
+       "floor": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "VALKYRIE"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Same Necron Blade path, with Diamante's Handles (F7 chests).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Valkyrie"
+    },
+    {
+     "id": "gloves_manticore",
+     "name": "Manticore Claw",
+     "kind": "equipment",
+     "phase": "End",
+     "items": [
+      "MANTICORE_CLAW"
+     ],
+     "slot": "gloves",
+     "gain": 4,
+     "gain_text": "+4 (also +2.5 Attack Speed)",
+     "have": {
+      "item": [
+       "MANTICORE_CLAW"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft with a Manti-core, Enchanted Ancient Claws and Enchanted Gold Blocks (Diana / Mythological Ritual).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Manticore_Claw"
+    }
+   ]
+  },
+  {
+   "id": "intelligence",
+   "name": "Intelligence",
+   "aliases": [
+    "int"
+   ],
+   "symbol": "✎",
+   "colour": "b",
+   "about": "Your max Mana (100 + Intelligence) and the main scaling stat for mage abilities.",
+   "steps": [
+    {
+     "id": "skill_enchanting",
+     "name": "Enchanting skill",
+     "kind": "level",
+     "phase": "Early",
+     "items": [],
+     "gain": 106,
+     "gain_text": "+106 Intelligence at Enchanting 60",
+     "levels": {
+      "max": 60,
+      "now": {
+       "skill": "ENCHANTING"
+      },
+      "gain": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ]
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: level Enchanting by doing it.",
+     "note": "Enchanting also gives +0.5% Ability Damage per level.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Enchanting"
+    },
+    {
+     "id": "skill_alchemy",
+     "name": "Alchemy skill",
+     "kind": "level",
+     "phase": "Early",
+     "items": [],
+     "gain": 86,
+     "gain_text": "+86 Intelligence at Alchemy 50",
+     "levels": {
+      "max": 50,
+      "now": {
+       "skill": "ALCHEMY"
+      },
+      "gain": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ]
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: level Alchemy by doing it.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Alchemy"
+    },
+    {
+     "id": "harp",
+     "name": "Harp songs",
+     "kind": "other",
+     "phase": "Early",
+     "items": [
+      "HARP",
+      "MELODY_HAIR"
+     ],
+     "gain": 28,
+     "gain_text": "+28 Intelligence for all songs (Melody's Hair accessory too)",
+     "have": {
+      "manual": "Finished every Harp and Personal Harp song"
+     },
+     "source": "quest",
+     "ironman": "Same on Ironman: play every song at Melody's Harp (Wizard Tower), then the Personal Harp songs.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Harp"
+    },
+    {
+     "id": "armor_wise_dragon",
+     "name": "Wise Dragon Armor",
+     "kind": "armor",
+     "phase": "Early",
+     "items": [
+      "WISE_DRAGON_HELMET",
+      "WISE_DRAGON_CHESTPLATE",
+      "WISE_DRAGON_LEGGINGS",
+      "WISE_DRAGON_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 350,
+     "gain_text": "+350 for the full set",
+     "have": {
+      "item": [
+       "WISE_DRAGON_HELMET",
+       "WISE_DRAGON_CHESTPLATE",
+       "WISE_DRAGON_LEGGINGS",
+       "WISE_DRAGON_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "craft",
+     "ironman": "Craft from Wise Dragon Fragments (End dragon fights).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wise_Dragon_Armor"
+    },
+    {
+     "id": "pet_sheep",
+     "name": "Legendary Sheep pet",
+     "kind": "pet",
+     "phase": "Early",
+     "icon": "PET_SHEEP",
+     "items": [
+      "SHEEP;4"
+     ],
+     "slot": "pet",
+     "gain": 100,
+     "gain_text": "+100 Intelligence at level 100 (also +20 Ability Damage)",
+     "have": {
+      "pet": "SHEEP",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "other",
+     "ironman": "Craft at Mutton collection with an Enchanted Egg; upgrade rarity at Kat.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sheep_Pet"
+    },
+    {
+     "id": "slayer_enderman",
+     "name": "Enderman Slayer levels",
+     "kind": "level",
+     "phase": "Mid",
+     "items": [
+      "NULL_SPHERE"
+     ],
+     "gain": 13,
+     "gain_text": "+13 Intelligence at Enderman Slayer 9",
+     "levels": {
+      "max": 9,
+      "now": {
+       "slayer": "enderman"
+      },
+      "gain": [
+       0,
+       2,
+       0,
+       2,
+       0,
+       5,
+       0,
+       4,
+       0
+      ]
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: kill Voidgloom Seraphs.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Enderman_Slayer"
+    },
+    {
+     "id": "perk_permanent_intelligence",
+     "name": "Forbidden Intelligence (Wither Essence Shop)",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [
+      "ESSENCE_WITHER"
+     ],
+     "gain": 10,
+     "gain_text": "+10 Intelligence at level 5",
+     "levels": {
+      "max": 5,
+      "now": {
+       "path": "member.player_data.perks.permanent_intelligence"
+      },
+      "gain": [
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "cost": [
+       {
+        "items": {
+         "ESSENCE_WITHER": 100
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_WITHER": 250
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_WITHER": 500
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_WITHER": 1000
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_WITHER": 1500
+        }
+       }
+      ]
+     },
+     "source": "shop",
+     "ironman": "Wither Essence from Catacombs chests (F4+) and salvaging dungeon gear; spend it at Malik in the Dungeon Hub.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Essence_Shops"
+    },
+    {
+     "id": "perk_catacombs_intelligence",
+     "name": "Intelligence Essence (Undead Essence Shop)",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [
+      "ESSENCE_UNDEAD"
+     ],
+     "gain": 75,
+     "gain_text": "+75 Intelligence at level 5",
+     "levels": {
+      "max": 5,
+      "now": {
+       "path": "member.player_data.perks.catacombs_intelligence"
+      },
+      "gain": [
+       15,
+       15,
+       15,
+       15,
+       15
+      ],
+      "cost": [
+       {
+        "items": {
+         "ESSENCE_UNDEAD": 1000
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_UNDEAD": 4000
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_UNDEAD": 6000
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_UNDEAD": 8000
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_UNDEAD": 10000
+        }
+       }
+      ]
+     },
+     "source": "shop",
+     "ironman": "Undead Essence from every Catacombs run and salvaging; spend it at Malik in the Dungeon Hub.",
+     "note": "Only inside the Catacombs.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Essence_Shops"
+    },
+    {
+     "id": "defuse_kit",
+     "name": "Defuse Kit traps",
+     "kind": "other",
+     "phase": "Mid",
+     "items": [
+      "DEFUSE_KIT"
+     ],
+     "gain": 10,
+     "gain_text": "+1 Intelligence per milestone, up to +10",
+     "have": {
+      "manual": "Defuse Kit shows +10 Intelligence"
+     },
+     "source": "quest",
+     "ironman": "Same on Ironman: buy a Defuse Kit (Catacombs) and defuse traps in dungeon runs.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Defuse_Kit"
+    },
+    {
+     "id": "armor_aurora",
+     "name": "Aurora Armor",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "AURORA_HELMET",
+      "AURORA_CHESTPLATE",
+      "AURORA_LEGGINGS",
+      "AURORA_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 450,
+     "gain_text": "+800 for the full set",
+     "have": {
+      "item": [
+       "AURORA_HELMET",
+       "AURORA_CHESTPLATE",
+       "AURORA_LEGGINGS",
+       "AURORA_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "drop",
+     "ironman": "Kuudra paid chests (Aurora pieces).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Aurora_Armor"
+    },
+    {
+     "id": "w_spirit_sceptre",
+     "name": "Spirit Sceptre",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "BAT_WAND"
+     ],
+     "slot": "weapon",
+     "gain": 300,
+     "gain_text": "+300",
+     "req": [
+      {
+       "floor": 4
+      }
+     ],
+     "have": {
+      "item": [
+       "BAT_WAND"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from 3 Spirit Wings (Catacombs F4) and Enchanted Lapis Blocks.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spirit_Sceptre"
+    },
+    {
+     "id": "neck_lava_shell",
+     "name": "Lava Shell Necklace",
+     "kind": "equipment",
+     "phase": "Mid",
+     "items": [
+      "LAVA_SHELL_NECKLACE"
+     ],
+     "slot": "necklace",
+     "gain": 50,
+     "gain_text": "+50",
+     "have": {
+      "item": [
+       "LAVA_SHELL_NECKLACE"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Drop from Lava Sea Creatures (Lava Blaze/Pigman) when fishing in the Crimson Isle lava; also in Trophy fishing rewards.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Lava_Shell_Necklace"
+    },
+    {
+     "id": "acc_bat_artifact",
+     "name": "Bat Artifact",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "BAT_ARTIFACT"
+     ],
+     "gain": 3,
+     "gain_text": "+3 Intelligence",
+     "have": {
+      "item": [
+       "BAT_ARTIFACT"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Upgrade from the Bat Talisman and Bat Ring (see its wiki page).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bat_Artifact"
+    },
+    {
+     "id": "pet_endermite",
+     "name": "Mythic Endermite pet",
+     "kind": "pet",
+     "phase": "Mid",
+     "icon": "PET_ENDERMITE",
+     "items": [
+      "ENDERMITE;5"
+     ],
+     "slot": "pet",
+     "gain": 50,
+     "gain_text": "+150 Intelligence at level 100",
+     "have": {
+      "pet": "ENDERMITE",
+      "rarity": "MYTHIC",
+      "min": 100
+     },
+     "source": "other",
+     "ironman": "Craft at Ender Pearl collection; Mythic upgrade at Kat with Mixed Mite Gel (Rift).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Endermite_Pet"
+    },
+    {
+     "id": "accessory_power",
+     "name": "Accessory power: Inspired",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [],
+     "gain": 399,
+     "gain_text": "+399 Intelligence at 750 Magical Power (Inspired); grows with Magical Power",
+     "have": {
+      "path": "member.accessory_bag_storage.highest_magical_power",
+      "min": 750
+     },
+     "source": "npc",
+     "ironman": "Same on Ironman: talk to Maxwell (Thaumaturgist, Hub) once your Accessory Bag has accessories. More accessories = more Magical Power = bigger numbers.",
+     "note": "Every new unique accessory raises Magical Power. Use the Magical Power optimizer (talismans page) for the cheapest next accessories.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Accessory_Power"
+    },
+    {
+     "id": "tuning",
+     "name": "Tuning points into Intelligence",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [],
+     "gain": 150,
+     "gain_text": "+2 Intelligence per point; 75 points at 750 Magical Power",
+     "have": {
+      "path": "member.accessory_bag_storage.highest_magical_power",
+      "min": 750
+     },
+     "source": "npc",
+     "ironman": "Same on Ironman: Maxwell > Stats Tuning. 1 point per 10 Magical Power.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tuning_Points"
+    },
+    {
+     "id": "jyrre",
+     "name": "Refined Bottles of Jyrre",
+     "kind": "consumable",
+     "phase": "Late",
+     "items": [
+      "REFINED_BOTTLE_OF_JYRRE"
+     ],
+     "gain": 5,
+     "gain_text": "+1 Intelligence each, up to 5",
+     "have": {
+      "manual": "Drank 5 Refined Bottles of Jyrre"
+     },
+     "source": "drop",
+     "ironman": "Source: see its wiki page; drink up to 5.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Refined_Bottle_of_Jyrre"
+    },
+    {
+     "id": "perk_blessing_of_time",
+     "name": "Blessing of Time (Sun Gecko Essence Shop)",
+     "kind": "perk",
+     "phase": "Late",
+     "items": [],
+     "gain": 6,
+     "gain_text": "+2 Intelligence per level (3 levels)",
+     "have": {
+      "manual": "Blessing of Time III bought"
+     },
+     "source": "shop",
+     "ironman": "Sun Gecko Essence from the Sun Gecko in the Rift (Timecharm rewards); 155 essence for all 3 levels.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Essence_Shops%2FSun_Gecko"
+    },
+    {
+     "id": "armor_storm",
+     "name": "Storm's Armor",
+     "kind": "armor",
+     "phase": "Late",
+     "items": [
+      "WISE_WITHER_HELMET",
+      "WISE_WITHER_CHESTPLATE",
+      "WISE_WITHER_LEGGINGS",
+      "WISE_WITHER_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 350,
+     "gain_text": "+1150 for the full set",
+     "req": [
+      {
+       "floor": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "WISE_WITHER_HELMET",
+       "WISE_WITHER_CHESTPLATE",
+       "WISE_WITHER_LEGGINGS",
+       "WISE_WITHER_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "drop",
+     "ironman": "Storm's Armor: Catacombs Floor 7 chests.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Storm's_Armor"
+    },
+    {
+     "id": "big_brain",
+     "name": "Big Brain V on your helmet",
+     "kind": "enchant",
+     "phase": "Late",
+     "items": [
+      "BIG_BRAIN;5"
+     ],
+     "gain": 25,
+     "gain_text": "+15/+20/+25 at III/IV/V",
+     "have": {
+      "enchant": "big_brain",
+      "min": 5
+     },
+     "source": "drop",
+     "ironman": "Big Brain III drops from Voidgloom Seraph III/IV (Enchanting 21); combine to V.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Big_Brain"
+    },
+    {
+     "id": "smarty_pants",
+     "name": "Smarty Pants V on your leggings",
+     "kind": "enchant",
+     "phase": "Late",
+     "items": [
+      "ENCHANTED_BOOK"
+     ],
+     "gain": 25,
+     "gain_text": "+5 per level",
+     "have": {
+      "enchant": "smarty_pants",
+      "min": 5
+     },
+     "source": "drop",
+     "ironman": "Smarty Pants I drops from Voidgloom Seraph IV (2%); combine to V.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Smarty_Pants"
+    },
+    {
+     "id": "reflection",
+     "name": "Reflection V on your chestplate",
+     "kind": "enchant",
+     "phase": "Late",
+     "items": [
+      "ENCHANTED_BOOK"
+     ],
+     "gain": 10,
+     "gain_text": "+2 per level",
+     "have": {
+      "enchant": "reflection",
+      "min": 5
+     },
+     "source": "shop",
+     "ironman": "Dr. Emmett in the Rift sells the book bundle for 5,000 Motes + 16 Shadow Crux.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Reflection"
+    },
+    {
+     "id": "ultimate_wisdom",
+     "name": "Wisdom (ultimate) V on your armor",
+     "kind": "enchant",
+     "phase": "Late",
+     "items": [
+      "ENCHANTED_BOOK"
+     ],
+     "gain": 100,
+     "gain_text": "+1 to +5 Intelligence per 5 XP levels (up to +100 on a full set)",
+     "have": {
+      "enchant": "ultimate_wisdom",
+      "min": 5
+     },
+     "source": "drop",
+     "ironman": "Wisdom I from Catacombs F3-F7 chests, II from F5-F7; combine to V.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wisdom_Enchantment"
+    },
+    {
+     "id": "rf_necrotic",
+     "name": "Necrotic reforge on all 4 armor pieces",
+     "kind": "reforge",
+     "phase": "Late",
+     "items": [
+      "NECROMANCER_BROOCH"
+     ],
+     "gain": 150,
+     "gain_text": "+30 to +40 per Legendary piece",
+     "have": {
+      "reforge": "necrotic"
+     },
+     "source": "upgrade",
+     "ironman": "Reforge stones come from the source on the stone's wiki page; apply them at a Reforge Anvil (Hub Blacksmith). Basic reforges roll at the Blacksmith for coins.",
+     "note": "Numbers are for Legendary armor.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Necromancer's_Brooch"
+    },
+    {
+     "id": "neck_rift",
+     "name": "Rift Necklace",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "RIFT_NECKLACE_OUTSIDE"
+     ],
+     "slot": "necklace",
+     "gain": 35,
+     "gain_text": "+85 (grows with Timecharms)",
+     "have": {
+      "item": [
+       "RIFT_NECKLACE_OUTSIDE"
+      ]
+     },
+     "source": "quest",
+     "ironman": "Elise in the Rift: secure all Rift Timecharms. Stats grow per Timecharm.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Rift_Necklace"
+    },
+    {
+     "id": "acc_crux",
+     "name": "Celestial Starstone",
+     "kind": "accessory",
+     "phase": "Late",
+     "items": [
+      "CRUX_TALISMAN_7"
+     ],
+     "gain": 20,
+     "gain_text": "+20 Intelligence",
+     "have": {
+      "item": [
+       "CRUX_TALISMAN_7"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Upgrade the Crux Talisman in the Rift by killing Rift mobs (Celestial Starstone is the last tier).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Celestial_Starstone"
+    },
+    {
+     "id": "necrons_ladder",
+     "name": "Necron's Ladder",
+     "kind": "consumable",
+     "phase": "End",
+     "items": [
+      "NECRONS_LADDER"
+     ],
+     "gain": 1,
+     "gain_text": "+1 Intelligence",
+     "have": {
+      "manual": "Used a completed Necron's Ladder"
+     },
+     "source": "shop",
+     "ironman": "Regalia Room (Shen's Regalia) for 75M when it rotates in; fill it with 3 Necron's Handles from F7 chests, then eat it.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Necron's_Ladder"
+    },
+    {
+     "id": "armor_infernal_aurora",
+     "name": "Infernal Aurora Armor",
+     "kind": "armor",
+     "phase": "End",
+     "items": [
+      "INFERNAL_AURORA_HELMET",
+      "INFERNAL_AURORA_CHESTPLATE",
+      "INFERNAL_AURORA_LEGGINGS",
+      "INFERNAL_AURORA_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 866,
+     "gain_text": "+2016 for the full set",
+     "have": {
+      "item": [
+       "INFERNAL_AURORA_HELMET",
+       "INFERNAL_AURORA_CHESTPLATE",
+       "INFERNAL_AURORA_LEGGINGS",
+       "INFERNAL_AURORA_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "upgrade",
+     "ironman": "Prestige Aurora Hot > Burning > Fiery > Infernal on the Crimson Isle with Kuudra Teeth and Heavy Pearls.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Aurora_Armor"
+    },
+    {
+     "id": "w_hyperion",
+     "name": "Hyperion",
+     "kind": "item",
+     "phase": "End",
+     "items": [
+      "HYPERION"
+     ],
+     "slot": "weapon",
+     "gain": 50,
+     "gain_text": "+350",
+     "req": [
+      {
+       "floor": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "HYPERION"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft a Necron Blade (Necron Handle, F7 chests) with 8 Giant Fragments; Hyperion/Valkyrie/Astraea/Scylla all have Ferocity.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hyperion"
+    },
+    {
+     "id": "pet_subzero_wisp",
+     "name": "Legendary Subzero Wisp pet",
+     "kind": "pet",
+     "phase": "End",
+     "icon": "PET_SUBZERO_WISP",
+     "items": [
+      "SUBZERO_WISP;4"
+     ],
+     "slot": "pet",
+     "gain": 100,
+     "gain_text": "+250 Intelligence at level 100",
+     "have": {
+      "pet": "SUBZERO_WISP",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "other",
+     "ironman": "Craft the Wisp pet at Blaze Slayer 1, then evolve it (Droplet > Frost > Glacial > Subzero) with Blaze Slayer drops.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wisp_Pet"
+    },
+    {
+     "id": "gems_sapphire",
+     "name": "Perfect Sapphire in your gear",
+     "kind": "upgrade",
+     "phase": "End",
+     "items": [
+      "PERFECT_SAPPHIRE_GEM"
+     ],
+     "gain": 96,
+     "gain_text": "+24 per Perfect Sapphire in a Legendary item (about +96 for 4 slots)",
+     "have": {
+      "manual": "Your Sapphire slots hold Perfect Sapphire"
+     },
+     "source": "craft",
+     "ironman": "Sapphire comes from the Crystal Hollows (Precursor Remnants); refine to Perfect.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Gemstone_Slots"
+    }
+   ]
+  },
+  {
+   "id": "ability_damage",
+   "name": "Ability Damage",
+   "aliases": [
+    "ad",
+    "ability dmg",
+    "mage damage"
+   ],
+   "symbol": "๑",
+   "colour": "c",
+   "about": "Extra damage for item abilities (Hyperion, wands). Mage damage also scales with Intelligence.",
+   "steps": [
+    {
+     "id": "skill_enchanting",
+     "name": "Enchanting skill",
+     "kind": "level",
+     "phase": "Early",
+     "items": [],
+     "gain": 30,
+     "gain_text": "+0.5% Ability Damage per level (+30% at 60)",
+     "levels": {
+      "max": 60,
+      "now": {
+       "skill": "ENCHANTING"
+      },
+      "gain": 0.5
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: level Enchanting by doing it.",
+     "note": "Enchanting also gives +106 Intelligence.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Enchanting"
+    },
+    {
+     "id": "pet_sheep",
+     "name": "Legendary Sheep pet",
+     "kind": "pet",
+     "phase": "Early",
+     "icon": "PET_SHEEP",
+     "items": [
+      "SHEEP;4"
+     ],
+     "slot": "pet",
+     "gain": 20,
+     "gain_text": "+20 Ability Damage at level 100 (also +100 Intelligence)",
+     "have": {
+      "pet": "SHEEP",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "other",
+     "ironman": "Craft at Mutton collection with an Enchanted Egg; upgrade rarity at Kat.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sheep_Pet"
+    },
+    {
+     "id": "helm_dark_goggles",
+     "name": "Dark Goggles",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "DARK_GOGGLES"
+     ],
+     "slot": "helmet",
+     "gain": 25,
+     "gain_text": "+25",
+     "have": {
+      "item": [
+       "DARK_GOGGLES"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Buy from Ophelia (Dungeon Hub) for 80k coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dark_Goggles"
+    },
+    {
+     "id": "armor_aurora_ad",
+     "name": "Aurora Armor (Infernal for the most)",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "INFERNAL_AURORA_CHESTPLATE",
+      "INFERNAL_AURORA_LEGGINGS",
+      "INFERNAL_AURORA_BOOTS",
+      "AURORA_CHESTPLATE"
+     ],
+     "slot": "armor_body",
+     "gain": 40,
+     "gain_text": "+16 (Aurora) up to +40 (Infernal) for the full set; mages swap the helmet for Wither Goggles",
+     "have": {
+      "item": [
+       "INFERNAL_AURORA_CHESTPLATE",
+       "INFERNAL_AURORA_LEGGINGS",
+       "INFERNAL_AURORA_BOOTS"
+      ],
+      "min": 3
+     },
+     "source": "drop",
+     "ironman": "Kuudra paid chests; prestige to Infernal on the Crimson Isle.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Aurora_Armor"
+    },
+    {
+     "id": "helm_shadow_goggles",
+     "name": "Shadow Goggles",
+     "kind": "armor",
+     "phase": "Late",
+     "items": [
+      "SHADOW_GOGGLES"
+     ],
+     "slot": "helmet",
+     "gain": 10,
+     "gain_text": "+35",
+     "req": [
+      {
+       "floor": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "SHADOW_GOGGLES"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Catacombs Floor 6 chests.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Shadow_Goggles"
+    },
+    {
+     "id": "rf_loving",
+     "name": "Loving reforge on your chestplate",
+     "kind": "reforge",
+     "phase": "Late",
+     "items": [
+      "RED_SCARF"
+     ],
+     "gain": 5,
+     "gain_text": "+5% Ability Damage on a Legendary chestplate",
+     "have": {
+      "reforge": "loving"
+     },
+     "source": "upgrade",
+     "ironman": "Reforge stones come from the source on the stone's wiki page; apply them at a Reforge Anvil (Hub Blacksmith). Basic reforges roll at the Blacksmith for coins.",
+     "note": "Numbers are for Legendary chestplates.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Red_Scarf"
+    },
+    {
+     "id": "helm_wither_goggles",
+     "name": "Wither Goggles",
+     "kind": "armor",
+     "phase": "End",
+     "items": [
+      "WITHER_GOGGLES"
+     ],
+     "slot": "helmet",
+     "gain": 10,
+     "gain_text": "+45",
+     "have": {
+      "item": [
+       "WITHER_GOGGLES"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Ophelia upgrades Shadow Goggles for 5M coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wither_Goggles"
+    },
+    {
+     "id": "ultimate_chimera",
+     "name": "Chimera V on your weapon",
+     "kind": "enchant",
+     "phase": "End",
+     "items": [
+      "ENCHANTED_BOOK"
+     ],
+     "gain": 20,
+     "gain_text": "copies 20-100% of your pet stats: +20 Ability Damage with a Sheep pet at V",
+     "have": {
+      "enchant": "ultimate_chimera",
+      "min": 5
+     },
+     "source": "drop",
+     "ironman": "Chimera I drops from Minos Inquisitors (Diana, 2-2.5%); combine to V.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Chimera"
+    }
+   ]
+  },
+  {
+   "id": "magic_find",
+   "name": "Magic Find",
+   "aliases": [
+    "mf"
+   ],
+   "symbol": "✯",
+   "colour": "b",
+   "about": "Raises the chance of rare drops (under 5% drop chance) from mobs.",
+   "steps": [
+    {
+     "id": "skill_combat",
+     "name": "Combat skill",
+     "kind": "level",
+     "phase": "Early",
+     "items": [
+      "DIAMOND_SWORD"
+     ],
+     "gain": 20,
+     "gain_text": "+20 Magic Find at Combat 60 (about +0.3 per level, +0.4 from 41)",
+     "levels": {
+      "max": 60,
+      "now": {
+       "skill": "COMBAT"
+      },
+      "gain": [
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.4,
+       0.4,
+       0.4,
+       0.4,
+       0.4,
+       0.4,
+       0.4,
+       0.4,
+       0.4,
+       0.4,
+       0.4,
+       0.4,
+       0.4,
+       0.4,
+       0.4,
+       0.4,
+       0.4,
+       0.4,
+       0.4,
+       0.4
+      ]
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: level Combat by doing it.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Combat"
+    },
+    {
+     "id": "looting",
+     "name": "Looting VII on your sword",
+     "kind": "enchant",
+     "phase": "Mid",
+     "items": [
+      "ENCHANTED_BOOK"
+     ],
+     "gain": 25,
+     "gain_text": "+2.5/5/7.5/10/15/20/25 at I-VII",
+     "have": {
+      "enchant": "looting",
+      "min": 7
+     },
+     "source": "craft",
+     "ironman": "Looting I-IV from the Enchantment Table; higher levels: see the Looting wiki page.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Looting"
+    },
+    {
+     "id": "pet_megalodon",
+     "name": "Legendary Megalodon pet",
+     "kind": "pet",
+     "phase": "Mid",
+     "icon": "PET_MEGALODON",
+     "items": [
+      "MEGALODON;4"
+     ],
+     "slot": "pet",
+     "gain": 10,
+     "gain_text": "+10 Magic Find at level 100",
+     "have": {
+      "pet": "MEGALODON",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "other",
+     "ironman": "Drops from Great White Sharks (Fishing Festival, 1%); upgrade rarity at Kat with Great White Shark Teeth.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Megalodon_Pet"
+    },
+    {
+     "id": "pet_score",
+     "name": "Pet Score",
+     "kind": "other",
+     "phase": "Mid",
+     "items": [],
+     "gain": 13,
+     "gain_text": "+1 Magic Find at 10 Pet Score, up to +13 at 500",
+     "have": {
+      "manual": "Pet Score 500+"
+     },
+     "source": "other",
+     "ironman": "Same on Ironman: every unique pet at a new rarity adds Pet Score.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pet_Score"
+    },
+    {
+     "id": "community_mf",
+     "name": "Magic Find upgrade (Community Shop)",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [],
+     "gain": 5,
+     "gain_text": "+1 per level, up to +5 (account wide)",
+     "have": {
+      "manual": "Community Shop Magic Find at 5"
+     },
+     "source": "shop",
+     "ironman": "Bits from Booster Cookies, spent at Elizabeth's Community Shop.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Community_Shop"
+    },
+    {
+     "id": "acc_pulse_ring",
+     "name": "Pulse Ring",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "PULSE_RING"
+     ],
+     "gain": 0.5,
+     "gain_text": "+0.5 (upgrades up to +2 as Pulse Heirloom)",
+     "have": {
+      "item": [
+       "PULSE_RING"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from Orbs of Energy (Thunder, Crimson Isle fishing); upgrade with Thunder in a Bottle charge to Pulse Heirloom (+2).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pulse_Ring"
+    },
+    {
+     "id": "shard_cinderbat",
+     "name": "Cinderbat Shard attribute",
+     "kind": "other",
+     "phase": "Late",
+     "items": [],
+     "gain": 5,
+     "gain_text": "up to +5 Magic Find",
+     "have": {
+      "manual": "Cinderbat attribute maxed"
+     },
+     "source": "other",
+     "ironman": "Catch Cinderbat Shards on the Crimson Isle (Hunting) and level the attribute in your Hunting Box.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Attributes"
+    },
+    {
+     "id": "divine_gift",
+     "name": "Divine Gifts",
+     "kind": "consumable",
+     "phase": "Late",
+     "items": [
+      "DIVINE_GIFT"
+     ],
+     "gain": 5,
+     "gain_text": "+1 Magic Find each, up to 5",
+     "have": {
+      "manual": "Ate 5 Divine Gifts"
+     },
+     "source": "drop",
+     "ironman": "Rare drop from Minos Inquisitors (Diana); eat them.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Divine_Gift"
+    },
+    {
+     "id": "acc_four_leaf_clover",
+     "name": "Four-leaf Clover",
+     "kind": "accessory",
+     "phase": "Late",
+     "items": [
+      "FOUR_LEAF_CLOVER"
+     ],
+     "gain": 4,
+     "gain_text": "+4 Magic Find",
+     "have": {
+      "item": [
+       "FOUR_LEAF_CLOVER"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Source: see its wiki page.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Four-leaf_Clover"
+    },
+    {
+     "id": "acc_anguish",
+     "name": "Anguish Artifact",
+     "kind": "accessory",
+     "phase": "Late",
+     "items": [
+      "ANGUISH_ARTIFACT"
+     ],
+     "gain": 1.5,
+     "gain_text": "+1.5 Magic Find",
+     "have": {
+      "item": [
+       "ANGUISH_ARTIFACT"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Source: see its wiki page.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Anguish_Artifact"
+    },
+    {
+     "id": "dianas_bookshelf",
+     "name": "Diana's Bookshelf",
+     "kind": "consumable",
+     "phase": "Late",
+     "items": [
+      "DIANAS_BOOKSHELF"
+     ],
+     "gain": 1,
+     "gain_text": "+1",
+     "have": {
+      "manual": "Used Diana's Bookshelf"
+     },
+     "source": "drop",
+     "ironman": "Drops from Mythological Ritual burrows (Diana); use it.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Diana's_Bookshelf"
+    },
+    {
+     "id": "necrons_ladder",
+     "name": "Necron's Ladder",
+     "kind": "consumable",
+     "phase": "End",
+     "items": [
+      "NECRONS_LADDER"
+     ],
+     "gain": 1,
+     "gain_text": "+1 Magic Find",
+     "have": {
+      "manual": "Used a completed Necron's Ladder"
+     },
+     "source": "shop",
+     "ironman": "Regalia Room (Shen's Regalia) for 75M when it rotates in; fill it with 3 Necron's Handles from F7 chests, then eat it.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Necron's_Ladder"
+    }
+   ]
+  },
+  {
+   "id": "speed",
+   "name": "Speed",
+   "aliases": [
+    "spd",
+    "walk speed"
+   ],
+   "symbol": "✦",
+   "colour": "f",
+   "about": "How fast you walk. Base 100; capped at 400 (500 with some items).",
+   "cap": 400,
+   "steps": [
+    {
+     "id": "slayer_wolf",
+     "name": "Wolf Slayer levels",
+     "kind": "level",
+     "phase": "Early",
+     "items": [
+      "WOLF_TOOTH"
+     ],
+     "gain": 3,
+     "gain_text": "+3 Speed at Wolf Slayer 9",
+     "levels": {
+      "max": 9,
+      "now": {
+       "slayer": "wolf"
+      },
+      "gain": [
+       1,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0
+      ]
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: kill Sven Packmasters.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wolf_Slayer"
+    },
+    {
+     "id": "acc_speed_talisman",
+     "name": "Speed Talisman",
+     "kind": "accessory",
+     "phase": "Early",
+     "items": [
+      "SPEED_TALISMAN"
+     ],
+     "slot": "acc_speed",
+     "gain": 1,
+     "gain_text": "+1",
+     "have": {
+      "item": [
+       "SPEED_TALISMAN"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft at Sugar Cane collection II.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Speed_Talisman"
+    },
+    {
+     "id": "acc_speed_ring",
+     "name": "Speed Ring",
+     "kind": "accessory",
+     "phase": "Early",
+     "items": [
+      "SPEED_RING"
+     ],
+     "slot": "acc_speed",
+     "gain": 2,
+     "gain_text": "+3",
+     "have": {
+      "item": [
+       "SPEED_RING"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Upgrade the Speed Talisman (Sugar Cane collection).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Speed_Ring"
+    },
+    {
+     "id": "sugar_rush",
+     "name": "Sugar Rush III on your boots",
+     "kind": "enchant",
+     "phase": "Early",
+     "items": [
+      "SUGAR_RUSH;3"
+     ],
+     "gain": 6,
+     "gain_text": "+2 per level",
+     "have": {
+      "enchant": "sugar_rush",
+      "min": 3
+     },
+     "source": "craft",
+     "ironman": "Sugar Rush books from Sugar Cane collection; combine to III.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sugar_Rush"
+    },
+    {
+     "id": "pet_ocelot",
+     "name": "Legendary Ocelot pet",
+     "kind": "pet",
+     "phase": "Early",
+     "icon": "PET_OCELOT",
+     "items": [
+      "OCELOT;4"
+     ],
+     "slot": "pet",
+     "gain": 50,
+     "gain_text": "+50 Speed at level 100",
+     "have": {
+      "pet": "OCELOT",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "other",
+     "ironman": "Craft at Jungle Log collection; upgrade rarity at Kat.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ocelot_Pet"
+    },
+    {
+     "id": "perk_permanent_speed",
+     "name": "Forbidden Speed (Wither Essence Shop)",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [
+      "ESSENCE_WITHER"
+     ],
+     "gain": 2,
+     "gain_text": "+2 Speed at level 2",
+     "levels": {
+      "max": 2,
+      "now": {
+       "path": "member.player_data.perks.permanent_speed"
+      },
+      "gain": [
+       1,
+       1
+      ],
+      "cost": [
+       {
+        "items": {
+         "ESSENCE_WITHER": 100
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_WITHER": 250
+        }
+       }
+      ]
+     },
+     "source": "shop",
+     "ironman": "Wither Essence from Catacombs chests (F4+) and salvaging dungeon gear; spend it at Malik in the Dungeon Hub.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Essence_Shops"
+    },
+    {
+     "id": "acc_speed_artifact",
+     "name": "Speed Artifact",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "SPEED_ARTIFACT"
+     ],
+     "slot": "acc_speed",
+     "gain": 2,
+     "gain_text": "+5",
+     "have": {
+      "item": [
+       "SPEED_ARTIFACT"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Upgrade the Speed Ring (Sugar Cane collection).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Speed_Artifact"
+    },
+    {
+     "id": "acc_speed_relic",
+     "name": "Speed Relic",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "SPEED_RELIC"
+     ],
+     "slot": "acc_speed",
+     "gain": 2,
+     "gain_text": "+7",
+     "have": {
+      "item": [
+       "SPEED_RELIC"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Upgrade the Speed Artifact (Sugar Cane collection line).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Speed_Relic"
+    },
+    {
+     "id": "armor_young_dragon",
+     "name": "Young Dragon Armor",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "YOUNG_DRAGON_HELMET",
+      "YOUNG_DRAGON_CHESTPLATE",
+      "YOUNG_DRAGON_LEGGINGS",
+      "YOUNG_DRAGON_BOOTS"
+     ],
+     "slot": "armor_speed",
+     "gain": 80,
+     "gain_text": "+80 for the full set",
+     "have": {
+      "item": [
+       "YOUNG_DRAGON_HELMET",
+       "YOUNG_DRAGON_CHESTPLATE",
+       "YOUNG_DRAGON_LEGGINGS",
+       "YOUNG_DRAGON_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "craft",
+     "ironman": "Craft from Young Dragon Fragments (End dragon fights).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Young_Dragon_Armor"
+    },
+    {
+     "id": "armor_thermodynamic",
+     "name": "Thermodynamic Armor",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "THERMODYNAMIC_HELMET",
+      "THERMODYNAMIC_CHESTPLATE",
+      "THERMODYNAMIC_LEGGINGS",
+      "THERMODYNAMIC_BOOTS"
+     ],
+     "slot": "armor_speed",
+     "gain": 20,
+     "gain_text": "+100 for the full set",
+     "have": {
+      "item": [
+       "THERMODYNAMIC_HELMET",
+       "THERMODYNAMIC_CHESTPLATE",
+       "THERMODYNAMIC_LEGGINGS",
+       "THERMODYNAMIC_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "craft",
+     "ironman": "Upgrade Speedster Armor with Cane Knots and Enchanted Sugar Cane (Garden).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Thermodynamic_Armor"
+    },
+    {
+     "id": "tuning",
+     "name": "Tuning points into Speed",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [],
+     "gain": 112.5,
+     "gain_text": "+1.5 Speed per point; 75 points at 750 Magical Power",
+     "have": {
+      "path": "member.accessory_bag_storage.highest_magical_power",
+      "min": 750
+     },
+     "source": "npc",
+     "ironman": "Same on Ironman: Maxwell > Stats Tuning. 1 point per 10 Magical Power.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tuning_Points"
+    },
+    {
+     "id": "acc_bat_artifact",
+     "name": "Bat Artifact",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "BAT_ARTIFACT"
+     ],
+     "gain": 3,
+     "gain_text": "+3 Speed",
+     "have": {
+      "item": [
+       "BAT_ARTIFACT"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Upgrade from the Bat Talisman and Bat Ring (see its wiki page).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bat_Artifact"
+    },
+    {
+     "id": "perk_blessing_of_time",
+     "name": "Blessing of Time (Sun Gecko Essence Shop)",
+     "kind": "perk",
+     "phase": "Late",
+     "items": [],
+     "gain": 3,
+     "gain_text": "+1 Speed per level (3 levels)",
+     "have": {
+      "manual": "Blessing of Time III bought"
+     },
+     "source": "shop",
+     "ironman": "Sun Gecko Essence from the Sun Gecko in the Rift (Timecharm rewards); 155 essence for all 3 levels.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Essence_Shops%2FSun_Gecko"
+    },
+    {
+     "id": "pet_black_cat",
+     "name": "Legendary Black Cat pet",
+     "kind": "pet",
+     "phase": "Late",
+     "icon": "PET_BLACK_CAT",
+     "items": [
+      "BLACK_CAT;4"
+     ],
+     "slot": "pet",
+     "gain": 25,
+     "gain_text": "+75 Speed at level 100",
+     "have": {
+      "pet": "BLACK_CAT",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "other",
+     "ironman": "Fear Mongerer (Spooky Festival) for 2,000 Purple Candy.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Black_Cat_Pet"
+    },
+    {
+     "id": "pet_skeleton_horse",
+     "name": "Legendary Skeleton Horse pet",
+     "kind": "pet",
+     "phase": "Late",
+     "icon": "PET_SKELETON_HORSE",
+     "items": [
+      "SKELETON_HORSE;4"
+     ],
+     "slot": "pet",
+     "gain": 75,
+     "gain_text": "+150 Speed at level 100",
+     "have": {
+      "pet": "SKELETON_HORSE",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "other",
+     "ironman": "Spooky Festival: collect 5,000+ points in one festival.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Skeleton_Horse_Pet"
+    },
+    {
+     "id": "acc_crux",
+     "name": "Celestial Starstone",
+     "kind": "accessory",
+     "phase": "Late",
+     "items": [
+      "CRUX_TALISMAN_7"
+     ],
+     "gain": 3,
+     "gain_text": "+3 Speed",
+     "have": {
+      "item": [
+       "CRUX_TALISMAN_7"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Upgrade the Crux Talisman in the Rift by killing Rift mobs (Celestial Starstone is the last tier).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Celestial_Starstone"
+    },
+    {
+     "id": "helm_racing",
+     "name": "Racing Helmet",
+     "kind": "armor",
+     "phase": "End",
+     "items": [
+      "RACING_HELMET"
+     ],
+     "slot": "helmet",
+     "gain": 400,
+     "gain_text": "+400 (caps you out on its own)",
+     "have": {
+      "item": [
+       "RACING_HELMET"
+      ]
+     },
+     "source": "other",
+     "ironman": "Bid on it at Shen's Auction when it appears (top 10 bidders win).",
+     "note": "Speed is capped at 400 (500 with some items).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Racing_Helmet"
+    }
+   ]
+  },
+  {
+   "id": "vitality",
+   "name": "Vitality",
+   "aliases": [
+    "vit"
+   ],
+   "symbol": "♨",
+   "colour": "4",
+   "about": "Raises all healing you receive (base 100 = normal healing).",
+   "steps": [
+    {
+     "id": "helm_zombie_heart",
+     "name": "Zombie's Heart",
+     "kind": "armor",
+     "phase": "Early",
+     "items": [
+      "ZOMBIE_HEART"
+     ],
+     "slot": "helmet",
+     "gain": 30,
+     "gain_text": "+30",
+     "have": {
+      "item": [
+       "ZOMBIE_HEART"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft at Rotten Flesh collection VI.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Zombie's_Heart"
+    },
+    {
+     "id": "acc_healing_talisman",
+     "name": "Healing Talisman",
+     "kind": "accessory",
+     "phase": "Early",
+     "items": [
+      "HEALING_TALISMAN"
+     ],
+     "slot": "acc_healing",
+     "gain": 2,
+     "gain_text": "+2",
+     "have": {
+      "item": [
+       "HEALING_TALISMAN"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft (see its wiki page).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Healing_Talisman"
+    },
+    {
+     "id": "perk_unbreaking",
+     "name": "Unbreaking (Gold Essence Shop)",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [
+      "ESSENCE_GOLD"
+     ],
+     "gain": 5,
+     "gain_text": "+1 Vitality per level (5 levels)",
+     "levels": {
+      "max": 5,
+      "now": {
+       "path": "member.player_data.perks.unbreaking"
+      },
+      "gain": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     "source": "shop",
+     "ironman": "Gold Essence from Gold collection/Mining and salvaging; spend it at Marigold.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Gold_Essence_Shop"
+    },
+    {
+     "id": "helm_crystallized_heart",
+     "name": "Crystallized Heart",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "CRYSTALLIZED_HEART"
+     ],
+     "slot": "helmet",
+     "gain": 10,
+     "gain_text": "+40",
+     "req": [
+      {
+       "slayer": "zombie",
+       "min": 3
+      }
+     ],
+     "have": {
+      "item": [
+       "CRYSTALLIZED_HEART"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from a Zombie's Heart and Enchanted Diamonds at Zombie Slayer 3.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Crystallized_Heart"
+    },
+    {
+     "id": "helm_revived_heart",
+     "name": "Revived Heart",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "REVIVED_HEART"
+     ],
+     "slot": "helmet",
+     "gain": 10,
+     "gain_text": "+50",
+     "have": {
+      "item": [
+       "REVIVED_HEART"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from 8 Zombie's Hearts and a Crystallized Heart.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Revived_Heart"
+    },
+    {
+     "id": "acc_healing_ring",
+     "name": "Healing Ring",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "HEALING_RING"
+     ],
+     "slot": "acc_healing",
+     "gain": 2,
+     "gain_text": "+4",
+     "have": {
+      "item": [
+       "HEALING_RING"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Upgrade the Healing Talisman (see its wiki page).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Healing_Ring"
+    },
+    {
+     "id": "acc_survivor_cube",
+     "name": "Survivor Cube",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "SURVIVOR_CUBE"
+     ],
+     "gain": 3,
+     "gain_text": "+3 Vitality",
+     "have": {
+      "item": [
+       "SURVIVOR_CUBE"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Source: see its wiki page.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Survivor_Cube"
+    },
+    {
+     "id": "pet_ghoul",
+     "name": "Legendary Ghoul pet",
+     "kind": "pet",
+     "phase": "Mid",
+     "icon": "PET_GHOUL",
+     "items": [
+      "GHOUL;4"
+     ],
+     "slot": "pet",
+     "gain": 15,
+     "gain_text": "+15 Vitality at level 100 (also +25 Mending)",
+     "have": {
+      "pet": "GHOUL",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "other",
+     "ironman": "Drops from Ghouls; upgrade rarity at Kat with Golden Powder.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ghoul_Pet"
+    },
+    {
+     "id": "helm_reaper_mask",
+     "name": "Reaper Mask",
+     "kind": "armor",
+     "phase": "Late",
+     "items": [
+      "REAPER_MASK"
+     ],
+     "slot": "helmet",
+     "gain": 10,
+     "gain_text": "+60",
+     "have": {
+      "item": [
+       "REAPER_MASK"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from a Revived Heart, a Beheaded Horror and Revenant Viscera (Revenant Horror drops).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Reaper_Mask"
+    },
+    {
+     "id": "brace_blood_injector",
+     "name": "Blood Injector",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "BLOOD_INJECTOR"
+     ],
+     "slot": "gloves",
+     "gain": 5,
+     "gain_text": "+5",
+     "have": {
+      "item": [
+       "BLOOD_INJECTOR"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from an Ever Regenerating Heart, Golden Teeth and Enchanted Leather (Sven drops).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blood_Injector"
+    },
+    {
+     "id": "w_mosquito_bow",
+     "name": "Mosquito Shortbow",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "MOSQUITO_BOW"
+     ],
+     "gain": 20,
+     "gain_text": "+20 (a bow; counts while held)",
+     "have": {
+      "item": [
+       "MOSQUITO_BOW",
+       "STARRED_MOSQUITO_BOW"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from a Spider Shortbow, Digested Mosquito, Tarantula Catalysts and Silk (Spider Slayer drops).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Mosquito_Shortbow"
+    }
+   ]
+  },
+  {
+   "id": "mending",
+   "name": "Mending",
+   "aliases": [
+    "heal power"
+   ],
+   "symbol": "☄",
+   "colour": "a",
+   "about": "Raises the healing you give to others (healer abilities, Wand of Healing...). Base 100.",
+   "steps": [
+    {
+     "id": "helm_zombie_heart",
+     "name": "Zombie's Heart",
+     "kind": "armor",
+     "phase": "Early",
+     "items": [
+      "ZOMBIE_HEART"
+     ],
+     "slot": "helmet",
+     "gain": 30,
+     "gain_text": "+30",
+     "have": {
+      "item": [
+       "ZOMBIE_HEART"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft at Rotten Flesh collection VI.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Zombie's_Heart"
+    },
+    {
+     "id": "helm_crystallized_heart",
+     "name": "Crystallized Heart",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "CRYSTALLIZED_HEART"
+     ],
+     "slot": "helmet",
+     "gain": 10,
+     "gain_text": "+40",
+     "req": [
+      {
+       "slayer": "zombie",
+       "min": 3
+      }
+     ],
+     "have": {
+      "item": [
+       "CRYSTALLIZED_HEART"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from a Zombie's Heart and Enchanted Diamonds at Zombie Slayer 3.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Crystallized_Heart"
+    },
+    {
+     "id": "helm_revived_heart",
+     "name": "Revived Heart",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "REVIVED_HEART"
+     ],
+     "slot": "helmet",
+     "gain": 10,
+     "gain_text": "+50",
+     "have": {
+      "item": [
+       "REVIVED_HEART"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from 8 Zombie's Hearts and a Crystallized Heart.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Revived_Heart"
+    },
+    {
+     "id": "pet_ghoul",
+     "name": "Legendary Ghoul pet",
+     "kind": "pet",
+     "phase": "Mid",
+     "icon": "PET_GHOUL",
+     "items": [
+      "GHOUL;4"
+     ],
+     "slot": "pet",
+     "gain": 25,
+     "gain_text": "+25 Mending at level 100 (also +15 Vitality)",
+     "have": {
+      "pet": "GHOUL",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "other",
+     "ironman": "Drops from Ghouls; upgrade rarity at Kat with Golden Powder.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ghoul_Pet"
+    },
+    {
+     "id": "armor_hollow",
+     "name": "Hollow Armor",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "HOLLOW_HELMET",
+      "HOLLOW_CHESTPLATE",
+      "HOLLOW_LEGGINGS",
+      "HOLLOW_BOOTS"
+     ],
+     "slot": "armor_body",
+     "gain": 20,
+     "gain_text": "+20 for the full set",
+     "have": {
+      "item": [
+       "HOLLOW_HELMET",
+       "HOLLOW_CHESTPLATE",
+       "HOLLOW_LEGGINGS",
+       "HOLLOW_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "drop",
+     "ironman": "Kuudra paid chests (Hollow pieces).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hollow_Armor"
+    },
+    {
+     "id": "armor_holy_dragon",
+     "name": "Holy Dragon Armor",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "HOLY_DRAGON_HELMET",
+      "HOLY_DRAGON_CHESTPLATE",
+      "HOLY_DRAGON_LEGGINGS",
+      "HOLY_DRAGON_BOOTS"
+     ],
+     "slot": "armor_body",
+     "gain": 20,
+     "gain_text": "+40 for the full set",
+     "have": {
+      "item": [
+       "HOLY_DRAGON_HELMET",
+       "HOLY_DRAGON_CHESTPLATE",
+       "HOLY_DRAGON_LEGGINGS",
+       "HOLY_DRAGON_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "craft",
+     "ironman": "Craft from Holy Dragon Fragments (End dragon fights).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Holy_Dragon_Armor"
+    },
+    {
+     "id": "helm_reaper_mask",
+     "name": "Reaper Mask",
+     "kind": "armor",
+     "phase": "Late",
+     "items": [
+      "REAPER_MASK"
+     ],
+     "slot": "helmet",
+     "gain": 10,
+     "gain_text": "+60",
+     "have": {
+      "item": [
+       "REAPER_MASK"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from a Revived Heart, a Beheaded Horror and Revenant Viscera (Revenant Horror drops).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Reaper_Mask"
+    },
+    {
+     "id": "armor_infernal_hollow",
+     "name": "Infernal Hollow Armor",
+     "kind": "armor",
+     "phase": "End",
+     "items": [
+      "INFERNAL_HOLLOW_HELMET",
+      "INFERNAL_HOLLOW_CHESTPLATE",
+      "INFERNAL_HOLLOW_LEGGINGS",
+      "INFERNAL_HOLLOW_BOOTS"
+     ],
+     "slot": "armor_body",
+     "gain": 8,
+     "gain_text": "+48 for the full set",
+     "have": {
+      "item": [
+       "INFERNAL_HOLLOW_HELMET",
+       "INFERNAL_HOLLOW_CHESTPLATE",
+       "INFERNAL_HOLLOW_LEGGINGS",
+       "INFERNAL_HOLLOW_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "upgrade",
+     "ironman": "Prestige Hollow Hot > Burning > Fiery > Infernal on the Crimson Isle with Kuudra Teeth and Heavy Pearls.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hollow_Armor"
+    }
+   ]
+  },
+  {
+   "id": "combat_wisdom",
+   "name": "Combat Wisdom",
+   "aliases": [
+    "cw",
+    "combat xp"
+   ],
+   "symbol": "☯",
+   "colour": "3",
+   "about": "More Combat skill XP: +1% per point.",
+   "steps": [
+    {
+     "id": "cw_slayer_zombie",
+     "name": "Beat every Revenant Horror tier once",
+     "kind": "level",
+     "phase": "Early",
+     "items": [],
+     "gain": 7,
+     "gain_text": "+1 per T1-T3, +2 per T4/T5 (+7 total)",
+     "have": {
+      "path": "member.slayer.slayer_bosses.zombie.boss_kills_tier_4",
+      "min": 1
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: beat Revenant Horror T1 to T5 once each.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Combat_Wisdom"
+    },
+    {
+     "id": "cw_slayer_spider",
+     "name": "Beat every Tarantula Broodfather tier once",
+     "kind": "level",
+     "phase": "Early",
+     "items": [],
+     "gain": 7,
+     "gain_text": "+1 per T1-T3, +2 per T4/T5 (+7 total)",
+     "have": {
+      "path": "member.slayer.slayer_bosses.spider.boss_kills_tier_4",
+      "min": 1
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: beat Tarantula Broodfather T1 to T5 once each.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Combat_Wisdom"
+    },
+    {
+     "id": "cw_slayer_wolf",
+     "name": "Beat every Sven Packmaster tier once",
+     "kind": "level",
+     "phase": "Mid",
+     "items": [],
+     "gain": 7,
+     "gain_text": "+1 per T1-T3, +2 per T4/T5 (+7 total)",
+     "have": {
+      "path": "member.slayer.slayer_bosses.wolf.boss_kills_tier_4",
+      "min": 1
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: beat Sven Packmaster T1 to T5 once each.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Combat_Wisdom"
+    },
+    {
+     "id": "cw_slayer_enderman",
+     "name": "Beat every Voidgloom Seraph tier once",
+     "kind": "level",
+     "phase": "Mid",
+     "items": [],
+     "gain": 5,
+     "gain_text": "+1 per T1-T3, +2 per T4/T5 (+5 total)",
+     "have": {
+      "path": "member.slayer.slayer_bosses.enderman.boss_kills_tier_3",
+      "min": 1
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: beat Voidgloom Seraph T1 to T4 once each.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Combat_Wisdom"
+    },
+    {
+     "id": "acc_ethologist_talisman",
+     "name": "Ethologist Talisman",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "HUNTER_TALISMAN"
+     ],
+     "slot": "acc_ethologist",
+     "gain": 1,
+     "gain_text": "+1",
+     "req": [
+      {
+       "slayer": "wolf",
+       "min": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "HUNTER_TALISMAN"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from Golden Teeth (Sven drops) at Wolf Slayer 6.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ethologist_Talisman"
+    },
+    {
+     "id": "acc_ethologist_ring",
+     "name": "Ethologist Ring",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "HUNTER_RING"
+     ],
+     "slot": "acc_ethologist",
+     "gain": 1,
+     "gain_text": "+2",
+     "have": {
+      "item": [
+       "HUNTER_RING"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Upgrade the Ethologist Talisman with Golden Teeth.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ethologist_Ring"
+    },
+    {
+     "id": "cloak_destruction",
+     "name": "Destruction Cloak",
+     "kind": "equipment",
+     "phase": "Mid",
+     "items": [
+      "DESTRUCTION_CLOAK"
+     ],
+     "slot": "cloak",
+     "gain": 2,
+     "gain_text": "+2",
+     "req": [
+      {
+       "slayer": "blaze",
+       "min": 5
+      }
+     ],
+     "have": {
+      "item": [
+       "DESTRUCTION_CLOAK"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft at Blaze Slayer 5.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Destruction_Cloak"
+    },
+    {
+     "id": "training_spider",
+     "name": "Spider Training (Spider Essence Shop)",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [
+      "ESSENCE_SPIDER"
+     ],
+     "gain": 10,
+     "gain_text": "+3/+5/+10, only in the Spider's Den",
+     "have": {
+      "manual": "Spider Training level 3"
+     },
+     "source": "shop",
+     "ironman": "Spider Essence from Tarantula Broodfathers; spend it at the Spider Tamer.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spider_Essence_Shop"
+    },
+    {
+     "id": "training_ender",
+     "name": "Ender Training (Dragon Essence Shop)",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [
+      "ESSENCE_DRAGON"
+     ],
+     "gain": 7,
+     "gain_text": "+3/+5/+7, only in The End",
+     "have": {
+      "manual": "Ender Training level 3"
+     },
+     "source": "shop",
+     "ironman": "Dragon Essence from End dragon fights; spend it at Tyzzo.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dragon_Essence_Shop"
+    },
+    {
+     "id": "cw_slayer_blaze",
+     "name": "Beat every Inferno Demonlord tier once",
+     "kind": "level",
+     "phase": "Late",
+     "items": [],
+     "gain": 5,
+     "gain_text": "+1 per T1-T3, +2 per T4/T5 (+5 total)",
+     "have": {
+      "path": "member.slayer.slayer_bosses.blaze.boss_kills_tier_3",
+      "min": 1
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: beat Inferno Demonlord T1 to T4 once each.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Combat_Wisdom"
+    },
+    {
+     "id": "cw_slayer_vampire",
+     "name": "Beat every Riftstalker Bloodfiend tier once",
+     "kind": "level",
+     "phase": "Late",
+     "items": [],
+     "gain": 7,
+     "gain_text": "+1 per T1-T3, +2 per T4/T5 (+7 total)",
+     "have": {
+      "path": "member.slayer.slayer_bosses.vampire.boss_kills_tier_4",
+      "min": 1
+     },
+     "source": "level",
+     "ironman": "Same on Ironman: beat Riftstalker Bloodfiend T1 to T5 once each.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Combat_Wisdom"
+    },
+    {
+     "id": "acc_ethologist_artifact",
+     "name": "Ethologist Artifact",
+     "kind": "accessory",
+     "phase": "Late",
+     "items": [
+      "ETHOLOGIST_ARTIFACT"
+     ],
+     "slot": "acc_ethologist",
+     "gain": 1,
+     "gain_text": "+3",
+     "have": {
+      "item": [
+       "ETHOLOGIST_ARTIFACT"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Upgrade with Golden Teeth and an Ever Regenerating Heart.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ethologist_Artifact"
+    },
+    {
+     "id": "cloak_annihilation",
+     "name": "Annihilation Cloak",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "ANNIHILATION_CLOAK"
+     ],
+     "slot": "cloak",
+     "gain": 2,
+     "gain_text": "+4",
+     "req": [
+      {
+       "slayer": "blaze",
+       "min": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "ANNIHILATION_CLOAK",
+       "STARRED_ANNIHILATION_CLOAK"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft at Blaze Slayer 6 (upgrade from Destruction Cloak).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Annihilation_Cloak"
+    },
+    {
+     "id": "neck_rift",
+     "name": "Rift Necklace",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "RIFT_NECKLACE_OUTSIDE"
+     ],
+     "slot": "necklace",
+     "gain": 1,
+     "gain_text": "+1",
+     "have": {
+      "item": [
+       "RIFT_NECKLACE_OUTSIDE"
+      ]
+     },
+     "source": "quest",
+     "ironman": "Elise in the Rift: secure all Rift Timecharms. Stats grow per Timecharm.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Rift_Necklace"
+    },
+    {
+     "id": "training_crimson",
+     "name": "Crimson Training (Crimson Essence Shop)",
+     "kind": "perk",
+     "phase": "Late",
+     "items": [
+      "ESSENCE_CRIMSON"
+     ],
+     "gain": 10,
+     "gain_text": "+3/+5/+10, only on the Crimson Isle",
+     "have": {
+      "manual": "Crimson Training level 3"
+     },
+     "source": "shop",
+     "ironman": "Crimson Essence from Kuudra and the Crimson Isle; spend it at Vulcan.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Crimson_Essence_Shop"
+    },
+    {
+     "id": "acc_bingo_combat",
+     "name": "Bingo Combat Talisman",
+     "kind": "accessory",
+     "phase": "Late",
+     "items": [
+      "BINGO_COMBAT_TALISMAN"
+     ],
+     "gain": 50,
+     "gain_text": "+50 Combat Wisdom",
+     "have": {
+      "item": [
+       "BINGO_COMBAT_TALISMAN"
+      ]
+     },
+     "source": "other",
+     "ironman": "Bingo event reward (Bingo profiles). Check the wiki for whether it works on your Ironman profile.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bingo_Combat_Talisman"
+    }
+   ]
+  }
+ ]
 }
