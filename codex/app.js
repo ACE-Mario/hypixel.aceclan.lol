@@ -609,7 +609,8 @@ function renderSide(id) {
     const p = n || m;
     out.push(`<div class="cx-box"><h4>Where</h4>${where(id, n ? 'npc' : 'mob') || '<span class="muted">Not listed.</span>'}
       ${m ? `<div class="cx-note">${[m.level && 'Level ' + m.level, m.coins && U.num(m.coins) + ' coins', m.combat_xp && U.num(m.combat_xp) + ' Combat XP', m.fishing_xp && U.num(m.fishing_xp) + ' Fishing XP'].filter(Boolean).join(' · ')}</div>` : ''}
-      ${p.island ? `<a href="../map/">Open the clan map →</a>` : ''}</div>`);
+      ${n && n.island && n.name ? `<a href="../map/?to=${encodeURIComponent(n.name)}">Show the way on the map →</a>`
+        : p.island ? `<a href="../map/">Open the clan map →</a>` : ''}</div>`);
   }
   $('#side').innerHTML = out.join('');
 }
