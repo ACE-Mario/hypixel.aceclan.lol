@@ -39,6 +39,10 @@ ACE Clan's Hypixel SkyBlock tools. This is a separate site from the main clan si
   with preset builds defined in each page's `app.js`; they read your tree and powder from the profile.
   `hotm/gear.js` and `hotf/gear.js` read your gear (inventory, wardrobe, storage and Museum), accessories,
   skill and pet for the mining / foraging stat panels.
+- `max/`: Max a Stat. Every upgrade for a stat (`max/?stat=farming_fortune`) or a whole skill/activity setup
+  (`max/?setup=dungeons&class=mage&floor=m7`) in order, ticked off from the profile. Data in `data/max/` (format and
+  how to check a file: `data/max/README.md`), evaluated by `shared/max_engine.js`; the mod's `/ace max` and
+  `/ace setup` use a Java copy of it.
 - `progress/`: What to Get Next. Gear ladders per skill from `data/progress.json`, built by
   `scripts/extract_progress.py` (ladders are listed at the top of that script; equipment ladders are built
   from every item with that skill's stats). It reads inventory, storage, wardrobe, pets and Museum items.
