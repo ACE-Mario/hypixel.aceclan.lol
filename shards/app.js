@@ -9,43 +9,30 @@ const COLORS = {
   gold: '#ffaa00', gray: '#aaaaaa', dark_gray: '#8a8a8a', blue: '#6f6fff', green: '#55ff55', aqua: '#55ffff', red: '#ff5555',
   light_purple: '#ff55ff', yellow: '#ffff55', white: '#ffffff',
 };
-// Shards whose own level boosts Hunting Fortune for a whole rarity: [code, rarity, fortune per level].
-const FORTUNE_SHARDS = [['C35', 'COMMON', 2], ['U8', 'UNCOMMON', 2], ['R8', 'RARE', 1], ['E5', 'EPIC', 1]];
-const CHAMELEON = 'L4';
-// Other bonus shards, using SkyShards' maths: Python and King Cobra boost black-hole shards, Sea Serpent boosts
-// those two, Tiamat boosts Sea Serpent, and Crocodile can double the output of reptile fusions.
-const PYTHON = 'R9', KING_COBRA = 'R54', SEA_SERPENT = 'E32', TIAMAT = 'L6', CROCODILE = 'R45', KRAKEN = 'L15', SHINYFISH = 'L23';
-const BONUS_SHARDS = [...FORTUNE_SHARDS.map(f => f[0]), PYTHON, KING_COBRA, SEA_SERPENT, TIAMAT, CROCODILE];
-// Shards caught in black holes: every one gets King Cobra's fortune, `true` ones also get Python's speed.
-const BLACK_HOLE = { L47: 0, L27: 0, L26: 0, L17: 0, E33: 1, E29: 0, E20: 0, E18: 1, E17: 0, E14: 0, R56: 0, R49: 0, R42: 0, R39: 1,
-  R38: 0, R36: 1, R31: 1, R21: 0, R18: 0, R6: 1, U38: 1, U36: 1, U33: 1, U32: 1, U30: 0, U29: 0, U27: 0, U18: 1, U15: 1, U12: 1,
-  C36: 1, C33: 1, C30: 1, C27: 0, C21: 1, C20: 0, C15: 1, C14: 0, C12: 1, C9: 1, C8: 0 };
-const WOODEN_BAIT = ['R29', 'L23', 'R59', 'R23', 'R49'];
-// Kuudra tiers for the Kraken shard: [run seconds, key cost, shards per run]
-const KUUDRA = { t1: [60, 155000, 1], t2: [60, 310000, 1], t3: [60, 582000, 1], t4: [60, 1164000, 1.25], t5: [100, 2328000, 1.5] };
+const S = window.ShardSolver;
+const BONUS_SHARDS = S.BONUS;
 
-let data = null, byCode = new Map(), fusion = null, best = null;
+let data = null, byCode = new Map(), M = null, fusion = null, best = null, bestPlan = null;
 // Swaps, shared by every plan (and with the mod): shard code -> 'h' (hunt it), 'x' (don't hunt, fuse it) or 'A,B' (use this recipe).
 let recOf = [], pairIdx = new Map(), swapOpen = null;
 let st = U.readLS(KEY, null) || {};
-st = Object.assign({ hf: 0, penalty: 1, cham: 1, noBait: 0, kuudra: '', kMoney: '', kTime: '', track: {}, tab: 'list', fuse: { code: null, qty: 1, goal: 0 }, f: {}, ovr: {} }, st);
+st = Object.assign({ hf: 0, penalty: 1, cham: 1, noBait: 0, kuudra: '', kMoney: '', kTime: '', track: {}, tab: 'list',
+  fuse: { code: null, qty: 1, goal: 0 }, f: {}, ovr: {},
+  // How plans are priced: 'time' (Ironman: hunt and fuse only), 'coins' (buy shards on the Bazaar) or 'mixed' (coins + your time)
+  mode: 'time', cph: '', buy: 'instant', useBox: 1, keepMine: 1, ironman: null,
+  flip: { buy: 'instant', sell: 'instant', tax: 1.25, minVol: 20, show: 'single' } }, st);
 const save = () => U.writeLS(KEY, st);
 
 /* ---------- helpers ---------- */
 const lvlOf = code => (st.track[code] && st.track[code].lvl) || 0;
 let owned = {}; // shard code -> how many are sitting in the Hunting Box (from the profile)
+let bazaar = null, bazaarAt = 0, bazaarErr = '';
 const iconURL = s => `../icons/${s.id}.png`;
 function icon(s, cls = '') {
   return `<span class="sh-icon ${cls}"><img src="${iconURL(s)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'vt-letter',textContent:'${U.esc(s.name.charAt(0))}'}))"></span>`;
 }
 const nameHTML = s => U.named(RCOL[s.rarity], s.name);
-/** Shards to go from level `from` to level `to`. */
-function shardsFor(rarity, from, to) {
-  const per = data.levelling[rarity] || [];
-  let n = 0;
-  for (let i = from; i < to; i++) n += per[i] || 0;
-  return n;
-}
+const shardsFor = (rarity, from, to) => S.shardsFor(M, rarity, from, to);
 /** Effect text; level ranges are shown at `lvl` (1–10) with the max value after it. */
 function textHTML(segs, lvl) {
   return segs.map(p => {
@@ -57,90 +44,41 @@ function textHTML(segs, lvl) {
   }).join('');
 }
 const hrs = h => !isFinite(h) ? 'not possible' : h < 1 / 60 ? '< 1m' : U.dur(h * 3600);
+const coins = c => !isFinite(c) ? 'no price' : c >= 1e9 ? (c / 1e9).toFixed(2) + 'b' : c >= 1e6 ? (c / 1e6).toFixed(2) + 'm' : c >= 1e4 ? Math.round(c / 1e3) + 'k' : U.num(Math.round(c));
+/** Cost in the planner's unit (hours or coins). */
+const fmtCost = (v, b = bestPlan) => b && b.unit === 'coins' ? coins(v) : hrs(v);
+const isIron = () => !!st.ironman;
+const planMode = () => isIron() ? 'time' : st.mode;
 
 /* ---------- hunt rates and best fusion paths ---------- */
-function mults() {
-  const tiamat = 1 + 5 * lvlOf(TIAMAT) / 100;
-  const sea = 1 + 2 * lvlOf(SEA_SERPENT) / 100 * tiamat;
-  return { croc: 1 + 2 * lvlOf(CROCODILE) / 100, python: 5 * lvlOf(PYTHON) / 100 * sea, cobra: lvlOf(KING_COBRA) / 100 * sea };
-}
-/** "200k", "2.5m", "2b" -> number; empty -> Infinity (ignore key cost). */
-function money(v) {
-  const m = String(v || '').trim().toLowerCase().replace(/,/g, '').match(/^([\d.]+)\s*([kmb]?)$/);
-  if (!m) return Infinity;
-  return +m[1] * ({ k: 1e3, m: 1e6, b: 1e9 }[m[2]] || 1);
-}
-/** Kraken shards per hour from Kuudra, counting the key cost as time at your coins per hour. */
-function kuudraRate() {
-  const t = KUUDRA[st.kuudra]; if (!t) return 0;
-  const run = (+st.kTime > 0 ? +st.kTime : t[0]) + 25;
-  const mph = money(st.kMoney);
-  const costTime = mph === Infinity ? 0 : mph === 0 ? 1e12 : t[1] / mph * 3600;
-  return t[2] * 3600 / (run + costTime);
-}
-function rateOf(s, m = mults()) {
-  let rate = s.rate;
-  if (s.code === KRAKEN && !rate) rate = kuudraRate();
-  if (!rate || (s.code === CHAMELEON && !+st.cham)) return 0;
-  if (+st.noBait && WOODEN_BAIT.includes(s.code)) rate *= s.code === SHINYFISH ? 0.1 : 0.05;
-  if (s.noFortune) return rate;
-  let hf = (+st.hf || 0) + FORTUNE_SHARDS.filter(f => f[1] === s.rarity).reduce((t, f) => t + lvlOf(f[0]) * f[2], 0);
-  if (s.code in BLACK_HOLE) {
-    if (BLACK_HOLE[s.code]) rate *= 1 + m.python;
-    hf *= 1 + m.cobra;
+const params = () => ({ hf: st.hf, cham: st.cham, noBait: st.noBait, kuudra: st.kuudra, kMoney: st.kMoney, kTime: st.kTime,
+  lv: Object.fromEntries(BONUS_SHARDS.map(c => [c, lvlOf(c)])) });
+const rateOf = s => S.rateOf(s, params());
+/** Bazaar price per shard for buying: instant buy, or what a buy order costs. */
+function buyPrices(mode = st.buy) {
+  const out = {};
+  if (!bazaar) return out;
+  for (const s of data.shards) {
+    const b = bazaar[s.id] && bazaar[s.id].quick_status; if (!b) continue;
+    const v = mode === 'order' ? b.sellPrice : b.buyPrice;
+    if (v > 0) out[s.code] = v;
   }
-  return rate * (1 + hf / 100);
+  return out;
 }
-/**
- * Cheapest time (hours) to get one of each shard, either hunting it or fusing it.
- * Fusing A + B uses `fuse` of each input and makes `q` of the output.
- */
+/** Time solve for the shard list and totals; a second solve in the planner's own unit when it differs. */
 function computeBest() {
-  const n = data.shards.length;
-  const cost = new Float64Array(n).fill(Infinity), direct = new Float64Array(n);
-  const how = new Int32Array(n).fill(-1); // index into recipe arrays, or -1 = hunt
-  const m = mults();
-  data.shards.forEach((s, i) => { const r = rateOf(s, m); direct[i] = r > 0 ? 1 / r : Infinity; cost[i] = direct[i]; });
-  // Your swaps: 1 = always hunt, 2 = never hunt, 3 = only this recipe (forced[i])
-  const kind = new Uint8Array(n), forced = new Int32Array(n).fill(-1);
-  for (const [code, v] of Object.entries(st.ovr)) {
-    const s = byCode.get(code); if (!s) continue;
-    if (v === 'h') kind[s.idx] = 1;
-    else if (v === 'x') { kind[s.idx] = 2; cost[s.idx] = Infinity; }
-    else { const k = pairIdx.get(s.idx + ':' + v); if (k != null) { kind[s.idx] = 3; forced[s.idx] = k; cost[s.idx] = Infinity; } }
-  }
-  const { out, a, b, rep } = fusion;
-  // Crocodile: reptile fusions make more on average
-  const q = Float64Array.from(fusion.q, (x, k) => rep[k] ? x * m.croc : x);
-  const fuse = data.shards.map(s => s.fuse);
-  const pen = (+st.penalty || 0) / 3600;
-  for (let pass = 0; pass < 60; pass++) {
-    let changed = false;
-    for (let k = 0; k < out.length; k++) {
-      const o = out[k];
-      if (kind[o] === 1 || (kind[o] === 3 && forced[o] !== k)) continue;
-      const c = (cost[a[k]] * fuse[a[k]] + cost[b[k]] * fuse[b[k]] + pen) / q[k];
-      if (c < cost[out[k]] - 1e-12) { cost[out[k]] = c; how[out[k]] = k; changed = true; }
-    }
-    if (!changed) break;
-  }
-  best = { cost, direct, how, q, fuse, pen };
+  const p = params();
+  best = S.solve(M, p, { mode: 'time', penalty: st.penalty, ovr: st.ovr });
+  const mode = planMode();
+  bestPlan = mode === 'time' ? best
+    : S.solve(M, p, { mode, penalty: st.penalty, ovr: st.ovr, prices: buyPrices(), cph: S.money(st.cph) === Infinity ? 0 : S.money(st.cph) });
 }
-
-/** Expand a plan for `qty` of shard index `i` into a tree. */
-function expand(i, qty, path = new Set()) {
-  const s = data.shards[i];
-  const k = best.how[i];
-  if (k < 0 || path.has(i)) {
-    return { i, qty, hunt: true, hours: qty * best.direct[i] };
-  }
-  const { a, b } = fusion, q = best.q;
-  const crafts = Math.ceil(qty / q[k] - 1e-9);
-  const next = new Set(path).add(i);
-  const kids = a[k] === b[k]
-    ? [expand(a[k], crafts * data.shards[a[k]].fuse * 2, next)]
-    : [expand(a[k], crafts * data.shards[a[k]].fuse, next), expand(b[k], crafts * data.shards[b[k]].fuse, next)];
-  return { i, qty, crafts, made: crafts * q[k], kids, s };
+/** Shards the plan may take from the Hunting Box (minus the ones you're levelling yourself). */
+function boxOpt() {
+  if (!+st.useBox) return {};
+  const keep = new Set();
+  if (+st.keepMine) for (const [code, t] of Object.entries(st.track)) if (t.target > t.lvl) keep.add(code);
+  return { box: owned, keep };
 }
 
 /* ---------- list ---------- */
@@ -222,96 +160,258 @@ function renderTotals() {
   $('#totNeed').textContent = U.num(need);
   $('#totInfo').textContent = n ? `${n} shard${n > 1 ? 's' : ''} below goal · ≈ ${hrs(time)}${impossible ? ` (+${impossible} with no known source)` : ''}` : 'Set a level on any shard to track it';
 }
-function renderAll() { computeBest(); renderStatsSummary(); renderTotals(); if (st.tab === 'list') renderList(); else renderFuse(); }
+function renderAll() {
+  computeBest(); renderStatsSummary(); renderTotals();
+  if (st.tab === 'list') renderList(); else if (st.tab === 'flip') renderFlips(); else renderFuse();
+  if ((st.tab === 'flip' || planMode() !== 'time') && !isIron() && !bazaar) loadBazaar();
+}
 
 /* ---------- fusion planner ---------- */
 /** The buttons on a tree row: break down / hunt instead / swap recipe, and undo when you've changed it. */
-function swapButtons(s, hunt) {
+function swapButtons(s, leaf) {
   const i = s.idx, v = st.ovr[s.code];
   const b = [];
-  if (hunt && recOf[i].length) b.push(`<button class="btn ghost small" data-ovr="${s.code}" data-v="x" title="Don't hunt it: fuse it from other shards">Break down</button>`);
-  if (!hunt && isFinite(best.direct[i])) b.push(`<button class="btn ghost small" data-ovr="${s.code}" data-v="h" title="Hunt it yourself instead of fusing it">Hunt instead</button>`);
-  if (!hunt && recOf[i].length > 1) b.push(`<button class="btn ghost small ${swapOpen === s.code ? 'on' : ''}" data-ovr="${s.code}" data-v="swap" title="Pick a different pair of shards to fuse">⇄ Swap (${recOf[i].length})</button>`);
-  if (v) b.push(`<button class="btn ghost small" data-ovr="${s.code}" data-v="" title="Back to the fastest way">↺ Undo</button>`);
+  if (leaf && recOf[i].length) b.push(`<button class="btn ghost small" data-ovr="${s.code}" data-v="x" title="Don't hunt or buy it: fuse it from other shards">Break down</button>`);
+  if (!leaf && isFinite(bestPlan.direct[i])) b.push(`<button class="btn ghost small" data-ovr="${s.code}" data-v="h" title="${bestPlan.viaBuy[i] ? 'Buy it' : 'Hunt it yourself'} instead of fusing it">${bestPlan.viaBuy[i] ? 'Buy' : 'Hunt'} instead</button>`);
+  if (!leaf && recOf[i].length > 1) b.push(`<button class="btn ghost small ${swapOpen === s.code ? 'on' : ''}" data-ovr="${s.code}" data-v="swap" title="Pick a different pair of shards to fuse">⇄ Swap (${recOf[i].length})</button>`);
+  if (v) b.push(`<button class="btn ghost small" data-ovr="${s.code}" data-v="" title="Back to the best way">↺ Undo</button>`);
   return `<span class="swaps">${b.join('')}</span>`;
 }
-/** Other recipes for a shard, fastest first. */
+/** Other recipes for a shard, cheapest first. */
 function swapList(s) {
-  const { a, b } = fusion, { cost, q, fuse, pen } = best;
+  const { a, b } = fusion, { cost, q, pen } = bestPlan, fuse = M.fuse;
   const cur = st.ovr[s.code];
   const rows = recOf[s.idx].map(k => {
     const A = data.shards[a[k]], B = data.shards[b[k]];
     return { k, A, B, pair: A.code + ',' + B.code, c: (cost[a[k]] * fuse[a[k]] + cost[b[k]] * fuse[b[k]] + pen) / q[k] };
   }).sort((x, y) => x.c - y.c).slice(0, 30);
-  return `<div class="swap-list">${rows.map(r => `<button type="button" data-ovr="${s.code}" data-v="${r.pair}" class="${cur === r.pair || (!cur && best.how[s.idx] === r.k) ? 'on' : ''}">
+  return `<div class="swap-list">${rows.map(r => `<button type="button" data-ovr="${s.code}" data-v="${r.pair}" class="${cur === r.pair || (!cur && bestPlan.how[s.idx] === r.k) ? 'on' : ''}">
     ${icon(r.A, 'small')} ${r.A.fuse} ${nameHTML(r.A)} + ${icon(r.B, 'small')} ${r.B.fuse} ${nameHTML(r.B)}
-    <span class="muted">${isFinite(r.c) ? hrs(r.c) + ' each' : 'no known source'}</span></button>`).join('')}</div>`;
+    <span class="muted">${isFinite(r.c) ? fmtCost(r.c) + ' each' : 'no known source'}</span></button>`).join('')}</div>`;
 }
 function treeHTML(n) {
   const s = data.shards[n.i];
   const swapped = st.ovr[s.code] ? ' <span class="chip custom" title="You changed this">swapped</span>' : '';
-  if (n.hunt) {
-    return `<li><div class="node-row">${icon(s, 'small')} <span class="qtyx">${U.num(n.qty)}×</span> ${nameHTML(s)}
-      ${isFinite(n.hours) ? `<span class="chip raw">hunt · ${hrs(n.hours)}</span>` : '<span class="chip req">no known source</span>'}${swapped}${swapButtons(s, true)}</div></li>`;
+  const have = `${n.box ? ` <span class="chip box" title="Taken from your Hunting Box">${U.num(n.box)} from box</span>` : ''}${n.spare ? ` <span class="chip" title="Spare shards left over from an earlier fusion in this plan">${U.num(n.spare)} spare used</span>` : ''}`;
+  if (!n.kids) {
+    const r = (n.hunt || 0) + (n.buy || 0);
+    const what = !r ? '' : !isFinite(n.leafCost) ? ' <span class="chip req">no known source</span>'
+      : n.buy ? ` <span class="chip forge">buy · ${coins(n.leafCost)}</span>` : ` <span class="chip raw">hunt · ${fmtCost(n.leafCost)}</span>`;
+    return `<li><div class="node-row">${icon(s, 'small')} <span class="qtyx">${U.num(n.qty)}×</span> ${nameHTML(s)}${have}${what}${swapped}${r ? swapButtons(s, true) : ''}</div></li>`;
   }
-  const extra = n.made - n.qty;
-  return `<li><div class="node-row">${icon(s, 'small')} <span class="qtyx">${U.num(n.qty)}×</span> ${nameHTML(s)}
-    <span class="chip kat">fuse ×${U.num(n.crafts)}</span>${extra > 0 ? ` <span class="chip" title="Left over from rounding up fusions">+${U.num(extra)} spare</span>` : ''}${swapped}${swapButtons(s, false)}</div>
+  const extra = n.made - (n.qty - (n.box || 0) - (n.spare || 0));
+  return `<li><div class="node-row">${icon(s, 'small')} <span class="qtyx">${U.num(n.qty)}×</span> ${nameHTML(s)}${have}
+    <span class="chip kat">fuse ×${U.num(n.crafts)}</span>${extra > 1e-9 ? ` <span class="chip" title="Left over from rounding up fusions; used later in the plan when it can be">+${U.num(Math.round(extra * 100) / 100)} spare</span>` : ''}${swapped}${swapButtons(s, false)}</div>
     ${swapOpen === s.code ? swapList(s) : ''}
     <ul>${n.kids.map(treeHTML).join('')}</ul></li>`;
+}
+/** Mode, Bazaar and Hunting Box options above the plan. */
+function renderPlanOpts() {
+  const el = $('#planOpts');
+  const boxN = Object.values(owned).reduce((x, y) => x + y, 0);
+  const iron = isIron();
+  el.innerHTML = `
+    <label class="field">Pay with
+      <select id="pMode" ${iron ? 'disabled title="Ironman: no Bazaar"' : ''}>
+        <option value="time" ${planMode() === 'time' ? 'selected' : ''}>Time only (hunt + fuse)</option>
+        <option value="coins" ${planMode() === 'coins' ? 'selected' : ''}>Coins (buy on the Bazaar)</option>
+        <option value="mixed" ${planMode() === 'mixed' ? 'selected' : ''}>Coins + my time</option>
+      </select></label>
+    ${!iron && planMode() !== 'time' ? `<label class="field">Buy with
+      <select id="pBuy"><option value="instant" ${st.buy === 'instant' ? 'selected' : ''}>Instant buy</option><option value="order" ${st.buy === 'order' ? 'selected' : ''}>Buy orders</option></select></label>` : ''}
+    ${!iron && planMode() === 'mixed' ? `<label class="field">My time is worth <span class="hint">coins per hour</span>
+      <input id="pCph" type="text" placeholder="e.g. 10m" value="${U.esc(st.cph)}" style="width:110px"></label>` : ''}
+    <label class="field">Ironman <span class="hint">${st.ironmanFrom ? 'from your profile' : ''}</span>
+      <select id="pIron"><option value="0" ${iron ? '' : 'selected'}>No</option><option value="1" ${iron ? 'selected' : ''}>Yes</option></select></label>
+    <label class="chk"><input type="checkbox" id="pBox" ${+st.useBox ? 'checked' : ''}> Use shards in my Hunting Box${boxN ? ` <span class="muted">(${U.num(boxN)})</span>` : ' <span class="muted">(log in to load it)</span>'}</label>
+    <label class="chk"><input type="checkbox" id="pKeep" ${+st.keepMine ? 'checked' : ''} ${+st.useBox ? '' : 'disabled'}> Keep shards I'm levelling</label>`;
+  const note = $('#planNote');
+  if (planMode() === 'time') note.textContent = '';
+  else if (!bazaar) note.textContent = bazaarErr || 'Loading Bazaar prices…';
+  else note.textContent = `Bazaar prices from ${Math.max(0, Math.round((Date.now() - bazaarAt) / 60000))}m ago.` + (planMode() === 'mixed' && !(S.money(st.cph) < Infinity) ? ' Type what an hour of your time is worth to compare hunting with buying.' : '');
 }
 function renderFuse() {
   const out = $('#fuseOut');
   const s = st.fuse.code && byCode.get(st.fuse.code);
+  renderPlanOpts();
   renderGoal(s);
   renderSync();
   $('#fuseQty').value = st.fuse.qty;
-  if (!s) { out.innerHTML = '<p class="empty-note">Pick a shard to see the fastest way to get it.</p>'; return; }
+  if (!s) { out.innerHTML = '<p class="empty-note">Pick a shard to see the fastest way to get it.</p>' + boxHTML(); return; }
   $('#fuseSearch').placeholder = s.name;
   const qty = Math.max(1, +st.fuse.qty || 1);
-  const tree = expand(s.idx, qty);
-  const hunts = new Map(), steps = [];
-  let fusions = 0;
-  (function walk(n) {
-    if (n.hunt) { hunts.set(n.i, (hunts.get(n.i) || 0) + n.qty); return; }
-    n.kids.forEach(walk);
-    fusions += n.crafts;
-    steps.push(n);
-  })(tree);
-  const pen = (+st.penalty || 0) / 3600;
-  let total = fusions * pen, impossible = false;
-  const huntRows = [...hunts].map(([i, q]) => {
-    const h = q * best.direct[i];
-    if (isFinite(h)) total += h; else impossible = true;
-    return { s: data.shards[i], q, h };
-  }).sort((x, y) => y.h - x.h);
-  const directH = qty * best.direct[s.idx];
+  const P = S.plan(M, bestPlan, s.idx, qty, Object.assign({ ovr: st.ovr }, boxOpt()));
+  const coinsMode = bestPlan.unit === 'coins';
+  let huntH = 0, buyC = 0;
+  const rows = [...P.leaves].map(([i, L]) => {
+    const sh = data.shards[i], r = rateOf(sh);
+    const h = L.hunt ? L.hunt / r : 0, c = L.buy ? L.buy * bestPlan.direct[i] : 0;
+    if (L.hunt) huntH += h;
+    if (L.buy) buyC += c;
+    return { s: sh, L, h, c, r };
+  }).sort((x, y) => (y.c + y.h * 1e6) - (x.c + x.h * 1e6));
+  const fuseH = P.fusions * (+st.penalty || 0) / 3600;
+  const direct = qty * bestPlan.direct[s.idx];
+  const huntDirect = qty / rateOf(s);
   out.innerHTML = `
     <div class="stats">
-      <div class="stat"><div class="k">Total time</div><div class="v">${impossible ? 'not possible' : hrs(total)}</div></div>
-      <div class="stat"><div class="k">Hunting it directly</div><div class="v">${isFinite(directH) ? hrs(directH) : 'not huntable'}</div></div>
-      <div class="stat"><div class="k">Fusions</div><div class="v">${U.num(fusions)}</div></div>
-      <div class="stat"><div class="k">Shard types to hunt</div><div class="v">${hunts.size}</div></div>
+      <div class="stat"><div class="k">${coinsMode ? 'Total cost' : 'Total time'}</div><div class="v">${P.impossible ? 'not possible' : coinsMode ? coins(P.total) : hrs(P.total)}</div>
+        ${coinsMode && !P.impossible ? `<div class="hint">${[buyC ? coins(buyC) + ' on the Bazaar' : '', huntH ? hrs(huntH) + ' hunting' : '', bestPlan.mode === 'mixed' && P.fusions && bestPlan.pen ? hrs(fuseH) + ' fusing' : ''].filter(Boolean).join(' + ')}</div>` : ''}</div>
+      <div class="stat"><div class="k">${coinsMode && bestPlan.viaBuy[s.idx] ? 'Buying it directly' : 'Hunting it directly'}</div><div class="v">${coinsMode && bestPlan.viaBuy[s.idx] ? coins(direct) : isFinite(huntDirect) ? hrs(huntDirect) : 'not huntable'}</div></div>
+      <div class="stat"><div class="k">Fusions</div><div class="v">${U.num(P.fusions)}</div>${P.fusions ? `<div class="hint">≈ ${hrs(fuseH)} at ${st.penalty}s each</div>` : ''}</div>
+      <div class="stat"><div class="k">From your box</div><div class="v">${U.num(P.boxUsed)}</div>${P.boxUsed ? '<div class="hint">shards you already own</div>' : ''}</div>
     </div>
-    ${tree.hunt ? `<p class="hint">${st.ovr[s.code] === 'h' ? `You chose to hunt ${U.esc(s.name)} yourself.` : `Hunting ${U.esc(s.name)} yourself is faster than any fusion with your stats.`}
+    ${!P.tree.kids && !P.tree.box ? `<p class="hint">${st.ovr[s.code] === 'h' ? `You chose not to fuse ${U.esc(s.name)}.` : `${coinsMode && bestPlan.viaBuy[s.idx] ? 'Buying' : 'Hunting'} ${U.esc(s.name)} yourself beats any fusion here.`}
       ${recOf[s.idx].length ? `<button class="btn ghost small" data-ovr="${s.code}" data-v="x">Break it down anyway</button>` : ''}</p>` : ''}
-    ${Object.keys(st.ovr).length ? `<p class="hint">You've changed ${Object.keys(st.ovr).length} shard${Object.keys(st.ovr).length > 1 ? 's' : ''} from the fastest way. Every plan uses your changes.
-      <button class="btn ghost small" data-ovr="*" data-v="">Reset all swaps</button></p>` : `<p class="hint">Use <b>Break down</b>, <b>Hunt instead</b> or <b>⇄ Swap</b> on any row to change the path.</p>`}
-    <h3 class="section-h">Shards to hunt</h3>
+    ${Object.keys(st.ovr).length ? `<p class="hint">You've changed ${Object.keys(st.ovr).length} shard${Object.keys(st.ovr).length > 1 ? 's' : ''} from the best way. Every plan uses your changes.
+      <button class="btn ghost small" data-ovr="*" data-v="">Reset all swaps</button></p>` : `<p class="hint">Use <b>Break down</b>, <b>${coinsMode ? 'Buy' : 'Hunt'} instead</b> or <b>⇄ Swap</b> on any row to change the path.</p>`}
+    <h3 class="section-h">Shards to get</h3>
     <table class="table">
-      <thead><tr><th>Shard</th><th class="num">Amount</th><th class="num">Rate</th><th class="num">Time</th></tr></thead>
-      <tbody>${huntRows.map(r => `<tr><td><div class="item-cell">${icon(r.s, 'small')} ${nameHTML(r.s)}</div>
-        ${r.s.hunt.length ? `<div class="hint">${r.s.hunt.map(l => textHTML(l, 1)).join('<br>')}</div>` : ''}</td>
-        <td class="num">${U.num(r.q)}</td><td class="num">${rateOf(r.s) > 0 ? U.num(rateOf(r.s)) + '/h' : '–'}</td><td class="num">${hrs(r.h)}</td></tr>`).join('')}</tbody>
+      <thead><tr><th>Shard</th><th class="num">From box</th><th class="num">${coinsMode ? 'Hunt / buy' : 'Hunt'}</th><th class="num">Rate</th><th class="num">${coinsMode ? 'Cost' : 'Time'}</th></tr></thead>
+      <tbody>${rows.map(r => `<tr><td><div class="item-cell">${icon(r.s, 'small')} ${nameHTML(r.s)}</div>
+        ${r.L.hunt && r.s.hunt.length ? `<div class="hint">${r.s.hunt.map(l => textHTML(l, 1)).join('<br>')}</div>` : ''}</td>
+        <td class="num">${r.L.box ? U.num(r.L.box) : '–'}</td>
+        <td class="num">${r.L.hunt ? U.num(r.L.hunt) + ' hunt' : ''}${r.L.hunt && r.L.buy ? '<br>' : ''}${r.L.buy ? U.num(r.L.buy) + ' buy' : ''}${!r.L.hunt && !r.L.buy ? '–' : ''}</td>
+        <td class="num">${r.L.buy ? coins(bestPlan.direct[r.s.idx]) + ' ea' : r.r > 0 ? U.num(r.r) + '/h' : '–'}</td>
+        <td class="num">${r.L.buy ? coins(r.c) : r.L.hunt ? (isFinite(r.h) ? hrs(r.h) : 'not possible') : 'owned'}</td></tr>`).join('')}</tbody>
     </table>
-    ${steps.length ? `<h3 class="section-h">Fusions in order</h3>
-    <div class="cards">${steps.map((n, k) => {
-      const ins = n.kids.map(c => `${U.num(c.qty)} ${nameHTML(data.shards[c.i])}`).join(' + ');
-      return `<div class="card step"><span class="step-num">${k + 1}.</span><span>Fuse ${ins} <b>${n.crafts}×</b> → ${U.num(n.made)} ${nameHTML(data.shards[n.i])}</span></div>`;
+    ${P.steps.length ? `<h3 class="section-h">Fusions in order</h3>
+    <div class="cards">${P.steps.map((n, k) => {
+      const ins = [...n.ins].map(([i, q]) => `${U.num(q)} ${nameHTML(data.shards[i])}`).join(' + ');
+      return `<div class="card step"><span class="step-num">${k + 1}.</span><span>Fuse ${ins} <b>${n.crafts}×</b> → ${U.num(Math.round(n.made * 100) / 100)} ${nameHTML(data.shards[n.i])}</span></div>`;
     }).join('')}</div>
     <h3 class="section-h">Fusion tree</h3>
-    <ul class="tree">${treeHTML(tree)}</ul>` : ''}`;
+    <ul class="tree">${treeHTML(P.tree)}</ul>` : ''}
+    ${boxHTML()}`;
 }
+
+/* ---------- what your Hunting Box can level right now (no hunting, no buying) ---------- */
+let boxCache = null;
+function boxHTML() {
+  const n = Object.values(owned).reduce((x, y) => x + y, 0);
+  if (!n) return '';
+  return `<h3 class="section-h">Level up from your box</h3>
+    <p class="hint">What the ${U.num(n)} shards in your Hunting Box can level right now with fusions alone, no hunting or buying.${+st.keepMine ? " Shards you're levelling are kept." : ''}</p>
+    <div id="boxLevels">${boxCache ? boxCache : '<button class="btn small" id="boxRun">Work it out</button>'}</div>`;
+}
+function boxLevels() {
+  const keep = new Set();
+  if (+st.keepMine) for (const [code, t] of Object.entries(st.track)) if (t.target > t.lvl) keep.add(code);
+  // Every owned shard costs 1, everything else can't be had: a plan is possible only if it never hunts or buys.
+  const prices = {};
+  for (const [code, k] of Object.entries(owned)) if (k > 0 && !keep.has(code)) prices[code] = 1;
+  const b = S.solve(M, params(), { mode: 'coins', prices, ovr: {} });
+  const res = [];
+  for (const s of data.shards) {
+    const lvl = lvlOf(s.code); if (lvl >= 10) continue;
+    let gained = 0, used = 0;
+    for (let to = lvl + 1; to <= 10; to++) {
+      const need = shardsFor(s.rarity, lvl, to) - (owned[s.code] || 0);
+      if (need <= 0) { gained = to; continue; }
+      if (!isFinite(b.cost[s.idx])) break;
+      const keepT = new Set(keep); keepT.delete(s.code);
+      const P = S.plan(M, b, s.idx, need, { box: owned, keep: keepT });
+      if (P.impossible || [...P.leaves.values()].some(L => L.buy || L.hunt)) break;
+      gained = to; used = P.boxUsed;
+    }
+    if (gained > lvl) res.push({ s, lvl, gained, used });
+  }
+  res.sort((x, y) => (y.gained - y.lvl) - (x.gained - x.lvl) || RARITIES.indexOf(y.s.rarity) - RARITIES.indexOf(x.s.rarity));
+  boxCache = res.length ? `<table class="table"><thead><tr><th>Shard</th><th class="num">Level</th><th class="num">Box shards used</th><th></th></tr></thead><tbody>
+    ${res.slice(0, 40).map(r => `<tr><td><div class="item-cell">${icon(r.s, 'small')} ${nameHTML(r.s)}</div></td><td class="num">${r.lvl} → <b>${r.gained}</b></td>
+      <td class="num">${r.used ? U.num(r.used) : 'already in box'}</td><td><button class="btn ghost small" data-plan="${r.s.code}" data-goal="${r.gained}">Plan</button></td></tr>`).join('')}</tbody></table>`
+    : '<p class="empty-note">Nothing can level up from your box alone yet.</p>';
+  $('#boxLevels').innerHTML = boxCache;
+}
+
+/* ---------- fusion flips and money from hunting (Bazaar players) ---------- */
+function qs(s) { return bazaar && bazaar[s.id] && bazaar[s.id].quick_status; }
+function renderFlips() {
+  const el = $('#flipOut'), F = st.flip;
+  const opts = `<div class="controls">
+      <label class="field">View <select id="flShow">
+        <option value="single" ${F.show === 'single' ? 'selected' : ''}>One fusion: buy inputs, sell output</option>
+        <option value="chain" ${F.show === 'chain' ? 'selected' : ''}>Cheapest chain vs selling</option>
+        <option value="hunt" ${F.show === 'hunt' ? 'selected' : ''}>Hunt and sell (coins per hour)</option></select></label>
+      <label class="field">Buy with <select id="flBuy"><option value="instant" ${F.buy === 'instant' ? 'selected' : ''}>Instant buy</option><option value="order" ${F.buy === 'order' ? 'selected' : ''}>Buy orders</option></select></label>
+      <label class="field">Sell with <select id="flSell"><option value="instant" ${F.sell === 'instant' ? 'selected' : ''}>Instant sell</option><option value="offer" ${F.sell === 'offer' ? 'selected' : ''}>Sell offers</option></select></label>
+      <label class="field">Bazaar tax % <input id="flTax" type="number" min="0" max="5" step="0.125" value="${F.tax}" style="width:90px"></label>
+      <label class="field">Min. traded <span class="hint">per hour</span> <input id="flVol" type="number" min="0" step="5" value="${F.minVol}" style="width:90px"></label>
+    </div>`;
+  if (isIron()) { el.innerHTML = '<p class="empty-note">Ironman profiles can\'t use the Bazaar, so flips are off. Set Ironman to No in the Fusion planner to see them.</p>'; return; }
+  if (!bazaar) { el.innerHTML = opts + `<p class="empty-note">${U.esc(bazaarErr || 'Loading Bazaar prices…')}</p>`; return; }
+  const keep = 1 - Math.min(Math.max(+F.tax || 0, 0), 100) / 100;
+  const buyP = s => { const b = qs(s); return b ? (F.buy === 'order' ? b.sellPrice : b.buyPrice) : 0; };
+  const sellP = s => { const b = qs(s); return b ? (F.sell === 'offer' ? b.buyPrice : b.sellPrice) : 0; };
+  // Units traded per hour on the side you trade with: instant buys and sell offers fill from insta-buyers, and the other way round.
+  const volIn = s => { const b = qs(s); return b ? (F.buy === 'order' ? b.sellMovingWeek : b.buyMovingWeek) / 168 : 0; };
+  const volOut = s => { const b = qs(s); return b ? (F.sell === 'offer' ? b.buyMovingWeek : b.sellMovingWeek) / 168 : 0; };
+  const minVol = Math.max(0, +F.minVol || 0);
+  const m = S.mults(params().lv);
+  let rows = [], head = '', note = '';
+  if (F.show === 'hunt') {
+    note = 'What an hour of hunting each shard is worth if you sell everything, with your Hunting Fortune and bonus shards.';
+    for (const sh of data.shards) {
+      const r = rateOf(sh), p = sellP(sh);
+      if (!(r > 0) || !(p > 0) || volOut(sh) < minVol) continue;
+      rows.push({ v: r * p * keep, html: `<td><div class="item-cell">${icon(sh, 'small')} ${nameHTML(sh)}</div><div class="hint">${U.esc(sh.short || '')}</div></td>
+        <td class="num">${U.num(r)}/h</td><td class="num">${coins(p)}</td><td class="num">${U.num(Math.round(volOut(sh)))}</td><td class="num"><b>${coins(r * p * keep)}</b>/h</td>` });
+    }
+    head = '<th>Shard</th><th class="num">Rate</th><th class="num">Sells for</th><th class="num">Sold/h</th><th class="num">Coins/h</th>';
+  } else if (F.show === 'chain') {
+    note = 'Shards that cost less to make (buying the cheapest inputs, fusing through as many steps as needed) than they sell for. Plan one to see the path.';
+    const prices = {};
+    for (const sh of data.shards) { const p = buyP(sh); if (p > 0 && volIn(sh) >= minVol) prices[sh.code] = p; }
+    const b = S.solve(M, params(), { mode: 'coins', prices, ovr: {} });
+    for (const sh of data.shards) {
+      const p = sellP(sh), c = b.cost[sh.idx];
+      if (!(p > 0) || !isFinite(c) || b.how[sh.idx] < 0 || volOut(sh) < minVol) continue;
+      const profit = p * keep - c;
+      if (profit <= 0) continue;
+      const P = S.plan(M, b, sh.idx, 1);
+      rows.push({ v: profit / c, html: `<td><div class="item-cell">${icon(sh, 'small')} ${nameHTML(sh)}</div></td>
+        <td class="num">${coins(c)}</td><td class="num">${coins(p)}</td><td class="num">${U.num(P.fusions)}</td><td class="num">${U.num(Math.round(volOut(sh)))}</td>
+        <td class="num"><b>${coins(profit)}</b> <span class="muted">(${Math.round(profit / c * 100)}%)</span></td>
+        <td><button class="btn ghost small" data-flipplan="${sh.code}">Plan</button></td>` });
+    }
+    head = '<th>Shard</th><th class="num">Cost to make</th><th class="num">Sells for</th><th class="num">Fusions</th><th class="num">Sold/h</th><th class="num">Profit each</th><th></th>';
+  } else {
+    note = 'Buy both inputs, fuse once, sell what comes out. "Per hour" is capped by how fast the Bazaar trades those shards (you get about a tenth of it).';
+    const { out, a, b, q, rep } = fusion;
+    const seen = new Set();
+    for (let k = 0; k < out.length; k++) {
+      const O = data.shards[out[k]], A = data.shards[a[k]], B = data.shards[b[k]];
+      const key = out[k] + ':' + Math.min(a[k], b[k]) + ':' + Math.max(a[k], b[k]);
+      if (seen.has(key)) continue; seen.add(key);
+      const pa = buyP(A), pb = buyP(B), po = sellP(O);
+      if (!(pa > 0) || !(pb > 0) || !(po > 0)) continue;
+      const qq = rep[k] ? q[k] * m.croc : q[k];
+      const cost = A.fuse * pa + B.fuse * pb, profit = qq * po * keep - cost;
+      if (profit <= 0) continue;
+      const perH = Math.min(volIn(A) / A.fuse, volIn(B) / B.fuse, volOut(O) / qq) * 0.1;
+      if (Math.min(volIn(A), volIn(B), volOut(O)) < minVol) continue;
+      rows.push({ v: profit * perH, html: `<td><div class="item-cell">${icon(A, 'small')} ${A.fuse} ${nameHTML(A)} + ${icon(B, 'small')} ${B.fuse} ${nameHTML(B)}</div></td>
+        <td><div class="item-cell">→ ${U.num(Math.round(qq * 100) / 100)} ${icon(O, 'small')} ${nameHTML(O)}</div></td>
+        <td class="num">${coins(cost)}</td><td class="num"><b>${coins(profit)}</b> <span class="muted">(${Math.round(profit / cost * 100)}%)</span></td>
+        <td class="num">${perH >= 1 ? U.num(Math.floor(perH)) : '< 1'}</td><td class="num">${coins(profit * perH)}/h</td>` });
+    }
+    head = '<th>Inputs</th><th>Makes</th><th class="num">Cost</th><th class="num">Profit each</th><th class="num">Fusions/h</th><th class="num">Profit/h</th>';
+  }
+  rows.sort((x, y) => y.v - x.v);
+  el.innerHTML = `${opts}<p class="hint">${note} Prices from ${Math.max(0, Math.round((Date.now() - bazaarAt) / 60000))}m ago. Bazaar prices move fast, so check before you buy.</p>
+    ${rows.length ? `<div class="table-wrap"><table class="table"><thead><tr>${head}</tr></thead><tbody>${rows.slice(0, 100).map(r => `<tr>${r.html}</tr>`).join('')}</tbody></table></div>`
+      : '<p class="empty-note">Nothing makes a profit with these settings right now.</p>'}`;
+}
+let bazaarLoading = null;
+function loadBazaar(force) {
+  if (bazaarLoading && !force) return bazaarLoading;
+  bazaarLoading = U.hypixel('/v2/skyblock/bazaar').then(j => {
+    bazaar = j.products || {}; bazaarAt = j.lastUpdated || Date.now(); bazaarErr = '';
+  }).catch(e => { bazaarErr = "Couldn't load Bazaar prices. Try again in a minute."; console.error(e); bazaarLoading = null; })
+    .then(() => renderAll());
+  return bazaarLoading;
+}
+
 let fSugg = [];
 function showFuseSuggest() {
   const q = $('#fuseSearch').value.trim().toLowerCase();
@@ -414,6 +514,8 @@ function setTab(t) {
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
   $('#tab-list').hidden = t !== 'list';
   $('#tab-fuse').hidden = t !== 'fuse';
+  $('#tab-flip').hidden = t !== 'flip';
+  boxCache = null;
   renderAll();
 }
 function bind() {
@@ -471,7 +573,32 @@ function bind() {
   $('#fuseGoal').addEventListener('change', e => { if (e.target.id === 'goalSel') setGoal(+e.target.value); });
   $('#fuseGoal').addEventListener('click', e => { if (e.target.id === 'goalMax') setGoal(10); });
   $('#fuseSync').addEventListener('click', e => { const b = e.target.closest('[data-sync]'); if (b && !b.disabled) syncAct(b.dataset.sync); });
+  $('#planOpts').addEventListener('change', e => {
+    const t = e.target;
+    if (t.id === 'pMode') st.mode = t.value;
+    else if (t.id === 'pBuy') st.buy = t.value;
+    else if (t.id === 'pCph') st.cph = t.value;
+    else if (t.id === 'pIron') { st.ironman = +t.value ? 1 : 0; st.ironmanFrom = 0; }
+    else if (t.id === 'pBox') st.useBox = t.checked ? 1 : 0;
+    else if (t.id === 'pKeep') st.keepMine = t.checked ? 1 : 0;
+    else return;
+    boxCache = null; save(); renderAll();
+  });
+  $('#flipOut').addEventListener('change', e => {
+    const k = { flShow: 'show', flBuy: 'buy', flSell: 'sell', flTax: 'tax', flVol: 'minVol' }[e.target.id];
+    if (!k) return;
+    st.flip[k] = e.target.type === 'number' ? Math.max(0, +e.target.value || 0) : e.target.value;
+    save(); renderFlips();
+  });
+  $('#flipOut').addEventListener('click', e => {
+    const b = e.target.closest('[data-flipplan]'); if (!b) return;
+    if (st.mode === 'time') st.mode = 'coins';
+    pickFuse(byCode.get(b.dataset.flipplan), 1, 0);
+  });
   $('#fuseOut').addEventListener('click', e => {
+    if (e.target.id === 'boxRun') { e.target.disabled = true; e.target.textContent = 'Working…'; setTimeout(boxLevels, 30); return; }
+    const pl = e.target.closest('[data-plan]');
+    if (pl) { pickFuse(byCode.get(pl.dataset.plan), 0, +pl.dataset.goal); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     const b = e.target.closest('[data-ovr]'); if (!b) return;
     const code = b.dataset.ovr, v = b.dataset.v;
     if (v === 'swap') { swapOpen = swapOpen === code ? null : code; renderFuse(); return; }
@@ -504,6 +631,10 @@ function applyProfile(d, fresh) {
   const m = d.member;
   const stacks = (m.attributes && m.attributes.stacks) || {};
   const byAbility = new Map(data.shards.map(s => [norm(s.ability), s]));
+  // Ironman and Stranded profiles can't use the Bazaar: plan with time only (unless you changed it by hand)
+  const gm = d.profile && d.profile.game_mode;
+  if (st.ironman == null || st.ironmanFrom) { st.ironman = gm === 'ironman' || gm === 'island' ? 1 : 0; st.ironmanFrom = 1; }
+  boxCache = null;
   // Shards waiting in the Hunting Box
   owned = {};
   const byId = new Map(data.shards.map(s => [s.id, s]));
@@ -539,27 +670,11 @@ function applyProfile(d, fresh) {
   try {
     const [d, f] = await Promise.all([fetch('../data/shards.json').then(r => r.json()), fetch('../data/fusion.json').then(r => r.json())]);
     data = d;
-    data.shards.forEach((s, i) => { s.idx = i; byCode.set(s.code, s); });
-    // Flatten recipes into parallel arrays for speed: output, input A, input B, output quantity.
-    const out = [], a = [], b = [], q = [], rep = [];
-    const reptile = s => s.family.includes('Reptile');
-    for (const [o, byQty] of Object.entries(f)) {
-      const oi = byCode.get(o); if (!oi) continue;
-      for (const [qty, list] of Object.entries(byQty)) {
-        for (const pair of list.split(';')) {
-          const [x, y] = pair.split(',');
-          const xi = byCode.get(x), yi = byCode.get(y);
-          if (!xi || !yi) continue;
-          pairIdx.set(oi.idx + ':' + x + ',' + y, out.length);
-          out.push(oi.idx); a.push(xi.idx); b.push(yi.idx); q.push(+qty); rep.push(reptile(xi) || reptile(yi) ? 1 : 0);
-        }
-      }
-    }
-    fusion = { out: Int32Array.from(out), a: Int32Array.from(a), b: Int32Array.from(b), q: Float64Array.from(q), rep: Uint8Array.from(rep) };
-    recOf = data.shards.map(() => []);
-    out.forEach((o, k) => recOf[o].push(k));
+    M = S.model(data, f);
+    byCode = M.byCode; recOf = M.recOf; pairIdx = M.pairIdx;
+    fusion = { out: M.out, a: M.a, b: M.b, q: M.q, rep: M.rep };
     bind();
-    setTab(st.tab === 'fuse' ? 'fuse' : 'list');
+    setTab(['fuse', 'flip'].includes(st.tab) ? st.tab : 'list');
     U.profileBar($('#profileBar'), { what: 'your shard levels', apply: applyProfile });
   } catch (err) {
     $('#shards').innerHTML = '<p class="empty-note">Could not load the shard data. Try refreshing.</p>';
