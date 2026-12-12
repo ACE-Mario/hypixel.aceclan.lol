@@ -49,7 +49,10 @@ ACE Clan's Hypixel SkyBlock tools. This is a separate site from the main clan si
   (G:\Discord\hypixel_proxy.py), which adds the key from G:\Discord\data\hypixel_key.txt, caches for a minute and
   rate-limits. The key in `config.js` is only a fallback for when the PC is off.
 - `map/`: SkyBlock map with island pictures (`map/img/`) and places (`map/islands.js`), from SkyGuide
-  (see `map/SKYGUIDE-LICENSE.txt`).
+  (see `map/SKYGUIDE-LICENSE.txt`). "Find the way" (`map/route.js`, `map/?to=NPC name`) draws the walking route to any NPC
+  or place from the closest warp or a clan member sharing their location, using `data/island_graphs.json` (SkyHanni's
+  island graphs, MIT, `scripts/convert_island_graphs.py`) and `data/npcs.json` (NEU's NPC list, the same file the mod
+  bundles). The mod's `/jerry path` guide line uses the same maps. Codex NPC pages link to it.
 - `mod/`: download page for the Ace Clan Hypixel Fabric mod, with the jar next to it. `mod/latest.json` is what
   the mod's own update check and both download pages (this one and aceclan.lol/download) read. For a new
   version: copy the new jar in, delete the old one, update `mod/latest.json` (version, file, sha256, notes),

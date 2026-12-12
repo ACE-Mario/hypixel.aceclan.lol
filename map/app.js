@@ -53,7 +53,7 @@
     attributionControl: true, zoomControl: true, inertia: true, fadeAnimation: true, zoomAnimation: true
   });
   map.attributionControl.setPrefix(false);
-  map.attributionControl.addAttribution('Island maps: <a href="https://github.com/dediamondpro/skyguide" target="_blank" rel="noopener">SkyGuide</a> (<a href="SKYGUIDE-LICENSE.txt">GPL-3.0</a>), Glacite Tunnels, Golemforge, Deep Caverns: <a href="https://hypixelskyblock.minecraft.wiki/" target="_blank" rel="noopener">Hypixel SkyBlock Wiki</a> · Not affiliated with Hypixel');
+  map.attributionControl.addAttribution('Island maps: <a href="https://github.com/dediamondpro/skyguide" target="_blank" rel="noopener">SkyGuide</a> (<a href="SKYGUIDE-LICENSE.txt">GPL-3.0</a>), Glacite Tunnels, Golemforge, Deep Caverns: <a href="https://hypixelskyblock.minecraft.wiki/" target="_blank" rel="noopener">Hypixel SkyBlock Wiki</a>, routes: <a href="https://github.com/hannibal002/SkyHanni-REPO" target="_blank" rel="noopener">SkyHanni island graphs</a> (<a href="../data/ISLAND-GRAPHS-LICENSE.txt">MIT</a>) · Not affiliated with Hypixel');
 
   var world = null;
   var overlays = {};
@@ -277,6 +277,14 @@
       .catch(function () { online = false; players = []; })
       .then(function () { busy = false; placeMarkers(); renderSide(); });
   }
+  // For route.js (Find the way)
+  window.ACE_MAP = {
+    map: map, toMap: toMap, setSide: setSide, setUnder: setUnder, isUnder: under.length > 0,
+    players: function () { return players; },
+    islandKeyFor: function (p) { var i = islandFor(p); return i ? (i.under || i.key) : null; },
+    islandByKey: function (k) { return islands.filter(function (i) { return i.key === k; })[0] || null; }
+  };
+
   renderSide();
   poll();
   setInterval(poll, POLL_MS);
