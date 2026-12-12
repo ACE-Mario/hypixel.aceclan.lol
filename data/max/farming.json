@@ -6424,7 +6424,7 @@
      ],
      "gain": 25,
      "have": {
-      "path": "profile.cookie_active"
+      "path": "member.profile.cookie_buff_active"
      },
      "source": "other",
      "ironman": "On Ironman: from the Community Shop with gems, or as a reward; see the wiki.",

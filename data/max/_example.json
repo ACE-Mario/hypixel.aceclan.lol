@@ -157,7 +157,7 @@
      "levels": {
       "max": 9,
       "now": {
-       "path": "garden.crop_upgrades_levels.WHEAT"
+       "path": "garden.crop_upgrade_levels.WHEAT"
       },
       "gain": 5,
       "cost": [

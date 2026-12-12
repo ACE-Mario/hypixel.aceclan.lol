@@ -25,6 +25,10 @@ eq('reforge', E.passes({ reforge: 'blessed', on: ['THEORETICAL_HOE_WHEAT_2'] }, 
 eq('attr eq', E.passes({ attr: 'modifier', eq: 'blessed' }, ctx), true);
 eq('path', E.value({ path: 'garden.crop_upgrades_levels.WHEAT' }, ctx), 4);
 eq('path star', E.value({ path: 'garden.crop_upgrades_levels.*' }, ctx), 4);
+eq('active hotm slot', E.value({ path: 'member.skill_tree.nodes.mining.mining_speed' }, ctx), 40);
+eq('old mining_core.nodes', E.value({ path: 'member.mining_core.nodes.sky_mall' }, ctx), 1);
+eq('attribute upper case', E.value({ path: 'member.attributes.stacks.MOSSY_BOX' }, ctx), 56);
+eq('old garden spelling', E.value({ path: 'garden.crop_upgrades_levels.WHEAT' }, ctx), 4);
 eq('missing path is 0', E.value({ path: 'member.nope.x' }, ctx), 0);
 eq('all', E.passes({ all: [{ skill: 'FARMING', min: 50 }, { coll: 'WHEAT', min: 10 }] }, ctx), false);
 const off = E.buildCtx({ member: fx.member, items: null });

@@ -148,7 +148,7 @@ perks, HotM nodes, Wisdom levels…) use one step with `levels` instead of one s
 ```jsonc
 "levels": {
   "max": 9,
-  "now": { "path": "garden.crop_upgrades_levels.WHEAT" },   // a Condition without "min": its value is the level
+  "now": { "path": "garden.crop_upgrade_levels.WHEAT" },   // a Condition without "min": its value is the level
   "gain": [5, 5, 5, 5, 5, 5, 5, 5, 5],      // gain per level (length = max); or one number for "same every level"
   "cost": [ { "copper": 5 }, { "copper": 10 } ]   // optional, per level, same shape as cost
 }
@@ -188,6 +188,12 @@ as missing.
 | `{"manual": "text"}` | can't be read from the API: the player ticks it themselves (saved per profile). `text` says what to check | `{"manual": "Bought the Carrot Candle from Anita"}` |
 | `{"any": [ … ]}` | largest value of the conditions in it | |
 | `{"all": [ … ]}` | smallest value (each inner condition must pass its own `min`; `all` passes when every one does) | |
+
+Checked against a real profile (Dec 12): attribute shards are `member.attributes.stacks.<lower_case_id>` (shards
+owned, only listed once you have one); HotM/HotF nodes are `member.skill_tree.nodes.mining.<node>` /
+`.foraging.<node>` (values are strings; the engine reads the player's **active** loadout slot for you); Garden crop
+upgrades are `garden.crop_upgrade_levels.<CROP>` (0 = left out); Booster Cookie is `member.profile.cookie_buff_active`;
+pet items held by pets use the `held` condition (`heldItem` is a string). There is no `member.player_stats.mining`.
 
 Prefer `path` over `manual` whenever the API has it. Check paths against a real profile: on the PC the relay is
 `https://jerry.aceclan.lol/mc/hypixel/v2/skyblock/profile?profile=<id>`; in the cloud there is a fixture at
