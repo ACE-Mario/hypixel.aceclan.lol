@@ -180,7 +180,7 @@
 
   /** Short words for a condition: "Farming 50", "Legendary Elephant level 100". `names` maps item ids to names. */
   function describe(c, names = {}) {
-    const nm = id => names[id] || pretty(id);
+    const nm = id => names[id] || names[String(id).replace(':', '-')] || pretty(id);
     const min = c.min === undefined ? 1 : c.min;
     if (c.any) return c.any.map(x => describe(x, names)).join(' or ');
     if (c.all) return c.all.map(x => describe(x, names)).join(' and ');
