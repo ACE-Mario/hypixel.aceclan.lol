@@ -62,7 +62,9 @@ const Tree = (() => {
       return [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => at.get(`${p.x + dx},${p.tier + dy}`)).filter(Boolean);
     };
     const root = ids.find(id => perks[id].tier === 1);
-    const env = (lv, s) => ({ level: lv, level0: lv, maxLevel: 0, potm: (s.plan[coreId] || 0) - 1, hotm: s.tier });
+    // abil = pickaxe/axe ability level: 1, or 2 from level 2 of the core (Core of the Mountain / Center of the Forest).
+    const coreLv = s => (s.plan[coreId] || 0);
+    const env = (lv, s) => ({ level: lv, level0: lv, maxLevel: 0, potm: coreLv(s), abil: coreLv(s) >= 2 ? 2 : 1, hotm: s.tier });
 
     /** Powder type and amount to go from level `lv` to `lv + 1`. Level 1 only costs a token. */
     function step(id, lv, s) {
@@ -170,6 +172,7 @@ const Tree = (() => {
     s = {
       tier: s.tier || rows, plan: { ...blank(), ...(s.plan || {}) }, cur: { ...blank(), ...(s.cur || {}) },
       ability: s.ability || '', curAbility: s.curAbility || '', have: s.have || {}, sel: s.sel || t.root, fromProfile: !!s.fromProfile,
+      xp: s.xp >= 0 ? s.xp : null, rate: s.rate || {}, saved: Array.isArray(s.saved) ? s.saved : [],
     };
     const save = () => U.writeLS(cfg.storeKey, s);
     const pname = k => (P[k] ? U.named(P[k][0], P[k][1]) : U.esc(k));
@@ -209,7 +212,8 @@ const Tree = (() => {
       if (p.max > 1) lines.push(`§7Level ${c === v ? v : `${c} → §f${v}`}§8/${p.max}`);
       if (p.ability) lines.push(s.ability === id ? '§aSelected ability' : '§8Pickaxe ability');
       const lore = loreHTML(t, id, Math.max(v, 1), s);
-      const cost = v > c ? `<br><br>${U.mcText('§7Cost: ')}${costLine(t.cost(id, c, v, s))}` : '';
+      const cost = v > c ? `<br><br>${U.mcText('§7Cost: ')}${costLine(t.cost(id, c, v, s))}`
+        : p.max > 1 && v < p.max ? `<br><br>${U.mcText('§7To max: ')}${costLine(t.cost(id, v, p.max, s))}` : '';
       const warn = p.tier > s.tier ? `<br>${U.mcText(`§cNeeds tier ${p.tier}`)}` : bad ? `<br>${U.mcText('§cNot connected')}` : '';
       return `${lines.map(l => U.mcText(l)).join('<br>')}<br>${lore}${cost}${warn}`;
     }
@@ -286,7 +290,17 @@ const Tree = (() => {
           ${v > c ? `<div><span class="muted">${c} → ${v}:</span> ${costLine(t.cost(id, c, v, s))}</div>` : ''}
           ${step ? `<div><span class="muted">Next level:</span> ${costLine({ [step[0]]: step[1] })}</div>` : ''}
           ${v > 0 ? `<div><span class="muted">All ${v} level${v > 1 ? 's' : ''} in total:</span> ${costLine(t.cost(id, 0, v, s))}${p.core ? '' : ' + 1 token'}</div>` : ''}
+          ${p.max > 1 && v < p.max ? `<div><span class="muted">From ${v} to max (${p.max}):</span> ${costLine(t.cost(id, v, p.max, s))}</div>` : ''}
         </div>`;
+    }
+
+    const hours = h => (h < 1 ? `${Math.max(1, Math.round(h * 60))} min` : h < 100 ? `${+h.toFixed(1)} hours` : `${U.num(Math.round(h))} hours`);
+    // The plan's highest perk tier, and the tree XP still needed to get there (from your profile).
+    function tierNeed() {
+      const need = Math.max(1, ...ids.filter(id => s.plan[id] > 0).map(id => perks[id].tier));
+      const xpAt = tr => t.data.xp[Math.min(tr, rows) - 1];
+      const have = s.xp == null ? null : t.tierFromXp(s.xp);
+      return { need, have, xpTo: tr => (s.xp == null ? null : Math.max(0, xpAt(tr) - s.xp)) };
     }
 
     // "You are missing X" / "You have X more than needed", per powder, against everything you own (spent + unspent).
@@ -294,7 +308,9 @@ const Tree = (() => {
       if (!Object.keys(s.have).some(k => s.have[k])) return [];
       return Object.keys(P).filter(k => plan[k] || s.have[k]).map(k => {
         const d = (s.have[k] || 0) - (plan[k] || 0), name = P[k][1];
-        return d < 0 ? { k, bad: true, text: `You are missing ${U.num(-d)} ${name}` }
+        const r = +s.rate[k] || 0;
+        const eta = d < 0 && r > 0 ? ` (about ${hours(-d / r)} at ${U.num(r)}/hour)` : '';
+        return d < 0 ? { k, bad: true, text: `You are missing ${U.num(-d)} ${name}${eta}` }
           : { k, bad: false, text: d ? `You have ${U.num(d)} more ${name} than needed` : `You have exactly enough ${name}` };
       });
     }
@@ -316,9 +332,16 @@ const Tree = (() => {
           <div class="hint" style="margin:4px 0 0">${tot.up[k] ? `${U.num(tot.up[k])} more than your tree now` : 'Nothing extra'}${tot.refund[k] ? ` · ${U.num(tot.refund[k])} freed up` : ''}</div>
           ${haveAny ? (st => st ? `<div class="ht-pw ${st.bad ? 'bad' : 'ok'}">${U.esc(st.text)}</div>` : '')(powderStatus(tot.plan).find(x => x.k === k)) : ''}</div>`);
       }
+      const tn = tierNeed();
+      if (tn.have != null) {
+        const next = tn.have < rows ? tn.xpTo(tn.have + 1) : 0;
+        const short = tn.need > tn.have ? tn.xpTo(tn.need) : 0;
+        cards.unshift(`<div class="stat"><div class="k">${U.esc(cfg.label)} tier</div><div class="v ${short ? 'ht-over' : ''}">${tn.have}${tn.need > 1 ? ` <small>plan needs ${tn.need}</small>` : ''}</div>
+          <div class="hint" style="margin:4px 0 0">${short ? `${U.num(short)} XP to tier ${tn.need}` : tn.have < rows ? `${U.num(next)} XP to tier ${tn.have + 1}` : 'Max tier'}</div></div>`);
+      }
       $('#stats').innerHTML = cards.join('');
       $('#tierNow').textContent = s.tier;
-      $('#tierInfo').textContent = `${avail} tokens`;
+      $('#tierInfo').textContent = tn.have != null && tn.have < rows ? `${avail} tokens · ${U.num(tn.xpTo(tn.have + 1))} XP to tier ${tn.have + 1}` : `${avail} tokens`;
       const warn = [];
       if (loose) warn.push(`${loose} perk${loose > 1 ? 's aren\'t' : ' isn\'t'} connected to the rest of the tree.`);
       if (locked) warn.push(`${locked} perk${locked > 1 ? 's need' : ' needs'} a higher tier than ${s.tier}.`);
@@ -326,8 +349,12 @@ const Tree = (() => {
       if (abilities.length && !s.ability && abilities.some(a => s.plan[a])) warn.push('Pick which ability you will use (click it in the tree).');
       if (haveAny && Object.keys(P).some(k => tot.plan[k] > (s.have[k] || 0))) warn.push('This plan needs more powder than you have in total. Spend your powder on the top of the list below first.');
       $('#warn').innerHTML = warn.map(w => `<p class="ht-warn">${U.esc(w)}</p>`).join('');
-      $('#haveRow').innerHTML = Object.keys(P).map(k => `<label class="field">${U.esc(P[k][1])} you own
-        <input type="number" min="0" step="1000" data-have="${k}" value="${s.have[k] || ''}" placeholder="unknown"></label>`).join('');
+      const rateRow = Object.keys(P).map(k => `<label class="field">${U.esc(P[k][1])} per hour
+        <input type="number" min="0" step="1000" data-rate="${k}" value="${s.rate[k] || ''}" placeholder="optional"></label>`).join('');
+      // Rebuilding the inputs while typing would drop focus, so only redraw when nothing in the row is focused.
+      if (!$('#haveRow').contains(document.activeElement)) $('#haveRow').innerHTML = Object.keys(P).map(k => `<label class="field">${U.esc(P[k][1])} you own
+        <input type="number" min="0" step="1000" data-have="${k}" value="${s.have[k] || ''}" placeholder="unknown"></label>`).join('')
+        + `<span class="ht-break"></span>${rateRow}`;
     }
 
     function renderList() {
@@ -458,8 +485,11 @@ const Tree = (() => {
     });
     $('#tier').addEventListener('change', e => { s.tier = +e.target.value; render(); });
     $('#haveRow').addEventListener('change', e => {
-      const k = e.target.dataset.have; if (!k) return;
-      s.have[k] = Math.max(0, +e.target.value || 0); render();
+      const k = e.target.dataset.have, r = e.target.dataset.rate;
+      if (k) s.have[k] = Math.max(0, +e.target.value || 0);
+      else if (r) s.rate[r] = Math.max(0, +e.target.value || 0);
+      else return;
+      e.target.blur(); render();
     });
     $('#mine').addEventListener('click', () => { s.plan = { ...s.cur }; s.ability = s.curAbility; render(); });
     $('#clear').addEventListener('click', () => {
@@ -467,6 +497,42 @@ const Tree = (() => {
       if (t.coreId) s.plan[t.coreId] = s.cur[t.coreId];
       s.ability = ''; render();
     });
+    /* Saved plans, like the game's Loadouts: keep a few trees (say one for gemstones, one for mithril) and switch. */
+    const savedBox = document.createElement('div');
+    savedBox.className = 'ht-saved';
+    $('#clear').after(savedBox);
+    function renderSaved(msg = '') {
+      savedBox.innerHTML = `<label class="field">Saved plans <select id="savedPick">${s.saved.length ? s.saved.map((x, i) => `<option value="${i}">${U.esc(x.name)}</option>`).join('') : '<option value="">none yet</option>'}</select></label>
+        <button type="button" class="btn ghost" data-sv="load" ${s.saved.length ? '' : 'disabled'}>Load</button>
+        <button type="button" class="btn ghost" data-sv="del" ${s.saved.length ? '' : 'disabled'}>Delete</button>
+        <label class="field">Name <input type="text" id="savedName" maxlength="40" placeholder="e.g. Gemstones" value=""></label>
+        <button type="button" class="btn ghost" data-sv="save">Save this plan</button>
+        <span class="hint ht-saved-msg">${U.esc(msg)}</span>`;
+    }
+    savedBox.addEventListener('click', e => {
+      const b = e.target.closest('[data-sv]'); if (!b) return;
+      const i = +$('#savedPick').value;
+      if (b.dataset.sv === 'save') {
+        const name = ($('#savedName').value || '').trim() || `Plan ${s.saved.length + 1}`;
+        const entry = { name, plan: { ...s.plan }, ability: s.ability, t: Date.now() };
+        const at = s.saved.findIndex(x => x.name.toLowerCase() === name.toLowerCase());
+        if (at >= 0) s.saved[at] = entry; else s.saved.push(entry);
+        save(); renderSaved(at >= 0 ? `Updated "${name}".` : `Saved "${name}".`);
+      } else if (b.dataset.sv === 'load' && s.saved[i]) {
+        const x = s.saved[i];
+        s.plan = { ...blank(), ...x.plan };
+        // Core levels you already have can't go down (a reset keeps them).
+        if (t.coreId) s.plan[t.coreId] = Math.max(s.plan[t.coreId] || 0, s.cur[t.coreId] || 0);
+        for (const id of ids) s.plan[id] = Math.min(perks[id].max, s.plan[id] || 0);
+        s.ability = x.ability && s.plan[x.ability] ? x.ability : '';
+        render(); renderSaved(`Loaded "${x.name}".`);
+      } else if (b.dataset.sv === 'del' && s.saved[i]) {
+        const [x] = s.saved.splice(i, 1);
+        save(); renderSaved(`Deleted "${x.name}".`);
+      }
+    });
+    renderSaved();
+
     $('#tier').innerHTML = t.data.xp.map((xp, i) => `<option value="${i + 1}">Tier ${i + 1}${xp ? ` (${U.num(xp)} XP)` : ''}</option>`).join('');
 
     renderPresets();
@@ -482,7 +548,7 @@ const Tree = (() => {
       const coreCost = t.coreId ? t.cost(t.coreId, 0, cur[t.coreId], s) : {};
       const have = cfg.powderOf(m, coreCost);
       const changed = U.changed(cfg.storeKey, [cur, xp]) || fresh || !s.fromProfile;
-      s.cur = cur; s.curAbility = (st.selected_ability || {})[cfg.node] || '';
+      s.cur = cur; s.curAbility = (st.selected_ability || {})[cfg.node] || ''; s.xp = xp;
       s.have = have;
       if (changed) { s.tier = t.tierFromXp(xp); s.plan = { ...cur }; s.ability = s.curAbility; }
       s.fromProfile = true;

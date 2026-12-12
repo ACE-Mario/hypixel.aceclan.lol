@@ -6,12 +6,12 @@ const WIKI = 'https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Forest';
 const PRESETS = [
   {
     id: 'trees', name: 'Cutting trees',
-    desc: "Fig and Mangrove logs: Sweep and Foraging Fortune maxed, the free Sweep/Fortune perks (Foraging Madness, Early Bird, Precision Cutting), then Timber, Two for One and Forest Strength.",
+    desc: "Fig and Mangrove logs: Sweep and Foraging Fortune maxed, the free Sweep/Fortune perks (Foraging Madness, Early Bird, Precision Cutting), then Timber (chance to fell the whole tree) and Forest Strength.",
     ability: 'axe_toss',
     levels: {
       sweep: 'max', foraging_fortune: 'max', collector: 1, axe_toss: 1, hunters_luck: 1, '250_gifts': 'max', iron_lungs: 1,
       foraging_madness: 1, daily_wishes: 'max', early_bird: 1, precision_cutting: 1, center_of_the_forest: 5,
-      starlyn_supreme: 1, strength_boost: 'max', ricochet: 'max', timber: 'max', two_for_one: 'max', forest_strength: 'max',
+      starlyn_supreme: 1, strength_boost: 'max', ricochet: 'max', timber: 'max', forest_strength: 'max',
     },
   },
   {
@@ -21,7 +21,7 @@ const PRESETS = [
     levels: {
       sweep: 'max', foraging_fortune: 'max', luck_of_the_forest: 'max', damage_boost: 1, hunters_luck: 1, '250_gifts': 'max',
       daily_wishes: 'max', iron_lungs: 1, foraging_madness: 1, tree_whisperer: 1, early_bird: 1, free_trial: 1, center_of_the_forest: 5,
-      starlyn_supreme: 'max', ricochet: 1, timber: 1, essence_fortune: 'max', two_for_one: 'max',
+      starlyn_supreme: 'max', ricochet: 1, timber: 1, essence_fortune: 'max',
     },
   },
   {
