@@ -4,6 +4,909 @@
  "name": "Alchemy",
  "icon": "BREWING_STAND_ITEM",
  "updated": "2026-12-12",
- "sources": [],
- "stats": []
+ "kind": "skill",
+ "aliases": [
+  "alch",
+  "brewing",
+  "potions"
+ ],
+ "sources": [
+  [
+   "Wiki: Alchemy Wisdom",
+   "https://hypixelskyblock.minecraft.wiki/w/Alchemy_Wisdom"
+  ],
+  [
+   "Wiki: Alchemy",
+   "https://hypixelskyblock.minecraft.wiki/w/Alchemy"
+  ],
+  [
+   "Wiki: Potions",
+   "https://hypixelskyblock.minecraft.wiki/w/Potions"
+  ],
+  [
+   "Wiki: God Potion Effect",
+   "https://hypixelskyblock.minecraft.wiki/w/God_Potion_Effect"
+  ],
+  [
+   "Wiki: Witch Pet",
+   "https://hypixelskyblock.minecraft.wiki/w/Witch_Pet"
+  ],
+  [
+   "Wiki: Parrot Pet",
+   "https://hypixelskyblock.minecraft.wiki/w/Parrot_Pet"
+  ],
+  [
+   "Wiki: Alchemy Guide",
+   "https://hypixelskyblock.minecraft.wiki/w/Tutorial:Alchemy_Guide"
+  ]
+ ],
+ "stats": [
+  {
+   "id": "alchemy_wisdom",
+   "name": "Alchemy Wisdom",
+   "aliases": [
+    "alchemy wisdom",
+    "alch wisdom"
+   ],
+   "symbol": "☯",
+   "colour": "3",
+   "about": "Alchemy XP is multiplied by 1 + Alchemy Wisdom / 100.",
+   "steps": [
+    {
+     "id": "booster_cookie",
+     "name": "Booster Cookie",
+     "kind": "consumable",
+     "phase": "Early",
+     "items": [
+      "BOOSTER_COOKIE"
+     ],
+     "gain": 25,
+     "gain_text": "+25 (all Wisdoms) while the Cookie Buff lasts",
+     "have": {
+      "any": [
+       {
+        "path": "member.profile.cookie_buff_active"
+       },
+       {
+        "manual": "Cookie Buff is active"
+       }
+      ]
+     },
+     "cost": {
+      "gems": 325
+     },
+     "source": "shop",
+     "ironman": "Free one per account from Elizabeth; after that 325 Gems at the Community Shop, or the Bazaar (Booster Cookies are the one Bazaar item Ironman can trade).",
+     "note": "Temporary buff; also lets you earn Bits for God Potions.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Booster_Cookie"
+    },
+    {
+     "id": "alchemy_xp_boost",
+     "name": "Alchemy XP Boost III potion",
+     "kind": "consumable",
+     "phase": "Early",
+     "items": [
+      "POTION_ALCHEMY_XP_BOOST;3"
+     ],
+     "gain": 20,
+     "gain_text": "+5 / +10 / +20 for I / II / III, 36 min",
+     "have": {
+      "manual": "Alchemy XP Boost potion (or God Potion) is active"
+     },
+     "cost": {
+      "items": {
+       "GLOWSTONE_DUST": 1
+      }
+     },
+     "source": "drop",
+     "ironman": "Drops from White/Green/Red/Party Gifts (Season of Jerry). Add Glowstone / Enchanted Glowstone to raise I or II to III; an Enchanted Redstone Lamp sets it to III for 36 min plus your Alchemy level bonus.",
+     "note": "Doesn't stack with a God Potion (the God Potion already includes it).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Potions#Skill_XP_Boost_Potions"
+    },
+    {
+     "id": "god_potion",
+     "name": "God Potion",
+     "kind": "consumable",
+     "phase": "Early",
+     "items": [
+      "GOD_POTION_2"
+     ],
+     "gain": 20,
+     "gain_text": "+20 (includes Alchemy XP Boost III), 12-24 h",
+     "have": {
+      "manual": "God Potion is active"
+     },
+     "cost": {
+      "bits": 1500
+     },
+     "source": "shop",
+     "ironman": "1,500 Bits at Elizabeth's Bits Shop (Community Center). Bits come from the Booster Cookie.",
+     "note": "Same +20 as the Alchemy XP Boost III potion, so only one of the two counts.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/God_Potion"
+    },
+    {
+     "id": "witch_talisman",
+     "name": "Witch's Talisman",
+     "kind": "accessory",
+     "phase": "Early",
+     "items": [
+      "WITCH_TALISMAN"
+     ],
+     "slot": "accessory:witch",
+     "gain": 0.5,
+     "have": {
+      "item": [
+       "WITCH_TALISMAN",
+       "WITCH_RING",
+       "WITCH_ARTIFACT"
+      ]
+     },
+     "req": [
+      {
+       "manual": "It's the Year of the Witch (Agnes in the Village)"
+      }
+     ],
+     "cost": {
+      "items": {
+       "FESTERING_FLY": 32
+      }
+     },
+     "source": "event",
+     "ironman": "Agnes in the Village during the Year of the Witch, for 32 Festering Fly (event Ingredient drops).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Witch%27s_Talisman"
+    },
+    {
+     "id": "witch_ring",
+     "name": "Witch's Ring",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "WITCH_RING"
+     ],
+     "slot": "accessory:witch",
+     "gain": 0.5,
+     "gain_text": "+1 total (replaces the Talisman)",
+     "have": {
+      "item": [
+       "WITCH_RING",
+       "WITCH_ARTIFACT"
+      ]
+     },
+     "req": [
+      {
+       "manual": "It's the Year of the Witch (Agnes in the Village)"
+      }
+     ],
+     "cost": {
+      "items": {
+       "WITCH_TALISMAN": 1,
+       "VOID_OOZE": 64,
+       "FROG_LEGS": 64
+      }
+     },
+     "source": "event",
+     "ironman": "Agnes (Year of the Witch): Witch's Talisman + 64 Void Ooze + 64 Frog Legs.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Witch%27s_Ring"
+    },
+    {
+     "id": "witch_pet",
+     "name": "Witch Pet (level 100)",
+     "kind": "pet",
+     "phase": "Mid",
+     "icon": "PET_WITCH",
+     "items": [
+      "WITCH;4"
+     ],
+     "slot": "pet",
+     "gain": 5,
+     "gain_text": "+0.05 per pet level; Legendary doubles it to +10 during the Year of the Witch",
+     "adds": {
+      "intelligence": 100
+     },
+     "have": {
+      "pet": "WITCH",
+      "min": 100
+     },
+     "req": [
+      {
+       "manual": "It's the Year of the Witch (Agnes in the Village)"
+      }
+     ],
+     "cost": {
+      "items": {
+       "FESTERING_FLY": 64
+      }
+     },
+     "source": "event",
+     "ironman": "Common Witch Pet from Agnes for 64 Festering Fly (one per SkyBlock year); Kat upgrades it with Small/Medium/Large/Giant Witch Cauldrons (also from Agnes).",
+     "note": "Must be the active pet. Rare+ also halves brewing time (see Brewing Speed).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Witch_Pet"
+    },
+    {
+     "id": "witch_artifact",
+     "name": "Witch's Artifact",
+     "kind": "accessory",
+     "phase": "Late",
+     "items": [
+      "WITCH_ARTIFACT"
+     ],
+     "slot": "accessory:witch",
+     "gain": 0.5,
+     "gain_text": "+1.5 total (replaces the Ring)",
+     "have": {
+      "item": [
+       "WITCH_ARTIFACT"
+      ]
+     },
+     "req": [
+      {
+       "manual": "It's the Year of the Witch (Agnes in the Village)"
+      }
+     ],
+     "cost": {
+      "items": {
+       "WITCH_RING": 1,
+       "SMOLDERING_EMBERS": 64,
+       "SPELL_SOOT": 64,
+       "GELATINOUS_GLOOP": 64
+      }
+     },
+     "source": "event",
+     "ironman": "Agnes (Year of the Witch): Witch's Ring + 64 Smoldering Embers + 64 Spell Soot + 64 Gelatinous Gloop.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Witch%27s_Artifact"
+    },
+    {
+     "id": "spider_slayer_8",
+     "name": "Spider Slayer level 8",
+     "kind": "level",
+     "phase": "Late",
+     "icon": "COBWEB",
+     "gain": 5,
+     "have": {
+      "slayer": "spider",
+      "min": 8
+     },
+     "req": [
+      {
+       "slayer": "spider",
+       "min": 7
+      }
+     ],
+     "source": "level",
+     "ironman": "Earn 400,000 Tarantula Broodfather XP (Maddox in the Spider's Den).",
+     "note": "Permanent. Level 8 also unlocks the Spider Egg Mixin at the Bartender.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spider_Slayer"
+    },
+    {
+     "id": "celestial_mason_jar",
+     "name": "Celestial Mason Jar (God Potion mixin)",
+     "kind": "consumable",
+     "phase": "Late",
+     "items": [
+      "CELESTIAL_MASON_JAR"
+     ],
+     "gain": 3,
+     "gain_text": "+3 Global Wisdom while the God Potion lasts",
+     "have": {
+      "manual": "Celestial Mason Jar mixin is active on your God Potion"
+     },
+     "cost": {
+      "items": {
+       "FEAST_FLASK": 4
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from 4 Feast Flasks (Harvest Feast) + a Glass Bottle, then brew it into a God Potion.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Celestial_Mason_Jar"
+    },
+    {
+     "id": "quantum",
+     "name": "Quantum V on your necklace",
+     "kind": "enchant",
+     "phase": "End",
+     "items": [
+      "QUANTUM;5"
+     ],
+     "gain": 2,
+     "gain_text": "+1.2/+1.6/+2 to one random Wisdom, weekends only (same for everyone)",
+     "levels": {
+      "max": 5,
+      "now": {
+       "enchant": "quantum"
+      },
+      "gain": [
+       0,
+       0,
+       1.2,
+       0.4,
+       0.4
+      ]
+     },
+     "source": "drop",
+     "ironman": "Quantum III books from Enchanted Book Bundles (Quantum); combine on an Anvil up to V. Apply to a Necklace.",
+     "note": "Only counts when that weekend's Wisdom is Alchemy.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Quantum_Enchantment"
+    }
+   ]
+  },
+  {
+   "id": "potion_duration",
+   "name": "Potion Duration",
+   "aliases": [
+    "duration",
+    "potion time"
+   ],
+   "symbol": "⌚",
+   "colour": "a",
+   "about": "% longer potions you drink (Alchemy level when brewed, Potion Affinity line, Parrot).",
+   "steps": [
+    {
+     "id": "alchemy_level",
+     "name": "Alchemy levels",
+     "kind": "level",
+     "phase": "Early",
+     "icon": "BREWING_STAND_ITEM",
+     "gain": 50,
+     "gain_text": "+1% per level, +50% at 50",
+     "adds": {
+      "intelligence": 86
+     },
+     "levels": {
+      "max": 50,
+      "now": {
+       "skill": "ALCHEMY"
+      },
+      "gain": 1
+     },
+     "source": "level",
+     "ironman": "Brew potions (see Alchemy level).",
+     "note": "The bonus is set when the potion is brewed, from the brewer's level.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Alchemy"
+    },
+    {
+     "id": "redstone_modifier",
+     "name": "Redstone duration modifiers",
+     "kind": "consumable",
+     "phase": "Early",
+     "items": [
+      "REDSTONE",
+      "ENCHANTED_REDSTONE",
+      "ENCHANTED_REDSTONE_BLOCK"
+     ],
+     "gain": 0,
+     "gain_text": "+8 / +16 / +40 minutes per potion (Redstone / Enchanted Redstone / Enchanted Redstone Block)",
+     "have": {
+      "coll": "REDSTONE",
+      "min": 8
+     },
+     "source": "craft",
+     "ironman": "Mine Redstone; Enchanted Redstone at Redstone II, Enchanted Redstone Block at Redstone VIII. Brew it into the potion.",
+     "note": "Added before the % bonuses, so the % bonuses multiply it. One duration modifier per potion.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Potions#Modifiers"
+    },
+    {
+     "id": "potion_affinity_talisman",
+     "name": "Potion Affinity Talisman",
+     "kind": "accessory",
+     "phase": "Early",
+     "items": [
+      "POTION_AFFINITY_TALISMAN"
+     ],
+     "slot": "accessory:potion_affinity",
+     "gain": 10,
+     "have": {
+      "item": [
+       "POTION_AFFINITY_TALISMAN",
+       "RING_POTION_AFFINITY",
+       "ARTIFACT_POTION_AFFINITY"
+      ]
+     },
+     "req": [
+      {
+       "coll": "NETHER_STALK",
+       "min": 3
+      }
+     ],
+     "cost": {
+      "items": {
+       "NETHER_STALK": 144
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from 144 Nether Wart (Nether Wart III collection).",
+     "note": "Doesn't affect splash potions or God Potions.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Potion_Affinity_Talisman"
+    },
+    {
+     "id": "potion_affinity_ring",
+     "name": "Potion Affinity Ring",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "RING_POTION_AFFINITY"
+     ],
+     "slot": "accessory:potion_affinity",
+     "gain": 15,
+     "gain_text": "+25% total",
+     "have": {
+      "item": [
+       "RING_POTION_AFFINITY",
+       "ARTIFACT_POTION_AFFINITY"
+      ]
+     },
+     "req": [
+      {
+       "coll": "NETHER_STALK",
+       "min": 7
+      }
+     ],
+     "cost": {
+      "items": {
+       "POTION_AFFINITY_TALISMAN": 1,
+       "ENCHANTED_NETHER_STALK": 8
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft: Potion Affinity Talisman + 8 Enchanted Nether Wart (Nether Wart VII).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Potion_Affinity_Ring"
+    },
+    {
+     "id": "potion_affinity_artifact",
+     "name": "Potion Affinity Artifact",
+     "kind": "accessory",
+     "phase": "Late",
+     "items": [
+      "ARTIFACT_POTION_AFFINITY"
+     ],
+     "slot": "accessory:potion_affinity",
+     "gain": 25,
+     "gain_text": "+50% total",
+     "have": {
+      "item": [
+       "ARTIFACT_POTION_AFFINITY"
+      ]
+     },
+     "req": [
+      {
+       "coll": "NETHER_STALK",
+       "min": 9
+      }
+     ],
+     "cost": {
+      "items": {
+       "RING_POTION_AFFINITY": 1,
+       "ENCHANTED_NETHER_STALK": 256
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft: Potion Affinity Ring + 256 Enchanted Nether Wart (Nether Wart IX).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Potion_Affinity_Artifact"
+    },
+    {
+     "id": "parrot_epic",
+     "name": "Epic Parrot Pet (level 100)",
+     "kind": "pet",
+     "phase": "Late",
+     "icon": "PET_PARROT",
+     "items": [
+      "PARROT;3"
+     ],
+     "slot": "pet:parrot",
+     "gain": 40,
+     "gain_text": "Repeat: +5% +0.35% per level, +40% at 100",
+     "adds": {
+      "intelligence": 100,
+      "crit_damage": 10
+     },
+     "have": {
+      "pet": "PARROT",
+      "rarity": "EPIC",
+      "min": 100
+     },
+     "source": "other",
+     "ironman": "Dark Auction (rounds 1, 3 or 4, ~23% chance for Epic): win it with coins.",
+     "note": "Works from the pets menu, it doesn't need to be summoned.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Parrot_Pet"
+    },
+    {
+     "id": "parrot_legendary",
+     "name": "Legendary Parrot Pet (level 100)",
+     "kind": "pet",
+     "phase": "End",
+     "icon": "PET_PARROT",
+     "items": [
+      "PARROT;4"
+     ],
+     "slot": "pet:parrot",
+     "gain": 0,
+     "gain_text": "Same +40% Repeat, plus +20% God Potion duration",
+     "have": {
+      "pet": "PARROT",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "cost": {
+      "coins": 15000000,
+      "items": {
+       "ENCHANTED_FEATHER": 16
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Dark Auction Legendary (~6% chance), or Kat upgrade from Epic: 15M coins + 16 Enchanted Feather, 10 days.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Parrot_Pet"
+    }
+   ]
+  },
+  {
+   "id": "god_potion_duration",
+   "name": "God Potion Duration (hours)",
+   "aliases": [
+    "god potion",
+    "god pot"
+   ],
+   "symbol": "⌚",
+   "colour": "c",
+   "about": "Hours one God Potion lasts: 12 h base, up to 28 h 48 min.",
+   "cap": 28.8,
+   "steps": [
+    {
+     "id": "alchemy_level",
+     "name": "Alchemy levels",
+     "kind": "level",
+     "phase": "Early",
+     "icon": "BREWING_STAND_ITEM",
+     "gain": 12,
+     "gain_text": "12 h base + 0.24 h per level = 24 h at 50",
+     "levels": {
+      "max": 50,
+      "now": {
+       "skill": "ALCHEMY"
+      },
+      "gain": 0.24
+     },
+     "source": "level",
+     "ironman": "Brew potions (see Alchemy level).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/God_Potion"
+    },
+    {
+     "id": "parrot_legendary",
+     "name": "Legendary Parrot Pet (level 100)",
+     "kind": "pet",
+     "phase": "End",
+     "icon": "PET_PARROT",
+     "items": [
+      "PARROT;4"
+     ],
+     "slot": "pet:parrot",
+     "gain": 4.8,
+     "gain_text": "Parrot Feather Infusion: +0.2% per level, +20% (24 h to 28 h 48 min)",
+     "have": {
+      "pet": "PARROT",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "cost": {
+      "coins": 15000000,
+      "items": {
+       "ENCHANTED_FEATHER": 16
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Dark Auction Legendary (~6% chance), or Kat upgrade from Epic: 15M coins + 16 Enchanted Feather, 10 days.",
+     "note": "Only your highest-level Legendary Parrot counts; Potion Affinity accessories don't affect God Potions.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/God_Potion_Effect"
+    }
+   ]
+  },
+  {
+   "id": "potion_level",
+   "name": "Potion Level",
+   "aliases": [
+    "potion strength",
+    "potion level"
+   ],
+   "symbol": "✦",
+   "colour": "6",
+   "about": "How many levels you can add to a brewed potion (one level modifier per potion), plus Brews for stronger stats.",
+   "cap": 3,
+   "steps": [
+    {
+     "id": "glowstone",
+     "name": "Glowstone Dust",
+     "kind": "consumable",
+     "phase": "Early",
+     "items": [
+      "GLOWSTONE_DUST"
+     ],
+     "slot": "glowstone",
+     "gain": 1,
+     "have": {
+      "coll": "GLOWSTONE_DUST",
+      "min": 1
+     },
+     "source": "craft",
+     "ironman": "Mine Glowstone (Crimson Isle / Nether) or a Glowstone Minion.",
+     "note": "Brew into a finished potion. One level modifier per potion.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Potions#Modifiers"
+    },
+    {
+     "id": "ench_glowstone_dust",
+     "name": "Enchanted Glowstone Dust",
+     "kind": "consumable",
+     "phase": "Early",
+     "items": [
+      "ENCHANTED_GLOWSTONE_DUST"
+     ],
+     "slot": "glowstone",
+     "gain": 1,
+     "gain_text": "+2 levels",
+     "have": {
+      "coll": "GLOWSTONE_DUST",
+      "min": 3
+     },
+     "req": [
+      {
+       "coll": "GLOWSTONE_DUST",
+       "min": 3
+      }
+     ],
+     "source": "craft",
+     "ironman": "Craft from 160 Glowstone Dust (Glowstone Dust III).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Enchanted_Glowstone_Dust"
+    },
+    {
+     "id": "ench_glowstone",
+     "name": "Enchanted Glowstone",
+     "kind": "consumable",
+     "phase": "Mid",
+     "items": [
+      "ENCHANTED_GLOWSTONE"
+     ],
+     "slot": "glowstone",
+     "gain": 1,
+     "gain_text": "+3 levels",
+     "have": {
+      "coll": "GLOWSTONE_DUST",
+      "min": 5
+     },
+     "req": [
+      {
+       "coll": "GLOWSTONE_DUST",
+       "min": 5
+      }
+     ],
+     "source": "craft",
+     "ironman": "Craft from Enchanted Glowstone Dust (Glowstone Dust V).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Enchanted_Glowstone"
+    },
+    {
+     "id": "ench_redstone_lamp",
+     "name": "Enchanted Redstone Lamp",
+     "kind": "consumable",
+     "phase": "Mid",
+     "items": [
+      "ENCHANTED_REDSTONE_LAMP"
+     ],
+     "slot": "glowstone",
+     "gain": 0,
+     "gain_text": "+3 levels and +16 minutes in one slot",
+     "have": {
+      "coll": "GLOWSTONE_DUST",
+      "min": 6
+     },
+     "req": [
+      {
+       "coll": "GLOWSTONE_DUST",
+       "min": 6
+      }
+     ],
+     "source": "craft",
+     "ironman": "Craft at Glowstone Dust VI.",
+     "note": "Fills both modifier slots, so add an Enchanted Redstone Block first if you want +40 min.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Enchanted_Redstone_Lamp"
+    },
+    {
+     "id": "brews",
+     "name": "Brews instead of Awkward Potions",
+     "kind": "consumable",
+     "phase": "Mid",
+     "items": [
+      "DECENT_COFFEE"
+     ],
+     "gain": 0,
+     "gain_text": "+5 to +20% to a potion's stat (e.g. Decent Coffee +8 Speed, KnockOff Cola +5% Strength)",
+     "have": {
+      "manual": "I use Brews as the base for my potions"
+     },
+     "cost": {
+      "coins": 5000
+     },
+     "source": "npc",
+     "ironman": "Bartender (and Shifty, Grog, Ezekiel, the Melancholic Viking) sell them for coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Brews"
+    }
+   ]
+  },
+  {
+   "id": "brewing_speed",
+   "name": "Brewing Speed",
+   "aliases": [
+    "brew speed",
+    "brewing time"
+   ],
+   "symbol": "⌚",
+   "colour": "5",
+   "about": "% less time each brew takes (base 20 s).",
+   "cap": 50,
+   "steps": [
+    {
+     "id": "witch_pet",
+     "name": "Witch Pet (level 100)",
+     "kind": "pet",
+     "phase": "Mid",
+     "icon": "PET_WITCH",
+     "items": [
+      "WITCH;4"
+     ],
+     "slot": "pet",
+     "gain": 50,
+     "gain_text": "Alchemism: Rare -0.4%/level (-40%), Epic/Legendary -0.5%/level (-50%): 20 s brews take 10 s",
+     "have": {
+      "pet": "WITCH",
+      "min": 100
+     },
+     "req": [
+      {
+       "manual": "It's the Year of the Witch (Agnes in the Village)"
+      }
+     ],
+     "cost": {
+      "items": {
+       "FESTERING_FLY": 64
+      }
+     },
+     "source": "event",
+     "ironman": "Common Witch Pet from Agnes for 64 Festering Fly (one per SkyBlock year); Kat upgrades it with Small/Medium/Large/Giant Witch Cauldrons (also from Agnes).",
+     "note": "Alchemism starts at Rare; must be the active pet.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Witch_Pet"
+    }
+   ]
+  },
+  {
+   "id": "alchemy_level",
+   "name": "Alchemy Level",
+   "aliases": [
+    "alchemy xp",
+    "alchemy level"
+   ],
+   "symbol": "☯",
+   "colour": "3",
+   "about": "Max Alchemy 50: fastest XP methods in order.",
+   "cap": 50,
+   "steps": [
+    {
+     "id": "alchemy_level",
+     "name": "Alchemy levels",
+     "kind": "level",
+     "phase": "Early",
+     "icon": "BREWING_STAND_ITEM",
+     "gain": 50,
+     "levels": {
+      "max": 50,
+      "now": {
+       "skill": "ALCHEMY"
+      },
+      "gain": 1
+     },
+     "source": "level",
+     "ironman": "55,172,425 XP from 0 to 50. Raise Alchemy Wisdom first (Booster Cookie + God Potion = +45).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Alchemy"
+    },
+    {
+     "id": "brew_speed_ench_sugar",
+     "name": "Speed potions with Enchanted Sugar",
+     "kind": "other",
+     "phase": "Early",
+     "items": [
+      "ENCHANTED_SUGAR"
+     ],
+     "gain": 0,
+     "gain_text": "300 XP per potion (900 per brew)",
+     "have": {
+      "coll": "SUGAR_CANE",
+      "min": 3
+     },
+     "req": [
+      {
+       "coll": "SUGAR_CANE",
+       "min": 3
+      }
+     ],
+     "source": "craft",
+     "ironman": "Farm Sugar Cane, craft Enchanted Sugar (Sugar Cane III), brew Awkward Potion + Enchanted Sugar.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Potions/Alchemy_Experience"
+    },
+    {
+     "id": "brew_speed_ench_cane",
+     "name": "Speed potions with Enchanted Sugar Cane",
+     "kind": "other",
+     "phase": "Mid",
+     "items": [
+      "ENCHANTED_SUGAR_CANE"
+     ],
+     "gain": 0,
+     "gain_text": "15,000 XP per potion (45,000 per brew), the best XP in the game",
+     "have": {
+      "coll": "SUGAR_CANE",
+      "min": 8
+     },
+     "req": [
+      {
+       "coll": "SUGAR_CANE",
+       "min": 8
+      }
+     ],
+     "source": "craft",
+     "ironman": "Craft Enchanted Sugar Cane (Sugar Cane VIII) from a cane farm or Sugar Cane minions; brew Awkward Potion + Enchanted Sugar Cane.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tutorial:Alchemy_Guide"
+    },
+    {
+     "id": "brew_weakness_ench_fse",
+     "name": "Weakness potions with Enchanted Fermented Spider Eye",
+     "kind": "other",
+     "phase": "Mid",
+     "items": [
+      "ENCHANTED_FERMENTED_SPIDER_EYE"
+     ],
+     "gain": 0,
+     "gain_text": "15,000 XP per potion; the potions sell for more than Speed",
+     "have": {
+      "coll": "SPIDER_EYE",
+      "min": 7
+     },
+     "req": [
+      {
+       "coll": "SPIDER_EYE",
+       "min": 7
+      }
+     ],
+     "source": "craft",
+     "ironman": "Craft from Spider Eyes (Spider Eye VII), Spider's Den or Spider minions.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tutorial:Alchemy_Guide"
+    }
+   ]
+  }
+ ],
+ "setup": {
+  "stats": [
+   "alchemy_wisdom",
+   "potion_duration",
+   "god_potion_duration",
+   "potion_level",
+   "brewing_speed"
+  ],
+  "extra": [
+   {
+    "id": "brewing_stand",
+    "name": "Brewing Stand",
+    "kind": "equipment",
+    "phase": "Early",
+    "items": [
+     "BREWING_STAND_ITEM"
+    ],
+    "gain": 0,
+    "have": {
+     "item": [
+      "BREWING_STAND_ITEM"
+     ]
+    },
+    "cost": {
+     "coins": 30
+    },
+    "source": "npc",
+    "ironman": "Alchemist NPC in the Hub for 30 coins, or craft from 3 Cobblestone + 1 Blaze Rod.",
+    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Brewing_Stand"
+   }
+  ]
+ }
 }
