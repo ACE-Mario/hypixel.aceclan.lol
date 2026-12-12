@@ -9,6 +9,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../shared/site.css?v=20261211a">
+  <style>
+    .job.part, .job.part:nth-child(even) { background: #3a2616; border-color: #8a5a2b; }
+    .key { display: inline-block; width: 12px; height: 10px; border-radius: 3px; background: #2d2250; vertical-align: middle; }
+    .key.part { background: #8a5a2b; } .key.running { opacity: .55; }
+    .parts-toggle { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+    .have-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+    .have-cell { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; padding: 8px 10px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+    .have-cell input { width: 80px; }
+    .sortable { cursor: pointer; user-select: none; } .sortable.on { color: var(--text); }
+    td.pos { color: #3fbf7f; } td.neg { color: #e06666; }
+    tr.locked td { opacity: .6; } tr.total td { border-top: 2px solid var(--line); }
+    .chip.lock { color: #e88; border-color: #6a2b2b; background: #2a1414; }
+    .best-wrap { max-height: 70vh; overflow: auto; }
+    .field small { display: block; margin-top: 2px; font-size: 11px; }
+  </style>
 </head>
 <body>
   <div class="sitebar">
@@ -22,7 +37,7 @@
     <div class="page-head">
       <div>
         <h2>Forge Queue Planner</h2>
-        <p>Queue up forges and see which slot each one goes in and when it's ready.</p>
+        <p>Queue forges with all their parts, see which slot each goes in and when it's ready, and find the forges worth doing.</p>
       </div>
     </div>
 
@@ -31,8 +46,17 @@
       <label class="field">Forge slots
         <select id="slots"></select>
       </label>
-      <label class="field">Quick Forge reduction %
-        <input id="quick" type="number" min="0" max="30" step="0.5" value="0" style="width:120px">
+      <label class="field">Quick Forge (HotM perk)
+        <select id="qf"></select>
+        <small class="muted" id="qfPct"></small>
+      </label>
+      <label class="field">Cole's Molten Forge (−25%)
+        <select id="cole">
+          <option value="auto">Auto (current mayor)</option>
+          <option value="on">On</option>
+          <option value="off">Off</option>
+        </select>
+        <small class="muted" id="coleNote"></small>
       </label>
       <label class="field">Start
         <select id="startMode">
@@ -44,9 +68,10 @@
         <input id="startAt" type="datetime-local">
       </label>
       <div class="grow"></div>
+      <div id="modeSwitch"></div>
       <button id="clear" class="btn ghost">Clear queue</button>
     </div>
-    <p class="hint">Quick Forge is the Heart of the Mountain perk. It cuts every forge time by 10.5% at level 1, rising to 30% at max level.</p>
+    <p class="hint"><span id="fromProfile"></span> <span id="cut"></span> Slots: 2 at HotM 2, one more each tier up to 7. Quick Forge cuts 10.5% at level 1 up to 30% at level 20, and Molten Forge adds 25% on top.</p>
 
     <h3 class="section-h">Add to queue</h3>
     <div class="search-box">
@@ -57,18 +82,23 @@
     <div id="forgeNow"></div>
     <h3 class="section-h">Queue</h3>
     <div id="queue"></div>
+    <div id="parts"></div>
 
     <h3 class="section-h">Timeline</h3>
     <div id="timeline"></div>
 
     <h3 class="section-h">Materials for the whole queue</h3>
     <div id="mats"></div>
+
+    <h3 class="section-h">Which forges are worth it</h3>
+    <div id="best"></div>
   </main>
 
   <footer class="wrap foot">Forge recipes from the <a href="https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO" target="_blank" rel="noopener">NotEnoughUpdates item repo</a>. Not affiliated with Hypixel or Mojang.</footer>
   <script src="../config.js"></script>
   <script src="../shared/sb.js?v=20261211a"></script>
-  <script src="app.js?v=20261114w"></script>
+  <script src="../shared/craft.js?v=20261212a"></script>
+  <script src="app.js?v=20261212a"></script>
 <script src="../shared/nav.js?v=20261211a"></script>
 </body>
 </html>
