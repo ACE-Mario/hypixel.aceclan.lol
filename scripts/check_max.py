@@ -257,6 +257,8 @@ class Checker:
         for a in st.get('aliases', []):
             if a != a.lower():
                 self.err(where, f'alias {a} must be lower case')
+            if a in stat_ids and a != sid:
+                self.err(where, f'alias {a} is another stat\'s id')
             if a in aliases and aliases[a] != sid:
                 self.err(where, f'alias {a} is also used by {aliases[a]}')
             aliases[a] = sid
