@@ -36,6 +36,16 @@ def known_ids():
             ids.update(r[0] for r in json.load(f)['items'])
     except (OSError, ValueError, KeyError):
         return None
+    try:  # attribute shards are Bazaar items but not in the Codex
+        with open(os.path.join(ROOT, 'data', 'shards.json'), encoding='utf-8') as f:
+            sh = json.load(f)
+        rows = sh.get('shards', sh) if isinstance(sh, dict) else sh
+        for r in (rows.values() if isinstance(rows, dict) else rows):
+            if isinstance(r, dict) and r.get('id'):
+                ids.add(r['id'])
+    except (OSError, ValueError):
+        pass
+    ids.update(f[:-4] for f in os.listdir(os.path.join(ROOT, 'icons')) if f.startswith('SHARD_') and f.endswith('.png'))
     return ids
 
 
@@ -70,7 +80,12 @@ class Checker:
             for j, x in enumerate(c[k]):
                 self.cond(f'{where}.{k}[{j}]', x, numeric)
             return
-        if 'item' in c:
+        if 'held' in c:
+            if not isinstance(c['held'], list) or not c['held']:
+                return self.err(where, 'held must be a non-empty list of pet item ids')
+            for i in c['held']:
+                self.item(where, i)
+        elif 'item' in c:
             if not isinstance(c['item'], list) or not c['item']:
                 return self.err(where, 'item must be a non-empty list of ids')
             for i in c['item']:

@@ -17,6 +17,8 @@ eq('dye collection id', ctx.coll['INK_SACK:3'], 4);
 eq('hotm', ctx.hotm, 6);
 eq('tier boost makes legendary', ctx.pets[0].tier, 'LEGENDARY');
 eq('pet level 100', ctx.pets[0].level, 100);
+eq('held pet item', E.value({ held: ['PET_ITEM_TIER_BOOST'] }, ctx), 1);
+eq('held wrong pet', E.value({ held: ['PET_ITEM_TIER_BOOST'], pet: 'BEE' }, ctx), 0);
 eq('item in sacks', E.value({ item: ['WHEAT'] }, ctx), 1200);
 eq('enchant', E.value({ enchant: 'harvesting' }, ctx), 5);
 eq('reforge', E.passes({ reforge: 'blessed', on: ['THEORETICAL_HOE_WHEAT_2'] }, ctx), true);

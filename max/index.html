@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-nologin>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Max a Stat · ACE Hypixel</title>
+  <meta name="description" content="Every upgrade, item, enchant, pet and perk to max a Hypixel SkyBlock stat or a whole skill setup, in progression order, ticked off from your profile. Ironman friendly.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/site.css?v=20261211a">
+  <style>
+    .mx-find { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+    .mx-find input { flex: 1 1 260px; }
+    .mx-skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+    .mx-skill { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; }
+    .mx-skill h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; font-size: 1.05rem; }
+    .mx-skill h3 img { width: 24px; height: 24px; image-rendering: pixelated; }
+    .mx-skill .chips a { text-decoration: none; }
+    .mx-skill .empty { color: var(--muted); font-size: .85rem; }
+    .mx-head { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; margin: 4px 0 10px; }
+    .mx-head h2 { margin: 0; }
+    .mx-bar { flex: 1 1 260px; }
+    .mx-bar .track { height: 10px; background: var(--card2); border-radius: 99px; overflow: hidden; border: 1px solid var(--line); }
+    .mx-bar .fill { height: 100%; background: var(--accent2); }
+    .mx-bar .lbl { font-size: .85rem; color: var(--muted); margin-bottom: 4px; }
+    .mx-opts { display: flex; gap: 6px 14px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+    .mx-opts .grp { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+    .mx-opts .grp b { font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-right: 4px; }
+    .mx-opts button.tab { padding: 3px 10px; border: 1px solid var(--line); border-radius: 99px; }
+    .mx-opts button.tab.on { background: #2a2440; border-color: var(--accent); }
+    .mx-phase { margin: 18px 0 6px; font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+    .mx-step { display: grid; grid-template-columns: 40px 1fr auto; gap: 4px 12px; background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 10px 12px; margin: 6px 0; align-items: start; }
+    .mx-step.done { opacity: .55; }
+    .mx-step.next { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+    .mx-step .ic { width: 36px; height: 36px; image-rendering: pixelated; }
+    .mx-step .nm { font-weight: 600; }
+    .mx-step .nm a { color: inherit; text-decoration: none; }
+    .mx-step .nm a:hover { text-decoration: underline; }
+    .mx-step .sub { font-size: .85rem; color: var(--muted); margin-top: 2px; }
+    .mx-step .iron { font-size: .85rem; margin-top: 4px; }
+    .mx-step .gain { text-align: right; font-weight: 700; white-space: nowrap; }
+    .mx-step .gain small { display: block; font-weight: 400; color: var(--muted); font-size: .75rem; }
+    .mx-step .st { font-size: .8rem; text-align: right; margin-top: 4px; white-space: nowrap; }
+    .mx-step .chips { margin-top: 5px; }
+    .mx-step .lv { display: inline-block; min-width: 90px; height: 6px; background: var(--card2); border-radius: 99px; overflow: hidden; vertical-align: middle; margin-left: 6px; }
+    .mx-step .lv i { display: block; height: 100%; background: var(--accent2); }
+    .mx-step label.tick { font-size: .85rem; display: inline-flex; gap: 6px; align-items: center; margin-top: 5px; cursor: pointer; }
+    .mx-cost img { width: 16px; height: 16px; vertical-align: -3px; image-rendering: pixelated; }
+    .mx-gains span { display: inline-block; margin-right: 8px; }
+    .mx-tools { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; font-size: .9rem; margin: 6px 0; }
+    @media (max-width: 560px) { .mx-step { grid-template-columns: 32px 1fr; } .mx-step .gain, .mx-step .st { grid-column: 2; text-align: left; } }
+  </style>
+</head>
+<body>
+  <div class="sitebar">
+    <div class="wrap sitebar-inner">
+      <a class="ace" href="../">ACE<span>.</span> <small>Hypixel</small></a>
+      <nav><a href="../">All tools</a></nav>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="page-head">
+      <div>
+        <h2>Max a Stat</h2>
+        <p>Pick a stat (or a whole skill or activity setup) and get every upgrade, item, enchant, pet and perk that adds to it, in the order to get them. What you already have is ticked off from your profile. Same lists as <code>/ace max</code> and <code>/ace setup</code> in the mod.</p>
+      </div>
+    </div>
+
+    <div id="profileBar"></div>
+    <div id="view"><p class="hint">Loading…</p></div>
+  </main>
+
+  <footer class="wrap foot">Numbers from the <a href="https://hypixelskyblock.minecraft.wiki" target="_blank" rel="noopener">community wiki</a> (sources listed per skill), item names from the <a href="https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO" target="_blank" rel="noopener">NotEnoughUpdates repo</a>. Not affiliated with Hypixel or Mojang.</footer>
+  <script src="../config.js"></script>
+  <script src="../shared/sb.js?v=20261211a"></script>
+  <script src="../shared/max_engine.js?v=20261212a"></script>
+  <script src="app.js?v=20261212a"></script>
+<script src="../shared/nav.js?v=20261212v"></script>
+</body>
+</html>
