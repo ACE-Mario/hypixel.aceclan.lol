@@ -145,6 +145,8 @@ def main(zpath):
                 stats = fix['stats']
             if 'lore' in fix:
                 out['lore'] = fix['lore']
+            # NEU sometimes writes {stats} for the "stat" value (Iron Lungs); the mod only fills in real stat names.
+            out['lore'] = [l.replace('{stats}', '{stat}') if isinstance(l, str) else l for l in out['lore']]
             if stats:
                 out['stats'] = stats
             if est:
