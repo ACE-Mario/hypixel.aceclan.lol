@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Garden Visitors · ACE Hypixel</title>
+  <meta name="description" content="Hypixel SkyBlock Garden visitors: what your waiting visitors want, what's in your sacks, which ones to never refuse, and every visitor you still haven't served.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/site.css?v=20261211a">
+  <link rel="stylesheet" href="visitors.css?v=20261212a">
+</head>
+<body>
+  <div class="sitebar">
+    <div class="wrap sitebar-inner">
+      <a class="ace" href="../">ACE<span>.</span> <small>Hypixel</small></a>
+      <nav><a href="../">All tools</a></nav>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="page-head">
+      <div>
+        <h2>Garden Visitors</h2>
+        <p>What your waiting visitors want, what you already have in your sacks, who you must never refuse, and every visitor you still haven't served.</p>
+      </div>
+      <div class="clock">
+        <div class="k">Garden level</div>
+        <div class="v" id="glevel">–</div>
+        <div class="hint" id="glevelInfo"></div>
+      </div>
+    </div>
+
+    <div id="profileBar"></div>
+    <div id="stats" class="stats"></div>
+
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="now" class="tab">Waiting now <span class="n" id="nNow">0</span></button>
+      <button role="tab" data-tab="book" class="tab">Logbook <span class="n" id="nBook">0</span></button>
+      <button role="tab" data-tab="rewards" class="tab">Rewards &amp; milestones</button>
+    </nav>
+
+    <section class="panel" data-panel="now">
+      <div id="now"></div>
+    </section>
+
+    <section class="panel" data-panel="book" hidden>
+      <div class="toolbar shard-filters">
+        <input id="q" type="search" placeholder="Search visitors, crops or rewards…" autocomplete="off">
+        <select id="fStatus">
+          <option value="">Every visitor</option>
+          <option value="unserved">Not served yet</option>
+          <option value="never">Never visited</option>
+          <option value="visited">Visited, never accepted</option>
+          <option value="served">Served</option>
+          <option value="locked">Garden level too low</option>
+        </select>
+        <select id="fRarity"><option value="">Any rarity</option></select>
+        <select id="fCrop"><option value="">Any crop</option></select>
+        <select id="sort">
+          <option value="name">A to Z</option><option value="rarity">Rarest first</option>
+          <option value="level">Garden level needed</option><option value="visits">Most visits</option><option value="accepted">Most accepted</option>
+        </select>
+      </div>
+      <p class="hint" id="count"></p>
+      <div id="book"></div>
+    </section>
+
+    <section class="panel" data-panel="rewards" hidden>
+      <div id="rewards"></div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">Visitors, requirements, rewards and formulas from the <a href="https://hypixelskyblock.minecraft.wiki/w/Garden_Visitors" target="_blank" rel="noopener">Hypixel SkyBlock Wiki</a> (CC BY-NC-SA 3.0), heads from the SkyHanni repo, your visitors and sacks from the Hypixel API (a few minutes behind the game). Not affiliated with Hypixel or Mojang.</footer>
+  <script src="../config.js"></script>
+  <script src="../shared/sb.js?v=20261211a"></script>
+  <script src="app.js?v=20261212a"></script>
+<script src="../shared/nav.js?v=20261212a"></script>
+</body>
+</html>
