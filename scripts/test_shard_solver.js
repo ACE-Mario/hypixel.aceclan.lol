@@ -34,3 +34,13 @@ console.log('mixed',Math.round(pm.total),[...pm.leaves].slice(0,5).map(([i,l])=>
 // overrides: never hunt Tiamat inputs etc.
 const bo=S.solve(M,p,{mode:'time',penalty:1,ovr:{L6:'x'}});console.log('ovr ok',isFinite(bo.cost[tiamat.idx]));
 console.log('ALL OK');
+// Box use must never make a plan dearer than ignoring the box (greedy box picks used to, e.g. Kraken in coins mode).
+{
+  const box2 = {}; M.shards.forEach((s, i) => { if (i % 3 === 0) box2[s.code] = 5 + (i % 40); });
+  for (const b of [best, bc, bm]) for (const s of M.shards) {
+    const q2 = S.shardsFor(M, s.rarity, 0, 5);
+    const off = S.plan(M, b, s.idx, q2), on = S.plan(M, b, s.idx, q2, { box: box2 });
+    if (!off.impossible) assert(!on.impossible && on.total <= off.total + 1e-6, 'box worse for ' + s.name);
+  }
+  console.log('box never worse OK');
+}
