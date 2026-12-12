@@ -1,0 +1,6683 @@
+{
+ "v": 1,
+ "skill": "foraging",
+ "name": "Foraging",
+ "icon": "HELIX_CHOPPER",
+ "updated": "2026-12-12",
+ "sources": [
+  [
+   "Wiki: Foraging Fortune",
+   "https://hypixelskyblock.minecraft.wiki/w/Foraging_Fortune"
+  ],
+  [
+   "Wiki: Sweep",
+   "https://hypixelskyblock.minecraft.wiki/w/Sweep"
+  ],
+  [
+   "Wiki: Foraging Wisdom",
+   "https://hypixelskyblock.minecraft.wiki/w/Foraging_Wisdom"
+  ],
+  [
+   "Wiki: Timber",
+   "https://hypixelskyblock.minecraft.wiki/w/Timber"
+  ],
+  [
+   "Wiki: Heart of the Forest",
+   "https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Forest"
+  ],
+  [
+   "Wiki: Agatha",
+   "https://hypixelskyblock.minecraft.wiki/w/Agatha"
+  ],
+  [
+   "Wiki: Miria",
+   "https://hypixelskyblock.minecraft.wiki/w/Miria"
+  ]
+ ],
+ "stats": [
+  {
+   "id": "foraging_fortune",
+   "name": "Foraging Fortune",
+   "aliases": [
+    "forf",
+    "foraging fortune",
+    "wood fortune"
+   ],
+   "symbol": "☘",
+   "colour": "6",
+   "about": "Every 100 is one more log per log broken.",
+   "variants": [
+    {
+     "id": "galatea",
+     "name": "Galatea",
+     "icon": "HELIX_LOG"
+    },
+    {
+     "id": "park",
+     "name": "The Park",
+     "icon": "LOG-3"
+    }
+   ],
+   "steps": [
+    {
+     "id": "foraging_level",
+     "name": "Foraging skill (Logger perk)",
+     "kind": "level",
+     "phase": "Early",
+     "items": [
+      "JUNGLE_AXE"
+     ],
+     "gain": 228,
+     "gain_text": "+4 per Foraging level, +200 at 50, +228 at 57",
+     "levels": {
+      "max": 57,
+      "now": {
+       "skill": "FORAGING"
+      },
+      "gain": 4
+     },
+     "source": "level",
+     "ironman": "Chop logs: Park trees early, then Fig/Mangrove/Helix on Galatea and Starlyn Contest rewards.",
+     "note": "Levels past 50 need the 7 level-cap unlocks further down.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Foraging"
+    },
+    {
+     "id": "leaflet_armor",
+     "name": "Leaflet Armor",
+     "kind": "armor",
+     "phase": "Early",
+     "items": [
+      "LEAFLET_HELMET",
+      "LEAFLET_CHESTPLATE",
+      "LEAFLET_LEGGINGS",
+      "LEAFLET_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 12,
+     "gain_text": "+3 per piece",
+     "req": [
+      {
+       "coll": "LOG",
+       "min": 2
+      }
+     ],
+     "have": {
+      "all": [
+       {
+        "item": [
+         "LEAFLET_HELMET"
+        ]
+       },
+       {
+        "item": [
+         "LEAFLET_CHESTPLATE"
+        ]
+       },
+       {
+        "item": [
+         "LEAFLET_LEGGINGS"
+        ]
+       },
+       {
+        "item": [
+         "LEAFLET_BOOTS"
+        ]
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "LOG": 24
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from 24 Oak Logs (Oak Log II collection).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Leaflet_Armor"
+    },
+    {
+     "id": "park_armor",
+     "name": "Park Armor (Park quests)",
+     "kind": "armor",
+     "phase": "Early",
+     "items": [
+      "MOLE_HAT",
+      "KELLY_TSHIRT",
+      "CHARLIE_TROUSERS",
+      "MELODY_SHOES"
+     ],
+     "slot": "armor",
+     "gain": 12,
+     "gain_text": "+6 per piece (+24 set)",
+     "have": {
+      "all": [
+       {
+        "item": [
+         "MOLE_HAT"
+        ]
+       },
+       {
+        "item": [
+         "KELLY_TSHIRT"
+        ]
+       },
+       {
+        "item": [
+         "CHARLIE_TROUSERS"
+        ]
+       },
+       {
+        "item": [
+         "MELODY_SHOES"
+        ]
+       }
+      ]
+     },
+     "source": "quest",
+     "ironman": "Free: finish the four Park quests (Charlie, Kelly, Melody, Molbert).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Park_Armor"
+    },
+    {
+     "id": "spruce_axe",
+     "name": "Spruce Axe (Park Enthusiast)",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "JUNGLE_AXE"
+     ],
+     "slot": "axe_park",
+     "gain": 50,
+     "gain_text": "+50 in The Park",
+     "only": [
+      "park"
+     ],
+     "req": [
+      {
+       "coll": "LOG:1",
+       "min": 2
+      }
+     ],
+     "have": {
+      "item": [
+       "JUNGLE_AXE",
+       "TREECAPITATOR_AXE"
+      ]
+     },
+     "cost": {
+      "items": {
+       "LOG-1": 96,
+       "STICK": 2
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from 96 Spruce Logs + 2 Sticks (Spruce Log II).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spruce_Axe"
+    },
+    {
+     "id": "seriously_damaged_axe",
+     "name": "Seriously Damaged Axe",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "SERIOUSLY_DAMAGED_AXE"
+     ],
+     "slot": "axe",
+     "gain": 5,
+     "only": [
+      "galatea"
+     ],
+     "req": [
+      {
+       "skill": "FORAGING",
+       "min": 12
+      }
+     ],
+     "have": {
+      "item": [
+       "SERIOUSLY_DAMAGED_AXE",
+       "DECENT_AXE",
+       "FIG_AXE",
+       "FIGSTONE_AXE",
+       "HELIX_CHOPPER"
+      ]
+     },
+     "cost": {
+      "coins": 5000
+     },
+     "source": "npc",
+     "ironman": "Free from Swoop on your first Galatea visit, or 5,000 coins at Amaury.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Seriously_Damaged_Axe"
+    },
+    {
+     "id": "lumberjack",
+     "name": "Lumberjack (Forest Essence Shop)",
+     "kind": "upgrade",
+     "phase": "Early",
+     "items": [
+      "ESSENCE_FOREST"
+     ],
+     "gain": 20,
+     "gain_text": "+2 per level",
+     "levels": {
+      "max": 10,
+      "now": {
+       "path": "member.player_data.perks.lumberjack"
+      },
+      "gain": 2,
+      "cost": [
+       {
+        "items": {
+         "ESSENCE_FOREST": 125
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_FOREST": 250
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_FOREST": 500
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_FOREST": 1000
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_FOREST": 1500
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_FOREST": 2000
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_FOREST": 2500
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_FOREST": 3000
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_FOREST": 3500
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_FOREST": 4000
+        }
+       }
+      ]
+     },
+     "source": "shop",
+     "ironman": "Rosemary's Forest Essence Shop (Murkwater Outpost); Forest Essence from Tree Gifts and Starlyn Contests.",
+     "note": "18,375 Forest Essence for all 10 levels.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Forest_Essence"
+    },
+    {
+     "id": "treecapitator",
+     "name": "Treecapitator (Park Enthusiast)",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "TREECAPITATOR_AXE"
+     ],
+     "slot": "axe_park",
+     "gain": 50,
+     "gain_text": "+100 in The Park (+50 over the Spruce Axe)",
+     "only": [
+      "park"
+     ],
+     "req": [
+      {
+       "coll": "LOG:3",
+       "min": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "TREECAPITATOR_AXE"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ENCHANTED_JUNGLE_LOG": 32,
+       "LOG-1": 96
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from a Spruce Axe + 32 Enchanted Jungle Logs (Jungle Log VII).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Treecapitator"
+    },
+    {
+     "id": "hotf_foraging_fortune",
+     "name": "HotF: Foraging Fortune perk",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [
+      "SKYBLOCK_FOREST_WHISPERS"
+     ],
+     "gain": 150,
+     "gain_text": "+3 per level",
+     "levels": {
+      "max": 50,
+      "now": {
+       "path": "member.skill_tree.nodes.foraging.foraging_fortune"
+      },
+      "gain": 3,
+      "cost": [
+       {},
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 28
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 68
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 135
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 236
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 378
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 568
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 813
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 1122
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 1500
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 1956
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 2497
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 3131
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 3864
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 4705
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 5660
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 6738
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 7946
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 9292
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 10783
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 12427
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 14232
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 16204
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 18353
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 20685
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 23209
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 25931
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 28861
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 32005
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 35371
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 38967
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 42802
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 46882
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 51216
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 55811
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 60675
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 65817
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 71243
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 76963
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 82983
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 89312
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 95957
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 102927
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 110229
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 117872
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 125863
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 134210
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 142921
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 152005
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 161468
+        }
+       }
+      ]
+     },
+     "req": [
+      {
+       "hotf": true,
+       "min": 2
+      }
+     ],
+     "source": "level",
+     "ironman": "Heart of the Forest tier 2; 2,114,821 Forest Whispers for 50/50 (Tree Gifts, logs, Daily Wishes).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Forest"
+    },
+    {
+     "id": "decent_axe",
+     "name": "Decent Axe",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "DECENT_AXE"
+     ],
+     "slot": "axe",
+     "gain": 0,
+     "gain_text": "+5 (same as the Seriously Damaged Axe, but +24 Sweep)",
+     "only": [
+      "galatea"
+     ],
+     "req": [
+      {
+       "skill": "FORAGING",
+       "min": 15
+      }
+     ],
+     "have": {
+      "item": [
+       "DECENT_AXE",
+       "FIG_AXE",
+       "FIGSTONE_AXE",
+       "HELIX_CHOPPER"
+      ]
+     },
+     "cost": {
+      "coins": 1000000,
+      "items": {
+       "SERIOUSLY_DAMAGED_AXE": 1
+      }
+     },
+     "source": "npc",
+     "ironman": "Amaury: 1,000,000 coins + your Seriously Damaged Axe.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Decent_Axe"
+    },
+    {
+     "id": "fig_hew",
+     "name": "Fig Hew",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "FIG_AXE"
+     ],
+     "slot": "axe",
+     "gain": 15,
+     "gain_text": "+20",
+     "only": [
+      "galatea"
+     ],
+     "req": [
+      {
+       "coll": "FIG_LOG",
+       "min": 4
+      },
+      {
+       "skill": "FORAGING",
+       "min": 12
+      }
+     ],
+     "have": {
+      "item": [
+       "FIG_AXE",
+       "FIGSTONE_AXE",
+       "HELIX_CHOPPER"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ENCHANTED_FIG_LOG": 30,
+       "STRETCHING_STICKS": 8
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft: 30 Enchanted Fig Logs + 8 Stretching Sticks (Fig Log IV).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fig_Hew"
+    },
+    {
+     "id": "agatha_milestones",
+     "name": "Agatha's Milestones II-V",
+     "kind": "other",
+     "phase": "Mid",
+     "items": [
+      "AGATHA_COUPON"
+     ],
+     "gain": 8,
+     "gain_text": "+2 per milestone",
+     "have": {
+      "manual": "Agatha's Milestone V (3,000 Agatha's Coupons earned)"
+     },
+     "source": "event",
+     "ironman": "Earn 3,000 Agatha's Coupons from Agatha's Starlyn Contests (Moonglade Marsh).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Agatha"
+    },
+    {
+     "id": "fig_armor",
+     "name": "Fig Armor",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "FIG_HELMET",
+      "FIG_CHESTPLATE",
+      "FIG_LEGGINGS",
+      "FIG_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 96,
+     "gain_text": "+30 per piece (+120 set)",
+     "req": [
+      {
+       "coll": "FIG_LOG",
+       "min": 8
+      },
+      {
+       "skill": "FORAGING",
+       "min": 15
+      }
+     ],
+     "have": {
+      "all": [
+       {
+        "item": [
+         "FIG_HELMET"
+        ]
+       },
+       {
+        "item": [
+         "FIG_CHESTPLATE"
+        ]
+       },
+       {
+        "item": [
+         "FIG_LEGGINGS"
+        ]
+       },
+       {
+        "item": [
+         "FIG_BOOTS"
+        ]
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "FIGSTONE": 24
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from 24 Figstone (614,400 Fig Logs) at Fig Log VIII.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fig_Armor"
+    },
+    {
+     "id": "figstone_splitter",
+     "name": "Figstone Splitter",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "FIGSTONE_AXE"
+     ],
+     "slot": "axe",
+     "gain": 15,
+     "gain_text": "+35",
+     "only": [
+      "galatea"
+     ],
+     "req": [
+      {
+       "coll": "FIG_LOG",
+       "min": 6
+      },
+      {
+       "skill": "FORAGING",
+       "min": 15
+      }
+     ],
+     "have": {
+      "item": [
+       "FIGSTONE_AXE",
+       "HELIX_CHOPPER"
+      ]
+     },
+     "cost": {
+      "items": {
+       "FIG_AXE": 1,
+       "FIGSTONE": 4
+      }
+     },
+     "source": "craft",
+     "ironman": "Upgrade the Fig Hew with 4 Figstone (Fig Log VI).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Figstone_Splitter"
+    },
+    {
+     "id": "mangrove_locket",
+     "name": "Mangrove Locket",
+     "kind": "equipment",
+     "phase": "Mid",
+     "items": [
+      "MANGROVE_LOCKET"
+     ],
+     "slot": "necklace",
+     "gain": 5,
+     "req": [
+      {
+       "coll": "MANGROVE_LOG",
+       "min": 3
+      }
+     ],
+     "have": {
+      "item": [
+       "MANGROVE_LOCKET",
+       "HONEYCOMB_NECKLACE"
+      ]
+     },
+     "cost": {
+      "items": {
+       "MANGROVE_LOG": 3200,
+       "SEA_LUMIES": 32
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from 3,200 Mangrove Logs + 32 Sea Lumies (Mangrove Log III).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Mangrove_Locket"
+    },
+    {
+     "id": "moonglade_belt",
+     "name": "Moonglade Belt",
+     "kind": "equipment",
+     "phase": "Mid",
+     "items": [
+      "MANGROVE_VINE"
+     ],
+     "slot": "belt",
+     "gain": 5,
+     "req": [
+      {
+       "coll": "MANGROVE_LOG",
+       "min": 4
+      }
+     ],
+     "have": {
+      "item": [
+       "MANGROVE_VINE",
+       "TORRHUS_BELT",
+       "SAFARI_BELT"
+      ]
+     },
+     "cost": {
+      "items": {
+       "MANGROVE_LOG": 10240,
+       "SEA_LUMIES": 160,
+       "STRETCHING_STICKS": 64
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from 10,240 Mangrove Logs, 160 Sea Lumies, 64 Stretching Sticks (Mangrove Log IV).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Moonglade_Belt"
+    },
+    {
+     "id": "mangrove_grippers",
+     "name": "Mangrove Grippers",
+     "kind": "equipment",
+     "phase": "Mid",
+     "items": [
+      "MANGROVE_GRIPPERS"
+     ],
+     "slot": "gloves",
+     "gain": 5,
+     "req": [
+      {
+       "coll": "MANGROVE_LOG",
+       "min": 8
+      }
+     ],
+     "have": {
+      "item": [
+       "MANGROVE_GRIPPERS",
+       "VEILSHROOM_BRACELET"
+      ]
+     },
+     "cost": {
+      "items": {
+       "MANGROVE_LOG": 153600,
+       "SEA_LUMIES": 960
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from 153,600 Mangrove Logs + 960 Sea Lumies (Mangrove Log VIII).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Mangrove_Grippers"
+    },
+    {
+     "id": "davids_cloak_forest",
+     "name": "David's Cloak (Forest Hunts milestones)",
+     "kind": "equipment",
+     "phase": "Mid",
+     "items": [
+      "DAVIDS_CLOAK"
+     ],
+     "gain": 50,
+     "gain_text": "+1 per Forest Hunts milestone, +50 at milestone 30",
+     "have": {
+      "manual": "David's Cloak at Forest Hunts milestone 30"
+     },
+     "source": "quest",
+     "ironman": "Free from David Hunterborough (Fusion House) after his training; grows with Forest Hunts (hunting forest creatures).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/David%27s_Cloak"
+    },
+    {
+     "id": "pet_monkey",
+     "name": "Monkey Pet (Legendary, level 100)",
+     "kind": "pet",
+     "phase": "Mid",
+     "icon": "PET_MONKEY",
+     "items": [
+      "MONKEY;4"
+     ],
+     "slot": "pet",
+     "gain": 60,
+     "gain_text": "Treeborn: +60 at level 100",
+     "have": {
+      "pet": "MONKEY",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "cost": {
+      "coins": 18000000,
+      "items": {
+       "ENCHANTED_JUNGLE_LOG": 512
+      }
+     },
+     "source": "npc",
+     "ironman": "Oringo at the Traveling Zoo (Legendary: 18M coins + 512 Enchanted Jungle Logs), or buy Common-Rare and upgrade at Kat.",
+     "note": "One pet at a time: swap to Ocelot for XP, Sloth for throws.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Monkey_Pet"
+    },
+    {
+     "id": "hotf_foraging_madness",
+     "name": "HotF: Foraging Madness",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [
+      "SKYBLOCK_DESERT_WHISPERS"
+     ],
+     "gain": 50,
+     "req": [
+      {
+       "hotf": true,
+       "min": 4
+      }
+     ],
+     "have": {
+      "path": "member.skill_tree.nodes.foraging.foraging_madness"
+     },
+     "source": "level",
+     "ironman": "Heart of the Forest tier 4, 1 Token of the Forest.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Forest"
+    },
+    {
+     "id": "hotf_early_bird",
+     "name": "HotF: Early Bird",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [
+      "SKYBLOCK_DESERT_WHISPERS"
+     ],
+     "gain": 100,
+     "gain_text": "+100 for your first 250 trees each day",
+     "req": [
+      {
+       "hotf": true,
+       "min": 4
+      }
+     ],
+     "have": {
+      "path": "member.skill_tree.nodes.foraging.early_bird"
+     },
+     "source": "level",
+     "ironman": "Heart of the Forest tier 4, 1 Token of the Forest.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Forest"
+    },
+    {
+     "id": "pet_frog",
+     "name": "Frog Pet (Legendary, level 100)",
+     "kind": "pet",
+     "phase": "Late",
+     "icon": "PET_FROG",
+     "items": [
+      "FROG;4"
+     ],
+     "slot": "pet",
+     "gain": 30,
+     "gain_text": "Hop: +80 for 20s after each jump, Happy Tree Friends +10 per Frog Pet on the island",
+     "have": {
+      "pet": "FROG",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "cost": {
+      "items": {
+       "AGATHA_COUPON": 20
+      }
+     },
+     "source": "npc",
+     "ironman": "Common Frog from Agatha (20 Agatha's Coupons), raise it with Kat using Frog Treats from Agatha's shop.",
+     "note": "Mythic Frog (Frogspawn Bucket at Kat) keeps the same numbers. Treefrog Shard (Foraging Frog X) adds +10 on the Frog.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Frog_Pet"
+    },
+    {
+     "id": "bee_saliva",
+     "name": "Bee Saliva x5",
+     "kind": "consumable",
+     "phase": "Late",
+     "items": [
+      "BEE_SALIVA"
+     ],
+     "gain": 5,
+     "gain_text": "+1 each, max 5 eaten",
+     "req": [
+      {
+       "coll": "HONEYCOMB",
+       "min": 8
+      }
+     ],
+     "have": {
+      "manual": "Ate 5 Bee Saliva"
+     },
+     "cost": {
+      "items": {
+       "ENCHANTED_HONEYCOMB_BLOCK": 5,
+       "ENCHANTED_HELIX_LOG": 320
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft each from 1 Enchanted Honeycomb Block + 64 Enchanted Helix Logs (Honeycomb VIII).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bee_Saliva"
+    },
+    {
+     "id": "helix_chopper",
+     "name": "Helix Chopper",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "HELIX_CHOPPER"
+     ],
+     "slot": "axe",
+     "gain": 15,
+     "gain_text": "+50",
+     "only": [
+      "galatea"
+     ],
+     "req": [
+      {
+       "coll": "HELIX_LOG",
+       "min": 6
+      },
+      {
+       "skill": "FORAGING",
+       "min": 20
+      }
+     ],
+     "have": {
+      "item": [
+       "HELIX_CHOPPER"
+      ]
+     },
+     "cost": {
+      "items": {
+       "FIGSTONE_AXE": 1,
+       "HELIXIS": 3,
+       "FLEXBONE": 8
+      }
+     },
+     "source": "craft",
+     "ironman": "Upgrade the Figstone Splitter with 3 Helixis + 8 Flexbone (Helix Log VI).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Helix_Chopper"
+    },
+    {
+     "id": "helix_armor",
+     "name": "Helix Armor",
+     "kind": "armor",
+     "phase": "Late",
+     "items": [
+      "HELIX_ARMOR_HELMET",
+      "HELIX_ARMOR_CHESTPLATE",
+      "HELIX_ARMOR_LEGGINGS",
+      "HELIX_ARMOR_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 60,
+     "gain_text": "+45 per piece (+180 set)",
+     "req": [
+      {
+       "coll": "HELIX_LOG",
+       "min": 8
+      },
+      {
+       "skill": "FORAGING",
+       "min": 25
+      }
+     ],
+     "have": {
+      "all": [
+       {
+        "item": [
+         "HELIX_ARMOR_HELMET"
+        ]
+       },
+       {
+        "item": [
+         "HELIX_ARMOR_CHESTPLATE"
+        ]
+       },
+       {
+        "item": [
+         "HELIX_ARMOR_LEGGINGS"
+        ]
+       },
+       {
+        "item": [
+         "HELIX_ARMOR_BOOTS"
+        ]
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "HELIXIS": 19
+      }
+     },
+     "source": "craft",
+     "ironman": "Upgrade each Fig piece with Helixis (19 total, 486,400 Helix Logs) at Helix Log VIII.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Helix_Armor"
+    },
+    {
+     "id": "honeycomb_necklace",
+     "name": "Honeycomb Necklace",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "HONEYCOMB_NECKLACE"
+     ],
+     "slot": "necklace",
+     "gain": 20,
+     "gain_text": "+25",
+     "req": [
+      {
+       "coll": "HONEYCOMB",
+       "min": 9
+      },
+      {
+       "skill": "FORAGING",
+       "min": 30
+      }
+     ],
+     "have": {
+      "item": [
+       "HONEYCOMB_NECKLACE"
+      ]
+     },
+     "cost": {
+      "items": {
+       "MANGROVE_LOCKET": 1,
+       "HELIXIS": 4,
+       "ENCHANTED_HONEYCOMB_BLOCK": 2,
+       "VIAL_OF_SPRING_WATER": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Upgrade the Mangrove Locket: 4 Helixis, 2 Enchanted Honeycomb Blocks, Vial of Spring Water (10 Miria's Prizes).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Honeycomb_Necklace"
+    },
+    {
+     "id": "veilshroom_bracelet",
+     "name": "Veilshroom Bracelet",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "VEILSHROOM_BRACELET"
+     ],
+     "slot": "gloves",
+     "gain": 20,
+     "gain_text": "+25",
+     "req": [
+      {
+       "coll": "RUBY_VEILSHROOM",
+       "min": 9
+      },
+      {
+       "skill": "FORAGING",
+       "min": 30
+      }
+     ],
+     "have": {
+      "item": [
+       "VEILSHROOM_BRACELET"
+      ]
+     },
+     "cost": {
+      "items": {
+       "MANGROVE_GRIPPERS": 1,
+       "HELIXIS": 4,
+       "VEILSHROOM_BUNCH": 2,
+       "VIAL_OF_SPRING_WATER": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Upgrade the Mangrove Grippers: 4 Helixis, 2 Veilshroom Bunches, Vial of Spring Water (10 Miria's Prizes).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Veilshroom_Bracelet"
+    },
+    {
+     "id": "torrhus_belt",
+     "name": "Torrhus Belt",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "TORRHUS_BELT"
+     ],
+     "slot": "belt",
+     "gain": 5,
+     "gain_text": "+10",
+     "req": [
+      {
+       "skill": "FORAGING",
+       "min": 24
+      }
+     ],
+     "have": {
+      "item": [
+       "TORRHUS_BELT",
+       "SAFARI_BELT"
+      ]
+     },
+     "cost": {
+      "items": {
+       "MANGROVE_VINE": 1,
+       "HELIX_LOG": 51200,
+       "ENCHANTED_RUBY_VEILSHROOM": 40,
+       "BOTTLED_MISCHIEF": 16
+      }
+     },
+     "source": "craft",
+     "ironman": "Upgrade the Moonglade Belt with 51,200 Helix Logs, 40 Enchanted Ruby Veilshroom, 16 Bottled Mischief.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Torrhus_Belt"
+    },
+    {
+     "id": "safari_belt",
+     "name": "Safari Belt (Forest Biome milestones)",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "SAFARI_BELT"
+     ],
+     "slot": "belt",
+     "gain": 40,
+     "gain_text": "+1 to +7 per Forest Biome milestone, +50 at milestone 30 (+40 over the Torrhus Belt)",
+     "have": {
+      "item": [
+       "SAFARI_BELT"
+      ]
+     },
+     "source": "quest",
+     "ironman": "Free from Andrea / the Safari Manager at the Critter Safari entrance; grows with Forest Biome hunts.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Safari_Belt"
+    },
+    {
+     "id": "miria_milestones",
+     "name": "Miria's Milestones II-V",
+     "kind": "other",
+     "phase": "Late",
+     "items": [
+      "MIRIA_COUPON"
+     ],
+     "gain": 8,
+     "gain_text": "+2 per milestone",
+     "have": {
+      "manual": "Miria's Milestone V (3,000 Miria's Coupons earned)"
+     },
+     "source": "event",
+     "ironman": "Earn 3,000 Miria's Coupons from Miria's Starlyn Contests (Torrhus Canyon).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Miria"
+    },
+    {
+     "id": "level_cap_collections",
+     "name": "Foraging level cap: Fig, Mangrove and Helix IX",
+     "kind": "level",
+     "phase": "Late",
+     "items": [
+      "HELIX_LOG"
+     ],
+     "gain": 12,
+     "gain_text": "+3 Foraging levels = +12 (once you level into them)",
+     "have": {
+      "all": [
+       {
+        "coll": "FIG_LOG",
+        "min": 9
+       },
+       {
+        "coll": "MANGROVE_LOG",
+        "min": 9
+       },
+       {
+        "coll": "HELIX_LOG",
+        "min": 9
+       }
+      ]
+     },
+     "source": "level",
+     "ironman": "Collect 150,000 Fig, 150,000 Mangrove and 250,000 Helix Logs.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Foraging"
+    },
+    {
+     "id": "level_cap_shops",
+     "name": "Foraging level cap: Agatha +2 and Miria +2",
+     "kind": "level",
+     "phase": "Late",
+     "items": [
+      "STARLYN_PRIZE",
+      "MIRIA_PRIZE"
+     ],
+     "gain": 16,
+     "gain_text": "+4 Foraging levels = +16 (once you level into them)",
+     "have": {
+      "manual": "Bought both +1 Foraging Level Cap upgrades from Agatha and from Miria"
+     },
+     "cost": {
+      "items": {
+       "AGATHA_COUPON": 750,
+       "STARLYN_PRIZE": 7,
+       "MIRIA_COUPON": 750,
+       "MIRIA_PRIZE": 7
+      }
+     },
+     "source": "shop",
+     "ironman": "Agatha's and Miria's shops at Milestone IV and V (750 coupons + 7 prizes each).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Foraging"
+    },
+    {
+     "id": "ff_booster_common",
+     "name": "Common Foraging Fortune Booster on every piece",
+     "kind": "upgrade",
+     "phase": "Late",
+     "items": [
+      "FORAGING_FORTUNE_BOOSTER"
+     ],
+     "gain": 48,
+     "gain_text": "+5 per armor piece, +2 per equipment, +10 on the axe",
+     "have": {
+      "manual": "Common Foraging Fortune Booster on axe, 4 armor and 4 equipment"
+     },
+     "cost": {
+      "coins": 810000
+     },
+     "source": "npc",
+     "ironman": "Sawyer sells them for 50,000 coins; 10,000 coins each to apply in an Anvil.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Common_Foraging_Fortune_Booster"
+    },
+    {
+     "id": "ff_booster_uncommon",
+     "name": "Uncommon Foraging Fortune Booster Upgrade on every piece",
+     "kind": "upgrade",
+     "phase": "Late",
+     "items": [
+      "FORAGING_FORTUNE_BOOSTER_UNCOMMON"
+     ],
+     "gain": 32,
+     "gain_text": "armor 5 -> 10, equipment 2 -> 5, axe 10 -> 20",
+     "req": [
+      {
+       "manual": "Common Foraging Fortune Booster applied first"
+      }
+     ],
+     "have": {
+      "manual": "Uncommon Foraging Fortune Booster Upgrade on axe, 4 armor and 4 equipment"
+     },
+     "cost": {
+      "coins": 90000,
+      "items": {
+       "FIGSTONE": 9,
+       "MANGCORE": 9,
+       "HELIXIS": 9
+      }
+     },
+     "source": "npc",
+     "ironman": "Maxim: 1 Figstone + 1 Mangcore + 1 Helixis each; 10,000 coins to apply.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Uncommon_Foraging_Fortune_Booster_Upgrade"
+    },
+    {
+     "id": "forest_pledge",
+     "name": "Forest Pledge V on all armor",
+     "kind": "enchant",
+     "phase": "Late",
+     "items": [
+      "FOREST_PLEDGE;5"
+     ],
+     "gain": 40,
+     "gain_text": "+10 per piece",
+     "have": {
+      "all": [
+       {
+        "enchant": "forest_pledge",
+        "on": [
+         "HELIX_ARMOR_HELMET",
+         "FIG_HELMET"
+        ],
+        "min": 5
+       },
+       {
+        "enchant": "forest_pledge",
+        "on": [
+         "HELIX_ARMOR_CHESTPLATE",
+         "FIG_CHESTPLATE"
+        ],
+        "min": 5
+       },
+       {
+        "enchant": "forest_pledge",
+        "on": [
+         "HELIX_ARMOR_LEGGINGS",
+         "FIG_LEGGINGS"
+        ],
+        "min": 5
+       },
+       {
+        "enchant": "forest_pledge",
+        "on": [
+         "HELIX_ARMOR_BOOTS",
+         "FIG_BOOTS"
+        ],
+        "min": 5
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "AGATHA_COUPON": 360
+      }
+     },
+     "source": "shop",
+     "ironman": "Forest Pledge III from Agatha (30 coupons, Milestone III); combine 3 IIIs into IV and 2 IVs into V on an Anvil (12 books per piece).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Forest_Pledge"
+    },
+    {
+     "id": "groovy",
+     "name": "Recombobulate + Groovy (Mangrove Gem) on all armor",
+     "kind": "reforge",
+     "phase": "Late",
+     "items": [
+      "MANGROVE_GEM",
+      "RECOMBOBULATOR_3000"
+     ],
+     "gain": 24,
+     "gain_text": "+6 per Legendary piece (+5 per Epic without Recombobulator)",
+     "have": {
+      "all": [
+       {
+        "reforge": "groovy",
+        "on": [
+         "HELIX_ARMOR_HELMET"
+        ]
+       },
+       {
+        "reforge": "groovy",
+        "on": [
+         "HELIX_ARMOR_CHESTPLATE"
+        ]
+       },
+       {
+        "reforge": "groovy",
+        "on": [
+         "HELIX_ARMOR_LEGGINGS"
+        ]
+       },
+       {
+        "reforge": "groovy",
+        "on": [
+         "HELIX_ARMOR_BOOTS"
+        ]
+       }
+      ]
+     },
+     "cost": {
+      "coins": 400000,
+      "items": {
+       "ENCHANTED_MANGROVE_LOG": 576,
+       "RECOMBOBULATOR_3000": 4
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft Mangrove Gems from 144 Enchanted Mangrove Logs (Mangrove Log V); needs Mining XXX to apply. Recombobulators from Catacombs/Kuudra chests.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Mangrove_Gem"
+    },
+    {
+     "id": "moonglade_axe",
+     "name": "Recombobulate + Moonglade (Moonglade Jewel) on the axe",
+     "kind": "reforge",
+     "phase": "Late",
+     "items": [
+      "MOONGLADE_JEWEL",
+      "RECOMBOBULATOR_3000"
+     ],
+     "gain": 12,
+     "gain_text": "+12 on a Legendary axe (+10 Epic)",
+     "have": {
+      "reforge": "moonglade",
+      "on": [
+       "JUNGLE_AXE",
+       "TREECAPITATOR_AXE",
+       "SERIOUSLY_DAMAGED_AXE",
+       "DECENT_AXE",
+       "FIG_AXE",
+       "FIGSTONE_AXE",
+       "HELIX_CHOPPER"
+      ]
+     },
+     "cost": {
+      "items": {
+       "AGATHA_COUPON": 50,
+       "RECOMBOBULATOR_3000": 1
+      }
+     },
+     "source": "shop",
+     "ironman": "Moonglade Jewel from Agatha (50 coupons); needs Mining XII to apply.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Moonglade_Jewel"
+    },
+    {
+     "id": "marshy",
+     "name": "Recombobulate + Marshy (Marshroom) on equipment",
+     "kind": "reforge",
+     "phase": "Late",
+     "items": [
+      "MARSHROOM"
+     ],
+     "gain": 12,
+     "gain_text": "+3.5 per Legendary piece, +4.5 on Mythic (Cloak); Safari Belt takes Majestic instead",
+     "have": {
+      "all": [
+       {
+        "reforge": "marshy",
+        "on": [
+         "HONEYCOMB_NECKLACE"
+        ]
+       },
+       {
+        "reforge": "marshy",
+        "on": [
+         "VEILSHROOM_BRACELET"
+        ]
+       },
+       {
+        "reforge": "marshy",
+        "on": [
+         "DAVIDS_CLOAK"
+        ]
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "MARSHROOM": 3,
+       "RECOMBOBULATOR_3000": 2
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft Marshroom: 4 Enchanted Vinesap, 16 Wet Water, 64 Stretching Sticks (Vinesap VIII).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Marshroom"
+    },
+    {
+     "id": "majestic",
+     "name": "Majestic (Morning Dew) on the Safari Belt",
+     "kind": "reforge",
+     "phase": "Late",
+     "items": [
+      "MORNING_DEW"
+     ],
+     "gain": 16,
+     "gain_text": "+16 on a Mythic Safari Belt",
+     "have": {
+      "reforge": "majestic",
+      "on": [
+       "SAFARI_BELT"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_SAFARI": 2500
+      }
+     },
+     "source": "shop",
+     "ironman": "Safari Essence Shop: 2,500 Safari Essence.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Morning_Dew"
+    },
+    {
+     "id": "wood_singularity",
+     "name": "Wood Singularity on the axe",
+     "kind": "upgrade",
+     "phase": "Late",
+     "items": [
+      "WOOD_SINGULARITY"
+     ],
+     "gain": 25,
+     "have": {
+      "attr": "wood_singularity_count",
+      "on": [
+       "JUNGLE_AXE",
+       "TREECAPITATOR_AXE",
+       "SERIOUSLY_DAMAGED_AXE",
+       "DECENT_AXE",
+       "FIG_AXE",
+       "FIGSTONE_AXE",
+       "HELIX_CHOPPER"
+      ]
+     },
+     "cost": {
+      "coins": 1464000,
+      "items": {
+       "ENCHANTED_OAK_LOG": 320,
+       "ENCHANTED_SPRUCE_LOG": 320,
+       "ENCHANTED_BIRCH_LOG": 320,
+       "ENCHANTED_DARK_OAK_LOG": 320,
+       "ENCHANTED_ACACIA_LOG": 320,
+       "ENCHANTED_JUNGLE_LOG": 320
+      }
+     },
+     "source": "npc",
+     "ironman": "Master Tactician Funk: 320 of each Enchanted Park log + 1,464,000 coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wood_Singularity"
+    },
+    {
+     "id": "axe_stars",
+     "name": "5 Forest Essence stars on the axe",
+     "kind": "upgrade",
+     "phase": "Late",
+     "items": [
+      "ESSENCE_FOREST"
+     ],
+     "gain": 5,
+     "gain_text": "about +1 per star",
+     "have": {
+      "attr": "upgrade_level",
+      "on": [
+       "JUNGLE_AXE",
+       "TREECAPITATOR_AXE",
+       "SERIOUSLY_DAMAGED_AXE",
+       "DECENT_AXE",
+       "FIG_AXE",
+       "FIGSTONE_AXE",
+       "HELIX_CHOPPER"
+      ],
+      "min": 5
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_FOREST": 1500
+      }
+     },
+     "source": "upgrade",
+     "ironman": "1,500 Forest Essence (100/200/300/400/500).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Helix_Chopper"
+    },
+    {
+     "id": "axed",
+     "name": "Axed (Forest Essence Shop)",
+     "kind": "upgrade",
+     "phase": "Late",
+     "items": [
+      "ESSENCE_FOREST"
+     ],
+     "gain": 3,
+     "gain_text": "+2% of your axe's foraging stats (about +3 on a maxed Helix Chopper)",
+     "have": {
+      "manual": "Bought Axed from Rosemary"
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_FOREST": 5000
+      }
+     },
+     "source": "shop",
+     "ironman": "Rosemary's Forest Essence Shop, 5,000 Forest Essence.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Forest_Essence"
+    },
+    {
+     "id": "citrine_gems",
+     "name": "Perfect Citrine in every slot (axe + armor)",
+     "kind": "upgrade",
+     "phase": "End",
+     "items": [
+      "PERFECT_CITRINE_GEM"
+     ],
+     "gain": 160,
+     "gain_text": "about +32 on the axe and +128 on Helix Armor (Flawless/Fine give less)",
+     "have": {
+      "manual": "Perfect Citrine Gemstones in both axe slots and all armor slots"
+     },
+     "cost": {
+      "items": {
+       "PERFECT_CITRINE_GEM": 10,
+       "FINE_CITRINE_GEM": 300
+      },
+      "coins": 750000
+     },
+     "source": "craft",
+     "ironman": "Mine Citrine in the Crystal Hollows (Goblin Holdout) and craft up to Perfect; slots cost Fine Citrine + coins to unlock.",
+     "note": "Wiki totals for gems are marked outdated; numbers are its max-out list.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Foraging_Fortune"
+    },
+    {
+     "id": "water_hyacinth",
+     "name": "Water Hyacinth (Forest Pledge VI) on all armor",
+     "kind": "enchant",
+     "phase": "End",
+     "items": [
+      "WATER_HYACINTH"
+     ],
+     "gain": 8,
+     "gain_text": "+2 per piece",
+     "have": {
+      "all": [
+       {
+        "enchant": "forest_pledge",
+        "on": [
+         "HELIX_ARMOR_HELMET"
+        ],
+        "min": 6
+       },
+       {
+        "enchant": "forest_pledge",
+        "on": [
+         "HELIX_ARMOR_CHESTPLATE"
+        ],
+        "min": 6
+       },
+       {
+        "enchant": "forest_pledge",
+        "on": [
+         "HELIX_ARMOR_LEGGINGS"
+        ],
+        "min": 6
+       },
+       {
+        "enchant": "forest_pledge",
+        "on": [
+         "HELIX_ARMOR_BOOTS"
+        ],
+        "min": 6
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "WATER_HYACINTH": 4
+      }
+     },
+     "source": "drop",
+     "ironman": "Torrid drop (1%) in the Spring Depths.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Water_Hyacinth"
+    },
+    {
+     "id": "absorb",
+     "name": "Absorb (stacking) on the axe",
+     "kind": "enchant",
+     "phase": "End",
+     "items": [
+      "ABSORB;1"
+     ],
+     "gain": 20,
+     "gain_text": "+2 per tier; tiers come from logs broken (X = 25,000,000)",
+     "levels": {
+      "max": 10,
+      "now": {
+       "enchant": "absorb",
+       "on": [
+        "JUNGLE_AXE",
+        "TREECAPITATOR_AXE",
+        "SERIOUSLY_DAMAGED_AXE",
+        "DECENT_AXE",
+        "FIG_AXE",
+        "FIGSTONE_AXE",
+        "HELIX_CHOPPER"
+       ]
+      },
+      "gain": 2
+     },
+     "cost": {
+      "bits": 4000
+     },
+     "source": "shop",
+     "ironman": "Absorb I from Elizabeth for 4,000 Bits (Ironman can buy with Bits), then keep chopping.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Absorb"
+    },
+    {
+     "id": "hotf_forest_strength",
+     "name": "HotF: Forest Strength",
+     "kind": "perk",
+     "phase": "End",
+     "items": [
+      "SKYBLOCK_DESERT_WHISPERS"
+     ],
+     "gain": 50,
+     "gain_text": "5% of Strength (caps at 1,000 Strength)",
+     "levels": {
+      "max": 50,
+      "now": {
+       "path": "member.skill_tree.nodes.foraging.forest_strength"
+      },
+      "gain": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "cost": [
+       {},
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 41
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 111
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 237
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 442
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 747
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 1176
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 1755
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 2511
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 3473
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 4668
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 6129
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 7885
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 9970
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 12416
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 15259
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 18532
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 22272
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 26515
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 31300
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 36663
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 42645
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 49285
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 56623
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 64700
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 73559
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 83241
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 93789
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 105247
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 117660
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 131071
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 145528
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 161075
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 177758
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 195626
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 214726
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 235106
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 256814
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 279900
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 304414
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 330405
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 357925
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 387025
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 417755
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 450170
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 484320
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 520259
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 558041
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 597720
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 639349
+        }
+       }
+      ]
+     },
+     "req": [
+      {
+       "hotf": true,
+       "min": 8
+      }
+     ],
+     "source": "level",
+     "ironman": "Heart of the Forest tier 8; 7,733,838 Desert Whispers for 50/50.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Forest"
+    },
+    {
+     "id": "hotf_forest_speed",
+     "name": "HotF: Forest Speed",
+     "kind": "perk",
+     "phase": "End",
+     "items": [
+      "SKYBLOCK_DESERT_WHISPERS"
+     ],
+     "gain": 50,
+     "gain_text": "10% of Speed (caps at 500 Speed)",
+     "levels": {
+      "max": 50,
+      "now": {
+       "path": "member.skill_tree.nodes.foraging.forest_speed"
+      },
+      "gain": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "cost": [
+       {},
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 41
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 111
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 237
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 442
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 747
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 1176
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 1755
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 2511
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 3473
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 4668
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 6129
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 7885
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 9970
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 12416
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 15259
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 18532
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 22272
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 26515
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 31300
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 36663
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 42645
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 49285
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 56623
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 64700
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 73559
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 83241
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 93789
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 105247
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 117660
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 131071
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 145528
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 161075
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 177758
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 195626
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 214726
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 235106
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 256814
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 279900
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 304414
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 330405
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 357925
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 387025
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 417755
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 450170
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 484320
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 520259
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 558041
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 597720
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 639349
+        }
+       }
+      ]
+     },
+     "req": [
+      {
+       "hotf": true,
+       "min": 8
+      }
+     ],
+     "source": "level",
+     "ironman": "Heart of the Forest tier 8; 7,733,838 Desert Whispers for 50/50.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Forest"
+    },
+    {
+     "id": "hotf_half",
+     "name": "HotF: Half Empty / Half Full",
+     "kind": "perk",
+     "phase": "End",
+     "items": [
+      "SKYBLOCK_DESERT_WHISPERS"
+     ],
+     "gain": 125,
+     "gain_text": "+1 per level for each player on the island with the opposite perk (max 5 players)",
+     "levels": {
+      "max": 25,
+      "now": {
+       "any": [
+        {
+         "path": "member.skill_tree.nodes.foraging.half_empty"
+        },
+        {
+         "path": "member.skill_tree.nodes.foraging.half_full"
+        }
+       ]
+      },
+      "gain": 5,
+      "cost": [
+       {},
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 90
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 294
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 734
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 1550
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 2916
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 5042
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 8173
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 12589
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 18608
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 26585
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 36912
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 50017
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 66370
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 86475
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 110876
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 140157
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 174940
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 215885
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 263693
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 319104
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 382898
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 455896
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 538956
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 632981
+        }
+       }
+      ]
+     },
+     "req": [
+      {
+       "hotf": true,
+       "min": 7
+      }
+     ],
+     "source": "level",
+     "ironman": "Heart of the Forest tier 7; 3,551,741 Desert Whispers. Needs friends on the island.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Forest"
+    },
+    {
+     "id": "pet_drone",
+     "name": "Precursor Drone + Drone Mod: Grungle",
+     "kind": "pet",
+     "phase": "End",
+     "icon": "PET_PRECURSOR_DRONE",
+     "items": [
+      "PRECURSOR_DRONE;4",
+      "GRUNGLE"
+     ],
+     "gain": 0,
+     "gain_text": "+50 (also +75 Mining Fortune); no Sweep throw penalty",
+     "have": {
+      "pet": "PRECURSOR_DRONE"
+     },
+     "cost": {
+      "coins": 300000,
+      "items": {
+       "PRECURSOR_APPARATUS": 1,
+       "ESSENCE_FOREST": 2500
+      }
+     },
+     "source": "forge",
+     "ironman": "Forge from a Precursor Apparatus (HotM IV); Grungle from Rosemary for 2,500 Forest Essence.",
+     "note": "Weaker than Monkey/Frog/Jade for fortune; worth it for axe throwing.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Precursor_Drone_Pet"
+    },
+    {
+     "id": "pet_jade",
+     "name": "Jade Dragon Pet (level 200)",
+     "kind": "pet",
+     "phase": "End",
+     "icon": "PET_JADE_DRAGON",
+     "items": [
+      "JADE_DRAGON;4",
+      "SHINIEST"
+     ],
+     "slot": "pet",
+     "gain": 334,
+     "gain_text": "about +424: +50 base, Jade Scale +120 (10M Mangrove), Symbiosis +24, Dragon's Pride +1 per 5 Sweep (~+230 at max Sweep)",
+     "have": {
+      "pet": "JADE_DRAGON",
+      "min": 200
+     },
+     "cost": {
+      "coins": 500000000,
+      "items": {
+       "SHINIEST": 1,
+       "FIGSTONE": 64,
+       "MANGCORE": 64,
+       "HELIXIS": 64
+      }
+     },
+     "source": "shop",
+     "ironman": "Dragon's Lair on Galatea: 500M coins + Shiniest (20 Agatha's Prizes) + 64 Figstone/Mangcore/Helixis. Hatches at level 100.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Jade_Dragon_Pet"
+    },
+    {
+     "id": "pet_relic",
+     "name": "Hephaestus Relic on the Jade Dragon",
+     "kind": "pet",
+     "phase": "End",
+     "items": [
+      "HEPHAESTUS_RELIC"
+     ],
+     "gain": 25,
+     "gain_text": "+50% base pet stats (+25); Minos Relic gives +33%",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "HEPHAESTUS_RELIC"
+        ]
+       },
+       {
+        "manual": "Hephaestus Relic held by your Jade Dragon"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "MINOS_RELIC": 3,
+       "HEPHAESTUS_ANVIL": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from a Hephaestus Anvil + 3 Minos Relics (Minos Champion drops, Diana).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hephaestus_Relic"
+    },
+    {
+     "id": "attr_animal_expertise",
+     "name": "Animal Expertise X (Bambloom Shard)",
+     "kind": "other",
+     "phase": "End",
+     "items": [
+      "ATTRIBUTE_SHARD_ANIMAL_EXPERTISE;1"
+     ],
+     "gain": 100,
+     "gain_text": "+10 per level",
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.animal_expertise",
+        "min": 48
+       },
+       {
+        "manual": "Animal Expertise attribute at level X (Hunting > Attributes)"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ATTRIBUTE_SHARD_ANIMAL_EXPERTISE;1": 48
+      }
+     },
+     "source": "other",
+     "ironman": "Fuse Bambloom Shards (Panda + Uncommon+), syphon 48 for X; Hunting X.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bambloom_Shard"
+    },
+    {
+     "id": "attr_ultimate_dna",
+     "name": "Ultimate DNA X (Galaxy Fish Shard)",
+     "kind": "other",
+     "phase": "End",
+     "items": [
+      "ATTRIBUTE_SHARD_ULTIMATE_DNA;1"
+     ],
+     "gain": 10,
+     "gain_text": "+1 per level",
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.ultimate_dna",
+        "min": 24
+       },
+       {
+        "manual": "Ultimate DNA attribute at level X (Hunting > Attributes)"
+       }
+      ]
+     },
+     "source": "other",
+     "ironman": "Fuse two Sun Fish Shards; syphon 24 for X.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Galaxy_Fish_Shard"
+    },
+    {
+     "id": "power_relic_citrine",
+     "name": "Relic of Power with a Perfect Citrine",
+     "kind": "accessory",
+     "phase": "End",
+     "items": [
+      "POWER_RELIC",
+      "PERFECT_CITRINE_GEM"
+     ],
+     "gain": 10,
+     "gain_text": "+10 when recombobulated with all Perfect gems",
+     "have": {
+      "manual": "Recombobulated Relic of Power with all Perfect gems incl. Citrine"
+     },
+     "source": "craft",
+     "ironman": "Relic of Power from the Crystal Hollows (Power Crystal chain); Citrine from the Goblin Holdout.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Foraging_Fortune"
+    },
+    {
+     "id": "temp_buffs",
+     "name": "Temporary: Mason Jar, Century Cake, weather, Magic 8 Ball",
+     "kind": "consumable",
+     "phase": "End",
+     "items": [
+      "CELESTIAL_MASON_JAR",
+      "EPOCH_CAKE_WHITE",
+      "MAGIC_8_BALL"
+     ],
+     "gain": 0,
+     "gain_text": "Celestial Mason Jar +15, Cloudy Century Cake +5, Thunderstorm +25 / Moonfall +10, Magic 8 Ball +25 some seasons",
+     "have": {
+      "manual": "Running these buffs right now"
+     },
+     "source": "other",
+     "ironman": "Mason Jar: craft from 4 Feast Flasks and brew into a God Potion. Cakes: Raffle of the Century / Simon. 8 Ball: Dark Auction.",
+     "note": "Not permanent, so they don't count toward max. Forest Temple Will gives more on Galatea (Starborn X +10%).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Foraging_Fortune"
+    }
+   ]
+  },
+  {
+   "id": "sweep",
+   "name": "Sweep",
+   "aliases": [
+    "swp",
+    "sweep stat"
+   ],
+   "symbol": "∮",
+   "colour": "2",
+   "about": "More logs broken per hit (and faster chopping); Galatea trees need more for their Toughness.",
+   "steps": [
+    {
+     "id": "spruce_axe",
+     "name": "Spruce Axe",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "JUNGLE_AXE"
+     ],
+     "slot": "axe",
+     "gain": 4,
+     "req": [
+      {
+       "coll": "LOG:1",
+       "min": 2
+      }
+     ],
+     "have": {
+      "item": [
+       "JUNGLE_AXE",
+       "TREECAPITATOR_AXE"
+      ]
+     },
+     "cost": {
+      "items": {
+       "LOG-1": 96,
+       "STICK": 2
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from 96 Spruce Logs + 2 Sticks.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spruce_Axe"
+    },
+    {
+     "id": "seriously_damaged_axe",
+     "name": "Seriously Damaged Axe",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "SERIOUSLY_DAMAGED_AXE"
+     ],
+     "slot": "axe",
+     "gain": 6,
+     "gain_text": "+10",
+     "req": [
+      {
+       "skill": "FORAGING",
+       "min": 12
+      }
+     ],
+     "have": {
+      "item": [
+       "SERIOUSLY_DAMAGED_AXE",
+       "DECENT_AXE",
+       "FIG_AXE",
+       "FIGSTONE_AXE",
+       "HELIX_CHOPPER"
+      ]
+     },
+     "cost": {
+      "coins": 5000
+     },
+     "source": "npc",
+     "ironman": "Free from Swoop on Galatea, or 5,000 coins at Amaury.",
+     "note": "The Treecapitator has +25 too, but only the Park has 0-toughness trees.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Seriously_Damaged_Axe"
+    },
+    {
+     "id": "hotf_sweep",
+     "name": "HotF: Sweep perk",
+     "kind": "perk",
+     "phase": "Early",
+     "items": [
+      "SKYBLOCK_FOREST_WHISPERS"
+     ],
+     "gain": 50,
+     "gain_text": "+1 per level",
+     "levels": {
+      "max": 50,
+      "now": {
+       "path": "member.skill_tree.nodes.foraging.sweep"
+      },
+      "gain": 1,
+      "cost": [
+       {},
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 27
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 64
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 125
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 216
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 343
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 512
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 729
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 1000
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 1331
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 1728
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 2197
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 2744
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 3375
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 4096
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 4913
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 5832
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 6859
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 8000
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 9261
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 10648
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 12167
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 13824
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 15625
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 17576
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 19683
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 21952
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 24389
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 27000
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 29791
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 32768
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 35937
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 39304
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 42875
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 46656
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 50653
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 54872
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 59319
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 64000
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 68921
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 74088
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 79507
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 85184
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 91125
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 97336
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 103823
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 110592
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 117649
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 125000
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_FOREST_WHISPERS": 132651
+        }
+       }
+      ]
+     },
+     "req": [
+      {
+       "hotf": true,
+       "min": 1
+      }
+     ],
+     "source": "level",
+     "ironman": "Heart of the Forest tier 1 (Hina's quest); 1,758,267 Forest Whispers for 50/50.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Forest"
+    },
+    {
+     "id": "canopy_armor",
+     "name": "Canopy Armor",
+     "kind": "armor",
+     "phase": "Early",
+     "items": [
+      "CANOPY_HELMET",
+      "CANOPY_CHESTPLATE",
+      "CANOPY_LEGGINGS",
+      "CANOPY_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 24,
+     "gain_text": "+6 per piece",
+     "req": [
+      {
+       "skill": "FORAGING",
+       "min": 12
+      }
+     ],
+     "have": {
+      "all": [
+       {
+        "item": [
+         "CANOPY_HELMET"
+        ]
+       },
+       {
+        "item": [
+         "CANOPY_CHESTPLATE"
+        ]
+       },
+       {
+        "item": [
+         "CANOPY_LEGGINGS"
+        ]
+       },
+       {
+        "item": [
+         "CANOPY_BOOTS"
+        ]
+       }
+      ]
+     },
+     "cost": {
+      "coins": 500000
+     },
+     "source": "npc",
+     "ironman": "Amaury: 110k-140k coins per piece (500k total).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Canopy_Armor"
+    },
+    {
+     "id": "decent_axe",
+     "name": "Decent Axe",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "DECENT_AXE"
+     ],
+     "slot": "axe",
+     "gain": 14,
+     "gain_text": "+24",
+     "req": [
+      {
+       "skill": "FORAGING",
+       "min": 15
+      }
+     ],
+     "have": {
+      "item": [
+       "DECENT_AXE",
+       "FIG_AXE",
+       "FIGSTONE_AXE",
+       "HELIX_CHOPPER"
+      ]
+     },
+     "cost": {
+      "coins": 1000000
+     },
+     "source": "npc",
+     "ironman": "Amaury: 1,000,000 coins + your Seriously Damaged Axe.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Decent_Axe"
+    },
+    {
+     "id": "agatha_power",
+     "name": "Agatha's Power",
+     "kind": "upgrade",
+     "phase": "Mid",
+     "items": [
+      "AGATHA_COUPON"
+     ],
+     "gain": 25,
+     "gain_text": "+5 per level, 5 levels (one per milestone)",
+     "have": {
+      "manual": "Agatha's Power 5/5"
+     },
+     "cost": {
+      "items": {
+       "AGATHA_COUPON": 200
+      }
+     },
+     "source": "shop",
+     "ironman": "Agatha's shop, 200 Agatha's Coupons for all 5 (one level per milestone).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Agatha"
+    },
+    {
+     "id": "tree_milestones_fig",
+     "name": "Swoop's Fig Tree milestones",
+     "kind": "other",
+     "phase": "Mid",
+     "items": [
+      "FIG_LOG"
+     ],
+     "gain": 7,
+     "gain_text": "+1 per milestone (2,500 Fig Tree Gifts for VII)",
+     "have": {
+      "manual": "Fig Tree milestone VII at Swoop"
+     },
+     "source": "other",
+     "ironman": "Get Fig Tree Gifts (fell whole Fig trees).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Swoop"
+    },
+    {
+     "id": "fig_hew",
+     "name": "Fig Hew (with Frenzy)",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "FIG_AXE"
+     ],
+     "slot": "axe",
+     "gain": 11,
+     "gain_text": "+15, +35 after 40,000 Galatea logs",
+     "req": [
+      {
+       "coll": "FIG_LOG",
+       "min": 4
+      }
+     ],
+     "have": {
+      "item": [
+       "FIG_AXE",
+       "FIGSTONE_AXE",
+       "HELIX_CHOPPER"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ENCHANTED_FIG_LOG": 30,
+       "STRETCHING_STICKS": 8
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft: 30 Enchanted Fig Logs + 8 Stretching Sticks.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fig_Hew"
+    },
+    {
+     "id": "fig_armor",
+     "name": "Fig Armor",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "FIG_HELMET",
+      "FIG_CHESTPLATE",
+      "FIG_LEGGINGS",
+      "FIG_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 16,
+     "gain_text": "+10 per piece (+40)",
+     "req": [
+      {
+       "coll": "FIG_LOG",
+       "min": 8
+      }
+     ],
+     "have": {
+      "all": [
+       {
+        "item": [
+         "FIG_HELMET"
+        ]
+       },
+       {
+        "item": [
+         "FIG_CHESTPLATE"
+        ]
+       },
+       {
+        "item": [
+         "FIG_LEGGINGS"
+        ]
+       },
+       {
+        "item": [
+         "FIG_BOOTS"
+        ]
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "FIGSTONE": 24,
+       "CANOPY_HELMET": 1,
+       "CANOPY_CHESTPLATE": 1,
+       "CANOPY_LEGGINGS": 1,
+       "CANOPY_BOOTS": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from 24 Figstone (Fig Log VIII).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fig_Armor"
+    },
+    {
+     "id": "figstone_splitter",
+     "name": "Figstone Splitter (with Super Frenzy)",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "FIGSTONE_AXE"
+     ],
+     "slot": "axe",
+     "gain": 10,
+     "gain_text": "+25, +45 after 200,000 Galatea logs",
+     "req": [
+      {
+       "coll": "FIG_LOG",
+       "min": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "FIGSTONE_AXE",
+       "HELIX_CHOPPER"
+      ]
+     },
+     "cost": {
+      "items": {
+       "FIG_AXE": 1,
+       "FIGSTONE": 4
+      }
+     },
+     "source": "craft",
+     "ironman": "Upgrade the Fig Hew with 4 Figstone.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Figstone_Splitter"
+    },
+    {
+     "id": "mangrove_locket",
+     "name": "Mangrove Locket",
+     "kind": "equipment",
+     "phase": "Mid",
+     "items": [
+      "MANGROVE_LOCKET"
+     ],
+     "slot": "necklace",
+     "gain": 1,
+     "req": [
+      {
+       "coll": "MANGROVE_LOG",
+       "min": 3
+      }
+     ],
+     "have": {
+      "item": [
+       "MANGROVE_LOCKET",
+       "HONEYCOMB_NECKLACE"
+      ]
+     },
+     "cost": {
+      "items": {
+       "MANGROVE_LOG": 3200,
+       "SEA_LUMIES": 32
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from 3,200 Mangrove Logs + 32 Sea Lumies (Mangrove Log III).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Mangrove_Locket"
+    },
+    {
+     "id": "moonglade_belt",
+     "name": "Moonglade Belt",
+     "kind": "equipment",
+     "phase": "Mid",
+     "items": [
+      "MANGROVE_VINE"
+     ],
+     "slot": "belt",
+     "gain": 1,
+     "req": [
+      {
+       "coll": "MANGROVE_LOG",
+       "min": 4
+      }
+     ],
+     "have": {
+      "item": [
+       "MANGROVE_VINE",
+       "TORRHUS_BELT",
+       "SAFARI_BELT"
+      ]
+     },
+     "cost": {
+      "items": {
+       "MANGROVE_LOG": 10240,
+       "SEA_LUMIES": 160,
+       "STRETCHING_STICKS": 64
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from 10,240 Mangrove Logs, 160 Sea Lumies, 64 Stretching Sticks (Mangrove Log IV).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Moonglade_Belt"
+    },
+    {
+     "id": "mangrove_grippers",
+     "name": "Mangrove Grippers",
+     "kind": "equipment",
+     "phase": "Mid",
+     "items": [
+      "MANGROVE_GRIPPERS"
+     ],
+     "slot": "gloves",
+     "gain": 1,
+     "req": [
+      {
+       "coll": "MANGROVE_LOG",
+       "min": 8
+      }
+     ],
+     "have": {
+      "item": [
+       "MANGROVE_GRIPPERS",
+       "VEILSHROOM_BRACELET"
+      ]
+     },
+     "cost": {
+      "items": {
+       "MANGROVE_LOG": 153600,
+       "SEA_LUMIES": 960
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from 153,600 Mangrove Logs + 960 Sea Lumies (Mangrove Log VIII).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Mangrove_Grippers"
+    },
+    {
+     "id": "davids_cloak_attributes",
+     "name": "David's Cloak (Attribute milestones)",
+     "kind": "equipment",
+     "phase": "Mid",
+     "items": [
+      "DAVIDS_CLOAK"
+     ],
+     "gain": 100,
+     "gain_text": "+1 per Attribute Menu milestone, up to +100",
+     "have": {
+      "manual": "David's Cloak at the top Attribute Menu milestone (+100 Sweep)"
+     },
+     "source": "quest",
+     "ironman": "Free from David Hunterborough; unlock unique attributes to raise it.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/David%27s_Cloak"
+    },
+    {
+     "id": "pet_sloth",
+     "name": "Sloth Pet (Legendary, level 100)",
+     "kind": "pet",
+     "phase": "Mid",
+     "icon": "PET_SLOTH",
+     "items": [
+      "SLOTH;4"
+     ],
+     "slot": "pet",
+     "gain": 25,
+     "have": {
+      "pet": "SLOTH",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "cost": {
+      "items": {
+       "MIRIA_COUPON": 20
+      }
+     },
+     "source": "npc",
+     "ironman": "Common Sloth from Miria (20 coupons); upgrade at Kat with Sloth Claws from Miria's shop.",
+     "note": "Frog Pet +10, Monkey +10 in the Park. One pet at a time.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sloth_Pet"
+    },
+    {
+     "id": "hotf_foraging_madness",
+     "name": "HotF: Foraging Madness",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [
+      "SKYBLOCK_DESERT_WHISPERS"
+     ],
+     "gain": 10,
+     "req": [
+      {
+       "hotf": true,
+       "min": 4
+      }
+     ],
+     "have": {
+      "path": "member.skill_tree.nodes.foraging.foraging_madness"
+     },
+     "source": "level",
+     "ironman": "HotF tier 4, 1 Token.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Forest"
+    },
+    {
+     "id": "hotf_lottery",
+     "name": "HotF: Lottery",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [
+      "SKYBLOCK_DESERT_WHISPERS"
+     ],
+     "gain": 10,
+     "gain_text": "+10 on some SkyBlock days (else +50 to one tree's fortune)",
+     "req": [
+      {
+       "hotf": true,
+       "min": 4
+      }
+     ],
+     "have": {
+      "path": "member.skill_tree.nodes.foraging.lottery"
+     },
+     "source": "level",
+     "ironman": "HotF tier 4, 1 Token.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Forest"
+    },
+    {
+     "id": "hotf_center",
+     "name": "HotF: Center of the Forest III",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [
+      "SKYBLOCK_FOREST_WHISPERS"
+     ],
+     "gain": 0,
+     "gain_text": "+5% Sweep",
+     "req": [
+      {
+       "hotf": true,
+       "min": 5
+      }
+     ],
+     "have": {
+      "path": "member.skill_tree.nodes.foraging.center_of_the_forest",
+      "min": 3
+     },
+     "cost": {
+      "items": {
+       "SKYBLOCK_FOREST_WHISPERS": 150000
+      }
+     },
+     "source": "level",
+     "ironman": "150,000 Forest Whispers (levels 2-3).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Forest"
+    },
+    {
+     "id": "personal_best_fig",
+     "name": "Fig Personal Best (Agatha)",
+     "kind": "upgrade",
+     "phase": "Mid",
+     "items": [
+      "AGATHA_COUPON"
+     ],
+     "gain": 0,
+     "gain_text": "+0.01% per 100 Fig in a contest above your best, up to +10%",
+     "have": {
+      "manual": "Bought Fig Personal Best and reached 100k Fig in a contest"
+     },
+     "cost": {
+      "items": {
+       "AGATHA_COUPON": 12
+      }
+     },
+     "source": "shop",
+     "ironman": "Agatha, 12 coupons.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Agatha"
+    },
+    {
+     "id": "personal_best_mangrove",
+     "name": "Mangrove Personal Best (Agatha)",
+     "kind": "upgrade",
+     "phase": "Mid",
+     "items": [
+      "AGATHA_COUPON"
+     ],
+     "gain": 0,
+     "gain_text": "up to +10%",
+     "req": [
+      {
+       "manual": "Agatha Milestone III"
+      }
+     ],
+     "have": {
+      "manual": "Bought Mangrove Personal Best and reached 100k in a contest"
+     },
+     "cost": {
+      "items": {
+       "AGATHA_COUPON": 24
+      }
+     },
+     "source": "shop",
+     "ironman": "Agatha, 24 coupons (Milestone III).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Agatha"
+    },
+    {
+     "id": "tree_milestones_mangrove",
+     "name": "Swoop's Mangrove Tree milestones",
+     "kind": "other",
+     "phase": "Mid",
+     "items": [
+      "MANGROVE_LOG"
+     ],
+     "gain": 14,
+     "gain_text": "+2 per milestone",
+     "have": {
+      "manual": "Mangrove Tree milestone VII at Swoop"
+     },
+     "source": "other",
+     "ironman": "Get Mangrove Tree Gifts.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Swoop"
+    },
+    {
+     "id": "hotf_early_bird",
+     "name": "HotF: Early Bird",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [
+      "SKYBLOCK_DESERT_WHISPERS"
+     ],
+     "gain": 0,
+     "gain_text": "+20 on your first 250 trees a day",
+     "req": [
+      {
+       "hotf": true,
+       "min": 4
+      }
+     ],
+     "have": {
+      "path": "member.skill_tree.nodes.foraging.early_bird"
+     },
+     "source": "level",
+     "ironman": "Heart of the Forest tier 4, 1 Token of the Forest.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Forest"
+    },
+    {
+     "id": "hotf_precision_cutting",
+     "name": "HotF: Precision Cutting",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [
+      "SKYBLOCK_DESERT_WHISPERS"
+     ],
+     "gain": 0,
+     "gain_text": "+10 on the marked log",
+     "req": [
+      {
+       "hotf": true,
+       "min": 4
+      }
+     ],
+     "have": {
+      "path": "member.skill_tree.nodes.foraging.precision_cutting"
+     },
+     "source": "level",
+     "ironman": "Heart of the Forest tier 4, 1 Token of the Forest.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Forest"
+    },
+    {
+     "id": "sweep_booster_common",
+     "name": "Common Sweep Booster on every piece",
+     "kind": "upgrade",
+     "phase": "Late",
+     "items": [
+      "SWEEP_BOOSTER"
+     ],
+     "gain": 17,
+     "gain_text": "+5 axe, +2 per armor piece, +1 per equipment",
+     "have": {
+      "manual": "Common Sweep Booster on axe, 4 armor and 4 equipment"
+     },
+     "cost": {
+      "coins": 2250000,
+      "items": {
+       "SWEEP_BOOSTER": 9
+      }
+     },
+     "source": "drop",
+     "ironman": "Tree Gift drop (1% Fig, 1.5% Mangrove); 250,000 coins each to apply.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Common_Sweep_Booster"
+    },
+    {
+     "id": "helix_chopper",
+     "name": "Helix Chopper (with Mega Frenzy)",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "HELIX_CHOPPER"
+     ],
+     "slot": "axe",
+     "gain": 45,
+     "gain_text": "+50, +90 after 800,000 Galatea logs",
+     "req": [
+      {
+       "coll": "HELIX_LOG",
+       "min": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "HELIX_CHOPPER"
+      ]
+     },
+     "cost": {
+      "items": {
+       "HELIXIS": 3,
+       "FLEXBONE": 8
+      }
+     },
+     "source": "craft",
+     "ironman": "Upgrade the Figstone Splitter with 3 Helixis + 8 Flexbone.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Helix_Chopper"
+    },
+    {
+     "id": "helix_armor",
+     "name": "Helix Armor",
+     "kind": "armor",
+     "phase": "Late",
+     "items": [
+      "HELIX_ARMOR_HELMET",
+      "HELIX_ARMOR_CHESTPLATE",
+      "HELIX_ARMOR_LEGGINGS",
+      "HELIX_ARMOR_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 40,
+     "gain_text": "+20 per piece (+80)",
+     "req": [
+      {
+       "coll": "HELIX_LOG",
+       "min": 8
+      }
+     ],
+     "have": {
+      "all": [
+       {
+        "item": [
+         "HELIX_ARMOR_HELMET"
+        ]
+       },
+       {
+        "item": [
+         "HELIX_ARMOR_CHESTPLATE"
+        ]
+       },
+       {
+        "item": [
+         "HELIX_ARMOR_LEGGINGS"
+        ]
+       },
+       {
+        "item": [
+         "HELIX_ARMOR_BOOTS"
+        ]
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "HELIXIS": 19
+      }
+     },
+     "source": "craft",
+     "ironman": "Upgrade Fig Armor with Helixis.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Helix_Armor"
+    },
+    {
+     "id": "honeycomb_necklace",
+     "name": "Honeycomb Necklace",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "HONEYCOMB_NECKLACE"
+     ],
+     "slot": "necklace",
+     "gain": 4,
+     "gain_text": "+5",
+     "req": [
+      {
+       "coll": "HONEYCOMB",
+       "min": 9
+      },
+      {
+       "skill": "FORAGING",
+       "min": 30
+      }
+     ],
+     "have": {
+      "item": [
+       "HONEYCOMB_NECKLACE"
+      ]
+     },
+     "cost": {
+      "items": {
+       "MANGROVE_LOCKET": 1,
+       "HELIXIS": 4,
+       "ENCHANTED_HONEYCOMB_BLOCK": 2,
+       "VIAL_OF_SPRING_WATER": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Upgrade the Mangrove Locket: 4 Helixis, 2 Enchanted Honeycomb Blocks, Vial of Spring Water (10 Miria's Prizes).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Honeycomb_Necklace"
+    },
+    {
+     "id": "veilshroom_bracelet",
+     "name": "Veilshroom Bracelet",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "VEILSHROOM_BRACELET"
+     ],
+     "slot": "gloves",
+     "gain": 4,
+     "gain_text": "+5",
+     "req": [
+      {
+       "coll": "RUBY_VEILSHROOM",
+       "min": 9
+      },
+      {
+       "skill": "FORAGING",
+       "min": 30
+      }
+     ],
+     "have": {
+      "item": [
+       "VEILSHROOM_BRACELET"
+      ]
+     },
+     "cost": {
+      "items": {
+       "MANGROVE_GRIPPERS": 1,
+       "HELIXIS": 4,
+       "VEILSHROOM_BUNCH": 2,
+       "VIAL_OF_SPRING_WATER": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Upgrade the Mangrove Grippers: 4 Helixis, 2 Veilshroom Bunches, Vial of Spring Water (10 Miria's Prizes).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Veilshroom_Bracelet"
+    },
+    {
+     "id": "torrhus_belt",
+     "name": "Torrhus Belt",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "TORRHUS_BELT"
+     ],
+     "slot": "belt",
+     "gain": 1,
+     "gain_text": "+2",
+     "req": [
+      {
+       "skill": "FORAGING",
+       "min": 24
+      }
+     ],
+     "have": {
+      "item": [
+       "TORRHUS_BELT",
+       "SAFARI_BELT"
+      ]
+     },
+     "cost": {
+      "items": {
+       "MANGROVE_VINE": 1,
+       "HELIX_LOG": 51200,
+       "ENCHANTED_RUBY_VEILSHROOM": 40,
+       "BOTTLED_MISCHIEF": 16
+      }
+     },
+     "source": "craft",
+     "ironman": "Upgrade the Moonglade Belt with 51,200 Helix Logs, 40 Enchanted Ruby Veilshroom, 16 Bottled Mischief.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Torrhus_Belt"
+    },
+    {
+     "id": "safari_belt",
+     "name": "Safari Belt (Forest Biome milestones)",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "SAFARI_BELT"
+     ],
+     "slot": "belt",
+     "gain": 0,
+     "gain_text": "no Sweep of its own (the Majestic reforge adds +4)",
+     "have": {
+      "item": [
+       "SAFARI_BELT"
+      ]
+     },
+     "source": "quest",
+     "ironman": "Free from Andrea / the Safari Manager at the Critter Safari entrance; grows with Forest Biome hunts.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Safari_Belt"
+    },
+    {
+     "id": "miria_power",
+     "name": "Miria's Power",
+     "kind": "upgrade",
+     "phase": "Late",
+     "items": [
+      "MIRIA_COUPON"
+     ],
+     "gain": 25,
+     "gain_text": "+5 per level, 5 levels (one per milestone)",
+     "have": {
+      "manual": "Miria's Power 5/5"
+     },
+     "cost": {
+      "items": {
+       "MIRIA_COUPON": 200
+      }
+     },
+     "source": "shop",
+     "ironman": "Miria's shop, 200 Miria's Coupons for all 5.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Miria"
+    },
+    {
+     "id": "personal_best_helix",
+     "name": "Helix Personal Best (Miria)",
+     "kind": "upgrade",
+     "phase": "Late",
+     "items": [
+      "MIRIA_COUPON"
+     ],
+     "gain": 0,
+     "gain_text": "up to +10%",
+     "have": {
+      "manual": "Bought Helix Personal Best and reached 100k in a contest"
+     },
+     "cost": {
+      "items": {
+       "MIRIA_COUPON": 36
+      }
+     },
+     "source": "shop",
+     "ironman": "Miria, 36 coupons.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Miria"
+    },
+    {
+     "id": "tree_milestones_helix",
+     "name": "Swoop's Helix Tree milestones",
+     "kind": "other",
+     "phase": "Late",
+     "items": [
+      "HELIX_LOG"
+     ],
+     "gain": 21,
+     "gain_text": "+3 per milestone",
+     "have": {
+      "manual": "Helix Tree milestone VII at Swoop"
+     },
+     "source": "other",
+     "ironman": "Get Helix Tree Gifts.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Swoop"
+    },
+    {
+     "id": "sweep_booster_uncommon",
+     "name": "Uncommon Sweep Booster Upgrade on every piece",
+     "kind": "upgrade",
+     "phase": "Late",
+     "items": [
+      "SWEEP_BOOSTER_UNCOMMON"
+     ],
+     "gain": 17,
+     "gain_text": "axe 5 -> 10, armor 2 -> 5, equipment 1 -> 2",
+     "req": [
+      {
+       "manual": "Common Sweep Booster applied first"
+      }
+     ],
+     "have": {
+      "manual": "Uncommon Sweep Booster Upgrade on axe, 4 armor and 4 equipment"
+     },
+     "cost": {
+      "coins": 2250000,
+      "items": {
+       "FIGSTONE": 9,
+       "MANGCORE": 9,
+       "HELIXIS": 9
+      }
+     },
+     "source": "npc",
+     "ironman": "Maxim: 1 Figstone + 1 Mangcore + 1 Helixis each; 250,000 coins to apply.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Uncommon_Sweep_Booster_Upgrade"
+    },
+    {
+     "id": "majestic",
+     "name": "Majestic (Morning Dew) on the Safari Belt",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "SAFARI_BELT",
+      "MORNING_DEW"
+     ],
+     "gain": 2,
+     "gain_text": "+4 from Majestic on Mythic (replaces the Torrhus Belt's +2)",
+     "have": {
+      "reforge": "majestic",
+      "on": [
+       "SAFARI_BELT"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_SAFARI": 2500
+      }
+     },
+     "source": "shop",
+     "ironman": "Morning Dew: Safari Essence Shop, 2,500 Safari Essence.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Safari_Belt"
+    },
+    {
+     "id": "first_impression",
+     "name": "First Impression V on the axe",
+     "kind": "enchant",
+     "phase": "Late",
+     "items": [
+      "ULTIMATE_FIRST_IMPRESSION;5"
+     ],
+     "gain": 5,
+     "gain_text": "+5, and +10 more on your first melee hit on each tree",
+     "levels": {
+      "max": 5,
+      "now": {
+       "enchant": "ultimate_first_impression",
+       "on": [
+        "JUNGLE_AXE",
+        "TREECAPITATOR_AXE",
+        "SERIOUSLY_DAMAGED_AXE",
+        "DECENT_AXE",
+        "FIG_AXE",
+        "FIGSTONE_AXE",
+        "HELIX_CHOPPER"
+       ]
+      },
+      "gain": 1
+     },
+     "source": "drop",
+     "ironman": "Book from Tree Gifts (0.25% Fig, 0.4% Mangrove); combine to V (16 books).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/First_Impression"
+    },
+    {
+     "id": "axe_stars",
+     "name": "5 Forest Essence stars + Axed",
+     "kind": "upgrade",
+     "phase": "Late",
+     "items": [
+      "ESSENCE_FOREST"
+     ],
+     "gain": 7,
+     "gain_text": "about +5 from stars, +2% axe stats from Axed",
+     "have": {
+      "attr": "upgrade_level",
+      "on": [
+       "JUNGLE_AXE",
+       "TREECAPITATOR_AXE",
+       "SERIOUSLY_DAMAGED_AXE",
+       "DECENT_AXE",
+       "FIG_AXE",
+       "FIGSTONE_AXE",
+       "HELIX_CHOPPER"
+      ],
+      "min": 5
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_FOREST": 6500
+      }
+     },
+     "source": "upgrade",
+     "ironman": "1,500 Forest Essence for stars + 5,000 for Axed.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sweep"
+    },
+    {
+     "id": "hotf_forest_strength",
+     "name": "HotF: Forest Strength",
+     "kind": "perk",
+     "phase": "End",
+     "items": [
+      "SKYBLOCK_DESERT_WHISPERS"
+     ],
+     "gain": 50,
+     "gain_text": "5% of Strength (1,000 Strength cap)",
+     "levels": {
+      "max": 50,
+      "now": {
+       "path": "member.skill_tree.nodes.foraging.forest_strength"
+      },
+      "gain": 1,
+      "cost": [
+       {},
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 41
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 111
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 237
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 442
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 747
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 1176
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 1755
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 2511
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 3473
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 4668
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 6129
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 7885
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 9970
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 12416
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 15259
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 18532
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 22272
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 26515
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 31300
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 36663
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 42645
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 49285
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 56623
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 64700
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 73559
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 83241
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 93789
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 105247
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 117660
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 131071
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 145528
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 161075
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 177758
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 195626
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 214726
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 235106
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 256814
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 279900
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 304414
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 330405
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 357925
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 387025
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 417755
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 450170
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 484320
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 520259
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 558041
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 597720
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 639349
+        }
+       }
+      ]
+     },
+     "req": [
+      {
+       "hotf": true,
+       "min": 8
+      }
+     ],
+     "source": "level",
+     "ironman": "HotF tier 8; 7,733,838 Desert Whispers.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Forest"
+    },
+    {
+     "id": "hotf_forest_speed",
+     "name": "HotF: Forest Speed",
+     "kind": "perk",
+     "phase": "End",
+     "items": [
+      "SKYBLOCK_DESERT_WHISPERS"
+     ],
+     "gain": 50,
+     "gain_text": "10% of Speed (500 Speed cap; speed over your cap counts)",
+     "levels": {
+      "max": 50,
+      "now": {
+       "path": "member.skill_tree.nodes.foraging.forest_speed"
+      },
+      "gain": 1,
+      "cost": [
+       {},
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 41
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 111
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 237
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 442
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 747
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 1176
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 1755
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 2511
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 3473
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 4668
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 6129
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 7885
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 9970
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 12416
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 15259
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 18532
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 22272
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 26515
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 31300
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 36663
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 42645
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 49285
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 56623
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 64700
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 73559
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 83241
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 93789
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 105247
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 117660
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 131071
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 145528
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 161075
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 177758
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 195626
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 214726
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 235106
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 256814
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 279900
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 304414
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 330405
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 357925
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 387025
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 417755
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 450170
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 484320
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 520259
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 558041
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 597720
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 639349
+        }
+       }
+      ]
+     },
+     "req": [
+      {
+       "hotf": true,
+       "min": 8
+      }
+     ],
+     "source": "level",
+     "ironman": "HotF tier 8; 7,733,838 Desert Whispers.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Forest"
+    },
+    {
+     "id": "hotf_half",
+     "name": "HotF: Half Empty / Half Full",
+     "kind": "perk",
+     "phase": "End",
+     "items": [
+      "SKYBLOCK_DESERT_WHISPERS"
+     ],
+     "gain": 50,
+     "gain_text": "+0.4 per level per player with the opposite perk (max 5)",
+     "levels": {
+      "max": 25,
+      "now": {
+       "any": [
+        {
+         "path": "member.skill_tree.nodes.foraging.half_empty"
+        },
+        {
+         "path": "member.skill_tree.nodes.foraging.half_full"
+        }
+       ]
+      },
+      "gain": 2,
+      "cost": [
+       {},
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 90
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 294
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 734
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 1550
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 2916
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 5042
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 8173
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 12589
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 18608
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 26585
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 36912
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 50017
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 66370
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 86475
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 110876
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 140157
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 174940
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 215885
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 263693
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 319104
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 382898
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 455896
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 538956
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 632981
+        }
+       }
+      ]
+     },
+     "req": [
+      {
+       "hotf": true,
+       "min": 7
+      }
+     ],
+     "source": "level",
+     "ironman": "HotF tier 7; 3,551,741 Desert Whispers. Needs friends.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Forest"
+    },
+    {
+     "id": "hotf_maniac",
+     "name": "HotF: Maniac Slicer (axe ability)",
+     "kind": "perk",
+     "phase": "End",
+     "items": [
+      "SKYBLOCK_DESERT_WHISPERS"
+     ],
+     "gain": 37,
+     "gain_text": "+1 per 100 Mana used, for 20s (about +37 at 3,750 Mana)",
+     "req": [
+      {
+       "hotf": true,
+       "min": 6
+      }
+     ],
+     "have": {
+      "path": "member.skill_tree.nodes.foraging.maniac_slicer"
+     },
+     "source": "level",
+     "ironman": "HotF tier 6, 1 Token.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Forest"
+    },
+    {
+     "id": "pet_jade",
+     "name": "Jade Dragon Pet (level 200) + Winding Ivy",
+     "kind": "pet",
+     "phase": "End",
+     "icon": "PET_JADE_DRAGON",
+     "items": [
+      "JADE_DRAGON;4",
+      "WINDING_IVY"
+     ],
+     "slot": "pet",
+     "gain": 17,
+     "gain_text": "Jade Scale +32 (10M Mangrove) + Winding Ivy +10; Apex Predator +0.1% Sweep per maxed attribute",
+     "have": {
+      "pet": "JADE_DRAGON",
+      "min": 200
+     },
+     "cost": {
+      "coins": 500000000,
+      "items": {
+       "SHINIEST": 1,
+       "MIRIA_COUPON": 250
+      }
+     },
+     "source": "shop",
+     "ironman": "Dragon's Lair on Galatea (500M + Shiniest + 64 Figstone/Mangcore/Helixis); Winding Ivy from Miria (250 coupons).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Jade_Dragon_Pet"
+    },
+    {
+     "id": "attr_unity",
+     "name": "Unity is Strength X (Tadgang Shard)",
+     "kind": "other",
+     "phase": "End",
+     "items": [
+      "ATTRIBUTE_SHARD_UNITY_IS_STRENGTH;1"
+     ],
+     "gain": 11,
+     "gain_text": "+0.02 per unique Common attribute you own, per level (+11.2 with all)",
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.unity_is_strength",
+        "min": 96
+       },
+       {
+        "manual": "Unity is Strength attribute at level X (Hunting > Attributes)"
+       }
+      ]
+     },
+     "source": "other",
+     "ironman": "Tadgang Shards: Black Hole/Charm or traps in the Murkwater Depths. Syphon to X.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sweep"
+    },
+    {
+     "id": "attr_day_night",
+     "name": "Diurnal or Nocturnal Animal X (Groundhog/Phanpyre)",
+     "kind": "other",
+     "phase": "End",
+     "items": [
+      "ATTRIBUTE_SHARD_DIURNAL_ANIMAL;1"
+     ],
+     "gain": 10,
+     "gain_text": "+10 by day (Groundhog) or night (Phanpyre)",
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.diurnal_animal",
+        "min": 96
+       },
+       {
+        "manual": "Diurnal or Nocturnal Animal attribute at level X (Hunting > Attributes)"
+       }
+      ]
+     },
+     "source": "other",
+     "ironman": "Lasso Groundhogs (Helix Tree Gifts) / Phanpyres (Galatea). Syphon to X.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sweep"
+    },
+    {
+     "id": "attr_strong",
+     "name": "Strong Legs / Strong Arms X (Mochibear/Bambuleaf)",
+     "kind": "other",
+     "phase": "End",
+     "items": [
+      "ATTRIBUTE_SHARD_STRONG_LEGS;1"
+     ],
+     "gain": 0,
+     "gain_text": "+30 on melee (Legs) or throws (Arms); not on the stat sheet",
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.strong_legs",
+        "min": 64
+       },
+       {
+        "manual": "Strong Legs / Strong Arms attribute at level X (Hunting > Attributes)"
+       }
+      ]
+     },
+     "source": "other",
+     "ironman": "Traps in Tranquility Sanctum / Moonglade pandas. Syphon to X.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sweep"
+    },
+    {
+     "id": "attr_sharpening",
+     "name": "Fig / Mangrove / Helix Sharpening X",
+     "kind": "other",
+     "phase": "End",
+     "items": [
+      "ATTRIBUTE_SHARD_HELIX_SHARPENING;1"
+     ],
+     "gain": 0,
+     "gain_text": "+50 Fig (Crow), +100 Mangrove (Heron), +150 Helix (Vulture) on that tree",
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.helix_sharpening",
+        "min": 48
+       },
+       {
+        "manual": "Fig / Mangrove / Helix Sharpening attribute at level X (Hunting > Attributes)"
+       }
+      ]
+     },
+     "source": "other",
+     "ironman": "Crow/Heron Shards from Agatha, Vulture from Miria. Syphon to X.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sweep"
+    },
+    {
+     "id": "attr_echo",
+     "name": "Echo of Sharpening X + Echo of Echoes X",
+     "kind": "other",
+     "phase": "End",
+     "items": [
+      "ATTRIBUTE_SHARD_ECHO_OF_SHARPENING;1"
+     ],
+     "gain": 0,
+     "gain_text": "Sharpening +20%, then +50% on that",
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.echo_of_sharpening",
+        "min": 48
+       },
+       {
+        "manual": "Echo of Sharpening attribute at level X (Hunting > Attributes)"
+       }
+      ]
+     },
+     "source": "other",
+     "ironman": "Gecko Shards from Kiara; Tiamat Shards by fusion. Syphon to X.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sweep"
+    },
+    {
+     "id": "attr_first_sweep",
+     "name": "First Sweep X (Torrid Shard)",
+     "kind": "other",
+     "phase": "End",
+     "items": [
+      "ATTRIBUTE_SHARD_FIRST_SWEEP;1"
+     ],
+     "gain": 0,
+     "gain_text": "first Sweep on each tree +10% more effective",
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.first_sweep",
+        "min": 48
+       },
+       {
+        "manual": "First Sweep attribute at level X (Hunting > Attributes)"
+       }
+      ]
+     },
+     "source": "other",
+     "ironman": "Torrid Shards: Charm or traps in the Spring Depths. Syphon to X.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sweep"
+    },
+    {
+     "id": "cake",
+     "name": "Long-Expired Century Cake",
+     "kind": "consumable",
+     "phase": "End",
+     "items": [
+      "EPOCH_CAKE_EXPIRED"
+     ],
+     "gain": 5,
+     "have": {
+      "manual": "Long-Expired Century Cake buff active"
+     },
+     "source": "event",
+     "ironman": "Simon every 100 SkyBlock years / Raffle of the Century.",
+     "note": "Temporary buff.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sweep"
+    }
+   ]
+  },
+  {
+   "id": "foraging_wisdom",
+   "name": "Foraging Wisdom",
+   "aliases": [
+    "forw",
+    "foraging xp",
+    "foraging wis"
+   ],
+   "symbol": "☯",
+   "colour": "3",
+   "about": "+1% Foraging XP per point.",
+   "steps": [
+    {
+     "id": "pet_ocelot",
+     "name": "Ocelot Pet (Epic or Legendary, level 100)",
+     "kind": "pet",
+     "phase": "Early",
+     "icon": "PET_OCELOT",
+     "items": [
+      "OCELOT;3",
+      "OCELOT;4"
+     ],
+     "slot": "pet",
+     "gain": 30,
+     "req": [
+      {
+       "coll": "LOG:3",
+       "min": 3
+      }
+     ],
+     "have": {
+      "pet": "OCELOT",
+      "rarity": "EPIC",
+      "min": 100
+     },
+     "cost": {
+      "items": {
+       "LOG-3": 256,
+       "ENCHANTED_EGG": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (256 Jungle Logs + Enchanted Egg), upgrade at Kat with Jungle Logs. Epic already gives +30.",
+     "note": "Swap in for leveling; you lose your fortune pet.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ocelot_Pet"
+    },
+    {
+     "id": "xp_potion",
+     "name": "Foraging XP Boost III (or God Potion)",
+     "kind": "consumable",
+     "phase": "Early",
+     "items": [
+      "POTION_FORAGING_XP_BOOST;3",
+      "GOD_POTION_2"
+     ],
+     "gain": 20,
+     "have": {
+      "manual": "Foraging XP Boost III active"
+     },
+     "source": "event",
+     "ironman": "Season of Jerry gifts, or a God Potion.",
+     "note": "Temporary.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Foraging_XP_Boost_Potion"
+    },
+    {
+     "id": "booster_cookie",
+     "name": "Booster Cookie",
+     "kind": "consumable",
+     "phase": "Early",
+     "items": [
+      "BOOSTER_COOKIE"
+     ],
+     "gain": 25,
+     "have": {
+      "manual": "Cookie buff active"
+     },
+     "cost": {
+      "gems": 325
+     },
+     "source": "shop",
+     "ironman": "Community Shop (Elizabeth) for SkyBlock Gems.",
+     "note": "Temporary.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Booster_Cookie"
+    },
+    {
+     "id": "forest_training",
+     "name": "Forest Training (Forest Essence Shop)",
+     "kind": "upgrade",
+     "phase": "Mid",
+     "items": [
+      "ESSENCE_FOREST"
+     ],
+     "gain": 6,
+     "gain_text": "+2 per level on Foraging Islands",
+     "levels": {
+      "max": 3,
+      "now": {
+       "path": "member.player_data.perks.forest_training"
+      },
+      "gain": 2,
+      "cost": [
+       {
+        "items": {
+         "ESSENCE_FOREST": 250
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_FOREST": 1250
+        }
+       },
+       {
+        "items": {
+         "ESSENCE_FOREST": 5000
+        }
+       }
+      ]
+     },
+     "source": "shop",
+     "ironman": "Rosemary, 6,500 Forest Essence.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Forest_Essence"
+    },
+    {
+     "id": "hotf_efficient_forager",
+     "name": "HotF: Efficient Forager",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [
+      "SKYBLOCK_DESERT_WHISPERS"
+     ],
+     "gain": 15,
+     "gain_text": "5.1 at level 1, +0.1 per level, 15 at 100",
+     "levels": {
+      "max": 100,
+      "now": {
+       "path": "member.skill_tree.nodes.foraging.efficient_forager"
+      },
+      "gain": [
+       5.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1
+      ],
+      "cost": [
+       {},
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 17
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 36
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 65
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 105
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 157
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 222
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 302
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 398
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 510
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 639
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 787
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 954
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 1142
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 1351
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 1581
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 1835
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 2112
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 2413
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 2740
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 3092
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 3471
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 3877
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 4311
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 4774
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 5266
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 5789
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 6342
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 6926
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 7542
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 8192
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 8874
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 9590
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 10341
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 11127
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 11948
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 12806
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 13701
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 14633
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 15604
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 16613
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 17661
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 18748
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 19877
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 21046
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 22256
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 23508
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 24803
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 26140
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 27522
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 28947
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 30417
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 31931
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 33492
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 35098
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 36751
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 38451
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 40198
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 41994
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 43838
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 45731
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 47674
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 49667
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 51710
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 53803
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 55949
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 58146
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 60395
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 62698
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 65053
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 67462
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 69926
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 72444
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 75016
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 77645
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 80329
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 83070
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 85867
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 88722
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 91634
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 94605
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 97634
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 100722
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 103869
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 107076
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 110344
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 113672
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 117061
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 120512
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 124024
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 127599
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 131236
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 134937
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 138701
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 142529
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 146422
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 150379
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 154401
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 158489
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 162643
+        }
+       }
+      ]
+     },
+     "req": [
+      {
+       "hotf": true,
+       "min": 6
+      }
+     ],
+     "source": "level",
+     "ironman": "HotF tier 6; 4,644,659 Desert Whispers.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Forest"
+    },
+    {
+     "id": "toil",
+     "name": "Recombobulate + Toil (Rotting Branch) on the axe",
+     "kind": "reforge",
+     "phase": "Mid",
+     "items": [
+      "TOIL_LOG"
+     ],
+     "gain": 6,
+     "gain_text": "+6 Legendary, +8 Mythic (Moonglade gives +5 and fortune instead)",
+     "have": {
+      "any": [
+       {
+        "reforge": "toil",
+        "on": [
+         "JUNGLE_AXE",
+         "TREECAPITATOR_AXE",
+         "SERIOUSLY_DAMAGED_AXE",
+         "DECENT_AXE",
+         "FIG_AXE",
+         "FIGSTONE_AXE",
+         "HELIX_CHOPPER"
+        ]
+       },
+       {
+        "reforge": "moonglade",
+        "on": [
+         "JUNGLE_AXE",
+         "TREECAPITATOR_AXE",
+         "SERIOUSLY_DAMAGED_AXE",
+         "DECENT_AXE",
+         "FIG_AXE",
+         "FIGSTONE_AXE",
+         "HELIX_CHOPPER"
+        ]
+       }
+      ]
+     },
+     "cost": {
+      "coins": 100000
+     },
+     "source": "npc",
+     "ironman": "Smithmonger (16 Trade Tokens); needs Mining XXV.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Foraging_Wisdom"
+    },
+    {
+     "id": "davids_cloak_wisdom",
+     "name": "David's Cloak",
+     "kind": "equipment",
+     "phase": "Mid",
+     "items": [
+      "DAVIDS_CLOAK"
+     ],
+     "gain": 5,
+     "gain_text": "up to +5 from milestones",
+     "have": {
+      "manual": "David's Cloak giving +5 Foraging Wisdom"
+     },
+     "source": "quest",
+     "ironman": "Free from David Hunterborough.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/David%27s_Cloak"
+    },
+    {
+     "id": "abicase",
+     "name": "Blue™ but Green Abicase",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "ABICASE_BLUE_GREEN"
+     ],
+     "gain": 1.5,
+     "have": {
+      "item": [
+       "ABICASE_BLUE_GREEN"
+      ]
+     },
+     "cost": {
+      "bits": 15000
+     },
+     "source": "shop",
+     "ironman": "Elizabeth's Bits Shop.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blue™_but_Green_Abicase"
+    },
+    {
+     "id": "absorb",
+     "name": "Absorb (stacking) on the axe",
+     "kind": "enchant",
+     "phase": "Late",
+     "items": [
+      "ABSORB;1"
+     ],
+     "gain": 10,
+     "levels": {
+      "max": 10,
+      "now": {
+       "enchant": "absorb",
+       "on": [
+        "JUNGLE_AXE",
+        "TREECAPITATOR_AXE",
+        "SERIOUSLY_DAMAGED_AXE",
+        "DECENT_AXE",
+        "FIG_AXE",
+        "FIGSTONE_AXE",
+        "HELIX_CHOPPER"
+       ]
+      },
+      "gain": 1
+     },
+     "cost": {
+      "bits": 4000
+     },
+     "source": "shop",
+     "ironman": "Elizabeth, 4,000 Bits; tiers from logs broken.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Absorb"
+    },
+    {
+     "id": "wis_booster_common",
+     "name": "Common Foraging Wisdom Booster on every piece",
+     "kind": "upgrade",
+     "phase": "Late",
+     "items": [
+      "FORAGING_WISDOM_BOOSTER"
+     ],
+     "gain": 8,
+     "gain_text": "+2 axe, +1 per armor piece, +0.5 per equipment",
+     "have": {
+      "manual": "Common Foraging Wisdom Booster on axe, armor and equipment"
+     },
+     "cost": {
+      "coins": 2250000
+     },
+     "source": "drop",
+     "ironman": "Tree Gift drop (0.5% Fig, 0.8% Mangrove); 250,000 coins each to apply.",
+     "note": "One booster per piece: Wisdom boosters compete with Fortune/Sweep boosters.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Common_Foraging_Wisdom_Booster"
+    },
+    {
+     "id": "wis_booster_uncommon",
+     "name": "Uncommon Foraging Wisdom Booster Upgrade on every piece",
+     "kind": "upgrade",
+     "phase": "Late",
+     "items": [
+      "FORAGING_WISDOM_BOOSTER_UNCOMMON"
+     ],
+     "gain": 7,
+     "gain_text": "axe 2 -> 3, armor 1 -> 2, equipment 0.5 -> 1 (+15 total)",
+     "have": {
+      "manual": "Uncommon Foraging Wisdom Booster Upgrade on every piece"
+     },
+     "cost": {
+      "items": {
+       "FIGSTONE": 9,
+       "MANGCORE": 9,
+       "HELIXIS": 9
+      }
+     },
+     "source": "npc",
+     "ironman": "Maxim: Figstone + Mangcore + Helixis each.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Uncommon_Foraging_Wisdom_Booster_Upgrade"
+    },
+    {
+     "id": "attr_wisdom",
+     "name": "Foraging Wisdom X + Echo of Wisdom + Echo of Echoes",
+     "kind": "other",
+     "phase": "End",
+     "items": [
+      "ATTRIBUTE_SHARD_FORAGING_WISDOM;1"
+     ],
+     "gain": 6.5,
+     "gain_text": "+5, about +6.5 with both echoes",
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.foraging_wisdom",
+        "min": 32
+       },
+       {
+        "manual": "Foraging Wisdom attribute at level X (Hunting > Attributes)"
+       }
+      ]
+     },
+     "source": "other",
+     "ironman": "Pandarai Shards by fusion (Panda + Rare+), Wyvern (Komodo Dragon + Forest Epic+), Tiamat.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pandarai_Shard"
+    },
+    {
+     "id": "mason_jar",
+     "name": "Celestial Mason Jar",
+     "kind": "consumable",
+     "phase": "End",
+     "items": [
+      "CELESTIAL_MASON_JAR"
+     ],
+     "gain": 3,
+     "gain_text": "+3 Global Wisdom",
+     "have": {
+      "manual": "Celestial Mason Jar active"
+     },
+     "source": "craft",
+     "ironman": "Craft from 4 Feast Flasks, brew into a God Potion.",
+     "note": "Temporary.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Celestial_Mason_Jar"
+    },
+    {
+     "id": "frog_mask",
+     "name": "Frog Mask (in its Park region)",
+     "kind": "armor",
+     "phase": "End",
+     "items": [
+      "FROG_MASK"
+     ],
+     "gain": 0,
+     "gain_text": "+5 in the day's Park region (costs your Helix Helmet)",
+     "have": {
+      "item": [
+       "FROG_MASK"
+      ]
+     },
+     "cost": {
+      "items": {
+       "SKYBLOCK_CARNIVAL_POINT": 2000
+      }
+     },
+     "source": "event",
+     "ironman": "Doug at the Carnival, 2,000 Carnival Tokens.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Frog_Mask"
+    },
+    {
+     "id": "random_buffs",
+     "name": "Magic 8 Ball, Quantum V",
+     "kind": "accessory",
+     "phase": "End",
+     "items": [
+      "MAGIC_8_BALL",
+      "QUANTUM;5"
+     ],
+     "gain": 0,
+     "gain_text": "8 Ball +1 some seasons; Quantum V +2 random wisdom on weekends",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "MAGIC_8_BALL"
+        ]
+       },
+       {
+        "enchant": "quantum",
+        "min": 5
+       }
+      ]
+     },
+     "source": "other",
+     "ironman": "8 Ball: Dark Auction. Quantum: Bits shop.",
+     "note": "Random, not counted toward max.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Foraging_Wisdom"
+    }
+   ]
+  },
+  {
+   "id": "timber",
+   "name": "Timber",
+   "aliases": [
+    "timber chance",
+    "fell"
+   ],
+   "symbol": "⸕",
+   "colour": "4",
+   "about": "% chance your first melee axe cut fells the whole tree (and gives a Tree Gift).",
+   "cap": 100,
+   "variants": [
+    {
+     "id": "any",
+     "name": "Any tree",
+     "icon": "FIG_LOG"
+    },
+    {
+     "id": "helix",
+     "name": "Helix",
+     "icon": "HELIX_LOG"
+    }
+   ],
+   "steps": [
+    {
+     "id": "petalfall",
+     "name": "Petalfall V on the axe",
+     "kind": "enchant",
+     "phase": "Mid",
+     "items": [
+      "PETALFALL;5"
+     ],
+     "gain": 1,
+     "gain_text": "+0.2 per level",
+     "levels": {
+      "max": 5,
+      "now": {
+       "enchant": "petalfall",
+       "on": [
+        "JUNGLE_AXE",
+        "TREECAPITATOR_AXE",
+        "SERIOUSLY_DAMAGED_AXE",
+        "DECENT_AXE",
+        "FIG_AXE",
+        "FIGSTONE_AXE",
+        "HELIX_CHOPPER"
+       ]
+      },
+      "gain": 0.2
+     },
+     "cost": {
+      "items": {
+       "MIRIA_COUPON": 320
+      }
+     },
+     "source": "shop",
+     "ironman": "Petalfall I from Miria (20 coupons, Milestone III); combine 16 into V.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Petalfall"
+    },
+    {
+     "id": "hotf_timber",
+     "name": "HotF: Timber",
+     "kind": "perk",
+     "phase": "End",
+     "items": [
+      "SKYBLOCK_DESERT_WHISPERS"
+     ],
+     "gain": 1,
+     "gain_text": "+0.1 per level",
+     "levels": {
+      "max": 10,
+      "now": {
+       "path": "member.skill_tree.nodes.foraging.timber"
+      },
+      "gain": 0.1,
+      "cost": [
+       {},
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 59049
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 100000
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 161051
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 248832
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 371293
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 537824
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 759375
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 1048576
+        }
+       },
+       {
+        "items": {
+         "SKYBLOCK_DESERT_WHISPERS": 1419857
+        }
+       }
+      ]
+     },
+     "req": [
+      {
+       "hotf": true,
+       "min": 8
+      }
+     ],
+     "source": "level",
+     "ironman": "HotF tier 8; 4,705,857 Desert Whispers.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Forest"
+    },
+    {
+     "id": "helix_timber",
+     "name": "Helix Timber X (Woodpecker Shard)",
+     "kind": "other",
+     "phase": "End",
+     "items": [
+      "ATTRIBUTE_SHARD_FOREST_FELLING;1"
+     ],
+     "gain": 1,
+     "gain_text": "+1 on Helix trees",
+     "only": [
+      "helix"
+     ],
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.helix_timber",
+        "min": 64
+       },
+       {
+        "manual": "Helix Timber attribute at level X (Hunting > Attributes)"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "MIRIA_COUPON": 960
+      }
+     },
+     "source": "shop",
+     "ironman": "Woodpecker Shards from Miria (15 coupons, Milestone II); syphon 64 for X.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Woodpecker_Shard"
+    },
+    {
+     "id": "pet_jade",
+     "name": "Jade Dragon Pet (level 200)",
+     "kind": "pet",
+     "phase": "End",
+     "icon": "PET_JADE_DRAGON",
+     "items": [
+      "JADE_DRAGON;4"
+     ],
+     "gain": 1,
+     "have": {
+      "pet": "JADE_DRAGON",
+      "min": 200
+     },
+     "source": "shop",
+     "ironman": "Dragon's Lair on Galatea.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Jade_Dragon_Pet"
+    },
+    {
+     "id": "pet_relic",
+     "name": "Hephaestus Relic on the Jade Dragon",
+     "kind": "pet",
+     "phase": "End",
+     "items": [
+      "HEPHAESTUS_RELIC"
+     ],
+     "gain": 0.5,
+     "have": {
+      "any": [
+       {
+        "item": [
+         "HEPHAESTUS_RELIC"
+        ]
+       },
+       {
+        "manual": "Hephaestus Relic held by your Jade Dragon"
+       }
+      ]
+     },
+     "source": "craft",
+     "ironman": "Hephaestus Anvil + 3 Minos Relics.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hephaestus_Relic"
+    },
+    {
+     "id": "axed",
+     "name": "Axed (Forest Essence Shop)",
+     "kind": "upgrade",
+     "phase": "End",
+     "items": [
+      "ESSENCE_FOREST"
+     ],
+     "gain": 0.02,
+     "have": {
+      "manual": "Bought Axed from Rosemary"
+     },
+     "source": "shop",
+     "ironman": "Rosemary, 5,000 Forest Essence.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Timber"
+    }
+   ]
+  },
+  {
+   "id": "tree_fortune",
+   "name": "Fig / Mangrove / Helix Fortune",
+   "aliases": [
+    "fig fortune",
+    "mangrove fortune",
+    "helix fortune",
+    "tree fortune"
+   ],
+   "symbol": "☘",
+   "colour": "6",
+   "about": "Fortune for one Galatea tree type, on top of Foraging Fortune.",
+   "variants": [
+    {
+     "id": "fig",
+     "name": "Fig",
+     "icon": "FIG_LOG"
+    },
+    {
+     "id": "mangrove",
+     "name": "Mangrove",
+     "icon": "MANGROVE_LOG"
+    },
+    {
+     "id": "helix",
+     "name": "Helix",
+     "icon": "HELIX_LOG"
+    }
+   ],
+   "steps": [
+    {
+     "id": "moonglade_acc",
+     "name": "Moonglade Talisman -> Ring -> Artifact",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "MOONGLADE_ARTIFACT"
+     ],
+     "slot": "acc_moonglade",
+     "gain": 15,
+     "gain_text": "+5 / +10 / +15",
+     "only": [
+      "fig",
+      "mangrove"
+     ],
+     "have": {
+      "item": [
+       "MOONGLADE_ARTIFACT"
+      ]
+     },
+     "cost": {
+      "items": {
+       "AGATHA_COUPON": 90
+      }
+     },
+     "source": "shop",
+     "ironman": "Agatha: 30 coupons each tier (Milestone I / III / V).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Moonglade_Talisman"
+    },
+    {
+     "id": "torrhus_acc",
+     "name": "Torrhus Talisman -> Ring -> Artifact",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "TORRHUS_ARTIFACT"
+     ],
+     "slot": "acc_torrhus",
+     "gain": 15,
+     "gain_text": "+5 / +10 / +15",
+     "only": [
+      "helix"
+     ],
+     "have": {
+      "item": [
+       "TORRHUS_ARTIFACT"
+      ]
+     },
+     "cost": {
+      "items": {
+       "MIRIA_COUPON": 90
+      }
+     },
+     "source": "shop",
+     "ironman": "Miria: 30 coupons each tier (Milestone I / III / V).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Helix_Fortune"
+    },
+    {
+     "id": "fig_fortune_upgrade",
+     "name": "Fig Fortune upgrade (Agatha)",
+     "kind": "upgrade",
+     "phase": "Mid",
+     "items": [
+      "ENCHANTED_FIG_LOG"
+     ],
+     "gain": 200,
+     "gain_text": "+4 per level, 50 levels",
+     "only": [
+      "fig"
+     ],
+     "have": {
+      "manual": "Fig Fortune 50/50 at Agatha"
+     },
+     "cost": {
+      "items": {
+       "AGATHA_COUPON": 4755,
+       "ENCHANTED_FIG_LOG": 2148,
+       "FIGSTONE": 286,
+       "STARLYN_PRIZE": 10
+      }
+     },
+     "source": "shop",
+     "ironman": "Agatha's shop (Milestone I): 4,755 coupons, 2,148 Enchanted Fig Logs, 286 Figstone, 10 prizes in total.",
+     "note": "Cost shown is all 50 levels.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Agatha"
+    },
+    {
+     "id": "mangrove_fortune_upgrade",
+     "name": "Mangrove Fortune upgrade (Agatha)",
+     "kind": "upgrade",
+     "phase": "Mid",
+     "items": [
+      "ENCHANTED_MANGROVE_LOG"
+     ],
+     "gain": 200,
+     "gain_text": "+4 per level, 50 levels",
+     "only": [
+      "mangrove"
+     ],
+     "have": {
+      "manual": "Mangrove Fortune 50/50 at Agatha"
+     },
+     "cost": {
+      "items": {
+       "AGATHA_COUPON": 4755,
+       "ENCHANTED_MANGROVE_LOG": 2148,
+       "MANGCORE": 286,
+       "STARLYN_PRIZE": 10
+      }
+     },
+     "source": "shop",
+     "ironman": "Agatha's shop (Milestone I): 4,755 coupons, 2,148 Enchanted Mangrove Logs, 286 Mangcore, 10 prizes in total.",
+     "note": "Cost shown is all 50 levels.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Agatha"
+    },
+    {
+     "id": "helix_fortune_upgrade",
+     "name": "Helix Fortune upgrade (Miria)",
+     "kind": "upgrade",
+     "phase": "Mid",
+     "items": [
+      "ENCHANTED_HELIX_LOG"
+     ],
+     "gain": 200,
+     "gain_text": "+4 per level, 50 levels",
+     "only": [
+      "helix"
+     ],
+     "have": {
+      "manual": "Helix Fortune 50/50 at Miria"
+     },
+     "cost": {
+      "items": {
+       "MIRIA_COUPON": 4755,
+       "ENCHANTED_HELIX_LOG": 2148,
+       "HELIXIS": 286,
+       "MIRIA_PRIZE": 10
+      }
+     },
+     "source": "shop",
+     "ironman": "Miria's shop (Milestone I): 4,755 coupons, 2,148 Enchanted Helix Logs, 286 Helixis, 10 prizes in total.",
+     "note": "Cost shown is all 50 levels.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Miria"
+    },
+    {
+     "id": "hotf_lottery",
+     "name": "HotF: Lottery",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [
+      "SKYBLOCK_DESERT_WHISPERS"
+     ],
+     "gain": 0,
+     "gain_text": "+50 to one random tree's fortune on some days",
+     "req": [
+      {
+       "hotf": true,
+       "min": 4
+      }
+     ],
+     "have": {
+      "path": "member.skill_tree.nodes.foraging.lottery"
+     },
+     "source": "level",
+     "ironman": "HotF tier 4, 1 Token.",
+     "note": "Random daily, not counted toward max.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Forest"
+    },
+    {
+     "id": "mastery_moonglade",
+     "name": "Moonglade Mastery X (Phanflare Shard)",
+     "kind": "other",
+     "phase": "Late",
+     "items": [
+      "ATTRIBUTE_SHARD_MOONGLADE_MASTERY;1"
+     ],
+     "gain": 100,
+     "gain_text": "+10 per level",
+     "only": [
+      "fig",
+      "mangrove"
+     ],
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.moonglade_mastery",
+        "min": 96
+       },
+       {
+        "manual": "Moonglade Mastery attribute at level X (Hunting > Attributes)"
+       }
+      ]
+     },
+     "source": "other",
+     "ironman": "Lasso Phanflares / traps on Galatea; syphon 96 for X.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Phanflare_Shard"
+    },
+    {
+     "id": "mastery_torrhus",
+     "name": "Torrhus Mastery X (Firefox Shard)",
+     "kind": "other",
+     "phase": "Late",
+     "items": [
+      "ATTRIBUTE_SHARD_TORRHUS_MASTERY;1"
+     ],
+     "gain": 100,
+     "gain_text": "+10 per level",
+     "only": [
+      "helix"
+     ],
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.torrhus_mastery",
+        "min": 96
+       },
+       {
+        "manual": "Torrhus Mastery attribute at level X (Hunting > Attributes)"
+       }
+      ]
+     },
+     "source": "other",
+     "ironman": "Lasso Firefoxes (Helix Tree Gifts); syphon 96 for X.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Firefox_Shard"
+    },
+    {
+     "id": "collector_fig",
+     "name": "Fig Collector X (Sparrow Shard)",
+     "kind": "other",
+     "phase": "End",
+     "items": [
+      "ATTRIBUTE_SHARD_FIG_COLLECTOR;1"
+     ],
+     "gain": 80,
+     "gain_text": "+10 per digit of your Fig Log collection (max 10M = 8 digits)",
+     "only": [
+      "fig"
+     ],
+     "req": [
+      {
+       "coll": "FIG_LOG",
+       "min": 7
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.fig_collector",
+        "min": 64
+       },
+       {
+        "manual": "Fig Collector attribute at level X (Hunting > Attributes)"
+       }
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft Sparrow Shards at Fig Log VII or fuse; syphon 64 for X.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sparrow_Shard"
+    },
+    {
+     "id": "collector_mangrove",
+     "name": "Mangrove Collector X (Seagull Shard)",
+     "kind": "other",
+     "phase": "End",
+     "items": [
+      "ATTRIBUTE_SHARD_MANGROVE_COLLECTOR;1"
+     ],
+     "gain": 80,
+     "gain_text": "+10 per digit of your Mangrove Log collection (max 10M = 8 digits)",
+     "only": [
+      "mangrove"
+     ],
+     "req": [
+      {
+       "coll": "MANGROVE_LOG",
+       "min": 7
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.mangrove_collector",
+        "min": 64
+       },
+       {
+        "manual": "Mangrove Collector attribute at level X (Hunting > Attributes)"
+       }
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft Seagull Shards at Mangrove Log VII or fuse; syphon 64 for X.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Seagull_Shard"
+    },
+    {
+     "id": "collector_helix",
+     "name": "Helix Collector X (Hawk Shard)",
+     "kind": "other",
+     "phase": "End",
+     "items": [
+      "ATTRIBUTE_SHARD_HELIX_COLLECTOR;1"
+     ],
+     "gain": 80,
+     "gain_text": "+10 per digit of your Helix Log collection (max 10M = 8 digits)",
+     "only": [
+      "helix"
+     ],
+     "req": [
+      {
+       "coll": "HELIX_LOG",
+       "min": 7
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.helix_collector",
+        "min": 64
+       },
+       {
+        "manual": "Helix Collector attribute at level X (Hunting > Attributes)"
+       }
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft Hawk Shards at Helix Log VII or fuse; syphon 64 for X.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hawk_Shard"
+    }
+   ]
+  }
+ ]
+}

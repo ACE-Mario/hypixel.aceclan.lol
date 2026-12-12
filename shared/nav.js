@@ -7,7 +7,7 @@
     { id: 'codex', name: 'Codex', tools: [['codex', 'ACE Codex']] },
     { id: 'planners', name: 'Planners', tools: [['ironman', 'Craft Planner'], ['minions', 'Minions'], ['forge', 'Forge'],
       ['hotm', 'HotM'], ['hotf', 'HotF'], ['greenhouse', 'Greenhouse'], ['garden', 'Garden layouts'], ['shards', 'Shards'], ['uniques', 'Unique Minions']] },
-    { id: 'profile', name: 'My profile', tools: [['progress', 'What to Get Next'], ['talismans', 'Talismans'], ['museum', 'Museum'], ['visitors', 'Garden Visitors']] },
+    { id: 'profile', name: 'My profile', tools: [['progress', 'What to Get Next'], ['max', 'Max a Stat'], ['talismans', 'Talismans'], ['museum', 'Museum'], ['visitors', 'Garden Visitors']] },
     { id: 'live', name: 'Live', tools: [['events', 'Event Timers'], ['mayor', 'Mayor'], ['drops', 'Drop Trackers'], ['map', 'Clan Map']] },
     { id: 'mod', name: 'Mod', tools: [['mod', 'Ace Clan Mod']] },
   ];

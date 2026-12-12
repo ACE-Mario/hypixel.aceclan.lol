@@ -1,0 +1,1865 @@
+{
+ "v": 1,
+ "skill": "taming",
+ "kind": "skill",
+ "name": "Taming",
+ "icon": "BONE",
+ "updated": "2026-12-12",
+ "setup": {
+  "variants": "other",
+  "extra": [
+   {
+    "id": "boreal_owl_shard",
+    "name": "Owl Friend attribute (Boreal Owl Shard)",
+    "kind": "other",
+    "phase": "Mid",
+    "items": [
+     "SHARD_BOREAL_OWL"
+    ],
+    "levels": {
+     "max": 96,
+     "now": {
+      "path": "member.attributes.stacks.owl_friend"
+     },
+     "gain": 0
+    },
+    "gain": 0,
+    "gain_text": "Pets get +2% to +20% more Pet XP from Fann's training (adds no stat).",
+    "cost": {
+     "items": {
+      "SHARD_BOREAL_OWL": 96
+     }
+    },
+    "source": "other",
+    "ironman": "Fuse a Bird-family shard with a Common or higher shard, then syphon into Owl Friend.",
+    "note": "Pets get +2% to +20% more Pet XP from Fann's training (adds no stat).",
+    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Attributes/List/Taming"
+   },
+   {
+    "id": "kiwi_shard",
+    "name": "Kat's Favorite attribute (Kiwi Shard)",
+    "kind": "other",
+    "phase": "Late",
+    "items": [
+     "SHARD_KIWI"
+    ],
+    "levels": {
+     "max": 64,
+     "now": {
+      "path": "member.attributes.stacks.kats_favorite"
+     },
+     "gain": 0
+    },
+    "gain": 0,
+    "gain_text": "Kat takes 1% to 10% less time to upgrade a pet (adds no stat).",
+    "cost": {
+     "items": {
+      "SHARD_KIWI": 64
+     }
+    },
+    "source": "other",
+    "ironman": "Fuse a Bird-family shard with an Uncommon or higher shard (Hunting 5).",
+    "note": "Kat takes 1% to 10% less time to upgrade a pet (adds no stat).",
+    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Attributes/List/Taming"
+   }
+  ]
+ },
+ "sources": [
+  [
+   "Wiki: Pet Growth",
+   "https://hypixelskyblock.minecraft.wiki/w/Pet_Growth"
+  ],
+  [
+   "Wiki: Taming Wisdom",
+   "https://hypixelskyblock.minecraft.wiki/w/Taming_Wisdom"
+  ],
+  [
+   "Wiki: Taming",
+   "https://hypixelskyblock.minecraft.wiki/w/Taming"
+  ],
+  [
+   "Wiki: Pets (Exp Sharing)",
+   "https://hypixelskyblock.minecraft.wiki/w/Pets#Exp_Sharing"
+  ],
+  [
+   "Wiki: George",
+   "https://hypixelskyblock.minecraft.wiki/w/George"
+  ],
+  [
+   "Wiki: SkyBlock 0.28 changelog",
+   "https://hypixelskyblock.minecraft.wiki/w/Changelog/2026/December_8"
+  ]
+ ],
+ "stats": [
+  {
+   "id": "pet_growth",
+   "name": "Pet Growth",
+   "aliases": [
+    "pet_luck",
+    "pl",
+    "pg",
+    "growth",
+    "pet_xp"
+   ],
+   "symbol": "♣",
+   "colour": "d",
+   "about": "Each point gives all your pets +1% Pet XP. Replaced Pet Luck in SkyBlock 0.28 (Dec 2026).",
+   "variants": [
+    {
+     "id": "combat",
+     "name": "Combat XP",
+     "icon": "PET_ITEM_COMBAT_SKILL_BOOST_EPIC"
+    },
+    {
+     "id": "farming",
+     "name": "Farming XP",
+     "icon": "PET_ITEM_FARMING_SKILL_BOOST_EPIC"
+    },
+    {
+     "id": "mining",
+     "name": "Mining XP",
+     "icon": "PET_ITEM_MINING_SKILL_BOOST_RARE"
+    },
+    {
+     "id": "foraging",
+     "name": "Foraging XP",
+     "icon": "PET_ITEM_FORAGING_SKILL_BOOST_EPIC"
+    },
+    {
+     "id": "fishing",
+     "name": "Fishing XP",
+     "icon": "PET_ITEM_FISHING_SKILL_BOOST_EPIC"
+    },
+    {
+     "id": "other",
+     "name": "Any other XP",
+     "icon": "HEPHAESTUS_URN"
+    }
+   ],
+   "steps": [
+    {
+     "id": "taming_levels",
+     "name": "Taming skill levels",
+     "kind": "level",
+     "phase": "Early",
+     "icon": "BONE",
+     "levels": {
+      "max": 60,
+      "now": {
+       "skill": "TAMING"
+      },
+      "gain": 1
+     },
+     "gain": 60,
+     "gain_text": "+1 per Taming level, +60 at Taming 60",
+     "source": "level",
+     "ironman": "Level any pet: Taming XP comes in whenever your summoned pet gains XP. Levels 51-60 need George's ten pets (see /ace max taming_level).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Taming"
+    },
+    {
+     "id": "all_skills_boost",
+     "name": "All Skills Exp Boost",
+     "kind": "item",
+     "phase": "Early",
+     "slot": "pet_item",
+     "items": [
+      "PET_ITEM_ALL_SKILLS_BOOST_COMMON"
+     ],
+     "gain": 10,
+     "cost": {
+      "coins": 1000
+     },
+     "source": "npc",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "PET_ITEM_ALL_SKILLS_BOOST_COMMON"
+        ]
+       },
+       {
+        "manual": "An All Skills Exp Boost is on the pet you level"
+       }
+      ]
+     },
+     "ironman": "Buy from Zog (Pet Care, Hub) for 1,000 coins.",
+     "note": "Pet items share one slot on the pet: put the best one for what you're doing on the pet you're levelling.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/All_Skills_Exp_Boost"
+    },
+    {
+     "id": "combat_boost_uncommon",
+     "name": "Uncommon Combat Growth Boost",
+     "kind": "item",
+     "phase": "Early",
+     "slot": "pet_item",
+     "only": [
+      "combat"
+     ],
+     "items": [
+      "PET_ITEM_COMBAT_SKILL_BOOST_UNCOMMON"
+     ],
+     "gain": 20,
+     "gain_text": "+30 from Combat XP (+20 over the All Skills Exp Boost)",
+     "cost": {
+      "coins": 250000
+     },
+     "source": "npc",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "PET_ITEM_COMBAT_SKILL_BOOST_UNCOMMON"
+        ]
+       },
+       {
+        "manual": "An Uncommon (or better) Combat Growth Boost"
+       }
+      ]
+     },
+     "ironman": "Buy from Zog for 250,000 coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Combat_Growth_Boosts"
+    },
+    {
+     "id": "farming_boost_uncommon",
+     "name": "Uncommon Farming Growth Boost",
+     "kind": "item",
+     "phase": "Early",
+     "slot": "pet_item",
+     "only": [
+      "farming"
+     ],
+     "items": [
+      "PET_ITEM_FARMING_SKILL_BOOST_UNCOMMON"
+     ],
+     "gain": 20,
+     "gain_text": "+30 from Farming XP (+20 over the All Skills Exp Boost)",
+     "cost": {},
+     "source": "quest",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "PET_ITEM_FARMING_SKILL_BOOST_UNCOMMON"
+        ]
+       },
+       {
+        "manual": "An Uncommon (or better) Farming Growth Boost"
+       }
+      ]
+     },
+     "ironman": "Feed the Hungry Hiker (Mushroom Gorge), or take it from a Hungry Hiker visitor offer in the Garden.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Farming_Growth_Boosts"
+    },
+    {
+     "id": "mining_boost_uncommon",
+     "name": "Uncommon Mining Growth Boost",
+     "kind": "item",
+     "phase": "Early",
+     "slot": "pet_item",
+     "only": [
+      "mining"
+     ],
+     "items": [
+      "PET_ITEM_MINING_SKILL_BOOST_UNCOMMON"
+     ],
+     "gain": 20,
+     "gain_text": "+30 from Mining XP (+20 over the All Skills Exp Boost)",
+     "cost": {
+      "coins": 10000
+     },
+     "source": "npc",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "PET_ITEM_MINING_SKILL_BOOST_UNCOMMON"
+        ]
+       },
+       {
+        "manual": "An Uncommon (or better) Mining Growth Boost"
+       }
+      ]
+     },
+     "ironman": "Buy from Thomas Pickson Jr. for 10,000 coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Mining_Growth_Boosts"
+    },
+    {
+     "id": "foraging_boost_uncommon",
+     "name": "Uncommon Foraging Growth Boost",
+     "kind": "item",
+     "phase": "Early",
+     "slot": "pet_item",
+     "only": [
+      "foraging"
+     ],
+     "items": [
+      "PET_ITEM_FORAGING_SKILL_BOOST_UNCOMMON"
+     ],
+     "gain": 20,
+     "gain_text": "+30 from Foraging XP (+20 over the All Skills Exp Boost)",
+     "cost": {},
+     "source": "drop",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "PET_ITEM_FORAGING_SKILL_BOOST_UNCOMMON"
+        ]
+       },
+       {
+        "manual": "An Uncommon (or better) Foraging Growth Boost"
+       }
+      ]
+     },
+     "ironman": "Ent drop (0.1%).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Foraging_Growth_Boosts"
+    },
+    {
+     "id": "fishing_boost_uncommon",
+     "name": "Uncommon Fishing Growth Boost",
+     "kind": "item",
+     "phase": "Early",
+     "slot": "pet_item",
+     "only": [
+      "fishing"
+     ],
+     "items": [
+      "PET_ITEM_FISHING_SKILL_BOOST_UNCOMMON"
+     ],
+     "gain": 20,
+     "gain_text": "+30 from Fishing XP (+20 over the All Skills Exp Boost)",
+     "cost": {},
+     "source": "drop",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "PET_ITEM_FISHING_SKILL_BOOST_UNCOMMON"
+        ]
+       },
+       {
+        "manual": "An Uncommon (or better) Fishing Growth Boost"
+       }
+      ]
+     },
+     "ironman": "Inkling sea creature drop (0.1%).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fishing_Growth_Boosts"
+    },
+    {
+     "id": "farming_boost_rare",
+     "name": "Rare Farming Growth Boost",
+     "kind": "item",
+     "phase": "Early",
+     "slot": "pet_item",
+     "only": [
+      "farming"
+     ],
+     "items": [
+      "PET_ITEM_FARMING_SKILL_BOOST_RARE"
+     ],
+     "gain": 15,
+     "gain_text": "+45 from Farming XP",
+     "cost": {
+      "copper": 100
+     },
+     "source": "shop",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "PET_ITEM_FARMING_SKILL_BOOST_RARE"
+        ]
+       },
+       {
+        "manual": "A Rare (or better) Farming Growth Boost"
+       }
+      ]
+     },
+     "ironman": "SkyMart (Garden) for 100 Brass/Copper.",
+     "note": "Cheaper than the Uncommon one: skip straight to this.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Farming_Growth_Boosts"
+    },
+    {
+     "id": "all_skills_super_boost",
+     "name": "All Skills Exp Super-Boost",
+     "kind": "item",
+     "phase": "Mid",
+     "slot": "pet_item",
+     "only": [
+      "other"
+     ],
+     "items": [
+      "ALL_SKILLS_SUPER_BOOST"
+     ],
+     "gain": 10,
+     "gain_text": "+20 from every skill (+10 over the Boost)",
+     "cost": {
+      "items": {
+       "PET_ITEM_ALL_SKILLS_BOOST_COMMON": 1,
+       "ENCHANTED_GOLD_BLOCK": 18,
+       "ZOG_ANVIL": 1
+      }
+     },
+     "source": "craft",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "ALL_SKILLS_SUPER_BOOST"
+        ]
+       },
+       {
+        "manual": "An All Skills Exp Super-Boost"
+       }
+      ]
+     },
+     "ironman": "Craft: All Skills Exp Boost + 18 Enchanted Gold Block + Zog Anvil (Zog Anvil from Diana's Mythological Ritual: 96 Ancient Claw + 16 Griffin Feather).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/All_Skills_Exp_Super-Boost"
+    },
+    {
+     "id": "jacobus_register",
+     "name": "Jacobus Register",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "JACOBUS_REGISTER"
+     ],
+     "gain": 1,
+     "cost": {
+      "coins": 3350000
+     },
+     "source": "npc",
+     "have": {
+      "item": [
+       "JACOBUS_REGISTER"
+      ]
+     },
+     "ironman": "Given free after buying 10 Accessory Bag slot upgrades from Jacobus (3.35M coins total); Rusty sells a lost one for 2M.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Jacobus_Register"
+    },
+    {
+     "id": "combat_boost_rare",
+     "name": "Rare Combat Growth Boost",
+     "kind": "item",
+     "phase": "Mid",
+     "slot": "pet_item",
+     "only": [
+      "combat"
+     ],
+     "items": [
+      "PET_ITEM_COMBAT_SKILL_BOOST_RARE"
+     ],
+     "gain": 15,
+     "gain_text": "+45 from Combat XP",
+     "source": "drop",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "PET_ITEM_COMBAT_SKILL_BOOST_RARE"
+        ]
+       },
+       {
+        "manual": "A Rare (or better) Combat Growth Boost"
+       }
+      ]
+     },
+     "ironman": "Seer drop (0.1%).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Combat_Growth_Boosts"
+    },
+    {
+     "id": "mining_boost_rare",
+     "name": "Rare Mining Growth Boost",
+     "kind": "item",
+     "phase": "Mid",
+     "slot": "pet_item",
+     "only": [
+      "mining"
+     ],
+     "items": [
+      "PET_ITEM_MINING_SKILL_BOOST_RARE"
+     ],
+     "gain": 15,
+     "gain_text": "+45 from Mining XP",
+     "source": "event",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "PET_ITEM_MINING_SKILL_BOOST_RARE"
+        ]
+       },
+       {
+        "manual": "A Rare (or better) Mining Growth Boost"
+       }
+      ]
+     },
+     "ironman": "20% chance as a reward for taking part in a Dwarven Mines Mining Event.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Mining_Growth_Boosts"
+    },
+    {
+     "id": "foraging_boost_rare",
+     "name": "Rare Foraging Growth Boost",
+     "kind": "item",
+     "phase": "Mid",
+     "slot": "pet_item",
+     "only": [
+      "foraging"
+     ],
+     "items": [
+      "PET_ITEM_FORAGING_SKILL_BOOST_RARE"
+     ],
+     "gain": 15,
+     "gain_text": "+45 from Foraging XP",
+     "source": "drop",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "PET_ITEM_FORAGING_SKILL_BOOST_RARE"
+        ]
+       },
+       {
+        "manual": "A Rare (or better) Foraging Growth Boost"
+       }
+      ]
+     },
+     "ironman": "Galatea spirits drop it: Poochtergeist 0.3%, Restless Spirit / Soul of the Alpha 0.2%, Drybark and the Lv51 spirits 0.1%.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Foraging_Growth_Boosts"
+    },
+    {
+     "id": "fishing_boost_rare",
+     "name": "Rare Fishing Growth Boost",
+     "kind": "item",
+     "phase": "Mid",
+     "slot": "pet_item",
+     "only": [
+      "fishing"
+     ],
+     "items": [
+      "PET_ITEM_FISHING_SKILL_BOOST_RARE"
+     ],
+     "gain": 15,
+     "gain_text": "+45 from Fishing XP",
+     "source": "drop",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "PET_ITEM_FISHING_SKILL_BOOST_RARE"
+        ]
+       },
+       {
+        "manual": "A Rare (or better) Fishing Growth Boost"
+       }
+      ]
+     },
+     "ironman": "Snapping Turtle sea creature drop (0.1%).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fishing_Growth_Boosts"
+    },
+    {
+     "id": "potion",
+     "name": "Pet Growth Potion IV",
+     "kind": "consumable",
+     "phase": "Mid",
+     "items": [
+      "POTION_PET_LUCK;4"
+     ],
+     "gain": 10,
+     "gain_text": "+2.5 / 5 / 7.5 / 10 for I-IV, 3 minutes base",
+     "source": "craft",
+     "have": {
+      "manual": "Pet Growth Potion active (re-drink when it runs out)"
+     },
+     "ironman": "Brew it: Awkward Potion + Enchanted Rabbit Hide (needs Raw Rabbit VIII), raise the tier with Glowstone Dust, Enchanted Glowstone Dust, Enchanted Glowstone. Also in God Potions.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pet_Growth_Potion"
+    },
+    {
+     "id": "beastmaster_crest_common",
+     "name": "Beastmaster Crest",
+     "kind": "accessory",
+     "phase": "Mid",
+     "slot": "crest",
+     "items": [
+      "BEASTMASTER_CREST_COMMON"
+     ],
+     "gain": 1,
+     "gain_text": "up to +1 (+0.1 at 0 Mythological kills, full at 10,000 kills)",
+     "cost": {
+      "items": {
+       "ANCIENT_CLAW": 40,
+       "GRIFFIN_FEATHER": 4
+      }
+     },
+     "source": "craft",
+     "have": {
+      "item": [
+       "BEASTMASTER_CREST_COMMON"
+      ]
+     },
+     "ironman": "Craft from Ancient Claw + Griffin Feather (+ Milk Bucket) from Diana's Mythological Ritual.",
+     "note": "Scales with Mythological Creature kills (member.player_stats.mythos.kills): 10 brackets from 0-24 to 10,000+.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Beastmaster_Crest"
+    },
+    {
+     "id": "beastmaster_crest_uncommon",
+     "name": "Blessed Beastmaster Crest",
+     "kind": "accessory",
+     "phase": "Mid",
+     "slot": "crest",
+     "items": [
+      "BEASTMASTER_CREST_UNCOMMON"
+     ],
+     "gain": 1,
+     "gain_text": "up to +2 (+0.2 at 0 Mythological kills, full at 10,000 kills)",
+     "cost": {
+      "items": {
+       "ANCIENT_CLAW": 80,
+       "GRIFFIN_FEATHER": 8
+      }
+     },
+     "source": "craft",
+     "have": {
+      "item": [
+       "BEASTMASTER_CREST_UNCOMMON"
+      ]
+     },
+     "ironman": "Upgrade the previous crest with Ancient Claw / Griffin Feather from Diana's Mythological Ritual.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blessed_Beastmaster_Crest"
+    },
+    {
+     "id": "beastmaster_crest_rare",
+     "name": "Stalwart Beastmaster Crest",
+     "kind": "accessory",
+     "phase": "Late",
+     "slot": "crest",
+     "items": [
+      "BEASTMASTER_CREST_RARE"
+     ],
+     "gain": 1,
+     "gain_text": "up to +3 (+0.3 at 0 Mythological kills, full at 10,000 kills)",
+     "cost": {
+      "items": {
+       "ANCIENT_CLAW": 256,
+       "GRIFFIN_FEATHER": 32
+      }
+     },
+     "source": "craft",
+     "have": {
+      "item": [
+       "BEASTMASTER_CREST_RARE"
+      ]
+     },
+     "ironman": "Upgrade the previous crest with Ancient Claw / Griffin Feather from Diana's Mythological Ritual.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Stalwart_Beastmaster_Crest"
+    },
+    {
+     "id": "beastmaster_crest_epic",
+     "name": "Venerable Beastmaster Crest",
+     "kind": "accessory",
+     "phase": "Late",
+     "slot": "crest",
+     "items": [
+      "BEASTMASTER_CREST_EPIC"
+     ],
+     "gain": 1,
+     "gain_text": "up to +4 (+0.4 at 0 Mythological kills, full at 10,000 kills)",
+     "cost": {
+      "items": {
+       "ENCHANTED_ANCIENT_CLAW": 4,
+       "GRIFFIN_FEATHER": 128
+      }
+     },
+     "source": "craft",
+     "have": {
+      "item": [
+       "BEASTMASTER_CREST_EPIC"
+      ]
+     },
+     "ironman": "Upgrade the previous crest with Ancient Claw / Griffin Feather from Diana's Mythological Ritual.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Venerable_Beastmaster_Crest"
+    },
+    {
+     "id": "beastmaster_crest_legendary",
+     "name": "Exalted Beastmaster Crest",
+     "kind": "accessory",
+     "phase": "Late",
+     "slot": "crest",
+     "items": [
+      "BEASTMASTER_CREST_LEGENDARY"
+     ],
+     "gain": 1,
+     "gain_text": "up to +5 (+0.5 at 0 Mythological kills, full at 10,000 kills)",
+     "cost": {
+      "items": {
+       "ENCHANTED_ANCIENT_CLAW": 32,
+       "GRIFFIN_FEATHER": 256
+      }
+     },
+     "source": "craft",
+     "have": {
+      "item": [
+       "BEASTMASTER_CREST_LEGENDARY"
+      ]
+     },
+     "ironman": "Upgrade the previous crest with Ancient Claw / Griffin Feather from Diana's Mythological Ritual.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Exalted_Beastmaster_Crest"
+    },
+    {
+     "id": "combat_boost_epic",
+     "name": "Epic Combat Growth Boost",
+     "kind": "item",
+     "phase": "Late",
+     "slot": "pet_item",
+     "only": [
+      "combat"
+     ],
+     "items": [
+      "PET_ITEM_COMBAT_SKILL_BOOST_EPIC"
+     ],
+     "gain": 15,
+     "gain_text": "+60 from Combat XP (same as a Hephaestus Urn)",
+     "cost": {},
+     "source": "drop",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "PET_ITEM_COMBAT_SKILL_BOOST_EPIC"
+        ]
+       },
+       {
+        "manual": "An Epic Combat Growth Boost"
+       }
+      ]
+     },
+     "ironman": "Pyroclastic Worm drop (0.1%, Crystal Hollows).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Combat_Growth_Boosts"
+    },
+    {
+     "id": "farming_boost_epic",
+     "name": "Epic Farming Growth Boost",
+     "kind": "item",
+     "phase": "Late",
+     "slot": "pet_item",
+     "only": [
+      "farming"
+     ],
+     "items": [
+      "PET_ITEM_FARMING_SKILL_BOOST_EPIC"
+     ],
+     "gain": 15,
+     "gain_text": "+60 from Farming XP (same as a Hephaestus Urn)",
+     "cost": {
+      "coins": 1500000
+     },
+     "source": "npc",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "PET_ITEM_FARMING_SKILL_BOOST_EPIC"
+        ]
+       },
+       {
+        "manual": "An Epic Farming Growth Boost"
+       }
+      ]
+     },
+     "ironman": "Sometimes offered by the Duncan Garden visitor (5%), or buy from Duncan for 1.5M coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Farming_Growth_Boosts"
+    },
+    {
+     "id": "foraging_boost_epic",
+     "name": "Epic Foraging Growth Boost",
+     "kind": "item",
+     "phase": "Late",
+     "slot": "pet_item",
+     "only": [
+      "foraging"
+     ],
+     "items": [
+      "PET_ITEM_FORAGING_SKILL_BOOST_EPIC"
+     ],
+     "gain": 15,
+     "gain_text": "+60 from Foraging XP (same as a Hephaestus Urn)",
+     "cost": {},
+     "source": "drop",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "PET_ITEM_FORAGING_SKILL_BOOST_EPIC"
+        ]
+       },
+       {
+        "manual": "An Epic Foraging Growth Boost"
+       }
+      ]
+     },
+     "ironman": "Helix Tree Gift (0.025%, 1 in 4,000).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Foraging_Growth_Boosts"
+    },
+    {
+     "id": "fishing_boost_epic",
+     "name": "Epic Fishing Growth Boost",
+     "kind": "item",
+     "phase": "Late",
+     "slot": "pet_item",
+     "only": [
+      "fishing"
+     ],
+     "items": [
+      "PET_ITEM_FISHING_SKILL_BOOST_EPIC"
+     ],
+     "gain": 15,
+     "gain_text": "+60 from Fishing XP (same as a Hephaestus Urn)",
+     "cost": {},
+     "source": "drop",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "PET_ITEM_FISHING_SKILL_BOOST_EPIC"
+        ]
+       },
+       {
+        "manual": "An Epic Fishing Growth Boost"
+       }
+      ]
+     },
+     "ironman": "Manta Ray sea creature drop (0.1%).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fishing_Growth_Boosts"
+    },
+    {
+     "id": "cretan_urn",
+     "name": "Cretan Urn",
+     "kind": "item",
+     "phase": "Late",
+     "slot": "pet_item",
+     "only": [
+      "other"
+     ],
+     "items": [
+      "CRETAN_URN"
+     ],
+     "gain": 10,
+     "gain_text": "+30 from every skill",
+     "source": "drop",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "CRETAN_URN"
+        ]
+       },
+       {
+        "manual": "A Cretan Urn"
+       }
+      ]
+     },
+     "ironman": "Cretan Bull drop in Diana's Mythological Ritual (0.5% Blessed up to 1.5% Empyrean).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Cretan_Urn"
+    },
+    {
+     "id": "falcon_shard",
+     "name": "Battle Experience attribute (Falcon Shard)",
+     "kind": "other",
+     "phase": "Late",
+     "items": [
+      "SHARD_FALCON"
+     ],
+     "levels": {
+      "max": 48,
+      "now": {
+       "path": "member.attributes.stacks.battle_experience"
+      },
+      "gain": [
+       1,
+       0,
+       1,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1
+      ]
+     },
+     "gain": 10,
+     "gain_text": "+1 per attribute level, +10 at level X (48 Rare shards fused)",
+     "cost": {
+      "items": {
+       "SHARD_FALCON": 48
+      }
+     },
+     "source": "other",
+     "ironman": "Fuse a Bird-family shard with a Rare or higher shard (Hunting 10), then syphon into Battle Experience.",
+     "note": "Only counts Pet XP from Combat. The attribute key in the API is a guess: tick it by hand if it shows 0.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Falcon_Shard",
+     "only": [
+      "combat"
+     ]
+    },
+    {
+     "id": "hephaestus_urn",
+     "name": "Hephaestus Urn",
+     "kind": "item",
+     "phase": "End",
+     "slot": "pet_item",
+     "only": [
+      "other"
+     ],
+     "items": [
+      "HEPHAESTUS_URN"
+     ],
+     "gain": 30,
+     "gain_text": "+60 from every skill",
+     "cost": {
+      "items": {
+       "CRETAN_URN": 3,
+       "HEPHAESTUS_ANVIL": 1
+      }
+     },
+     "source": "craft",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "HEPHAESTUS_URN"
+        ]
+       },
+       {
+        "manual": "A Hephaestus Urn"
+       }
+      ]
+     },
+     "ironman": "Craft 3 Cretan Urns + Hephaestus Anvil (Zog Anvil + 2 Braided Griffin Feather + 32 Mythos Fragment + 64 Enchanted Gold Block + 128 Enchanted Ancient Claw), all from Diana's Mythological Ritual.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hephaestus_Urn"
+    },
+    {
+     "id": "hephaestus_urn_mining",
+     "name": "Hephaestus Urn",
+     "kind": "item",
+     "phase": "End",
+     "slot": "pet_item",
+     "only": [
+      "mining"
+     ],
+     "items": [
+      "HEPHAESTUS_URN"
+     ],
+     "gain": 15,
+     "gain_text": "+60 (Mining has no Epic Growth Boost, so this beats the Rare one)",
+     "cost": {
+      "items": {
+       "CRETAN_URN": 3,
+       "HEPHAESTUS_ANVIL": 1
+      }
+     },
+     "source": "craft",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "HEPHAESTUS_URN"
+        ]
+       },
+       {
+        "manual": "A Hephaestus Urn"
+       }
+      ]
+     },
+     "ironman": "Craft 3 Cretan Urns + Hephaestus Anvil (Zog Anvil + 2 Braided Griffin Feather + 32 Mythos Fragment + 64 Enchanted Gold Block + 128 Enchanted Ancient Claw), all from Diana's Mythological Ritual.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hephaestus_Urn"
+    },
+    {
+     "id": "streamers_cake",
+     "name": "Streamer's Century Cake",
+     "kind": "consumable",
+     "phase": "End",
+     "items": [
+      "EPOCH_CAKE_PURPLE"
+     ],
+     "gain": 1,
+     "source": "event",
+     "have": {
+      "manual": "Streamer's Century Cake buff active (48 hours per bite)"
+     },
+     "ironman": "Century celebrations only: Simon every 100 SkyBlock years, Raffle of the Century, or a Century Cake bundle / Gift Bag. Once placed on your island it can be eaten again any time.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Century_Cakes"
+    },
+    {
+     "id": "diana_frenzied_growth",
+     "name": "Diana's Frenzied Growth perk",
+     "kind": "perk",
+     "phase": "End",
+     "icon": "GRIFFIN_FEATHER",
+     "gain": 25,
+     "source": "other",
+     "have": {
+      "manual": "Diana is Mayor or Minister with Frenzied Growth"
+     },
+     "ironman": "Vote Diana in. Plan big pet levelling for her term.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Diana"
+    },
+    {
+     "id": "dolphin_pet",
+     "name": "Dolphin Pet (active)",
+     "kind": "pet",
+     "phase": "End",
+     "slot": "active_pet",
+     "items": [
+      "DOLPHIN;4"
+     ],
+     "gain": 25,
+     "gain_text": "+0.25 per level, +25 at level 100 (Legendary)",
+     "source": "quest",
+     "have": {
+      "pet": "DOLPHIN",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "ironman": "Angler Marvin gives a Dolphin Pet for the Hub Fishing Challenge (fish a Sea Walker); raise its rarity at Kat.",
+     "note": "Its stat only works while it's the summoned pet, so it mostly speeds up the Dolphin itself and pets in Exp Share slots.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dolphin_Pet"
+    },
+    {
+     "id": "reindeer_pet",
+     "name": "Reindeer Pet (active)",
+     "kind": "pet",
+     "phase": "End",
+     "slot": "active_pet",
+     "items": [
+      "REINDEER;4"
+     ],
+     "gain": 75,
+     "gain_text": "+1 per level, +100 at level 100",
+     "cost": {
+      "north_stars": 60
+     },
+     "source": "npc",
+     "have": {
+      "pet": "REINDEER",
+      "min": 100
+     },
+     "ironman": "Buy from Einary (Jerry's Workshop) for 60 North Stars.",
+     "note": "Only while it's the summoned pet: best for feeding XP to pets in Exp Share slots during the Season of Jerry.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Reindeer_Pet"
+    }
+   ]
+  },
+  {
+   "id": "taming_wisdom",
+   "name": "Taming Wisdom",
+   "aliases": [
+    "tw",
+    "taming_wis"
+   ],
+   "symbol": "☯",
+   "colour": "3",
+   "about": "+1% Taming XP per point.",
+   "steps": [
+    {
+     "id": "booster_cookie",
+     "name": "Booster Cookie",
+     "kind": "consumable",
+     "phase": "Early",
+     "items": [
+      "BOOSTER_COOKIE"
+     ],
+     "gain": 25,
+     "cost": {
+      "gems": 325
+     },
+     "source": "shop",
+     "have": {
+      "any": [
+       {
+        "path": "member.profile.cookie_buff_active"
+       },
+       {
+        "manual": "Booster Cookie buff active"
+       }
+      ]
+     },
+     "ironman": "Community Shop (Elizabeth) for 325 SkyBlock Gems; also from some event rewards. Ironman can use it.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Booster_Cookie"
+    },
+    {
+     "id": "owl_pet",
+     "name": "Owl Pet",
+     "kind": "pet",
+     "phase": "Mid",
+     "items": [
+      "OWL;4"
+     ],
+     "gain": 4.55,
+     "gain_text": "+0.1 at level 1, +4.55 at level 100, works without being summoned",
+     "cost": {
+      "coins": 2200000
+     },
+     "source": "npc",
+     "have": {
+      "pet": "OWL",
+      "min": 100
+     },
+     "ironman": "Buy from Fann (Hub) for 2.2M coins, then level it (Fann can train it).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Owl_Pet"
+    },
+    {
+     "id": "condor_shard",
+     "name": "Pet Wisdom attribute (Condor Shard)",
+     "kind": "other",
+     "phase": "Late",
+     "items": [
+      "SHARD_CONDOR"
+     ],
+     "levels": {
+      "max": 24,
+      "now": {
+       "path": "member.attributes.stacks.pet_wisdom"
+      },
+      "gain": [
+       0.5,
+       0.5,
+       0.5,
+       0,
+       0.5,
+       0,
+       0.5,
+       0,
+       0.5,
+       0,
+       0,
+       0.5,
+       0,
+       0,
+       0.5,
+       0,
+       0,
+       0,
+       0.5,
+       0,
+       0,
+       0,
+       0,
+       0.5
+      ]
+     },
+     "gain": 5,
+     "gain_text": "+0.5 per attribute level, +5 at level X (24 Legendary shards fused)",
+     "cost": {
+      "items": {
+       "SHARD_CONDOR": 24
+      }
+     },
+     "source": "other",
+     "ironman": "Fuse a Bird-family shard with a Legendary or higher shard (Hunting 20), then syphon into Pet Wisdom.",
+     "note": "The attribute key in the API is a guess: tick it by hand if it shows 0.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Condor_Shard"
+    },
+    {
+     "id": "wyvern_shard",
+     "name": "Echo of Wisdom attribute (Wyvern Shard)",
+     "kind": "other",
+     "phase": "End",
+     "items": [
+      "SHARD_WYVERN"
+     ],
+     "levels": {
+      "max": 24,
+      "now": {
+       "path": "member.attributes.stacks.echo_of_wisdom"
+      },
+      "gain": [
+       0.1,
+       0.1,
+       0.1,
+       0,
+       0.1,
+       0,
+       0.1,
+       0,
+       0.1,
+       0,
+       0,
+       0.1,
+       0,
+       0,
+       0.1,
+       0,
+       0,
+       0,
+       0.1,
+       0,
+       0,
+       0,
+       0,
+       0.1
+      ]
+     },
+     "gain": 1,
+     "gain_text": "+0.1 per attribute level, +1 at level X (24 Legendary shards fused)",
+     "cost": {
+      "items": {
+       "SHARD_WYVERN": 24
+      }
+     },
+     "source": "other",
+     "ironman": "Fuse a Komodo Dragon Shard with an Epic or higher Forest shard (Hunting 20).",
+     "note": "Makes Pet Wisdom up to 20% stronger: +1 when Pet Wisdom is maxed.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wyvern_Shard"
+    },
+    {
+     "id": "tiamat_shard",
+     "name": "Echo of Echoes attribute (Tiamat Shard)",
+     "kind": "other",
+     "phase": "End",
+     "items": [
+      "SHARD_TIAMAT"
+     ],
+     "levels": {
+      "max": 24,
+      "now": {
+       "path": "member.attributes.stacks.echo_of_echoes"
+      },
+      "gain": [
+       0.05,
+       0.05,
+       0.05,
+       0,
+       0.05,
+       0,
+       0.05,
+       0,
+       0.05,
+       0,
+       0,
+       0.05,
+       0,
+       0,
+       0.05,
+       0,
+       0,
+       0,
+       0.05,
+       0,
+       0,
+       0,
+       0,
+       0.05
+      ]
+     },
+     "gain": 0.5,
+     "gain_text": "+0.05 per attribute level, +0.5 at level X (24 Legendary shards fused)",
+     "cost": {
+      "items": {
+       "SHARD_TIAMAT": 24
+      }
+     },
+     "source": "other",
+     "ironman": "Fuse a Caiman Shard with an Epic or higher Combat shard (Hunting 20).",
+     "note": "Makes Echo of Wisdom up to 50% stronger: +0.5 more when both are maxed.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Taming_Wisdom"
+    },
+    {
+     "id": "quantum_v",
+     "name": "Quantum V (necklace)",
+     "kind": "enchant",
+     "phase": "End",
+     "items": [
+      "QUANTUM;5"
+     ],
+     "gain": 2,
+     "gain_text": "+2 only on weekends, and only when Taming Wisdom is that weekend's random pick",
+     "source": "drop",
+     "have": {
+      "enchant": "quantum",
+      "min": 5
+     },
+     "ironman": "Quantum III books from the Enchanted Book Bundle (Quantum); combine three tiers on an anvil up to V, apply to a necklace.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Quantum"
+    }
+   ]
+  },
+  {
+   "id": "exp_share_rate",
+   "name": "Exp Share rate",
+   "aliases": [
+    "exp_share",
+    "share_rate"
+   ],
+   "symbol": "%",
+   "colour": "a",
+   "about": "How much of your summoned pet's XP the pets in Exp Share slots also get.",
+   "cap": 47,
+   "steps": [
+    {
+     "id": "taming_levels",
+     "name": "Taming skill levels",
+     "kind": "level",
+     "phase": "Early",
+     "icon": "BONE",
+     "levels": {
+      "max": 60,
+      "now": {
+       "skill": "TAMING"
+      },
+      "gain": 0.2
+     },
+     "gain": 12,
+     "gain_text": "+0.2% per Taming level",
+     "source": "level",
+     "ironman": "Comes with Taming levels.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pets#Exp_Sharing"
+    },
+    {
+     "id": "exp_share_item",
+     "name": "Exp Share (pet item)",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "PET_ITEM_EXP_SHARE"
+     ],
+     "gain": 15,
+     "gain_text": "+15% for the pet holding it while it sits in an Exp Share slot",
+     "cost": {
+      "items": {
+       "PET_ITEM_EXP_SHARE_DROP": 1,
+       "ENCHANTED_GOLD": 72
+      }
+     },
+     "source": "craft",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "PET_ITEM_EXP_SHARE"
+        ]
+       },
+       {
+        "manual": "An Exp Share on a pet in an Exp Share slot"
+       }
+      ]
+     },
+     "ironman": "Craft: Exp Share Core + 72 Enchanted Gold Ingot. The Core drops from Sneaky Creepers (1 in 5,000) and Deep Caverns / Crystal Hollows mobs (1 in 10,000).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Exp_Share"
+    },
+    {
+     "id": "toucan_shard",
+     "name": "Why Not More attribute (Toucan Shard)",
+     "kind": "other",
+     "phase": "Late",
+     "items": [
+      "SHARD_TOUCAN"
+     ],
+     "levels": {
+      "max": 32,
+      "now": {
+       "path": "member.attributes.stacks.why_not_more"
+      },
+      "gain": [
+       1,
+       1,
+       0,
+       1,
+       0,
+       1,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1
+      ]
+     },
+     "gain": 10,
+     "gain_text": "+1 per attribute level, +10 at level X (32 Epic shards fused)",
+     "cost": {
+      "items": {
+       "SHARD_TOUCAN": 32
+      }
+     },
+     "source": "other",
+     "ironman": "Fuse a Bird-family shard with an Epic or higher shard (Hunting 15).",
+     "note": "The attribute key in the API is a guess: tick it by hand if it shows 0.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Toucan_Shard"
+    },
+    {
+     "id": "diana_sharing",
+     "name": "Diana's Sharing is Caring perk",
+     "kind": "perk",
+     "phase": "End",
+     "icon": "GRIFFIN_FEATHER",
+     "gain": 10,
+     "gain_text": "+10% and 3 Exp Share slots while she's in office",
+     "source": "other",
+     "have": {
+      "manual": "Diana is in office with Sharing is Caring"
+     },
+     "ironman": "Vote Diana in.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Diana"
+    }
+   ]
+  },
+  {
+   "id": "taming_level",
+   "name": "Taming level",
+   "aliases": [
+    "taming",
+    "taming_cap",
+    "max_taming"
+   ],
+   "symbol": "✦",
+   "colour": "e",
+   "about": "Taming 60: +60 Pet Growth, +12% Exp Share and Kat upgrades. Levels 51-60 need ten pets given to George.",
+   "cap": 60,
+   "steps": [
+    {
+     "id": "taming_50",
+     "name": "Taming 1-50",
+     "kind": "level",
+     "phase": "Early",
+     "icon": "BONE",
+     "levels": {
+      "max": 50,
+      "now": {
+       "skill": "TAMING"
+      },
+      "gain": 1
+     },
+     "gain": 50,
+     "source": "level",
+     "ironman": "Summon a pet that matches the XP you're earning (a Combat pet while fighting, etc.); mismatched pets give less Taming XP. Taming Wisdom and Pet Growth speed this up (/ace max taming_wisdom, /ace max pet_growth).",
+     "note": "Kat needs Taming 10 / 20 / 25 to upgrade pets Rare to Epic / Epic to Legendary / Legendary to Mythic.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Taming"
+    },
+    {
+     "id": "george_rift_ferret",
+     "name": "Give George a Epic Rift Ferret Pet",
+     "kind": "other",
+     "phase": "Mid",
+     "items": [
+      "RIFT_FERRET;3"
+     ],
+     "gain": 0,
+     "gain_text": "+1 Taming level cap (George keeps the pet)",
+     "req": [
+      {
+       "skill": "TAMING",
+       "min": 50
+      }
+     ],
+     "have": {
+      "manual": "Gave George a Epic+ Rift Ferret Pet"
+     },
+     "cost": {
+      "motes": 3000,
+      "items": {
+       "RIFTWART_ROOTS": 12
+      }
+     },
+     "source": "quest",
+     "ironman": "Buy from Kat in the Rift for 12 Riftwart Roots + 3,000 Motes after the vermin quest (20 Flies, 10 Spiders, 20 Silverfish in the Vermin Bin).",
+     "note": "Any rarity at or above the one asked works; give a level 1 one.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Rift_Ferret_Pet"
+    },
+    {
+     "id": "george_giraffe",
+     "name": "Give George a Epic Giraffe Pet",
+     "kind": "other",
+     "phase": "Mid",
+     "items": [
+      "GIRAFFE;3"
+     ],
+     "gain": 0,
+     "gain_text": "+1 Taming level cap (George keeps the pet)",
+     "req": [
+      {
+       "skill": "TAMING",
+       "min": 50
+      }
+     ],
+     "have": {
+      "manual": "Gave George a Epic+ Giraffe Pet"
+     },
+     "cost": {
+      "coins": 25000,
+      "items": {
+       "ENCHANTED_ACACIA_LOG": 128
+      }
+     },
+     "source": "quest",
+     "ironman": "Buy from Oringo during the Traveling Zoo event (Epic: 25,000 coins + 128 Enchanted Acacia Log).",
+     "note": "Any rarity at or above the one asked works; give a level 1 one.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Giraffe_Pet"
+    },
+    {
+     "id": "george_baby_yeti",
+     "name": "Give George a Epic Baby Yeti Pet",
+     "kind": "other",
+     "phase": "Mid",
+     "items": [
+      "BABY_YETI;3"
+     ],
+     "gain": 0,
+     "gain_text": "+1 Taming level cap (George keeps the pet)",
+     "req": [
+      {
+       "skill": "TAMING",
+       "min": 50
+      }
+     ],
+     "have": {
+      "manual": "Gave George a Epic+ Baby Yeti Pet"
+     },
+     "cost": {
+      "coins": 400000,
+      "items": {
+       "ICE_HUNK": 224
+      }
+     },
+     "source": "quest",
+     "ironman": "Common drops from Yetis (Jerry's Workshop fishing, 3.5%); Kat upgrades it to Epic with 32 + 64 + 128 Hunk of Ice and 400k coins (Taming 10 for Rare to Epic).",
+     "note": "Any rarity at or above the one asked works; give a level 1 one.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Baby_Yeti_Pet"
+    },
+    {
+     "id": "george_black_cat",
+     "name": "Give George a Legendary Black Cat Pet",
+     "kind": "other",
+     "phase": "Mid",
+     "items": [
+      "BLACK_CAT;4"
+     ],
+     "gain": 0,
+     "gain_text": "+1 Taming level cap (George keeps the pet)",
+     "req": [
+      {
+       "skill": "TAMING",
+       "min": 50
+      }
+     ],
+     "have": {
+      "manual": "Gave George a Legendary+ Black Cat Pet"
+     },
+     "cost": {
+      "items": {
+       "PURPLE_CANDY": 2000
+      }
+     },
+     "source": "quest",
+     "ironman": "Buy from the Fear Mongerer during the Spooky Festival for 2,000 Purple Candy.",
+     "note": "Any rarity at or above the one asked works; give a level 1 one.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Black_Cat_Pet"
+    },
+    {
+     "id": "george_frost_wisp",
+     "name": "Give George a Rare Frost Wisp Pet",
+     "kind": "other",
+     "phase": "Mid",
+     "items": [
+      "FROST_WISP;2"
+     ],
+     "gain": 0,
+     "gain_text": "+1 Taming level cap (George keeps the pet)",
+     "req": [
+      {
+       "skill": "TAMING",
+       "min": 50
+      }
+     ],
+     "have": {
+      "manual": "Gave George a Rare+ Frost Wisp Pet"
+     },
+     "cost": {
+      "items": {
+       "OMEGA_EGG": 1,
+       "DERELICT_ASHE": 8
+      }
+     },
+     "source": "quest",
+     "ironman": "Craft a Wisp Pet (Blaze Slayer I: Omega Enchanted Egg + 8 Derelict Ashe), then a Rare Wisp Upgrade Stone (Blaze Slayer III) turns it into a Frost Wisp.",
+     "note": "Any rarity at or above the one asked works; give a level 1 one.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Frost_Wisp_Pet"
+    },
+    {
+     "id": "george_bal",
+     "name": "Give George a Epic Bal Pet",
+     "kind": "other",
+     "phase": "Mid",
+     "items": [
+      "BAL;3"
+     ],
+     "gain": 0,
+     "gain_text": "+1 Taming level cap (George keeps the pet)",
+     "req": [
+      {
+       "skill": "TAMING",
+       "min": 50
+      }
+     ],
+     "have": {
+      "manual": "Gave George a Epic+ Bal Pet"
+     },
+     "cost": {
+      "coins": 400000,
+      "items": {
+       "YOGGIE": 176
+      }
+     },
+     "source": "quest",
+     "ironman": "Rare drop per hit on Bal (Crystal Hollows, 1 in 6,667 hits); Kat upgrades it to Epic with 16 + 32 + 128 Yoggie and 400k coins.",
+     "note": "Any rarity at or above the one asked works; give a level 1 one.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bal_Pet"
+    },
+    {
+     "id": "george_slug",
+     "name": "Give George a Epic Slug Pet",
+     "kind": "other",
+     "phase": "Late",
+     "items": [
+      "SLUG;3"
+     ],
+     "gain": 0,
+     "gain_text": "+1 Taming level cap (George keeps the pet)",
+     "req": [
+      {
+       "skill": "TAMING",
+       "min": 50
+      }
+     ],
+     "have": {
+      "manual": "Gave George a Epic+ Slug Pet"
+     },
+     "cost": {},
+     "source": "quest",
+     "ironman": "Drops from Slugs (Epic 1%).",
+     "note": "Any rarity at or above the one asked works; give a level 1 one.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Slug_Pet"
+    },
+    {
+     "id": "george_spirit",
+     "name": "Give George a Epic Spirit Pet",
+     "kind": "other",
+     "phase": "Late",
+     "items": [
+      "SPIRIT;3"
+     ],
+     "gain": 0,
+     "gain_text": "+1 Taming level cap (George keeps the pet)",
+     "req": [
+      {
+       "skill": "TAMING",
+       "min": 50
+      }
+     ],
+     "have": {
+      "manual": "Gave George a Epic+ Spirit Pet"
+     },
+     "cost": {},
+     "source": "quest",
+     "ironman": "Catacombs Floor IV reward chests (Diamond, Emerald or Obsidian chest, about 1-2% a run).",
+     "note": "Any rarity at or above the one asked works; give a level 1 one.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spirit_Pet"
+    },
+    {
+     "id": "george_enderman",
+     "name": "Give George a Mythic Enderman Pet",
+     "kind": "other",
+     "phase": "Late",
+     "items": [
+      "ENDERMAN;5"
+     ],
+     "gain": 0,
+     "gain_text": "+1 Taming level cap (George keeps the pet)",
+     "req": [
+      {
+       "skill": "TAMING",
+       "min": 50
+      }
+     ],
+     "have": {
+      "manual": "Gave George a Mythic+ Enderman Pet"
+     },
+     "cost": {
+      "coins": 1000000,
+      "items": {
+       "ENDERMAN_CORTEX_REWRITER": 1
+      }
+     },
+     "source": "quest",
+     "ironman": "Common drop from Endermen / Zealots, Kat upgrades up to Legendary; Legendary to Mythic needs an Enderman Cortex Rewriter (Voidgloom Seraph) + 1M coins.",
+     "note": "Any rarity at or above the one asked works; give a level 1 one.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Enderman_Pet"
+    },
+    {
+     "id": "george_jellyfish",
+     "name": "Give George a Epic Jellyfish Pet",
+     "kind": "other",
+     "phase": "Late",
+     "items": [
+      "JELLYFISH;3"
+     ],
+     "gain": 0,
+     "gain_text": "+1 Taming level cap (George keeps the pet)",
+     "req": [
+      {
+       "skill": "TAMING",
+       "min": 50
+      }
+     ],
+     "have": {
+      "manual": "Gave George a Epic+ Jellyfish Pet"
+     },
+     "cost": {
+      "coins": 10000000
+     },
+     "source": "quest",
+     "ironman": "Dark Auction only (Epic shows up about 23% of auctions, bids start at 10M coins). Ironman can bid.",
+     "note": "Any rarity at or above the one asked works; give a level 1 one.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Jellyfish_Pet"
+    },
+    {
+     "id": "taming_60",
+     "name": "Taming 51-60",
+     "kind": "level",
+     "phase": "End",
+     "icon": "BONE",
+     "levels": {
+      "max": 60,
+      "now": {
+       "skill": "TAMING"
+      },
+      "gain": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     "gain": 10,
+     "source": "level",
+     "ironman": "Same XP methods: each George pet opens one more level.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Taming"
+    }
+   ]
+  }
+ ]
+}

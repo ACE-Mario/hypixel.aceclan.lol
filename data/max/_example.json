@@ -1,0 +1,271 @@
+{
+ "v": 1,
+ "skill": "_example",
+ "name": "Example (not loaded)",
+ "icon": "DIAMOND_HOE",
+ "updated": "2026-12-12",
+ "sources": [
+  [
+   "Wiki: Farming Fortune",
+   "https://hypixelskyblock.minecraft.wiki/w/Farming_Fortune"
+  ]
+ ],
+ "stats": [
+  {
+   "id": "example_fortune",
+   "name": "Example Fortune",
+   "aliases": [
+    "exf"
+   ],
+   "symbol": "☘",
+   "colour": "6",
+   "about": "Shows every feature of the format. Numbers are made up.",
+   "variants": [
+    {
+     "id": "wheat",
+     "name": "Wheat",
+     "icon": "WHEAT"
+    },
+    {
+     "id": "carrot",
+     "name": "Carrot",
+     "icon": "CARROT_ITEM"
+    }
+   ],
+   "steps": [
+    {
+     "id": "farming_level",
+     "name": "Farming levels",
+     "kind": "level",
+     "phase": "Early",
+     "icon": "DIAMOND_HOE",
+     "gain": 240,
+     "levels": {
+      "max": 60,
+      "now": {
+       "skill": "FARMING"
+      },
+      "gain": 4
+     },
+     "source": "level",
+     "ironman": "Level Farming by farming crops; Jacob's contests raise the cap from 50 to 60.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Farming"
+    },
+    {
+     "id": "hoe_t1",
+     "name": "Euclid's Wheat Hoe Tier 1",
+     "kind": "item",
+     "phase": "Early",
+     "only": [
+      "wheat"
+     ],
+     "items": [
+      "THEORETICAL_HOE_WHEAT_1"
+     ],
+     "slot": "tool:wheat",
+     "gain": 10,
+     "have": {
+      "item": [
+       "THEORETICAL_HOE_WHEAT_1"
+      ]
+     },
+     "req": [
+      {
+       "coll": "WHEAT",
+       "min": 3
+      }
+     ],
+     "cost": {
+      "coins": 5000,
+      "items": {
+       "WHEAT": 512
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft with the Mathematical Hoe Blueprint (Garden Desk) and Wheat."
+    },
+    {
+     "id": "hoe_t2",
+     "name": "Euclid's Wheat Hoe Tier 2",
+     "kind": "upgrade",
+     "phase": "Mid",
+     "only": [
+      "wheat"
+     ],
+     "items": [
+      "THEORETICAL_HOE_WHEAT_2"
+     ],
+     "slot": "tool:wheat",
+     "gain": 15,
+     "have": {
+      "item": [
+       "THEORETICAL_HOE_WHEAT_2",
+       "THEORETICAL_HOE_WHEAT_3"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ENCHANTED_HAY_BLOCK": 16
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Upgrade the Tier 1 hoe with Enchanted Hay Bales at a crafting table."
+    },
+    {
+     "id": "harvesting",
+     "name": "Harvesting enchant",
+     "kind": "enchant",
+     "phase": "Mid",
+     "gain": 75,
+     "gain_text": "+12.5 per level",
+     "levels": {
+      "max": 6,
+      "now": {
+       "enchant": "harvesting"
+      },
+      "gain": 12.5
+     },
+     "source": "craft",
+     "ironman": "Harvesting I-V from the Enchanting Table; VI from Jacob's Ticket shop."
+    },
+    {
+     "id": "elephant",
+     "name": "Legendary Elephant",
+     "kind": "pet",
+     "phase": "Late",
+     "icon": "PET_ELEPHANT",
+     "items": [
+      "ELEPHANT;4"
+     ],
+     "slot": "pet",
+     "gain": 150,
+     "gain_text": "+1.5 per pet level",
+     "have": {
+      "pet": "ELEPHANT",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "drop",
+     "ironman": "Craft the Epic, then upgrade at Kat."
+    },
+    {
+     "id": "cocoa_upgrade",
+     "name": "Garden crop upgrades",
+     "kind": "upgrade",
+     "phase": "Mid",
+     "gain": 45,
+     "levels": {
+      "max": 9,
+      "now": {
+       "path": "garden.crop_upgrade_levels.WHEAT"
+      },
+      "gain": 5,
+      "cost": [
+       {
+        "copper": 5
+       },
+       {
+        "copper": 10
+       },
+       {
+        "copper": 20
+       },
+       {
+        "copper": 50
+       },
+       {
+        "copper": 100
+       },
+       {
+        "copper": 500
+       },
+       {
+        "copper": 1000
+       },
+       {
+        "copper": 2000
+       },
+       {
+        "copper": 4000
+       }
+      ]
+     },
+     "only": [
+      "wheat"
+     ],
+     "source": "shop",
+     "ironman": "SkyMart (Garden) for copper from pest/visitor rewards."
+    },
+    {
+     "id": "candle",
+     "name": "Anything the API doesn't show",
+     "kind": "other",
+     "phase": "End",
+     "gain": 5,
+     "have": {
+      "any": [
+       {
+        "path": "member.player_data.perks.some_flag"
+       },
+       {
+        "manual": "Bought the thing from the NPC"
+       }
+      ]
+     },
+     "source": "npc",
+     "ironman": "Buy it from the NPC for 1,000 coins.",
+     "note": "Tick it once you've bought it."
+    }
+   ]
+  },
+  {
+   "id": "example_wisdom",
+   "name": "Example Wisdom",
+   "symbol": "☯",
+   "colour": "3",
+   "about": "Second stat: the Elephant step id is shared, so setup shows it once with both gains.",
+   "steps": [
+    {
+     "id": "elephant",
+     "name": "Legendary Elephant",
+     "kind": "pet",
+     "phase": "Late",
+     "icon": "PET_ELEPHANT",
+     "items": [
+      "ELEPHANT;4"
+     ],
+     "gain": 10,
+     "have": {
+      "pet": "ELEPHANT",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "drop",
+     "ironman": "Craft the Epic, then upgrade at Kat."
+    }
+   ]
+  }
+ ],
+ "setup": {
+  "variants": "wheat",
+  "extra": [
+   {
+    "id": "sack",
+    "name": "Large Agronomy Sack",
+    "kind": "equipment",
+    "phase": "Early",
+    "items": [
+     "LARGE_AGRONOMY_SACK"
+    ],
+    "gain": 0,
+    "have": {
+     "item": [
+      "LARGE_AGRONOMY_SACK"
+     ]
+    },
+    "source": "craft",
+    "ironman": "Craft from Enchanted Leather and Wheat collection rewards."
+   }
+  ]
+ }
+}

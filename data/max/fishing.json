@@ -1,0 +1,6631 @@
+{
+ "v": 1,
+ "skill": "fishing",
+ "name": "Fishing",
+ "icon": "FISHING_ROD",
+ "updated": "2026-12-12",
+ "kind": "skill",
+ "sources": [
+  [
+   "Wiki: Sea Creature Chance",
+   "https://hypixelskyblock.minecraft.wiki/w/Sea_Creature_Chance"
+  ],
+  [
+   "Wiki: Fishing Speed",
+   "https://hypixelskyblock.minecraft.wiki/w/Fishing_Speed"
+  ],
+  [
+   "Wiki: Treasure Chance",
+   "https://hypixelskyblock.minecraft.wiki/w/Treasure_Chance"
+  ],
+  [
+   "Wiki: Trophy Chance",
+   "https://hypixelskyblock.minecraft.wiki/w/Trophy_Chance"
+  ],
+  [
+   "Wiki: Double Hook Chance",
+   "https://hypixelskyblock.minecraft.wiki/w/Double_Hook_Chance"
+  ],
+  [
+   "Wiki: Fishing Wisdom",
+   "https://hypixelskyblock.minecraft.wiki/w/Fishing_Wisdom"
+  ]
+ ],
+ "stats": [
+  {
+   "id": "sea_creature_chance",
+   "name": "Sea Creature Chance",
+   "aliases": [
+    "scc",
+    "sea creature",
+    "sea creatures"
+   ],
+   "symbol": "α",
+   "colour": "3",
+   "about": "Chance a catch is a Sea Creature (base 20%). 100% guarantees one; divided by 4 on your island and the Garden.",
+   "variants": [
+    {
+     "id": "water",
+     "name": "Water",
+     "icon": "ROD_OF_THE_SEA"
+    },
+    {
+     "id": "lava",
+     "name": "Lava",
+     "icon": "HELLFIRE_ROD"
+    }
+   ],
+   "steps": [
+    {
+     "id": "fishing_rod",
+     "name": "Fishing Rod",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "FISHING_ROD"
+     ],
+     "have": {
+      "item": [
+       "FISHING_ROD",
+       "CHALLENGE_ROD",
+       "CHAMP_ROD",
+       "LEGEND_ROD",
+       "ROD_OF_THE_SEA",
+       "GIANT_FISHING_ROD",
+       "DIRT_ROD",
+       "STARTER_LAVA_ROD",
+       "POLISHED_TOPAZ_ROD",
+       "MAGMA_ROD",
+       "INFERNO_ROD",
+       "HELLFIRE_ROD"
+      ]
+     },
+     "cost": {
+      "coins": 50
+     },
+     "source": "npc",
+     "ironman": "Fishing Merchant in the Hub for 50 coins (or craft: 3 Sticks + 2 String).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fishing_Rod_(Item)",
+     "gain": 1,
+     "slot": "rod:water",
+     "only": [
+      "water"
+     ]
+    },
+    {
+     "id": "angler_armor",
+     "name": "Angler Armor",
+     "kind": "armor",
+     "phase": "Early",
+     "items": [
+      "ANGLER_HELMET",
+      "ANGLER_CHESTPLATE",
+      "ANGLER_LEGGINGS",
+      "ANGLER_BOOTS"
+     ],
+     "have": {
+      "item": [
+       "ANGLER_HELMET",
+       "ANGLER_CHESTPLATE",
+       "ANGLER_LEGGINGS",
+       "ANGLER_BOOTS"
+      ],
+      "min": 4
+     },
+     "cost": {
+      "coins": 400
+     },
+     "source": "npc",
+     "ironman": "Fishing Merchant (Hub) sells each piece for 100 coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Angler_Armor",
+     "gain": 4,
+     "slot": "armor"
+    },
+    {
+     "id": "angler_necklace",
+     "name": "Angler Necklace",
+     "kind": "equipment",
+     "phase": "Early",
+     "items": [
+      "ANGLER_NECKLACE"
+     ],
+     "have": {
+      "item": [
+       "ANGLER_NECKLACE",
+       "BACKWATER_NECKLACE",
+       "FROZEN_AMULET",
+       "THUNDERBOLT_NECKLACE",
+       "MAGMA_LORD_GAUNTLET"
+      ]
+     },
+     "cost": {
+      "coins": 100
+     },
+     "source": "npc",
+     "ironman": "Fishing Merchant, 100 coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Angler_Necklace",
+     "gain": 0.5,
+     "slot": "necklace"
+    },
+    {
+     "id": "angler_trio",
+     "name": "Angler Cloak, Belt and Bracelet",
+     "kind": "equipment",
+     "phase": "Early",
+     "items": [
+      "ANGLER_CLOAK",
+      "ANGLER_BELT",
+      "ANGLER_BRACELET"
+     ],
+     "have": {
+      "item": [
+       "ANGLER_CLOAK",
+       "ANGLER_BELT",
+       "ANGLER_BRACELET"
+      ],
+      "min": 3
+     },
+     "cost": {
+      "coins": 300
+     },
+     "source": "npc",
+     "ironman": "Fishing Merchant, 100 coins each.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Angler_Equipment",
+     "gain": 1,
+     "slot": "equip",
+     "gain_text": "+0.5 cloak, +0.5 belt"
+    },
+    {
+     "id": "angler",
+     "name": "Angler I-VI",
+     "kind": "enchant",
+     "phase": "Early",
+     "levels": {
+      "max": 6,
+      "now": {
+       "enchant": "angler",
+       "on": [
+        "FISHING_ROD",
+        "CHALLENGE_ROD",
+        "CHAMP_ROD",
+        "LEGEND_ROD",
+        "ROD_OF_THE_SEA",
+        "GIANT_FISHING_ROD",
+        "DIRT_ROD",
+        "STARTER_LAVA_ROD",
+        "POLISHED_TOPAZ_ROD",
+        "MAGMA_ROD",
+        "INFERNO_ROD",
+        "HELLFIRE_ROD"
+       ]
+      },
+      "gain": 1
+     },
+     "source": "craft",
+     "ironman": "Angler I-V from the Enchanting Table; VI by combining two V books on an anvil.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Angler",
+     "gain": 6
+    },
+    {
+     "id": "spiked_bait",
+     "name": "Spiked Bait",
+     "kind": "consumable",
+     "phase": "Early",
+     "items": [
+      "SPIKED_BAIT"
+     ],
+     "have": {
+      "manual": "Fishing with Spiked Bait"
+     },
+     "source": "craft",
+     "ironman": "Craft: Raw Cod + Pufferfish (Pufferfish I); also from Seal treat bags.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spiked_Bait",
+     "gain": 6,
+     "slot": "bait",
+     "note": "Bait bonuses are not boosted by Bobbin' Time."
+    },
+    {
+     "id": "challenging_rod",
+     "name": "Challenging Rod",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "CHALLENGE_ROD"
+     ],
+     "have": {
+      "item": [
+       "CHALLENGE_ROD",
+       "CHAMP_ROD",
+       "LEGEND_ROD",
+       "ROD_OF_THE_SEA"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 5
+      }
+     ],
+     "cost": {
+      "items": {
+       "FISHING_ROD": 1,
+       "RUSTY_COIN": 8
+      }
+     },
+     "source": "npc",
+     "ironman": "Junker Joel (Backwater Bayou) trades a Fishing Rod + 8 Rusty Coins (Rusty Coins are Bayou junk catches).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Challenging_Rod",
+     "gain": 3,
+     "slot": "rod:water",
+     "only": [
+      "water"
+     ]
+    },
+    {
+     "id": "backwater_armor",
+     "name": "Backwater Armor",
+     "kind": "armor",
+     "phase": "Early",
+     "items": [
+      "BACKWATER_HELMET",
+      "BACKWATER_CHESTPLATE",
+      "BACKWATER_LEGGINGS",
+      "BACKWATER_BOOTS"
+     ],
+     "have": {
+      "item": [
+       "BACKWATER_HELMET",
+       "BACKWATER_CHESTPLATE",
+       "BACKWATER_LEGGINGS",
+       "BACKWATER_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 5
+      }
+     ],
+     "cost": {
+      "items": {
+       "RUSTY_COIN": 16
+      }
+     },
+     "source": "npc",
+     "ironman": "Junker Joel trades each Angler piece + 4 Rusty Coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Backwater_Armor",
+     "gain": 4,
+     "slot": "armor"
+    },
+    {
+     "id": "backwater_necklace",
+     "name": "Backwater Necklace",
+     "kind": "equipment",
+     "phase": "Early",
+     "items": [
+      "BACKWATER_NECKLACE"
+     ],
+     "have": {
+      "item": [
+       "BACKWATER_NECKLACE",
+       "THUNDERBOLT_NECKLACE",
+       "MAGMA_LORD_GAUNTLET"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 5
+      }
+     ],
+     "cost": {
+      "items": {
+       "ANGLER_NECKLACE": 1,
+       "RUSTY_COIN": 4
+      }
+     },
+     "source": "npc",
+     "ironman": "Junker Joel: Angler Necklace + 4 Rusty Coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Backwater_Equipment",
+     "gain": 0.5,
+     "slot": "necklace"
+    },
+    {
+     "id": "backwater_trio",
+     "name": "Backwater Cloak, Belt and Gloves",
+     "kind": "equipment",
+     "phase": "Early",
+     "items": [
+      "BACKWATER_CLOAK",
+      "BACKWATER_BELT",
+      "BACKWATER_GLOVES"
+     ],
+     "have": {
+      "item": [
+       "BACKWATER_CLOAK",
+       "BACKWATER_BELT",
+       "BACKWATER_GLOVES"
+      ],
+      "min": 3
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 5
+      }
+     ],
+     "cost": {
+      "items": {
+       "RUSTY_COIN": 12
+      }
+     },
+     "source": "npc",
+     "ironman": "Junker Joel: each Angler piece + 4 Rusty Coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Backwater_Equipment",
+     "gain": 2,
+     "slot": "equip",
+     "gain_text": "+1 each piece"
+    },
+    {
+     "id": "sea_creature_talisman",
+     "name": "Sea Creature Talisman",
+     "kind": "accessory",
+     "phase": "Early",
+     "items": [
+      "SEA_CREATURE_TALISMAN"
+     ],
+     "have": {
+      "item": [
+       "SEA_CREATURE_TALISMAN",
+       "SEA_CREATURE_RING",
+       "SEA_CREATURE_ARTIFACT"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from 18 Sponge (Sponge IV).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sea_Creature_Talisman",
+     "req": [
+      {
+       "coll": "SPONGE",
+       "min": 4
+      }
+     ],
+     "gain": 0.1,
+     "slot": "acc:sc"
+    },
+    {
+     "id": "seal_talisman",
+     "name": "Seal Talisman",
+     "kind": "accessory",
+     "phase": "Early",
+     "items": [
+      "SEAL_TALISMAN"
+     ],
+     "have": {
+      "item": [
+       "SEAL_TALISMAN",
+       "SEAL_RING"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Lukas the Aquarist for 128 Fishy Treats.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Seal_Talisman",
+     "cost": {
+      "items": {
+       "FISHY_TREAT": 128
+      }
+     },
+     "gain": 0.5,
+     "slot": "acc:seal"
+    },
+    {
+     "id": "pet_dolphin",
+     "name": "Legendary Dolphin Pet (Lvl 100)",
+     "kind": "pet",
+     "phase": "Early",
+     "icon": "PET_DOLPHIN",
+     "items": [
+      "DOLPHIN;4"
+     ],
+     "have": {
+      "pet": "DOLPHIN",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "quest",
+     "ironman": "Angler Marvin (Hub) gives it for the Hub Fishing Challenge; higher rarities from the later challenge rewards / Kat.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dolphin_Pet",
+     "gain": 7.5,
+     "slot": "pet",
+     "gain_text": "+7.5 (+12.5 in the Hub)"
+    },
+    {
+     "id": "rod_of_champions",
+     "name": "Rod of Champions",
+     "kind": "upgrade",
+     "phase": "Early",
+     "items": [
+      "CHAMP_ROD"
+     ],
+     "have": {
+      "item": [
+       "CHAMP_ROD",
+       "LEGEND_ROD",
+       "ROD_OF_THE_SEA"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 15
+      },
+      {
+       "coll": "WATER_LILY",
+       "min": 6
+      }
+     ],
+     "cost": {
+      "items": {
+       "CHALLENGE_ROD": 1,
+       "ENCHANTED_WATER_LILY": 64
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft: Challenging Rod + 64 Enchanted Lily Pads (Lily Pad VI collection; fish them up or farm them on the Bayou).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Rod_of_Champions",
+     "gain": 4,
+     "slot": "rod:water",
+     "only": [
+      "water"
+     ]
+    },
+    {
+     "id": "sea_creature_ring",
+     "name": "Sea Creature Ring",
+     "kind": "accessory",
+     "phase": "Early",
+     "items": [
+      "SEA_CREATURE_RING"
+     ],
+     "have": {
+      "item": [
+       "SEA_CREATURE_RING",
+       "SEA_CREATURE_ARTIFACT"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft (Sponge VI).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sea_Creature_Ring",
+     "req": [
+      {
+       "coll": "SPONGE",
+       "min": 6
+      }
+     ],
+     "gain": 0.1,
+     "slot": "acc:sc"
+    },
+    {
+     "id": "reforge_stiff",
+     "name": "Stiff rod reforge (Hardened Wood)",
+     "kind": "reforge",
+     "phase": "Mid",
+     "items": [
+      "HARDENED_WOOD"
+     ],
+     "have": {
+      "any": [
+       {
+        "reforge": "stiff",
+        "on": [
+         "FISHING_ROD",
+         "CHALLENGE_ROD",
+         "CHAMP_ROD",
+         "LEGEND_ROD",
+         "ROD_OF_THE_SEA",
+         "GIANT_FISHING_ROD",
+         "DIRT_ROD",
+         "STARTER_LAVA_ROD",
+         "POLISHED_TOPAZ_ROD",
+         "MAGMA_ROD",
+         "INFERNO_ROD",
+         "HELLFIRE_ROD"
+        ]
+       },
+       {
+        "manual": "Stiff reforge applied"
+       }
+      ]
+     },
+     "source": "npc",
+     "ironman": "Hardened Wood from Jake (Hub) for 15,000 coins; apply at an anvil.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hardened_Wood",
+     "cost": {
+      "coins": 15000
+     },
+     "note": "Treacherous (Rusty Anchor) and Lucky (Lucky Dice) give the same +7.",
+     "gain": 7,
+     "slot": "rod_reforge",
+     "gain_text": "up to +7 (Legendary rod)"
+    },
+    {
+     "id": "reforge_snowy",
+     "name": "Snowy equipment reforge (Terry's Snowglobe)",
+     "kind": "reforge",
+     "phase": "Mid",
+     "items": [
+      "TERRY_SNOWGLOBE"
+     ],
+     "have": {
+      "any": [
+       {
+        "reforge": "snowy",
+        "on": [
+         "ANGLER_CLOAK",
+         "ANGLER_BELT",
+         "ANGLER_BRACELET",
+         "BACKWATER_CLOAK",
+         "BACKWATER_BELT",
+         "BACKWATER_GLOVES",
+         "ICHTHYIC_CLOAK",
+         "ICHTHYIC_BELT",
+         "ICHTHYIC_GLOVES",
+         "FINWAVE_CLOAK",
+         "FINWAVE_BELT",
+         "FINWAVE_GLOVES",
+         "GILLSPLASH_CLOAK",
+         "GILLSPLASH_BELT",
+         "GILLSPLASH_GLOVES",
+         "ANGLER_NECKLACE",
+         "BACKWATER_NECKLACE",
+         "FROZEN_AMULET",
+         "THUNDERBOLT_NECKLACE",
+         "MAGMA_LORD_GAUNTLET"
+        ]
+       },
+       {
+        "manual": "Snowy reforge applied"
+       }
+      ]
+     },
+     "source": "npc",
+     "ironman": "Terry's Snowglobe from Terry for 32 Ice Hunks + 8 Blue Ice Hunks.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Terry%27s_Snowglobe",
+     "gain": 4,
+     "slot": "equip_reforge",
+     "gain_text": "up to +1 per piece"
+    },
+    {
+     "id": "reforge_festive",
+     "name": "Festive armor reforge (Frozen Bauble)",
+     "kind": "reforge",
+     "phase": "Mid",
+     "items": [
+      "FROZEN_BAUBLE"
+     ],
+     "have": {
+      "any": [
+       {
+        "reforge": "festive",
+        "on": [
+         "ANGLER_HELMET",
+         "ANGLER_CHESTPLATE",
+         "ANGLER_LEGGINGS",
+         "ANGLER_BOOTS",
+         "BACKWATER_HELMET",
+         "BACKWATER_CHESTPLATE",
+         "BACKWATER_LEGGINGS",
+         "BACKWATER_BOOTS",
+         "SHARK_SCALE_HELMET",
+         "SHARK_SCALE_CHESTPLATE",
+         "SHARK_SCALE_LEGGINGS",
+         "SHARK_SCALE_BOOTS",
+         "TAURUS_HELMET",
+         "FLAMING_CHESTPLATE",
+         "MOOGMA_LEGGINGS",
+         "SLUG_BOOTS",
+         "THUNDER_HELMET",
+         "THUNDER_CHESTPLATE",
+         "THUNDER_LEGGINGS",
+         "THUNDER_BOOTS",
+         "MAGMA_LORD_HELMET",
+         "MAGMA_LORD_CHESTPLATE",
+         "MAGMA_LORD_LEGGINGS",
+         "MAGMA_LORD_BOOTS",
+         "BRONZE_HUNTER_HELMET",
+         "BRONZE_HUNTER_CHESTPLATE",
+         "BRONZE_HUNTER_LEGGINGS",
+         "BRONZE_HUNTER_BOOTS",
+         "SILVER_HUNTER_HELMET",
+         "SILVER_HUNTER_CHESTPLATE",
+         "SILVER_HUNTER_LEGGINGS",
+         "SILVER_HUNTER_BOOTS",
+         "GOLD_HUNTER_HELMET",
+         "GOLD_HUNTER_CHESTPLATE",
+         "GOLD_HUNTER_LEGGINGS",
+         "GOLD_HUNTER_BOOTS",
+         "DIAMOND_HUNTER_HELMET",
+         "DIAMOND_HUNTER_CHESTPLATE",
+         "DIAMOND_HUNTER_LEGGINGS",
+         "DIAMOND_HUNTER_BOOTS"
+        ]
+       },
+       {
+        "manual": "Festive reforge applied"
+       }
+      ]
+     },
+     "source": "npc",
+     "ironman": "Frozen Bauble from Terry (Jerry's Workshop) for 64 Ice Hunks + 32 Blue Ice Hunks.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Frozen_Bauble",
+     "gain": 1,
+     "slot": "armor_reforge",
+     "gain_text": "+0.25 per piece"
+    },
+    {
+     "id": "rod_of_legends",
+     "name": "Rod of Legends",
+     "kind": "upgrade",
+     "phase": "Mid",
+     "items": [
+      "LEGEND_ROD"
+     ],
+     "have": {
+      "item": [
+       "LEGEND_ROD",
+       "ROD_OF_THE_SEA"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 20
+      },
+      {
+       "coll": "WATER_LILY",
+       "min": 8
+      }
+     ],
+     "cost": {
+      "items": {
+       "CHAMP_ROD": 1,
+       "ENCHANTED_WATER_LILY": 128
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft: Rod of Champions + 128 Enchanted Lily Pads (Lily Pad VIII).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Rod_of_Legends",
+     "gain": 4,
+     "slot": "rod:water",
+     "only": [
+      "water"
+     ]
+    },
+    {
+     "id": "emperors_talisman",
+     "name": "Emperor's Talisman",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "EMPEROR_TALISMAN"
+     ],
+     "have": {
+      "item": [
+       "EMPEROR_TALISMAN",
+       "EMPEROR_RING",
+       "EMPEROR_ARTIFACT"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from 4 Emperor's Skulls (The Loch Emperor, 20%; Fishing 20).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Emperor%27s_Talisman",
+     "cost": {
+      "items": {
+       "DIVER_FRAGMENT": 4
+      }
+     },
+     "gain": 0.5,
+     "slot": "acc:emperor"
+    },
+    {
+     "id": "seal_ring",
+     "name": "Seal Ring",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "SEAL_RING"
+     ],
+     "have": {
+      "item": [
+       "SEAL_RING"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Lukas the Aquarist: Seal Talisman + 256 Fishy Treats.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Seal_Ring",
+     "cost": {
+      "items": {
+       "FISHY_TREAT": 256
+      }
+     },
+     "gain": 0.5,
+     "slot": "acc:seal"
+    },
+    {
+     "id": "odgers_bronze_tooth",
+     "name": "Odger's Bronze Tooth",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "ODGERS_BRONZE_TOOTH"
+     ],
+     "have": {
+      "item": [
+       "ODGERS_BRONZE_TOOTH",
+       "ODGERS_SILVER_TOOTH",
+       "ODGERS_GOLD_TOOTH",
+       "ODGERS_DIAMOND_TOOTH"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Odger sells it for 100,000 coins after the matching Trophy Fisher rank.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Odger%27s_Bronze_Tooth",
+     "cost": {
+      "coins": 100000
+     },
+     "gain": 0.5,
+     "slot": "acc:odger"
+    },
+    {
+     "id": "expertise",
+     "name": "Expertise I-X",
+     "kind": "enchant",
+     "phase": "Mid",
+     "levels": {
+      "max": 10,
+      "now": {
+       "enchant": "expertise",
+       "on": [
+        "FISHING_ROD",
+        "CHALLENGE_ROD",
+        "CHAMP_ROD",
+        "LEGEND_ROD",
+        "ROD_OF_THE_SEA",
+        "GIANT_FISHING_ROD",
+        "DIRT_ROD",
+        "STARTER_LAVA_ROD",
+        "POLISHED_TOPAZ_ROD",
+        "MAGMA_ROD",
+        "INFERNO_ROD",
+        "HELLFIRE_ROD"
+       ]
+      },
+      "gain": 0.6
+     },
+     "source": "craft",
+     "ironman": "Expertise I book from Elizabeth (4,000 Bits); it levels up by killing sea creatures with the rod (X at 15,000 kills).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Expertise",
+     "note": "Its Fishing Wisdom multiplies the rest of your Fishing Wisdom.",
+     "gain": 6
+    },
+    {
+     "id": "rod_of_the_sea",
+     "name": "Rod of the Sea",
+     "kind": "upgrade",
+     "phase": "Mid",
+     "items": [
+      "ROD_OF_THE_SEA"
+     ],
+     "have": {
+      "item": [
+       "ROD_OF_THE_SEA"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 24
+      }
+     ],
+     "cost": {
+      "items": {
+       "LEGEND_ROD": 1,
+       "ENCHANTED_SHARK_FIN": 4,
+       "GREAT_WHITE_SHARK_TOOTH": 4
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft: Rod of Legends + 4 Enchanted Shark Fins + 4 Great White Shark Teeth (sharks during the Fishing Festival).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Rod_of_the_Sea",
+     "gain": 3,
+     "slot": "rod:water",
+     "only": [
+      "water"
+     ]
+    },
+    {
+     "id": "shark_scale_armor",
+     "name": "Shark Scale Armor",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "SHARK_SCALE_HELMET",
+      "SHARK_SCALE_CHESTPLATE",
+      "SHARK_SCALE_LEGGINGS",
+      "SHARK_SCALE_BOOTS"
+     ],
+     "have": {
+      "item": [
+       "SHARK_SCALE_HELMET",
+       "SHARK_SCALE_CHESTPLATE",
+       "SHARK_SCALE_LEGGINGS",
+       "SHARK_SCALE_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 24
+      }
+     ],
+     "cost": {
+      "items": {
+       "ENCHANTED_SHARK_FIN": 8
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft over Sponge Armor (Sponge IX, Fishing 17) with 8 Enchanted Shark Fins from Fishing Festival sharks.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Shark_Scale_Armor",
+     "gain": 2,
+     "slot": "armor"
+    },
+    {
+     "id": "starter_lava_rod",
+     "name": "Starter Lava Rod",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "STARTER_LAVA_ROD"
+     ],
+     "have": {
+      "item": [
+       "STARTER_LAVA_ROD",
+       "POLISHED_TOPAZ_ROD",
+       "MAGMA_ROD",
+       "INFERNO_ROD",
+       "HELLFIRE_ROD"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 10
+      }
+     ],
+     "cost": {
+      "coins": 10000
+     },
+     "source": "npc",
+     "ironman": "Odger (Crimson Isle) gives the first one free, then 10,000 coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Starter_Lava_Rod",
+     "gain": 0,
+     "slot": "rod:lava",
+     "only": [
+      "lava"
+     ],
+     "gain_text": "no SCC, but you need a lava rod"
+    },
+    {
+     "id": "topaz_rod",
+     "name": "Topaz Rod",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "POLISHED_TOPAZ_ROD"
+     ],
+     "have": {
+      "item": [
+       "POLISHED_TOPAZ_ROD",
+       "MAGMA_ROD",
+       "INFERNO_ROD",
+       "HELLFIRE_ROD"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 19
+      },
+      {
+       "hotm": true,
+       "min": 5
+      }
+     ],
+     "cost": {
+      "items": {
+       "BEJEWELED_HANDLE": 3,
+       "FLAWLESS_TOPAZ_GEM": 2
+      }
+     },
+     "source": "forge",
+     "ironman": "Forge (HotM 5, 12 h): 3 Bejeweled Handles + 2 Flawless Topaz from Crystal Hollows mining.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Topaz_Rod",
+     "gain": 10,
+     "slot": "rod:lava",
+     "only": [
+      "lava"
+     ]
+    },
+    {
+     "id": "pet_megalodon",
+     "name": "Legendary Megalodon Pet (Lvl 100)",
+     "kind": "pet",
+     "phase": "Mid",
+     "icon": "PET_MEGALODON",
+     "items": [
+      "MEGALODON;4"
+     ],
+     "have": {
+      "pet": "MEGALODON",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "drop",
+     "ironman": "Great White Shark drop during the Fishing Festival (2.5%, Epic or Legendary).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Megalodon_Pet",
+     "note": "Base stats double during the Fishing Festival.",
+     "gain": 2.5,
+     "slot": "pet",
+     "gain_text": "+10 (+20 during the Fishing Festival)"
+    },
+    {
+     "id": "washed_up_souvenir",
+     "name": "Washed-up Souvenir (pet item)",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "WASHED_UP_SOUVENIR"
+     ],
+     "have": {
+      "any": [
+       {
+        "held": ["WASHED_UP_SOUVENIR"]
+       },
+       {
+        "item": [
+         "WASHED_UP_SOUVENIR",
+         "HEPHAESTUS_SOUVENIR"
+        ]
+       },
+       {
+        "manual": "Washed-up or Hephaestus Souvenir on your fishing pet"
+       }
+      ]
+     },
+     "source": "drop",
+     "ironman": "Stranded Nymph drop (0.5-1.5%, Mythological Ritual).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Washed-up_Souvenir",
+     "gain": 5,
+     "slot": "pet_item"
+    },
+    {
+     "id": "sea_creature_artifact",
+     "name": "Sea Creature Artifact",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "SEA_CREATURE_ARTIFACT"
+     ],
+     "have": {
+      "item": [
+       "SEA_CREATURE_ARTIFACT"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft with 64 Enchanted Sponge (Sponge VIII).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sea_Creature_Artifact",
+     "req": [
+      {
+       "coll": "SPONGE",
+       "min": 8
+      }
+     ],
+     "gain": 0.1,
+     "slot": "acc:sc"
+    },
+    {
+     "id": "odgers_silver_tooth",
+     "name": "Odger's Silver Tooth",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "ODGERS_SILVER_TOOTH"
+     ],
+     "have": {
+      "item": [
+       "ODGERS_SILVER_TOOTH",
+       "ODGERS_GOLD_TOOTH",
+       "ODGERS_DIAMOND_TOOTH"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Odger sells it for 500,000 coins after the matching Trophy Fisher rank.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Odger%27s_Bronze_Tooth",
+     "cost": {
+      "coins": 500000
+     },
+     "gain": 0.5,
+     "slot": "acc:odger"
+    },
+    {
+     "id": "attr_creature_fisher",
+     "name": "Creature Fisher X (attribute)",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [
+      "ATTRIBUTE_SHARD_HUNTER;1"
+     ],
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.creature_fisher",
+        "min": 96
+       },
+       {
+        "manual": "Creature Fisher at level X in the Hunting Box"
+       }
+      ],
+      "min": 1
+     },
+     "source": "drop",
+     "ironman": "Bogged Shards: Bogged / Sea Archer (Black Hole, Charm); syphon in the Hunting Box.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Creature_Fisher",
+     "gain": 5,
+     "gain_text": "+0.5 per level"
+    },
+    {
+     "id": "hotspot",
+     "name": "Fish in a Hotspot of that stat",
+     "kind": "other",
+     "phase": "Mid",
+     "items": [
+      "HOTSPOT_RADAR"
+     ],
+     "have": {
+      "manual": "Fishing in a matching Hotspot"
+     },
+     "source": "other",
+     "ironman": "Hotspots appear on the Hub, Spider's Den, Crimson Isle, Bayou and other fishing waters; the Hotspot Radar finds them.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fishing_Hotspot",
+     "gain": 5,
+     "gain_text": "+5 in an SCC Hotspot (+10 with a Hotspot Sinker)"
+    },
+    {
+     "id": "hotspot_sinker",
+     "name": "Hotspot Sinker",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "HOTSPOT_SINKER"
+     ],
+     "have": {
+      "any": [
+       {
+        "item": [
+         "HOTSPOT_SINKER"
+        ]
+       },
+       {
+        "manual": "Hotspot Sinker on your rod"
+       }
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft: 16 Seared Escargot + 8 Singed Powder + Enchanted Clay Block (Fishing 20).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hotspot_Sinker",
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 20
+      }
+     ],
+     "note": "Doubles a Hotspot's bonus while fishing in one.",
+     "gain": 5,
+     "gain_text": "+5 more in an SCC Hotspot"
+    },
+    {
+     "id": "hotspot_ring",
+     "name": "Hotspot Ring",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "HOTSPOT_RING"
+     ],
+     "have": {
+      "item": [
+       "HOTSPOT_RING",
+       "HOTSPOT_ARTIFACT"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft: Hotspot Talisman + 32 Enchanted Clay + 4 Busted Belt Buckles (Clay Ball VII).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hotspot_Ring",
+     "req": [
+      {
+       "coll": "CLAY_BALL",
+       "min": 7
+      }
+     ],
+     "gain": 0.5,
+     "slot": "acc:hotspot",
+     "gain_text": "+0.5 in a Hotspot"
+    },
+    {
+     "id": "weather",
+     "name": "Fish during the best Weather",
+     "kind": "other",
+     "phase": "Mid",
+     "have": {
+      "manual": "Fishing during the matching Weather"
+     },
+     "source": "other",
+     "ironman": "Free: wait for the island weather (Blizzard on Jerry's Workshop is the strongest).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Weather",
+     "gain": 10,
+     "gain_text": "+2.5 to +10 (Blizzard on Jerry's Workshop is +10)"
+    },
+    {
+     "id": "lava_sc_armor",
+     "name": "Lava Sea Creature Armor (Taurus, Flaming, Moogma, Slug)",
+     "kind": "armor",
+     "phase": "Late",
+     "items": [
+      "TAURUS_HELMET",
+      "FLAMING_CHESTPLATE",
+      "MOOGMA_LEGGINGS",
+      "SLUG_BOOTS"
+     ],
+     "have": {
+      "item": [
+       "TAURUS_HELMET",
+       "FLAMING_CHESTPLATE",
+       "MOOGMA_LEGGINGS",
+       "SLUG_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 35
+      }
+     ],
+     "source": "drop",
+     "ironman": "Drops on the Crimson Isle: Magma Slug boots (F27), Moogma leggings (F28), Lava Flame chestplate (F33), Taurus helmet (F35), 2.5% each.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Lava_Sea_Creature_Armor",
+     "gain": 2,
+     "slot": "armor"
+    },
+    {
+     "id": "magma_rod",
+     "name": "Magma Rod",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "MAGMA_ROD"
+     ],
+     "have": {
+      "item": [
+       "MAGMA_ROD",
+       "INFERNO_ROD",
+       "HELLFIRE_ROD"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 27
+      },
+      {
+       "coll": "MAGMA_FISH",
+       "min": 4
+      }
+     ],
+     "cost": {
+      "items": {
+       "MAGMA_FISH_SILVER": 10
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft: 3 Sticks + 10 Silver Magmafish (Magmafish IV; fillet Trophy Fish at Odger).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Magma_Rod",
+     "gain": 0,
+     "slot": "rod:lava",
+     "only": [
+      "lava"
+     ],
+     "gain_text": "same as Topaz; needed to craft the Inferno Rod"
+    },
+    {
+     "id": "inferno_rod",
+     "name": "Inferno Rod",
+     "kind": "upgrade",
+     "phase": "Late",
+     "items": [
+      "INFERNO_ROD"
+     ],
+     "have": {
+      "item": [
+       "INFERNO_ROD",
+       "HELLFIRE_ROD"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 30
+      },
+      {
+       "coll": "MAGMA_FISH",
+       "min": 8
+      }
+     ],
+     "cost": {
+      "items": {
+       "MAGMA_ROD": 1,
+       "MAGMA_FISH_GOLD": 16
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft: Magma Rod + 16 Gold Magmafish (Magmafish VIII).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Inferno_Rod",
+     "gain": 5,
+     "slot": "rod:lava",
+     "only": [
+      "lava"
+     ]
+    },
+    {
+     "id": "emperors_ring",
+     "name": "Emperor's Ring",
+     "kind": "accessory",
+     "phase": "Late",
+     "items": [
+      "EMPEROR_RING"
+     ],
+     "have": {
+      "item": [
+       "EMPEROR_RING",
+       "EMPEROR_ARTIFACT"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from 4 Emperor's Talismans (16 skulls).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Emperor%27s_Ring",
+     "cost": {
+      "items": {
+       "DIVER_FRAGMENT": 12
+      }
+     },
+     "gain": 0.5,
+     "slot": "acc:emperor"
+    },
+    {
+     "id": "odgers_gold_tooth",
+     "name": "Odger's Gold Tooth",
+     "kind": "accessory",
+     "phase": "Late",
+     "items": [
+      "ODGERS_GOLD_TOOTH"
+     ],
+     "have": {
+      "item": [
+       "ODGERS_GOLD_TOOTH",
+       "ODGERS_DIAMOND_TOOTH"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Odger sells it for 1,000,000 coins after the matching Trophy Fisher rank.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Odger%27s_Bronze_Tooth",
+     "cost": {
+      "coins": 1000000
+     },
+     "gain": 0.5,
+     "slot": "acc:odger"
+    },
+    {
+     "id": "thunder_armor",
+     "name": "Thunder Armor",
+     "kind": "armor",
+     "phase": "Late",
+     "items": [
+      "THUNDER_HELMET",
+      "THUNDER_CHESTPLATE",
+      "THUNDER_LEGGINGS",
+      "THUNDER_BOOTS"
+     ],
+     "have": {
+      "item": [
+       "THUNDER_HELMET",
+       "THUNDER_CHESTPLATE",
+       "THUNDER_LEGGINGS",
+       "THUNDER_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 36
+      }
+     ],
+     "cost": {
+      "items": {
+       "THUNDER_SHARDS": 24
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from 24 Thunder Fragments (Thunder, lava sea creature, 50% drop).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Thunder_Armor",
+     "gain": 4,
+     "slot": "armor"
+    },
+    {
+     "id": "thunderbolt_necklace",
+     "name": "Thunderbolt Necklace",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "THUNDERBOLT_NECKLACE"
+     ],
+     "have": {
+      "item": [
+       "THUNDERBOLT_NECKLACE",
+       "MAGMA_LORD_GAUNTLET"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 36
+      }
+     ],
+     "source": "craft",
+     "ironman": "Craft from Thunder Fragments (Thunder drop).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Thunderbolt_Necklace",
+     "gain": 0.5,
+     "slot": "necklace"
+    },
+    {
+     "id": "reforge_submerged",
+     "name": "Submerged armor reforge (Deep Sea Orb)",
+     "kind": "reforge",
+     "phase": "Late",
+     "items": [
+      "DEEP_SEA_ORB"
+     ],
+     "have": {
+      "any": [
+       {
+        "reforge": "submerged",
+        "on": [
+         "ANGLER_HELMET",
+         "ANGLER_CHESTPLATE",
+         "ANGLER_LEGGINGS",
+         "ANGLER_BOOTS",
+         "BACKWATER_HELMET",
+         "BACKWATER_CHESTPLATE",
+         "BACKWATER_LEGGINGS",
+         "BACKWATER_BOOTS",
+         "SHARK_SCALE_HELMET",
+         "SHARK_SCALE_CHESTPLATE",
+         "SHARK_SCALE_LEGGINGS",
+         "SHARK_SCALE_BOOTS",
+         "TAURUS_HELMET",
+         "FLAMING_CHESTPLATE",
+         "MOOGMA_LEGGINGS",
+         "SLUG_BOOTS",
+         "THUNDER_HELMET",
+         "THUNDER_CHESTPLATE",
+         "THUNDER_LEGGINGS",
+         "THUNDER_BOOTS",
+         "MAGMA_LORD_HELMET",
+         "MAGMA_LORD_CHESTPLATE",
+         "MAGMA_LORD_LEGGINGS",
+         "MAGMA_LORD_BOOTS",
+         "BRONZE_HUNTER_HELMET",
+         "BRONZE_HUNTER_CHESTPLATE",
+         "BRONZE_HUNTER_LEGGINGS",
+         "BRONZE_HUNTER_BOOTS",
+         "SILVER_HUNTER_HELMET",
+         "SILVER_HUNTER_CHESTPLATE",
+         "SILVER_HUNTER_LEGGINGS",
+         "SILVER_HUNTER_BOOTS",
+         "GOLD_HUNTER_HELMET",
+         "GOLD_HUNTER_CHESTPLATE",
+         "GOLD_HUNTER_LEGGINGS",
+         "GOLD_HUNTER_BOOTS",
+         "DIAMOND_HUNTER_HELMET",
+         "DIAMOND_HUNTER_CHESTPLATE",
+         "DIAMOND_HUNTER_LEGGINGS",
+         "DIAMOND_HUNTER_BOOTS"
+        ]
+       },
+       {
+        "manual": "Submerged reforge applied"
+       }
+      ]
+     },
+     "source": "npc",
+     "ironman": "Deep Sea Orb: Grim Reaper drop (4%, Spooky Festival), also Phantom Fisher / Werewolf.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Deep_Sea_Orb",
+     "gain": 3,
+     "slot": "armor_reforge",
+     "gain_text": "+1 per piece at Mythic"
+    },
+    {
+     "id": "pet_ammonite",
+     "name": "Legendary Ammonite Pet (Lvl 100, HotM 10)",
+     "kind": "pet",
+     "phase": "Late",
+     "icon": "PET_AMMONITE",
+     "items": [
+      "AMMONITE;4"
+     ],
+     "have": {
+      "pet": "AMMONITE",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "forge",
+     "ironman": "Forge (HotM 4, 3 days): Helix Fossil (Glacite Mineshafts) + 300,000 coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ammonite_Pet",
+     "req": [
+      {
+       "hotm": true,
+       "min": 4
+      }
+     ],
+     "note": "+1 Sea Creature Chance per HotM level, so it needs HotM 10 for the full +15.",
+     "gain": 5,
+     "slot": "pet",
+     "gain_text": "+15 at HotM 10"
+    },
+    {
+     "id": "hotspot_artifact",
+     "name": "Hotspot Artifact",
+     "kind": "accessory",
+     "phase": "Late",
+     "items": [
+      "HOTSPOT_ARTIFACT"
+     ],
+     "have": {
+      "item": [
+       "HOTSPOT_ARTIFACT"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft: Hotspot Ring + Hotspot Water Orb (Clay Ball IX).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hotspot_Artifact",
+     "req": [
+      {
+       "coll": "CLAY_BALL",
+       "min": 9
+      }
+     ],
+     "gain": 0.5,
+     "slot": "acc:hotspot",
+     "gain_text": "+1 in a Hotspot"
+    },
+    {
+     "id": "hotm_subterranean_fisher",
+     "name": "HotM: Subterranean Fisher",
+     "kind": "perk",
+     "phase": "Late",
+     "have": {
+      "any": [
+       {
+        "path": "member.mining_core.nodes.subterranean_fisher"
+       },
+       {
+        "path": "member.skill_tree.nodes.mining.subterranean_fisher"
+       },
+       {
+        "manual": "Subterranean Fisher unlocked in HotM"
+       }
+      ]
+     },
+     "source": "level",
+     "ironman": "Heart of the Mountain perk (Token of the Mountain).",
+     "note": "Mining islands only.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Mountain",
+     "gain": 5.1,
+     "gain_text": "+1.1 to +5.1 on Mining islands"
+    },
+    {
+     "id": "blizzard_mixin",
+     "name": "Blizzard in a Bottle mixin",
+     "kind": "consumable",
+     "phase": "Late",
+     "items": [
+      "BLIZZARD_BOTTLE"
+     ],
+     "have": {
+      "manual": "Blizzard in a Bottle active"
+     },
+     "source": "craft",
+     "ironman": "Craft: Walnuts + Ice Hunks + Hilt of True Ice.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blizzard_in_a_Bottle_Mixin",
+     "note": "+10% of what Weather gives.",
+     "gain": 1,
+     "gain_text": "+10% of Weather SCC"
+    },
+    {
+     "id": "doug_icy_hook",
+     "name": "Doug: Icy Hook V",
+     "kind": "perk",
+     "phase": "Late",
+     "have": {
+      "manual": "Icy Hook V bought from Doug"
+     },
+     "source": "npc",
+     "ironman": "Doug (Carnival) for 750 Carnival Tokens total.",
+     "note": "Jerry's Workshop only.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Doug",
+     "gain": 2.5,
+     "gain_text": "+2.5 on Jerry's Workshop"
+    },
+    {
+     "id": "beacon_scc",
+     "name": "Beacon (Sea Creature Chance) + Scorched Power Crystal",
+     "kind": "other",
+     "phase": "Late",
+     "items": [
+      "BEACON_5",
+      "SCORCHED_POWER_CRYSTAL"
+     ],
+     "have": {
+      "manual": "Island Beacon set to Sea Creature Chance with a Scorched Power Crystal"
+     },
+     "source": "craft",
+     "ironman": "Craft and upgrade a Beacon to Tier V on your island; Scorched Power Crystal from Inferno Demonlord III/IV.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Beacon",
+     "gain": 6,
+     "gain_text": "+1 per Beacon tier, +6 at Tier V with a Scorched Power Crystal"
+    },
+    {
+     "id": "deep_ocean_biome",
+     "name": "Deep Ocean Biome Stick (Stranded)",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "DEEP_OCEAN_BIOME_STICK"
+     ],
+     "have": {
+      "manual": "Island biome set to Deep Ocean"
+     },
+     "source": "craft",
+     "ironman": "Craft: Enchanted Ink Sac + 2 Sticks (Ink Sac IV).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Biome_Stick",
+     "note": "Stranded profiles only.",
+     "gain": 5,
+     "gain_text": "+5 (Stranded only)"
+    },
+    {
+     "id": "hellfire_rod",
+     "name": "Hellfire Rod",
+     "kind": "upgrade",
+     "phase": "End",
+     "items": [
+      "HELLFIRE_ROD"
+     ],
+     "have": {
+      "item": [
+       "HELLFIRE_ROD"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 35
+      },
+      {
+       "coll": "MAGMA_FISH",
+       "min": 12
+      }
+     ],
+     "cost": {
+      "items": {
+       "INFERNO_ROD": 1,
+       "MAGMA_FISH_GOLD": 80
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft: Inferno Rod + 80 Gold Magmafish, or + 4 Diamond Magmafish (Magmafish XII).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hellfire_Rod",
+     "gain": 5,
+     "slot": "rod:lava",
+     "only": [
+      "lava"
+     ]
+    },
+    {
+     "id": "magma_lord_armor",
+     "name": "Magma Lord Armor",
+     "kind": "armor",
+     "phase": "End",
+     "items": [
+      "MAGMA_LORD_HELMET",
+      "MAGMA_LORD_CHESTPLATE",
+      "MAGMA_LORD_LEGGINGS",
+      "MAGMA_LORD_BOOTS"
+     ],
+     "have": {
+      "item": [
+       "MAGMA_LORD_HELMET",
+       "MAGMA_LORD_CHESTPLATE",
+       "MAGMA_LORD_LEGGINGS",
+       "MAGMA_LORD_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 45
+      }
+     ],
+     "cost": {
+      "items": {
+       "MAGMA_LORD_FRAGMENT": 24
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from 24 Magma Lord Fragments (Lord Jawbus, 50% drop).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Magma_Lord_Armor",
+     "gain": 2,
+     "slot": "armor",
+     "gain_text": "+18 set (+1.5 more from Lord's Blessing with the necklace)"
+    },
+    {
+     "id": "magma_lord_necklace",
+     "name": "Magma Lord Necklace",
+     "kind": "equipment",
+     "phase": "End",
+     "items": [
+      "MAGMA_LORD_GAUNTLET"
+     ],
+     "have": {
+      "item": [
+       "MAGMA_LORD_GAUNTLET"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 45
+      }
+     ],
+     "cost": {
+      "items": {
+       "MAGMA_LORD_FRAGMENT": 5
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from 5 Magma Lord Fragments (Lord Jawbus).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Magma_Lord_Necklace",
+     "gain": 2.5,
+     "slot": "necklace",
+     "gain_text": "+2.5, +1.5 more with the full Magma Lord set"
+    },
+    {
+     "id": "magma_lord_stars",
+     "name": "Star Magma Lord Armor to 10",
+     "kind": "upgrade",
+     "phase": "End",
+     "items": [
+      "MAGMA_LORD_HELMET",
+      "MAGMA_LORD_CHESTPLATE",
+      "MAGMA_LORD_LEGGINGS",
+      "MAGMA_LORD_BOOTS"
+     ],
+     "levels": {
+      "max": 10,
+      "now": {
+       "attr": "upgrade_level",
+       "on": [
+        "MAGMA_LORD_HELMET",
+        "MAGMA_LORD_CHESTPLATE",
+        "MAGMA_LORD_LEGGINGS",
+        "MAGMA_LORD_BOOTS"
+       ]
+      },
+      "gain": 0.36
+     },
+     "source": "upgrade",
+     "ironman": "Crimson Essence + Magma Lord Fragments per star at the anvil; stars 6-10 also need Heavy Pearls.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Magma_Lord_Armor",
+     "gain": 3.6,
+     "gain_text": "about +3.6 (wiki: 10-star Submerged recombobulated set = +25.6)"
+    },
+    {
+     "id": "pet_flying_fish",
+     "name": "Mythic Flying Fish Pet (Lvl 100)",
+     "kind": "pet",
+     "phase": "End",
+     "icon": "PET_FLYING_FISH",
+     "items": [
+      "FLYING_FISH;5"
+     ],
+     "have": {
+      "pet": "FLYING_FISH",
+      "rarity": "MYTHIC",
+      "min": 100
+     },
+     "source": "drop",
+     "ironman": "The Loch Emperor drop (5% Common, Fishing 20); raise it to Legendary at Kat, Mythic with the Flying Fish upgrade.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Flying_Fish_Pet",
+     "gain": 5.12,
+     "gain_text": "+20% Magma Lord stats (+5.12 over Megalodon on a maxed set); replaces your SCC pet",
+     "note": "Only better than Ammonite/Megalodon with a maxed Magma Lord set."
+    },
+    {
+     "id": "hephaestus_souvenir",
+     "name": "Hephaestus Souvenir (pet item)",
+     "kind": "item",
+     "phase": "End",
+     "items": [
+      "HEPHAESTUS_SOUVENIR"
+     ],
+     "have": {
+      "any": [
+       {
+        "item": [
+         "HEPHAESTUS_SOUVENIR"
+        ]
+       },
+       {
+        "manual": "Hephaestus Souvenir on your fishing pet"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "WASHED_UP_SOUVENIR": 3,
+       "HEPHAESTUS_ANVIL": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft: 3 Washed-up Souvenirs + Hephaestus Anvil (Braided Griffin Feathers + Enchanted Gold Blocks).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hephaestus_Souvenir",
+     "gain": 5,
+     "slot": "pet_item"
+    },
+    {
+     "id": "emperors_artifact",
+     "name": "Emperor's Artifact",
+     "kind": "accessory",
+     "phase": "End",
+     "items": [
+      "EMPEROR_ARTIFACT"
+     ],
+     "have": {
+      "item": [
+       "EMPEROR_ARTIFACT"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from 4 Emperor's Rings (64 skulls total).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Emperor%27s_Artifact",
+     "cost": {
+      "items": {
+       "DIVER_FRAGMENT": 48
+      }
+     },
+     "gain": 0.5,
+     "slot": "acc:emperor"
+    },
+    {
+     "id": "odgers_diamond_tooth",
+     "name": "Odger's Diamond Tooth",
+     "kind": "accessory",
+     "phase": "End",
+     "items": [
+      "ODGERS_DIAMOND_TOOTH"
+     ],
+     "have": {
+      "item": [
+       "ODGERS_DIAMOND_TOOTH"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Odger sells it for 2,500,000 coins after the matching Trophy Fisher rank.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Odger%27s_Bronze_Tooth",
+     "cost": {
+      "coins": 2500000
+     },
+     "gain": 0.5,
+     "slot": "acc:odger"
+    },
+    {
+     "id": "tiki_mask",
+     "name": "Tiki Mask",
+     "kind": "armor",
+     "phase": "End",
+     "items": [
+      "TIKI_MASK"
+     ],
+     "have": {
+      "item": [
+       "TIKI_MASK"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 40
+      }
+     ],
+     "source": "drop",
+     "ironman": "Wiki Tiki drop (Fishing 40).",
+     "note": "Replaces your helmet.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tiki_Mask",
+     "gain": 2,
+     "gain_text": "+2, +4 more in a Hotspot"
+    },
+    {
+     "id": "bobbin_time",
+     "name": "Bobbin' Time V on all armor",
+     "kind": "enchant",
+     "phase": "End",
+     "items": [
+      "ULTIMATE_BOBBIN_TIME;5"
+     ],
+     "have": {
+      "enchant": "ultimate_bobbin_time",
+      "min": 5
+     },
+     "req": [
+      {
+       "skill": "ENCHANTING",
+       "min": 24
+      }
+     ],
+     "source": "craft",
+     "ironman": "Craft Bobbin' Time III from Bobbin' Scriptures (Grim Reaper/Lord Jawbus/Reindrake drop) + 6 Water Orbs; combine to V.",
+     "note": "+20% of your boostable fishing stats with 5 bobbers within 30 blocks (party fishing).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bobbin%27_Time",
+     "gain": 20,
+     "gain_text": "+20% of boostable SCC with 5 bobbers nearby (about +20)"
+    },
+    {
+     "id": "marina",
+     "name": "Mayor Marina",
+     "kind": "other",
+     "phase": "End",
+     "have": {
+      "manual": "Marina is mayor (or a minister with the perk)"
+     },
+     "source": "event",
+     "ironman": "Election: vote Marina (Luck of the Sea 2.0, Double Trouble, Fishing XP Buff).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Marina",
+     "gain": 15,
+     "gain_text": "+15 (Luck of the Sea 2.0)"
+    },
+    {
+     "id": "century_cake_sea_emperor",
+     "name": "Sea Emperor Century Cake",
+     "kind": "consumable",
+     "phase": "End",
+     "items": [
+      "EPOCH_CAKE_BLUE"
+     ],
+     "have": {
+      "manual": "Sea Emperor Century Cake buff (48 h)"
+     },
+     "source": "event",
+     "ironman": "Raffle of the Century rewards.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sea_Emperor_Century_Cake",
+     "gain": 1
+    }
+   ]
+  },
+  {
+   "id": "fishing_speed",
+   "name": "Fishing Speed",
+   "aliases": [
+    "fs",
+    "fishing speed"
+   ],
+   "symbol": "☂",
+   "colour": "b",
+   "about": "Cuts the wait before a fish bites. Stops helping at 300 (100 in the Hub, 200 Bayou, 250 Lotus Atoll, 350 Crimson Isle).",
+   "cap": 300,
+   "variants": [
+    {
+     "id": "water",
+     "name": "Water",
+     "icon": "ROD_OF_THE_SEA"
+    },
+    {
+     "id": "lava",
+     "name": "Lava",
+     "icon": "HELLFIRE_ROD"
+    }
+   ],
+   "steps": [
+    {
+     "id": "fishing_rod",
+     "name": "Fishing Rod",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "FISHING_ROD"
+     ],
+     "have": {
+      "item": [
+       "FISHING_ROD",
+       "CHALLENGE_ROD",
+       "CHAMP_ROD",
+       "LEGEND_ROD",
+       "ROD_OF_THE_SEA",
+       "GIANT_FISHING_ROD",
+       "DIRT_ROD",
+       "STARTER_LAVA_ROD",
+       "POLISHED_TOPAZ_ROD",
+       "MAGMA_ROD",
+       "INFERNO_ROD",
+       "HELLFIRE_ROD"
+      ]
+     },
+     "cost": {
+      "coins": 50
+     },
+     "source": "npc",
+     "ironman": "Fishing Merchant in the Hub for 50 coins (or craft: 3 Sticks + 2 String).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fishing_Rod_(Item)",
+     "gain": 20,
+     "slot": "rod:water",
+     "only": [
+      "water"
+     ]
+    },
+    {
+     "id": "angler_necklace",
+     "name": "Angler Necklace",
+     "kind": "equipment",
+     "phase": "Early",
+     "items": [
+      "ANGLER_NECKLACE"
+     ],
+     "have": {
+      "item": [
+       "ANGLER_NECKLACE",
+       "BACKWATER_NECKLACE",
+       "FROZEN_AMULET",
+       "THUNDERBOLT_NECKLACE",
+       "MAGMA_LORD_GAUNTLET"
+      ]
+     },
+     "cost": {
+      "coins": 100
+     },
+     "source": "npc",
+     "ironman": "Fishing Merchant, 100 coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Angler_Necklace",
+     "gain": 1,
+     "slot": "necklace"
+    },
+    {
+     "id": "angler_trio",
+     "name": "Angler Cloak, Belt and Bracelet",
+     "kind": "equipment",
+     "phase": "Early",
+     "items": [
+      "ANGLER_CLOAK",
+      "ANGLER_BELT",
+      "ANGLER_BRACELET"
+     ],
+     "have": {
+      "item": [
+       "ANGLER_CLOAK",
+       "ANGLER_BELT",
+       "ANGLER_BRACELET"
+      ],
+      "min": 3
+     },
+     "cost": {
+      "coins": 300
+     },
+     "source": "npc",
+     "ironman": "Fishing Merchant, 100 coins each.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Angler_Equipment",
+     "gain": 3,
+     "slot": "equip",
+     "gain_text": "+1 each piece"
+    },
+    {
+     "id": "piscary",
+     "name": "Piscary I-VII",
+     "kind": "enchant",
+     "phase": "Early",
+     "levels": {
+      "max": 7,
+      "now": {
+       "enchant": "piscary",
+       "on": [
+        "FISHING_ROD",
+        "CHALLENGE_ROD",
+        "CHAMP_ROD",
+        "LEGEND_ROD",
+        "ROD_OF_THE_SEA",
+        "GIANT_FISHING_ROD",
+        "DIRT_ROD",
+        "STARTER_LAVA_ROD",
+        "POLISHED_TOPAZ_ROD",
+        "MAGMA_ROD",
+        "INFERNO_ROD",
+        "HELLFIRE_ROD"
+       ]
+      },
+      "gain": 1
+     },
+     "source": "craft",
+     "ironman": "Piscary I-V from the Enchanting Table, VI from Abyssal Miner (2%) or two V books; VII with a Troubled Bubble (Wiki Tiki).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Piscary",
+     "gain": 7
+    },
+    {
+     "id": "fish_bait",
+     "name": "Fish Bait",
+     "kind": "consumable",
+     "phase": "Early",
+     "items": [
+      "FISH_BAIT"
+     ],
+     "have": {
+      "manual": "Fishing with Fish Bait"
+     },
+     "source": "craft",
+     "ironman": "Craft: Raw Salmon + 2 Raw Cod (Raw Salmon V).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fish_Bait",
+     "gain": 45,
+     "slot": "bait",
+     "gain_text": "+45 while it lasts"
+    },
+    {
+     "id": "fish_affinity_talisman",
+     "name": "Fish Affinity Talisman",
+     "kind": "accessory",
+     "phase": "Early",
+     "items": [
+      "FISH_AFFINITY_TALISMAN"
+     ],
+     "have": {
+      "item": [
+       "FISH_AFFINITY_TALISMAN"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft: 4 Enchanted Raw Cod + 4 Walker Scutes (Sea Walker, Hub).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fish_Affinity_Talisman",
+     "gain": 10
+    },
+    {
+     "id": "agarimoo_talisman",
+     "name": "Agarimoo Talisman",
+     "kind": "accessory",
+     "phase": "Early",
+     "items": [
+      "AGARIMOO_TALISMAN"
+     ],
+     "have": {
+      "item": [
+       "AGARIMOO_TALISMAN",
+       "AGARIMOO_RING",
+       "AGARIMOO_ARTIFACT"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from 9 Agarimoo Tongues (Agarimoo, Mushroom Desert sea creature).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Agarimoo_Talisman",
+     "gain": 1,
+     "slot": "acc:agarimoo"
+    },
+    {
+     "id": "chumming_talisman",
+     "name": "Chumming Talisman",
+     "kind": "accessory",
+     "phase": "Early",
+     "items": [
+      "CHUMMING_TALISMAN"
+     ],
+     "have": {
+      "item": [
+       "CHUMMING_TALISMAN"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Moby (Mushroom Desert) for 32 Full Chum Buckets.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Chumming_Talisman",
+     "cost": {
+      "items": {
+       "FULL_CHUM_BUCKET": 32
+      }
+     },
+     "gain": 1
+    },
+    {
+     "id": "speedy_line",
+     "name": "Speedy Line",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "SPEEDY_LINE"
+     ],
+     "have": {
+      "any": [
+       {
+        "item": [
+         "SPEEDY_LINE"
+        ]
+       },
+       {
+        "manual": "Speedy Line on your rod"
+       }
+      ]
+     },
+     "source": "npc",
+     "ironman": "Junker Joel for 8 Busted Belt Buckles; Roddy applies it.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Speedy_Line",
+     "cost": {
+      "items": {
+       "BUSTED_BELT_BUCKLE": 8
+      }
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 5
+      }
+     ],
+     "gain": 10,
+     "slot": "line"
+    },
+    {
+     "id": "challenging_rod",
+     "name": "Challenging Rod",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "CHALLENGE_ROD"
+     ],
+     "have": {
+      "item": [
+       "CHALLENGE_ROD",
+       "CHAMP_ROD",
+       "LEGEND_ROD",
+       "ROD_OF_THE_SEA"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 5
+      }
+     ],
+     "cost": {
+      "items": {
+       "FISHING_ROD": 1,
+       "RUSTY_COIN": 8
+      }
+     },
+     "source": "npc",
+     "ironman": "Junker Joel (Backwater Bayou) trades a Fishing Rod + 8 Rusty Coins (Rusty Coins are Bayou junk catches).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Challenging_Rod",
+     "gain": 15,
+     "slot": "rod:water",
+     "only": [
+      "water"
+     ]
+    },
+    {
+     "id": "backwater_necklace",
+     "name": "Backwater Necklace",
+     "kind": "equipment",
+     "phase": "Early",
+     "items": [
+      "BACKWATER_NECKLACE"
+     ],
+     "have": {
+      "item": [
+       "BACKWATER_NECKLACE",
+       "THUNDERBOLT_NECKLACE",
+       "MAGMA_LORD_GAUNTLET"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 5
+      }
+     ],
+     "cost": {
+      "items": {
+       "ANGLER_NECKLACE": 1,
+       "RUSTY_COIN": 4
+      }
+     },
+     "source": "npc",
+     "ironman": "Junker Joel: Angler Necklace + 4 Rusty Coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Backwater_Equipment",
+     "gain": 1,
+     "slot": "necklace"
+    },
+    {
+     "id": "backwater_trio",
+     "name": "Backwater Cloak, Belt and Gloves",
+     "kind": "equipment",
+     "phase": "Early",
+     "items": [
+      "BACKWATER_CLOAK",
+      "BACKWATER_BELT",
+      "BACKWATER_GLOVES"
+     ],
+     "have": {
+      "item": [
+       "BACKWATER_CLOAK",
+       "BACKWATER_BELT",
+       "BACKWATER_GLOVES"
+      ],
+      "min": 3
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 5
+      }
+     ],
+     "cost": {
+      "items": {
+       "RUSTY_COIN": 12
+      }
+     },
+     "source": "npc",
+     "ironman": "Junker Joel: each Angler piece + 4 Rusty Coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Backwater_Equipment",
+     "gain": 3,
+     "slot": "equip",
+     "gain_text": "+2 each piece"
+    },
+    {
+     "id": "pet_dolphin",
+     "name": "Legendary Dolphin Pet (Lvl 100)",
+     "kind": "pet",
+     "phase": "Early",
+     "icon": "PET_DOLPHIN",
+     "items": [
+      "DOLPHIN;4"
+     ],
+     "have": {
+      "pet": "DOLPHIN",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "quest",
+     "ironman": "Angler Marvin (Hub) gives it for the Hub Fishing Challenge; higher rarities from the later challenge rewards / Kat.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dolphin_Pet",
+     "gain": 20,
+     "slot": "pet",
+     "gain_text": "+20, up to +25 more with players nearby"
+    },
+    {
+     "id": "rod_of_champions",
+     "name": "Rod of Champions",
+     "kind": "upgrade",
+     "phase": "Early",
+     "items": [
+      "CHAMP_ROD"
+     ],
+     "have": {
+      "item": [
+       "CHAMP_ROD",
+       "LEGEND_ROD",
+       "ROD_OF_THE_SEA"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 15
+      },
+      {
+       "coll": "WATER_LILY",
+       "min": 6
+      }
+     ],
+     "cost": {
+      "items": {
+       "CHALLENGE_ROD": 1,
+       "ENCHANTED_WATER_LILY": 64
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft: Challenging Rod + 64 Enchanted Lily Pads (Lily Pad VI collection; fish them up or farm them on the Bayou).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Rod_of_Champions",
+     "gain": 15,
+     "slot": "rod:water",
+     "only": [
+      "water"
+     ]
+    },
+    {
+     "id": "agarimoo_ring",
+     "name": "Agarimoo Ring",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "AGARIMOO_RING"
+     ],
+     "have": {
+      "item": [
+       "AGARIMOO_RING",
+       "AGARIMOO_ARTIFACT"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft: Talisman + 96 Agarimoo Tongues.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Agarimoo_Ring",
+     "gain": 1,
+     "slot": "acc:agarimoo"
+    },
+    {
+     "id": "glowy_tonic",
+     "name": "Mushed Glowy Tonic / Glowing Mush Mixin",
+     "kind": "consumable",
+     "phase": "Mid",
+     "items": [
+      "POTION_MUSHED_GLOWY_TONIC;1",
+      "MUSHED_MUSHROOM_MIXIN"
+     ],
+     "have": {
+      "manual": "Glowy Tonic or Glowing Mush Mixin active"
+     },
+     "source": "npc",
+     "ironman": "Moby sells both for Full Chum Buckets + Glowing Mushrooms.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Mushed_Glowy_Tonic_Potion",
+     "gain": 30
+    },
+    {
+     "id": "reforge_festive",
+     "name": "Festive armor reforge (Frozen Bauble)",
+     "kind": "reforge",
+     "phase": "Mid",
+     "items": [
+      "FROZEN_BAUBLE"
+     ],
+     "have": {
+      "any": [
+       {
+        "reforge": "festive",
+        "on": [
+         "ANGLER_HELMET",
+         "ANGLER_CHESTPLATE",
+         "ANGLER_LEGGINGS",
+         "ANGLER_BOOTS",
+         "BACKWATER_HELMET",
+         "BACKWATER_CHESTPLATE",
+         "BACKWATER_LEGGINGS",
+         "BACKWATER_BOOTS",
+         "SHARK_SCALE_HELMET",
+         "SHARK_SCALE_CHESTPLATE",
+         "SHARK_SCALE_LEGGINGS",
+         "SHARK_SCALE_BOOTS",
+         "TAURUS_HELMET",
+         "FLAMING_CHESTPLATE",
+         "MOOGMA_LEGGINGS",
+         "SLUG_BOOTS",
+         "THUNDER_HELMET",
+         "THUNDER_CHESTPLATE",
+         "THUNDER_LEGGINGS",
+         "THUNDER_BOOTS",
+         "MAGMA_LORD_HELMET",
+         "MAGMA_LORD_CHESTPLATE",
+         "MAGMA_LORD_LEGGINGS",
+         "MAGMA_LORD_BOOTS",
+         "BRONZE_HUNTER_HELMET",
+         "BRONZE_HUNTER_CHESTPLATE",
+         "BRONZE_HUNTER_LEGGINGS",
+         "BRONZE_HUNTER_BOOTS",
+         "SILVER_HUNTER_HELMET",
+         "SILVER_HUNTER_CHESTPLATE",
+         "SILVER_HUNTER_LEGGINGS",
+         "SILVER_HUNTER_BOOTS",
+         "GOLD_HUNTER_HELMET",
+         "GOLD_HUNTER_CHESTPLATE",
+         "GOLD_HUNTER_LEGGINGS",
+         "GOLD_HUNTER_BOOTS",
+         "DIAMOND_HUNTER_HELMET",
+         "DIAMOND_HUNTER_CHESTPLATE",
+         "DIAMOND_HUNTER_LEGGINGS",
+         "DIAMOND_HUNTER_BOOTS"
+        ]
+       },
+       {
+        "manual": "Festive reforge applied"
+       }
+      ]
+     },
+     "source": "npc",
+     "ironman": "Frozen Bauble from Terry (Jerry's Workshop) for 64 Ice Hunks + 32 Blue Ice Hunks.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Frozen_Bauble",
+     "gain": 32,
+     "slot": "armor_reforge",
+     "gain_text": "+8 per Legendary piece (+10 Mythic)"
+    },
+    {
+     "id": "reforge_pitchin",
+     "name": "Pitchin' rod reforge (Pitchin' Koi)",
+     "kind": "reforge",
+     "phase": "Mid",
+     "items": [
+      "PITCHIN_KOI"
+     ],
+     "have": {
+      "any": [
+       {
+        "reforge": "pitchin",
+        "on": [
+         "FISHING_ROD",
+         "CHALLENGE_ROD",
+         "CHAMP_ROD",
+         "LEGEND_ROD",
+         "ROD_OF_THE_SEA",
+         "GIANT_FISHING_ROD",
+         "DIRT_ROD",
+         "STARTER_LAVA_ROD",
+         "POLISHED_TOPAZ_ROD",
+         "MAGMA_ROD",
+         "INFERNO_ROD",
+         "HELLFIRE_ROD"
+        ]
+       },
+       {
+        "manual": "Pitchin reforge applied"
+       }
+      ]
+     },
+     "source": "npc",
+     "ironman": "Pitchin' Koi: Lava Leech drop (0.5%).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pitchin%27_Koi",
+     "gain": 8,
+     "slot": "rod_reforge",
+     "gain_text": "+8 Legendary rod, +10 Mythic"
+    },
+    {
+     "id": "rod_of_legends",
+     "name": "Rod of Legends",
+     "kind": "upgrade",
+     "phase": "Mid",
+     "items": [
+      "LEGEND_ROD"
+     ],
+     "have": {
+      "item": [
+       "LEGEND_ROD",
+       "ROD_OF_THE_SEA"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 20
+      },
+      {
+       "coll": "WATER_LILY",
+       "min": 8
+      }
+     ],
+     "cost": {
+      "items": {
+       "CHAMP_ROD": 1,
+       "ENCHANTED_WATER_LILY": 128
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft: Rod of Champions + 128 Enchanted Lily Pads (Lily Pad VIII).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Rod_of_Legends",
+     "gain": 15,
+     "slot": "rod:water",
+     "only": [
+      "water"
+     ]
+    },
+    {
+     "id": "frozen_amulet",
+     "name": "Frozen Amulet",
+     "kind": "equipment",
+     "phase": "Mid",
+     "items": [
+      "FROZEN_AMULET"
+     ],
+     "have": {
+      "item": [
+       "FROZEN_AMULET"
+      ]
+     },
+     "cost": {
+      "items": {
+       "FISHY_TREAT": 256
+      }
+     },
+     "source": "npc",
+     "ironman": "Lukas the Aquarist for 256 Fishy Treats.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Frozen_Amulet",
+     "gain": 1,
+     "slot": "necklace"
+    },
+    {
+     "id": "ichthyic_trio",
+     "name": "Ichthyic Cloak, Belt and Gloves",
+     "kind": "equipment",
+     "phase": "Mid",
+     "items": [
+      "ICHTHYIC_CLOAK",
+      "ICHTHYIC_BELT",
+      "ICHTHYIC_GLOVES"
+     ],
+     "have": {
+      "item": [
+       "ICHTHYIC_CLOAK",
+       "ICHTHYIC_BELT",
+       "ICHTHYIC_GLOVES"
+      ],
+      "min": 3
+     },
+     "cost": {
+      "items": {
+       "NURSE_SHARK_TOOTH": 96,
+       "BLUE_SHARK_TOOTH": 44,
+       "ENCHANTED_SHARK_FIN": 12
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from Nurse/Blue Shark Teeth + Enchanted Shark Fins (Fishing Festival sharks).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ichthyic_Cloak",
+     "gain": 13.5,
+     "slot": "equip",
+     "gain_text": "+6 each (+0.5 each at full stars)"
+    },
+    {
+     "id": "reforge_snowy",
+     "name": "Snowy equipment reforge (Terry's Snowglobe)",
+     "kind": "reforge",
+     "phase": "Mid",
+     "items": [
+      "TERRY_SNOWGLOBE"
+     ],
+     "have": {
+      "any": [
+       {
+        "reforge": "snowy",
+        "on": [
+         "ANGLER_CLOAK",
+         "ANGLER_BELT",
+         "ANGLER_BRACELET",
+         "BACKWATER_CLOAK",
+         "BACKWATER_BELT",
+         "BACKWATER_GLOVES",
+         "ICHTHYIC_CLOAK",
+         "ICHTHYIC_BELT",
+         "ICHTHYIC_GLOVES",
+         "FINWAVE_CLOAK",
+         "FINWAVE_BELT",
+         "FINWAVE_GLOVES",
+         "GILLSPLASH_CLOAK",
+         "GILLSPLASH_BELT",
+         "GILLSPLASH_GLOVES",
+         "ANGLER_NECKLACE",
+         "BACKWATER_NECKLACE",
+         "FROZEN_AMULET",
+         "THUNDERBOLT_NECKLACE",
+         "MAGMA_LORD_GAUNTLET"
+        ]
+       },
+       {
+        "manual": "Snowy reforge applied"
+       }
+      ]
+     },
+     "source": "npc",
+     "ironman": "Terry's Snowglobe from Terry for 32 Ice Hunks + 8 Blue Ice Hunks.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Terry%27s_Snowglobe",
+     "gain": 10,
+     "slot": "equip_reforge",
+     "gain_text": "+2.5 per Legendary piece (+3 Mythic)"
+    },
+    {
+     "id": "bronze_hunter_armor",
+     "name": "Bronze Hunter Armor",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "BRONZE_HUNTER_HELMET",
+      "BRONZE_HUNTER_CHESTPLATE",
+      "BRONZE_HUNTER_LEGGINGS",
+      "BRONZE_HUNTER_BOOTS"
+     ],
+     "have": {
+      "item": [
+       "BRONZE_HUNTER_HELMET",
+       "BRONZE_HUNTER_CHESTPLATE",
+       "BRONZE_HUNTER_LEGGINGS",
+       "BRONZE_HUNTER_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "manual": "Novice Trophy Fisher rank with Odger"
+      }
+     ],
+     "cost": {
+      "coins": 400000
+     },
+     "source": "npc",
+     "ironman": "Odger gives one set free at Novice Trophy Fisher, then 100,000 coins a piece. Stars come from trophy fish at Odger.",
+     "note": "2+ pieces stop Sea Creatures (good for trophy and treasure fishing, bad for SCC).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bronze_Hunter_Armor",
+     "gain": 8,
+     "slot": "armor",
+     "gain_text": "+0.2 per star, +8 at full stars"
+    },
+    {
+     "id": "starter_lava_rod",
+     "name": "Starter Lava Rod",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "STARTER_LAVA_ROD"
+     ],
+     "have": {
+      "item": [
+       "STARTER_LAVA_ROD",
+       "POLISHED_TOPAZ_ROD",
+       "MAGMA_ROD",
+       "INFERNO_ROD",
+       "HELLFIRE_ROD"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 10
+      }
+     ],
+     "cost": {
+      "coins": 10000
+     },
+     "source": "npc",
+     "ironman": "Odger (Crimson Isle) gives the first one free, then 10,000 coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Starter_Lava_Rod",
+     "gain": 10,
+     "slot": "rod:lava",
+     "only": [
+      "lava"
+     ]
+    },
+    {
+     "id": "topaz_rod",
+     "name": "Topaz Rod",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "POLISHED_TOPAZ_ROD"
+     ],
+     "have": {
+      "item": [
+       "POLISHED_TOPAZ_ROD",
+       "MAGMA_ROD",
+       "INFERNO_ROD",
+       "HELLFIRE_ROD"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 19
+      },
+      {
+       "hotm": true,
+       "min": 5
+      }
+     ],
+     "cost": {
+      "items": {
+       "BEJEWELED_HANDLE": 3,
+       "FLAWLESS_TOPAZ_GEM": 2
+      }
+     },
+     "source": "forge",
+     "ironman": "Forge (HotM 5, 12 h): 3 Bejeweled Handles + 2 Flawless Topaz from Crystal Hollows mining.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Topaz_Rod",
+     "gain": 40,
+     "slot": "rod:lava",
+     "only": [
+      "lava"
+     ]
+    },
+    {
+     "id": "rod_of_the_sea",
+     "name": "Rod of the Sea",
+     "kind": "upgrade",
+     "phase": "Mid",
+     "items": [
+      "ROD_OF_THE_SEA"
+     ],
+     "have": {
+      "item": [
+       "ROD_OF_THE_SEA"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 24
+      }
+     ],
+     "cost": {
+      "items": {
+       "LEGEND_ROD": 1,
+       "ENCHANTED_SHARK_FIN": 4,
+       "GREAT_WHITE_SHARK_TOOTH": 4
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft: Rod of Legends + 4 Enchanted Shark Fins + 4 Great White Shark Teeth (sharks during the Fishing Festival).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Rod_of_the_Sea",
+     "gain": 15,
+     "slot": "rod:water",
+     "only": [
+      "water"
+     ]
+    },
+    {
+     "id": "pet_megalodon",
+     "name": "Legendary Megalodon Pet (Lvl 100)",
+     "kind": "pet",
+     "phase": "Mid",
+     "icon": "PET_MEGALODON",
+     "items": [
+      "MEGALODON;4"
+     ],
+     "have": {
+      "pet": "MEGALODON",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "drop",
+     "ironman": "Great White Shark drop during the Fishing Festival (2.5%, Epic or Legendary).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Megalodon_Pet",
+     "note": "Base stats double during the Fishing Festival.",
+     "gain": 20,
+     "slot": "pet",
+     "gain_text": "+40 (+80 during the Fishing Festival)"
+    },
+    {
+     "id": "edible_seaweed",
+     "name": "Edible Seaweed (pet item)",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "EDIBLE_SEAWEED"
+     ],
+     "have": {
+      "any": [
+       {
+        "item": [
+         "EDIBLE_SEAWEED"
+        ]
+       },
+       {
+        "manual": "Edible Seaweed on your fishing pet"
+       }
+      ]
+     },
+     "source": "drop",
+     "ironman": "Snapping Turtle drop (1%, Backwater Bayou).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Edible_Seaweed",
+     "gain": 10,
+     "slot": "pet_item"
+    },
+    {
+     "id": "attr_fishing_speed",
+     "name": "Fishing Speed X (attribute)",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [
+      "ATTRIBUTE_SHARD_FISHING_SPEED;1"
+     ],
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.fishing_speed",
+        "min": 32
+       },
+       {
+        "manual": "Fishing Speed at level X in the Hunting Box"
+       }
+      ],
+      "min": 1
+     },
+     "source": "drop",
+     "ironman": "Water Hydra Shards: every Water Hydra drops one (Elusive).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fishing_Speed",
+     "gain": 30,
+     "gain_text": "+3 per level"
+    },
+    {
+     "id": "attr_lake_fishing",
+     "name": "Lake Fishing X (attribute)",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [
+      "ATTRIBUTE_SHARD_LAKE_FISHING;1"
+     ],
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.lake_fishing",
+        "min": 96
+       },
+       {
+        "manual": "Lake Fishing at level X in the Hunting Box"
+       }
+      ],
+      "min": 1
+     },
+     "source": "drop",
+     "ironman": "Tepid Shards: hunt Tepids with an Icy Critter Capsule.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Lake_Fishing",
+     "note": "Fishing islands only.",
+     "gain": 30,
+     "gain_text": "+30 on Fishing islands"
+    },
+    {
+     "id": "hotspot",
+     "name": "Fish in a Hotspot of that stat",
+     "kind": "other",
+     "phase": "Mid",
+     "items": [
+      "HOTSPOT_RADAR"
+     ],
+     "have": {
+      "manual": "Fishing in a matching Hotspot"
+     },
+     "source": "other",
+     "ironman": "Hotspots appear on the Hub, Spider's Den, Crimson Isle, Bayou and other fishing waters; the Hotspot Radar finds them.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fishing_Hotspot",
+     "gain": 15,
+     "gain_text": "+15 in a Fishing Speed Hotspot"
+    },
+    {
+     "id": "hotspot_sinker",
+     "name": "Hotspot Sinker",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "HOTSPOT_SINKER"
+     ],
+     "have": {
+      "any": [
+       {
+        "item": [
+         "HOTSPOT_SINKER"
+        ]
+       },
+       {
+        "manual": "Hotspot Sinker on your rod"
+       }
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft: 16 Seared Escargot + 8 Singed Powder + Enchanted Clay Block (Fishing 20).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hotspot_Sinker",
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 20
+      }
+     ],
+     "note": "Doubles a Hotspot's bonus while fishing in one.",
+     "gain": 15,
+     "gain_text": "+15 more in a Fishing Speed Hotspot"
+    },
+    {
+     "id": "hotspot_talisman",
+     "name": "Hotspot Talisman",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "HOTSPOT_TALISMAN"
+     ],
+     "have": {
+      "item": [
+       "HOTSPOT_TALISMAN",
+       "HOTSPOT_RING",
+       "HOTSPOT_ARTIFACT"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft: 4 Enchanted Clay + 4 Rusty Coins (Clay Ball V).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hotspot_Talisman",
+     "req": [
+      {
+       "coll": "CLAY_BALL",
+       "min": 5
+      }
+     ],
+     "gain": 2.5,
+     "slot": "acc:hotspot",
+     "gain_text": "+2.5 in a Hotspot"
+    },
+    {
+     "id": "hotspot_ring",
+     "name": "Hotspot Ring",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "HOTSPOT_RING"
+     ],
+     "have": {
+      "item": [
+       "HOTSPOT_RING",
+       "HOTSPOT_ARTIFACT"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft: Hotspot Talisman + 32 Enchanted Clay + 4 Busted Belt Buckles (Clay Ball VII).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hotspot_Ring",
+     "req": [
+      {
+       "coll": "CLAY_BALL",
+       "min": 7
+      }
+     ],
+     "gain": 2.5,
+     "slot": "acc:hotspot",
+     "gain_text": "+5 in a Hotspot"
+    },
+    {
+     "id": "silver_hunter_armor",
+     "name": "Silver Hunter Armor",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "SILVER_HUNTER_HELMET",
+      "SILVER_HUNTER_CHESTPLATE",
+      "SILVER_HUNTER_LEGGINGS",
+      "SILVER_HUNTER_BOOTS"
+     ],
+     "have": {
+      "item": [
+       "SILVER_HUNTER_HELMET",
+       "SILVER_HUNTER_CHESTPLATE",
+       "SILVER_HUNTER_LEGGINGS",
+       "SILVER_HUNTER_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "manual": "Adept Trophy Fisher rank with Odger"
+      }
+     ],
+     "cost": {
+      "coins": 2000000
+     },
+     "source": "npc",
+     "ironman": "Odger gives one set free at Adept Trophy Fisher, then 500,000 coins a piece. Stars come from trophy fish at Odger.",
+     "note": "2+ pieces stop Sea Creatures (good for trophy and treasure fishing, bad for SCC).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Silver_Hunter_Armor",
+     "gain": 8,
+     "slot": "armor",
+     "gain_text": "+16 at full stars"
+    },
+    {
+     "id": "weather",
+     "name": "Fish during the best Weather",
+     "kind": "other",
+     "phase": "Mid",
+     "have": {
+      "manual": "Fishing during the matching Weather"
+     },
+     "source": "other",
+     "ironman": "Free: wait for the island weather (Blizzard on Jerry's Workshop is the strongest).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Weather",
+     "gain": 50,
+     "gain_text": "+25 or +50 depending on the Weather"
+    },
+    {
+     "id": "agarimoo_artifact",
+     "name": "Agarimoo Artifact",
+     "kind": "accessory",
+     "phase": "Late",
+     "items": [
+      "AGARIMOO_ARTIFACT"
+     ],
+     "have": {
+      "item": [
+       "AGARIMOO_ARTIFACT"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft: Ring + 512 Agarimoo Tongues.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Agarimoo_Artifact",
+     "gain": 1,
+     "slot": "acc:agarimoo"
+    },
+    {
+     "id": "wet_books",
+     "name": "Wet Books on the rod (x5)",
+     "kind": "upgrade",
+     "phase": "Late",
+     "items": [
+      "WET_BOOK"
+     ],
+     "levels": {
+      "max": 5,
+      "now": {
+       "attr": "wet_book_count",
+       "on": [
+        "FISHING_ROD",
+        "CHALLENGE_ROD",
+        "CHAMP_ROD",
+        "LEGEND_ROD",
+        "ROD_OF_THE_SEA",
+        "GIANT_FISHING_ROD",
+        "DIRT_ROD",
+        "STARTER_LAVA_ROD",
+        "POLISHED_TOPAZ_ROD",
+        "MAGMA_ROD",
+        "INFERNO_ROD",
+        "HELLFIRE_ROD"
+       ]
+      },
+      "gain": 1
+     },
+     "source": "drop",
+     "ironman": "Rare GREAT CATCH while the Lost and Found attribute (Salmon Shard) is active.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wet_Book",
+     "gain": 5
+    },
+    {
+     "id": "aquamarine_rod",
+     "name": "Perfect Aquamarine in the rod",
+     "kind": "upgrade",
+     "phase": "Late",
+     "items": [
+      "PERFECT_AQUAMARINE_GEM"
+     ],
+     "have": {
+      "manual": "Aquamarine Gemstones in all rod gem slots"
+     },
+     "source": "upgrade",
+     "ironman": "Mine Aquamarine in the Glacite Tunnels and craft it up; unlock the slots with Fine Aquamarine + coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Aquamarine_Gemstone",
+     "gain": 9,
+     "gain_text": "+4.5 per Perfect Aquamarine on a Legendary rod"
+    },
+    {
+     "id": "finwave_trio",
+     "name": "Finwave Cloak, Belt and Gloves",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "FINWAVE_CLOAK",
+      "FINWAVE_BELT",
+      "FINWAVE_GLOVES"
+     ],
+     "have": {
+      "item": [
+       "FINWAVE_CLOAK",
+       "FINWAVE_BELT",
+       "FINWAVE_GLOVES"
+      ],
+      "min": 3
+     },
+     "cost": {
+      "items": {
+       "TIGER_SHARK_TOOTH": 54,
+       "GREAT_WHITE_TOOTH_MEAL": 6
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft each Ichthyic piece with Tiger Shark Teeth + Great White Tooth Meal.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Finwave_Cloak",
+     "gain": 14.7,
+     "slot": "equip",
+     "gain_text": "+10 each (+1.4 each at full stars)"
+    },
+    {
+     "id": "pet_spinosaurus",
+     "name": "Legendary Spinosaurus Pet (Lvl 100)",
+     "kind": "pet",
+     "phase": "Late",
+     "icon": "PET_SPINOSAURUS",
+     "items": [
+      "SPINOSAURUS;4"
+     ],
+     "have": {
+      "pet": "SPINOSAURUS",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "forge",
+     "ironman": "Forge (HotM 7, 7 days) after donating a Spine Fossil to Dr. Stone: Spine Fossil + Flawless Aquamarine.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spinosaurus_Pet",
+     "req": [
+      {
+       "hotm": true,
+       "min": 7
+      }
+     ],
+     "note": "Base stats +50% during any Weather.",
+     "gain": 10,
+     "slot": "pet",
+     "gain_text": "+50 (+75 during Weather)"
+    },
+    {
+     "id": "gold_hunter_armor",
+     "name": "Gold Hunter Armor",
+     "kind": "armor",
+     "phase": "Late",
+     "items": [
+      "GOLD_HUNTER_HELMET",
+      "GOLD_HUNTER_CHESTPLATE",
+      "GOLD_HUNTER_LEGGINGS",
+      "GOLD_HUNTER_BOOTS"
+     ],
+     "have": {
+      "item": [
+       "GOLD_HUNTER_HELMET",
+       "GOLD_HUNTER_CHESTPLATE",
+       "GOLD_HUNTER_LEGGINGS",
+       "GOLD_HUNTER_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "manual": "Expert Trophy Fisher rank with Odger"
+      }
+     ],
+     "cost": {
+      "coins": 4000000
+     },
+     "source": "npc",
+     "ironman": "Odger gives one set free at Expert Trophy Fisher, then 1,000,000 coins a piece. Stars come from trophy fish at Odger.",
+     "note": "2+ pieces stop Sea Creatures (good for trophy and treasure fishing, bad for SCC).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Gold_Hunter_Armor",
+     "gain": 12,
+     "slot": "armor",
+     "gain_text": "+28 at full stars"
+    },
+    {
+     "id": "hotspot_artifact",
+     "name": "Hotspot Artifact",
+     "kind": "accessory",
+     "phase": "Late",
+     "items": [
+      "HOTSPOT_ARTIFACT"
+     ],
+     "have": {
+      "item": [
+       "HOTSPOT_ARTIFACT"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft: Hotspot Ring + Hotspot Water Orb (Clay Ball IX).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hotspot_Artifact",
+     "req": [
+      {
+       "coll": "CLAY_BALL",
+       "min": 9
+      }
+     ],
+     "gain": 5,
+     "slot": "acc:hotspot",
+     "gain_text": "+10 in a Hotspot"
+    },
+    {
+     "id": "attr_cave_fishing",
+     "name": "Cave Fishing X (attribute)",
+     "kind": "perk",
+     "phase": "Late",
+     "items": [
+      "ATTRIBUTE_SHARD_CAVE_FISHING;1"
+     ],
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.cave_fishing",
+        "min": 96
+       },
+       {
+        "manual": "Cave Fishing at level X in the Hunting Box"
+       }
+      ],
+      "min": 1
+     },
+     "source": "drop",
+     "ironman": "Cavernfish Shards: Cavern Critter Capsule.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Cave_Fishing",
+     "note": "Mining islands only.",
+     "gain": 30,
+     "gain_text": "+30 on Mining islands"
+    },
+    {
+     "id": "attr_forest_fishing",
+     "name": "Forest Fishing X (attribute)",
+     "kind": "perk",
+     "phase": "Late",
+     "items": [
+      "ATTRIBUTE_SHARD_FOREST_FISHING;1"
+     ],
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.forest_fishing",
+        "min": 96
+       },
+       {
+        "manual": "Forest Fishing at level X in the Hunting Box"
+       }
+      ],
+      "min": 1
+     },
+     "source": "drop",
+     "ironman": "Verdant Shards: Murkwater traps, Tomb Floodway fishing, Fishing Net.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Forest_Fishing",
+     "note": "Foraging islands only.",
+     "gain": 30,
+     "gain_text": "+30 on Foraging islands"
+    },
+    {
+     "id": "hotm_subterranean_fisher",
+     "name": "HotM: Subterranean Fisher",
+     "kind": "perk",
+     "phase": "Late",
+     "have": {
+      "any": [
+       {
+        "path": "member.mining_core.nodes.subterranean_fisher"
+       },
+       {
+        "path": "member.skill_tree.nodes.mining.subterranean_fisher"
+       },
+       {
+        "manual": "Subterranean Fisher unlocked in HotM"
+       }
+      ]
+     },
+     "source": "level",
+     "ironman": "Heart of the Mountain perk (Token of the Mountain).",
+     "note": "Mining islands only.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Heart_of_the_Mountain",
+     "gain": 25,
+     "gain_text": "+25 on Mining islands"
+    },
+    {
+     "id": "chumcap_bucket",
+     "name": "Empty Chumcap Buckets (x4)",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "EMPTY_CHUMCAP_BUCKET"
+     ],
+     "have": {
+      "manual": "4 Chumcap Buckets placed near you"
+     },
+     "source": "craft",
+     "ironman": "Craft: 8 Agaricus Chum Caps + Empty Chum Bucket (Moby).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Empty_Chumcap_Bucket",
+     "gain": 16,
+     "gain_text": "+4 per bucket, up to +16"
+    },
+    {
+     "id": "speed_relic",
+     "name": "Speed Relic",
+     "kind": "accessory",
+     "phase": "Late",
+     "items": [
+      "SPEED_RELIC"
+     ],
+     "have": {
+      "item": [
+       "SPEED_RELIC"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft the Speed line up to the Relic (Sugar Cane + Cane Knots).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Speed_Relic",
+     "gain": 1
+    },
+    {
+     "id": "blizzard_mixin",
+     "name": "Blizzard in a Bottle mixin",
+     "kind": "consumable",
+     "phase": "Late",
+     "items": [
+      "BLIZZARD_BOTTLE"
+     ],
+     "have": {
+      "manual": "Blizzard in a Bottle active"
+     },
+     "source": "craft",
+     "ironman": "Craft: Walnuts + Ice Hunks + Hilt of True Ice.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blizzard_in_a_Bottle_Mixin",
+     "note": "+10% of what Weather gives.",
+     "gain": 5,
+     "gain_text": "+10% of Weather Fishing Speed"
+    },
+    {
+     "id": "frozen_bait",
+     "name": "Frozen Bait",
+     "kind": "consumable",
+     "phase": "Late",
+     "items": [
+      "FROZEN_BAIT"
+     ],
+     "have": {
+      "manual": "Fishing with Frozen Bait on Jerry's Workshop"
+     },
+     "source": "drop",
+     "ironman": "Frozen Treasure in the Glacial Cave (Jerry's Workshop) and Generow's gift milestones.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Frozen_Bait",
+     "note": "Jerry's Workshop only.",
+     "gain": 5,
+     "slot": "bait",
+     "gain_text": "+50 on Jerry's Workshop (+5 over Fish Bait)"
+    },
+    {
+     "id": "worm_bait",
+     "name": "Worm Bait",
+     "kind": "consumable",
+     "phase": "Late",
+     "items": [
+      "WORM_BAIT"
+     ],
+     "have": {
+      "manual": "Fishing with Worm Bait in the Crystal Hollows"
+     },
+     "source": "craft",
+     "ironman": "Craft from Worm Membrane + Clay (Crystal Hollows worms).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Worm_Bait",
+     "note": "Crystal Hollows only.",
+     "gain": 10,
+     "slot": "bait",
+     "gain_text": "+60 in the Crystal Hollows"
+    },
+    {
+     "id": "hellfire_rod",
+     "name": "Hellfire Rod",
+     "kind": "upgrade",
+     "phase": "End",
+     "items": [
+      "HELLFIRE_ROD"
+     ],
+     "have": {
+      "item": [
+       "HELLFIRE_ROD"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 35
+      },
+      {
+       "coll": "MAGMA_FISH",
+       "min": 12
+      }
+     ],
+     "cost": {
+      "items": {
+       "INFERNO_ROD": 1,
+       "MAGMA_FISH_GOLD": 80
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft: Inferno Rod + 80 Gold Magmafish, or + 4 Diamond Magmafish (Magmafish XII).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hellfire_Rod",
+     "gain": 10,
+     "slot": "rod:lava",
+     "only": [
+      "lava"
+     ],
+     "gain_text": "+60 (craft Magma -> Inferno -> Hellfire)"
+    },
+    {
+     "id": "reforge_chomp",
+     "name": "Chomp rod reforge (Kuudra Mandible)",
+     "kind": "reforge",
+     "phase": "End",
+     "items": [
+      "KUUDRA_MANDIBLE"
+     ],
+     "have": {
+      "any": [
+       {
+        "reforge": "chomp",
+        "on": [
+         "FISHING_ROD",
+         "CHALLENGE_ROD",
+         "CHAMP_ROD",
+         "LEGEND_ROD",
+         "ROD_OF_THE_SEA",
+         "GIANT_FISHING_ROD",
+         "DIRT_ROD",
+         "STARTER_LAVA_ROD",
+         "POLISHED_TOPAZ_ROD",
+         "MAGMA_ROD",
+         "INFERNO_ROD",
+         "HELLFIRE_ROD"
+        ]
+       },
+       {
+        "manual": "Chomp reforge applied"
+       }
+      ]
+     },
+     "source": "npc",
+     "ironman": "Kuudra Mandible from Infernal Kuudra paid chests (needs the Kuudra Follower Relic and maxed Teeth Plaque).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Kuudra_Mandible",
+     "gain": 1,
+     "slot": "rod_reforge",
+     "gain_text": "+9 Legendary rod, +11 Mythic"
+    },
+    {
+     "id": "gillsplash_trio",
+     "name": "Gillsplash Cloak, Belt and Gloves",
+     "kind": "equipment",
+     "phase": "End",
+     "items": [
+      "GILLSPLASH_CLOAK",
+      "GILLSPLASH_BELT",
+      "GILLSPLASH_GLOVES"
+     ],
+     "have": {
+      "item": [
+       "GILLSPLASH_CLOAK",
+       "GILLSPLASH_BELT",
+       "GILLSPLASH_GLOVES"
+      ],
+      "min": 3
+     },
+     "cost": {
+      "items": {
+       "MAGMA_FISH_DIAMOND": 6,
+       "LAVA_SHELL": 12
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft each Finwave piece with Diamond Magmafish + Lava Shells (Crimson Isle).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Gillsplash_Cloak",
+     "gain": 16.2,
+     "slot": "equip",
+     "gain_text": "+14 each (+2.8 each at full stars)"
+    },
+    {
+     "id": "equip_stars",
+     "name": "Star the Ichthyic/Finwave/Gillsplash pieces",
+     "kind": "upgrade",
+     "phase": "End",
+     "items": [
+      "GILLSPLASH_CLOAK",
+      "GILLSPLASH_BELT",
+      "GILLSPLASH_GLOVES"
+     ],
+     "levels": {
+      "max": 10,
+      "now": {
+       "attr": "upgrade_level",
+       "on": [
+        "ICHTHYIC_CLOAK",
+        "ICHTHYIC_BELT",
+        "ICHTHYIC_GLOVES",
+        "FINWAVE_CLOAK",
+        "FINWAVE_BELT",
+        "FINWAVE_GLOVES",
+        "GILLSPLASH_CLOAK",
+        "GILLSPLASH_BELT",
+        "GILLSPLASH_GLOVES"
+       ]
+      },
+      "gain": 0.0
+     },
+     "source": "upgrade",
+     "ironman": "Crimson Essence + lava sea creature drops at the anvil.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Gillsplash_Cloak",
+     "gain": 0,
+     "gain_text": "star values are included in the cloak/belt/gloves steps"
+    },
+    {
+     "id": "diamond_hunter_armor",
+     "name": "Diamond Hunter Armor",
+     "kind": "armor",
+     "phase": "End",
+     "items": [
+      "DIAMOND_HUNTER_HELMET",
+      "DIAMOND_HUNTER_CHESTPLATE",
+      "DIAMOND_HUNTER_LEGGINGS",
+      "DIAMOND_HUNTER_BOOTS"
+     ],
+     "have": {
+      "item": [
+       "DIAMOND_HUNTER_HELMET",
+       "DIAMOND_HUNTER_CHESTPLATE",
+       "DIAMOND_HUNTER_LEGGINGS",
+       "DIAMOND_HUNTER_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "manual": "Master Trophy Fisher rank with Odger"
+      }
+     ],
+     "cost": {
+      "coins": 10000000
+     },
+     "source": "npc",
+     "ironman": "Odger gives one set free at Master Trophy Fisher, then 2,500,000 coins a piece. Stars come from trophy fish at Odger.",
+     "note": "2+ pieces stop Sea Creatures (good for trophy and treasure fishing, bad for SCC).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Diamond_Hunter_Armor",
+     "gain": 12,
+     "slot": "armor",
+     "gain_text": "+40 at full stars"
+    },
+    {
+     "id": "aquamarine_armor",
+     "name": "Perfect Aquamarine in the armor",
+     "kind": "upgrade",
+     "phase": "End",
+     "items": [
+      "PERFECT_AQUAMARINE_GEM"
+     ],
+     "have": {
+      "manual": "Aquamarine Gemstones in all armor gem slots"
+     },
+     "source": "upgrade",
+     "ironman": "Glacite Tunnels Aquamarine, crafted up to Perfect.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Aquamarine_Gemstone",
+     "gain": 36,
+     "gain_text": "+4.5 per Perfect Aquamarine (8 slots on Diamond Hunter)"
+    },
+    {
+     "id": "pet_flying_fish",
+     "name": "Mythic Flying Fish Pet (Lvl 100)",
+     "kind": "pet",
+     "phase": "End",
+     "icon": "PET_FLYING_FISH",
+     "items": [
+      "FLYING_FISH;5"
+     ],
+     "have": {
+      "pet": "FLYING_FISH",
+      "rarity": "MYTHIC",
+      "min": 100
+     },
+     "source": "drop",
+     "ironman": "The Loch Emperor drop (5% Common, Fishing 20); raise it to Legendary at Kat, Mythic with the Flying Fish upgrade.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Flying_Fish_Pet",
+     "gain": 30,
+     "slot": "pet",
+     "gain_text": "+80 (Quick Reel)"
+    },
+    {
+     "id": "relic_of_power",
+     "name": "Relic of Power (Aquamarine)",
+     "kind": "accessory",
+     "phase": "End",
+     "items": [
+      "POWER_RELIC"
+     ],
+     "have": {
+      "item": [
+       "POWER_RELIC"
+      ]
+     },
+     "source": "forge",
+     "ironman": "Forge Artifact of Power + Perfect Plate + 32 Glacite Amalgamation (HotM 10), then put an Aquamarine in it.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Relic_of_Power",
+     "req": [
+      {
+       "hotm": true,
+       "min": 10
+      }
+     ],
+     "note": "Only gives Fishing Speed with an Aquamarine Gemstone in its slot.",
+     "gain": 2.5,
+     "gain_text": "+2.5 with a Perfect Aquamarine"
+    },
+    {
+     "id": "magic_8_ball",
+     "name": "Magic 8 Ball",
+     "kind": "accessory",
+     "phase": "End",
+     "items": [
+      "MAGIC_8_BALL"
+     ],
+     "have": {
+      "item": [
+       "MAGIC_8_BALL"
+      ]
+     },
+     "source": "event",
+     "ironman": "Dark Auction (starting bid 20M), or the Raffle of the Century.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Magic_8_Ball",
+     "note": "Only while its 'As I see it, yes' fishing roll is active.",
+     "gain": 25,
+     "gain_text": "+25 while 'As I see it, yes' is rolled"
+    },
+    {
+     "id": "bobbin_time",
+     "name": "Bobbin' Time V on all armor",
+     "kind": "enchant",
+     "phase": "End",
+     "items": [
+      "ULTIMATE_BOBBIN_TIME;5"
+     ],
+     "have": {
+      "enchant": "ultimate_bobbin_time",
+      "min": 5
+     },
+     "req": [
+      {
+       "skill": "ENCHANTING",
+       "min": 24
+      }
+     ],
+     "source": "craft",
+     "ironman": "Craft Bobbin' Time III from Bobbin' Scriptures (Grim Reaper/Lord Jawbus/Reindrake drop) + 6 Water Orbs; combine to V.",
+     "note": "+20% of your boostable fishing stats with 5 bobbers within 30 blocks (party fishing).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bobbin%27_Time",
+     "gain": 60,
+     "gain_text": "+20% of boostable Fishing Speed with 5 bobbers nearby"
+    }
+   ]
+  },
+  {
+   "id": "treasure_chance",
+   "name": "Treasure Chance",
+   "aliases": [
+    "tc",
+    "treasure"
+   ],
+   "symbol": "⛃",
+   "colour": "6",
+   "about": "Chance a non-Sea-Creature catch is treasure. Hunter armor or a Treasure Hook stop sea creatures so more casts can be treasure.",
+   "steps": [
+    {
+     "id": "challenging_rod",
+     "name": "Challenging Rod",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "CHALLENGE_ROD"
+     ],
+     "have": {
+      "item": [
+       "CHALLENGE_ROD",
+       "CHAMP_ROD",
+       "LEGEND_ROD",
+       "ROD_OF_THE_SEA"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 5
+      }
+     ],
+     "cost": {
+      "items": {
+       "FISHING_ROD": 1,
+       "RUSTY_COIN": 8
+      }
+     },
+     "source": "npc",
+     "ironman": "Junker Joel (Backwater Bayou) trades a Fishing Rod + 8 Rusty Coins (Rusty Coins are Bayou junk catches).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Challenging_Rod",
+     "gain": 0.5,
+     "slot": "rod:water"
+    },
+    {
+     "id": "luck_of_the_sea",
+     "name": "Luck of the Sea I-VII",
+     "kind": "enchant",
+     "phase": "Early",
+     "levels": {
+      "max": 7,
+      "now": {
+       "enchant": "luck_of_the_sea",
+       "on": [
+        "FISHING_ROD",
+        "CHALLENGE_ROD",
+        "CHAMP_ROD",
+        "LEGEND_ROD",
+        "ROD_OF_THE_SEA",
+        "GIANT_FISHING_ROD",
+        "DIRT_ROD",
+        "STARTER_LAVA_ROD",
+        "POLISHED_TOPAZ_ROD",
+        "MAGMA_ROD",
+        "INFERNO_ROD",
+        "HELLFIRE_ROD"
+       ]
+      },
+      "gain": 0.5
+     },
+     "source": "craft",
+     "ironman": "I-V from the Enchanting Table; VI from Junker Joel (16 Rusty Coins) or Water Hydra; VII with a Gold Bottle Cap (Junker Joel).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Luck_of_the_Sea",
+     "gain": 3.5
+    },
+    {
+     "id": "treasure_bait",
+     "name": "Treasure Bait",
+     "kind": "consumable",
+     "phase": "Early",
+     "items": [
+      "TREASURE_BAIT"
+     ],
+     "have": {
+      "manual": "Fishing with Treasure Bait"
+     },
+     "source": "npc",
+     "ironman": "Junker Joel: 1 Rusty Coin for 16.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Treasure_Bait",
+     "gain": 2.5,
+     "slot": "bait"
+    },
+    {
+     "id": "backwater_armor",
+     "name": "Backwater Armor",
+     "kind": "armor",
+     "phase": "Early",
+     "items": [
+      "BACKWATER_HELMET",
+      "BACKWATER_CHESTPLATE",
+      "BACKWATER_LEGGINGS",
+      "BACKWATER_BOOTS"
+     ],
+     "have": {
+      "item": [
+       "BACKWATER_HELMET",
+       "BACKWATER_CHESTPLATE",
+       "BACKWATER_LEGGINGS",
+       "BACKWATER_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 5
+      }
+     ],
+     "cost": {
+      "items": {
+       "RUSTY_COIN": 16
+      }
+     },
+     "source": "npc",
+     "ironman": "Junker Joel trades each Angler piece + 4 Rusty Coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Backwater_Armor",
+     "gain": 2,
+     "gain_text": "+0.5 per piece"
+    },
+    {
+     "id": "backwater_necklace",
+     "name": "Backwater Necklace",
+     "kind": "equipment",
+     "phase": "Early",
+     "items": [
+      "BACKWATER_NECKLACE"
+     ],
+     "have": {
+      "item": [
+       "BACKWATER_NECKLACE",
+       "THUNDERBOLT_NECKLACE",
+       "MAGMA_LORD_GAUNTLET"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 5
+      }
+     ],
+     "cost": {
+      "items": {
+       "ANGLER_NECKLACE": 1,
+       "RUSTY_COIN": 4
+      }
+     },
+     "source": "npc",
+     "ironman": "Junker Joel: Angler Necklace + 4 Rusty Coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Backwater_Equipment",
+     "gain": 0.5
+    },
+    {
+     "id": "backwater_trio",
+     "name": "Backwater Cloak, Belt and Gloves",
+     "kind": "equipment",
+     "phase": "Early",
+     "items": [
+      "BACKWATER_CLOAK",
+      "BACKWATER_BELT",
+      "BACKWATER_GLOVES"
+     ],
+     "have": {
+      "item": [
+       "BACKWATER_CLOAK",
+       "BACKWATER_BELT",
+       "BACKWATER_GLOVES"
+      ],
+      "min": 3
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 5
+      }
+     ],
+     "cost": {
+      "items": {
+       "RUSTY_COIN": 12
+      }
+     },
+     "source": "npc",
+     "ironman": "Junker Joel: each Angler piece + 4 Rusty Coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Backwater_Equipment",
+     "gain": 1.5,
+     "gain_text": "+0.5 per piece"
+    },
+    {
+     "id": "junk_talisman",
+     "name": "Junk Talisman",
+     "kind": "accessory",
+     "phase": "Early",
+     "items": [
+      "JUNK_TALISMAN"
+     ],
+     "have": {
+      "item": [
+       "JUNK_TALISMAN",
+       "JUNK_RING",
+       "JUNK_ARTIFACT"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Junker Joel for 32 Rusty Coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Junk_Talisman",
+     "note": "Only in the Backwater Bayou.",
+     "gain": 2.5,
+     "slot": "acc:junk",
+     "gain_text": "+2.5 in the Bayou"
+    },
+    {
+     "id": "seal_talisman",
+     "name": "Seal Talisman",
+     "kind": "accessory",
+     "phase": "Early",
+     "items": [
+      "SEAL_TALISMAN"
+     ],
+     "have": {
+      "item": [
+       "SEAL_TALISMAN",
+       "SEAL_RING"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Lukas the Aquarist for 128 Fishy Treats.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Seal_Talisman",
+     "cost": {
+      "items": {
+       "FISHY_TREAT": 128
+      }
+     },
+     "gain": 0.1,
+     "slot": "acc:seal"
+    },
+    {
+     "id": "rod_of_champions",
+     "name": "Rod of Champions",
+     "kind": "upgrade",
+     "phase": "Early",
+     "items": [
+      "CHAMP_ROD"
+     ],
+     "have": {
+      "item": [
+       "CHAMP_ROD",
+       "LEGEND_ROD",
+       "ROD_OF_THE_SEA"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 15
+      },
+      {
+       "coll": "WATER_LILY",
+       "min": 6
+      }
+     ],
+     "cost": {
+      "items": {
+       "CHALLENGE_ROD": 1,
+       "ENCHANTED_WATER_LILY": 64
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft: Challenging Rod + 64 Enchanted Lily Pads (Lily Pad VI collection; fish them up or farm them on the Bayou).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Rod_of_Champions",
+     "gain": 0.5,
+     "slot": "rod:water"
+    },
+    {
+     "id": "junk_sinker",
+     "name": "Junk Sinker",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "JUNK_SINKER"
+     ],
+     "have": {
+      "any": [
+       {
+        "item": [
+         "JUNK_SINKER"
+        ]
+       },
+       {
+        "manual": "Junk Sinker on your rod"
+       }
+      ]
+     },
+     "source": "npc",
+     "ironman": "Junker Joel for 10,000 coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Junk_Sinker",
+     "cost": {
+      "coins": 10000
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 5
+      }
+     ],
+     "note": "Bayou only, and it turns treasure into junk; that junk is how you get Moby-Duck and Rusty Coins.",
+     "gain": 10,
+     "gain_text": "+10 in the Bayou (catches junk instead of treasure)"
+    },
+    {
+     "id": "reforge_trashy",
+     "name": "Trashy rod reforge (Overflowing Trash Can)",
+     "kind": "reforge",
+     "phase": "Mid",
+     "items": [
+      "OVERFLOWING_TRASH_CAN"
+     ],
+     "have": {
+      "any": [
+       {
+        "reforge": "trashy",
+        "on": [
+         "FISHING_ROD",
+         "CHALLENGE_ROD",
+         "CHAMP_ROD",
+         "LEGEND_ROD",
+         "ROD_OF_THE_SEA",
+         "GIANT_FISHING_ROD",
+         "DIRT_ROD",
+         "STARTER_LAVA_ROD",
+         "POLISHED_TOPAZ_ROD",
+         "MAGMA_ROD",
+         "INFERNO_ROD",
+         "HELLFIRE_ROD"
+        ]
+       },
+       {
+        "manual": "Trashy reforge applied"
+       }
+      ]
+     },
+     "source": "npc",
+     "ironman": "Overflowing Trash Can: Dumpster Diver drop (1%, Bayou).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Overflowing_Trash_Can",
+     "note": "Its Treasure Chance only counts in the Backwater Bayou.",
+     "gain": 1,
+     "slot": "rod_reforge",
+     "gain_text": "+1 in the Bayou"
+    },
+    {
+     "id": "junk_ring",
+     "name": "Junk Ring",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "JUNK_RING"
+     ],
+     "have": {
+      "item": [
+       "JUNK_RING",
+       "JUNK_ARTIFACT"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Junker Joel: Junk Talisman + 4 Busted Belt Buckles.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Junk_Ring",
+     "note": "Only in the Backwater Bayou.",
+     "gain": 2.5,
+     "slot": "acc:junk",
+     "gain_text": "+5 in the Bayou"
+    },
+    {
+     "id": "pearl_of_the_swamp",
+     "name": "Pearl of the Swamp",
+     "kind": "perk",
+     "phase": "Mid",
+     "have": {
+      "manual": "Pearl of the Swamp earned (Bayou final chapter)"
+     },
+     "source": "quest",
+     "ironman": "Finish the last Backwater Bayou chapter.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ship",
+     "gain": 1
+    },
+    {
+     "id": "pet_seal",
+     "name": "Legendary Seal Pet (Lvl 100)",
+     "kind": "pet",
+     "phase": "Mid",
+     "icon": "PET_SEAL",
+     "items": [
+      "SEAL;4"
+     ],
+     "have": {
+      "pet": "SEAL",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "npc",
+     "ironman": "Lukas the Aquarist sells the Common for 128 Fishy Treats; upgrade at Kat.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Seal_Pet",
+     "note": "Stats double (+1% per level of the bonus) during the Year of the Seal.",
+     "gain": 1,
+     "slot": "pet",
+     "gain_text": "+1 (+2 in the Year of the Seal)"
+    },
+    {
+     "id": "golden_bait",
+     "name": "Golden Bait",
+     "kind": "consumable",
+     "phase": "Mid",
+     "items": [
+      "GOLDEN_BAIT"
+     ],
+     "have": {
+      "manual": "Fishing with Golden Bait"
+     },
+     "source": "drop",
+     "ironman": "Seal's Treat Bag (Year of the Seal) and fishing junk.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Golden_Bait",
+     "gain": 2.5,
+     "slot": "bait",
+     "gain_text": "+5"
+    },
+    {
+     "id": "rod_of_legends",
+     "name": "Rod of Legends",
+     "kind": "upgrade",
+     "phase": "Mid",
+     "items": [
+      "LEGEND_ROD"
+     ],
+     "have": {
+      "item": [
+       "LEGEND_ROD",
+       "ROD_OF_THE_SEA"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 20
+      },
+      {
+       "coll": "WATER_LILY",
+       "min": 8
+      }
+     ],
+     "cost": {
+      "items": {
+       "CHAMP_ROD": 1,
+       "ENCHANTED_WATER_LILY": 128
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft: Rod of Champions + 128 Enchanted Lily Pads (Lily Pad VIII).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Rod_of_Legends",
+     "gain": 0.5,
+     "slot": "rod:water"
+    },
+    {
+     "id": "frozen_amulet",
+     "name": "Frozen Amulet",
+     "kind": "equipment",
+     "phase": "Mid",
+     "items": [
+      "FROZEN_AMULET"
+     ],
+     "have": {
+      "item": [
+       "FROZEN_AMULET"
+      ]
+     },
+     "cost": {
+      "items": {
+       "FISHY_TREAT": 256
+      }
+     },
+     "source": "npc",
+     "ironman": "Lukas the Aquarist for 256 Fishy Treats.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Frozen_Amulet",
+     "gain": 0,
+     "gain_text": "+0.5, same as the Backwater Necklace"
+    },
+    {
+     "id": "seal_ring",
+     "name": "Seal Ring",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "SEAL_RING"
+     ],
+     "have": {
+      "item": [
+       "SEAL_RING"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Lukas the Aquarist: Seal Talisman + 256 Fishy Treats.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Seal_Ring",
+     "cost": {
+      "items": {
+       "FISHY_TREAT": 256
+      }
+     },
+     "gain": 0.1,
+     "slot": "acc:seal"
+    },
+    {
+     "id": "junk_artifact",
+     "name": "Junk Artifact",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "JUNK_ARTIFACT"
+     ],
+     "have": {
+      "item": [
+       "JUNK_ARTIFACT"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Junker Joel: Junk Ring + 1 Old Leather Boot.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Junk_Artifact",
+     "note": "Only in the Backwater Bayou.",
+     "gain": 2.5,
+     "slot": "acc:junk",
+     "gain_text": "+7.5 in the Bayou"
+    },
+    {
+     "id": "attr_bayou_treasure",
+     "name": "Bayou Treasure X (attribute)",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [
+      "ATTRIBUTE_SHARD_BAYOU_TREASURE;1"
+     ],
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.bayou_treasure",
+        "min": 64
+       },
+       {
+        "manual": "Bayou Treasure at level X in the Hunting Box"
+       }
+      ],
+      "min": 1
+     },
+     "source": "drop",
+     "ironman": "Cheeky Tiki Shards (Black Hole).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bayou_Treasure",
+     "note": "Backwater Bayou only.",
+     "gain": 1,
+     "gain_text": "+1 in the Bayou"
+    },
+    {
+     "id": "rod_of_the_sea",
+     "name": "Rod of the Sea",
+     "kind": "upgrade",
+     "phase": "Mid",
+     "items": [
+      "ROD_OF_THE_SEA"
+     ],
+     "have": {
+      "item": [
+       "ROD_OF_THE_SEA"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 24
+      }
+     ],
+     "cost": {
+      "items": {
+       "LEGEND_ROD": 1,
+       "ENCHANTED_SHARK_FIN": 4,
+       "GREAT_WHITE_SHARK_TOOTH": 4
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft: Rod of Legends + 4 Enchanted Shark Fins + 4 Great White Shark Teeth (sharks during the Fishing Festival).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Rod_of_the_Sea",
+     "gain": 0.5,
+     "slot": "rod:water"
+    },
+    {
+     "id": "stereo_pants",
+     "name": "Stereo Pants",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "MUSIC_PANTS"
+     ],
+     "have": {
+      "item": [
+       "MUSIC_PANTS"
+      ]
+     },
+     "req": [
+      {
+       "coll": "SPONGE",
+       "min": 7
+      }
+     ],
+     "source": "craft",
+     "ironman": "Craft from Enchanted Sponge + Prismarine Shards (Sponge VII).",
+     "note": "Leggings: swaps out a set piece.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Stereo_Pants",
+     "gain": 1
+    },
+    {
+     "id": "weather",
+     "name": "Fish during the best Weather",
+     "kind": "other",
+     "phase": "Mid",
+     "have": {
+      "manual": "Fishing during the matching Weather"
+     },
+     "source": "other",
+     "ironman": "Free: wait for the island weather (Blizzard on Jerry's Workshop is the strongest).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Weather",
+     "gain": 5,
+     "gain_text": "+1 to +5 (Blizzard on Jerry's Workshop is +5, Acid Rain in the Bayou +2.5)"
+    },
+    {
+     "id": "hotspot",
+     "name": "Fish in a Hotspot of that stat",
+     "kind": "other",
+     "phase": "Mid",
+     "items": [
+      "HOTSPOT_RADAR"
+     ],
+     "have": {
+      "manual": "Fishing in a matching Hotspot"
+     },
+     "source": "other",
+     "ironman": "Hotspots appear on the Hub, Spider's Den, Crimson Isle, Bayou and other fishing waters; the Hotspot Radar finds them.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fishing_Hotspot",
+     "gain": 1,
+     "gain_text": "+1 in a Treasure Hotspot"
+    },
+    {
+     "id": "hotspot_sinker",
+     "name": "Hotspot Sinker",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "HOTSPOT_SINKER"
+     ],
+     "have": {
+      "any": [
+       {
+        "item": [
+         "HOTSPOT_SINKER"
+        ]
+       },
+       {
+        "manual": "Hotspot Sinker on your rod"
+       }
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft: 16 Seared Escargot + 8 Singed Powder + Enchanted Clay Block (Fishing 20).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hotspot_Sinker",
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 20
+      }
+     ],
+     "note": "Doubles a Hotspot's bonus while fishing in one.",
+     "gain": 1,
+     "gain_text": "+1 more in a Treasure Hotspot"
+    },
+    {
+     "id": "pet_reindeer",
+     "name": "Legendary Reindeer Pet (Lvl 100)",
+     "kind": "pet",
+     "phase": "Mid",
+     "icon": "PET_REINDEER",
+     "items": [
+      "REINDEER;4"
+     ],
+     "have": {
+      "pet": "REINDEER",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "npc",
+     "ironman": "Einary (Jerry's Workshop) for 60 North Stars.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Reindeer_Pet",
+     "note": "Its Infused bonus only works on Jerry's Workshop.",
+     "gain": 5,
+     "slot": "pet",
+     "gain_text": "+5 on Jerry's Workshop"
+    },
+    {
+     "id": "blizzard_mixin",
+     "name": "Blizzard in a Bottle mixin",
+     "kind": "consumable",
+     "phase": "Late",
+     "items": [
+      "BLIZZARD_BOTTLE"
+     ],
+     "have": {
+      "manual": "Blizzard in a Bottle active"
+     },
+     "source": "craft",
+     "ironman": "Craft: Walnuts + Ice Hunks + Hilt of True Ice.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blizzard_in_a_Bottle_Mixin",
+     "note": "+10% of what Weather gives.",
+     "gain": 0.5,
+     "gain_text": "+10% of Weather Treasure Chance"
+    },
+    {
+     "id": "oxidized_lightning_rod",
+     "name": "Oxidized Pocket Lightning Rod",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "OXIDIZED_POCKET_LIGHTNING_ROD"
+     ],
+     "have": {
+      "manual": "Oxidized Pocket Lightning Rod in your inventory"
+     },
+     "source": "craft",
+     "ironman": "Craft over the Weathered Pocket Lightning Rod with Enchanted Copper Blocks (Copper Ingot IX).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Oxidized_Pocket_Lightning_Rod",
+     "note": "+20% of what Weather gives.",
+     "gain": 1,
+     "gain_text": "+20% of Weather Treasure Chance"
+    },
+    {
+     "id": "hotspot_artifact",
+     "name": "Hotspot Artifact",
+     "kind": "accessory",
+     "phase": "Late",
+     "items": [
+      "HOTSPOT_ARTIFACT"
+     ],
+     "have": {
+      "item": [
+       "HOTSPOT_ARTIFACT"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft: Hotspot Ring + Hotspot Water Orb (Clay Ball IX).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hotspot_Artifact",
+     "req": [
+      {
+       "coll": "CLAY_BALL",
+       "min": 9
+      }
+     ],
+     "gain": 0.5,
+     "gain_text": "+0.5 in a Hotspot"
+    },
+    {
+     "id": "snake_eyes",
+     "name": "Snake Eyes (pet item)",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "SNAKE_EYES"
+     ],
+     "have": {
+      "any": [
+       {
+        "item": [
+         "SNAKE_EYES"
+        ]
+       },
+       {
+        "manual": "Snake Eyes on your pet"
+       }
+      ]
+     },
+     "source": "drop",
+     "ironman": "Titanoboa drop (1.1%).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Snake_Eyes",
+     "gain": 1.1,
+     "slot": "pet_item"
+    },
+    {
+     "id": "attr_treasure_fisher",
+     "name": "Treasure Fisher X (attribute)",
+     "kind": "perk",
+     "phase": "Late",
+     "items": [
+      "ATTRIBUTE_SHARD_TREASURE_FISHER;1"
+     ],
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.treasure_fisher",
+        "min": 24
+       },
+       {
+        "manual": "Treasure Fisher at level X in the Hunting Box"
+       }
+      ],
+      "min": 1
+     },
+     "source": "drop",
+     "ironman": "Ghost Crab Shards: fuse Blue Crab + a Rare+ Poltergeist shard (Hunting 20).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Treasure_Fisher",
+     "gain": 1
+    },
+    {
+     "id": "tomb_floodway",
+     "name": "Fish in the Tomb Floodway",
+     "kind": "other",
+     "phase": "Late",
+     "have": {
+      "manual": "Fishing in the Tomb Floodway"
+     },
+     "source": "other",
+     "ironman": "Free: a fishing spot (Galatea).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tomb_Floodway",
+     "gain": 10,
+     "gain_text": "+10 while fishing in the Tomb Floodway"
+    },
+    {
+     "id": "tiki_mask",
+     "name": "Tiki Mask",
+     "kind": "armor",
+     "phase": "End",
+     "items": [
+      "TIKI_MASK"
+     ],
+     "have": {
+      "item": [
+       "TIKI_MASK"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 40
+      }
+     ],
+     "source": "drop",
+     "ironman": "Wiki Tiki drop (Fishing 40).",
+     "note": "Replaces your helmet.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tiki_Mask",
+     "gain": 2,
+     "gain_text": "+2 in a Hotspot"
+    },
+    {
+     "id": "century_cake_seven_seas",
+     "name": "Century Cake of the Seven Seas",
+     "kind": "consumable",
+     "phase": "End",
+     "items": [
+      "EPOCH_CAKE_SEVEN_SEAS"
+     ],
+     "have": {
+      "manual": "Seven Seas Century Cake buff (48 h)"
+     },
+     "source": "event",
+     "ironman": "Raffle of the Century rewards.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Century_Cake_of_the_Seven_Seas",
+     "gain": 1
+    },
+    {
+     "id": "year_of_the_seal",
+     "name": "Year of the Seal",
+     "kind": "other",
+     "phase": "End",
+     "have": {
+      "manual": "Year of the Seal running"
+     },
+     "source": "event",
+     "ironman": "Free: every few SkyBlock years.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Year_of_the_Seal",
+     "gain": 1,
+     "gain_text": "Seal Pet stats double"
+    },
+    {
+     "id": "bobbin_time",
+     "name": "Bobbin' Time V on all armor",
+     "kind": "enchant",
+     "phase": "End",
+     "items": [
+      "ULTIMATE_BOBBIN_TIME;5"
+     ],
+     "have": {
+      "enchant": "ultimate_bobbin_time",
+      "min": 5
+     },
+     "req": [
+      {
+       "skill": "ENCHANTING",
+       "min": 24
+      }
+     ],
+     "source": "craft",
+     "ironman": "Craft Bobbin' Time III from Bobbin' Scriptures (Grim Reaper/Lord Jawbus/Reindrake drop) + 6 Water Orbs; combine to V.",
+     "note": "+20% of your boostable fishing stats with 5 bobbers within 30 blocks (party fishing).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bobbin%27_Time",
+     "gain": 7,
+     "gain_text": "+20% of boostable Treasure Chance with 5 bobbers nearby"
+    }
+   ]
+  },
+  {
+   "id": "trophy_fish_chance",
+   "name": "Trophy Chance",
+   "aliases": [
+    "tpc",
+    "trophy",
+    "trophy chance",
+    "trophy fish"
+   ],
+   "symbol": "♔",
+   "colour": "6",
+   "about": "Multiplies the chance of each Trophy Fish / Trophy Frog: 50 = 1.5x. Caps at 150 (2.5x).",
+   "cap": 150,
+   "steps": [
+    {
+     "id": "starter_lava_rod",
+     "name": "Starter Lava Rod",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "STARTER_LAVA_ROD"
+     ],
+     "have": {
+      "item": [
+       "STARTER_LAVA_ROD",
+       "POLISHED_TOPAZ_ROD",
+       "MAGMA_ROD",
+       "INFERNO_ROD",
+       "HELLFIRE_ROD"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 10
+      }
+     ],
+     "cost": {
+      "coins": 10000
+     },
+     "source": "npc",
+     "ironman": "Odger (Crimson Isle) gives the first one free, then 10,000 coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Starter_Lava_Rod",
+     "gain": 5,
+     "slot": "rod:lava"
+    },
+    {
+     "id": "hot_bait",
+     "name": "Hot Bait",
+     "kind": "consumable",
+     "phase": "Mid",
+     "items": [
+      "HOT_BAIT"
+     ],
+     "have": {
+      "manual": "Fishing with Hot Bait"
+     },
+     "source": "craft",
+     "ironman": "Craft: Blaze Ashes + Magmafish (Magmafish II).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hot_Bait",
+     "gain": 5,
+     "slot": "bait",
+     "note": "Not boosted by Bobbin' Time."
+    },
+    {
+     "id": "trophy_equipment",
+     "name": "Prismarine Necklace, Tropical Cloak, Sponge Belt, Clay Bracelet",
+     "kind": "equipment",
+     "phase": "Mid",
+     "items": [
+      "PRISMARINE_NECKLACE",
+      "CLOWNFISH_CLOAK",
+      "SPONGE_BELT",
+      "CLAY_BRACELET"
+     ],
+     "have": {
+      "item": [
+       "PRISMARINE_NECKLACE",
+       "CLOWNFISH_CLOAK",
+       "SPONGE_BELT",
+       "CLAY_BRACELET"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "coll": "PRISMARINE_SHARD",
+       "min": 7
+      },
+      {
+       "coll": "SPONGE",
+       "min": 5
+      },
+      {
+       "coll": "CLAY_BALL",
+       "min": 4
+      }
+     ],
+     "source": "craft",
+     "ironman": "Collection recipes: Prismarine Shard VII, Tropical Fish VII, Sponge V, Clay Ball IV.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Trophy_Chance",
+     "gain": 4,
+     "gain_text": "+1 each piece"
+    },
+    {
+     "id": "bronze_hunter_armor",
+     "name": "Bronze Hunter Armor",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "BRONZE_HUNTER_HELMET",
+      "BRONZE_HUNTER_CHESTPLATE",
+      "BRONZE_HUNTER_LEGGINGS",
+      "BRONZE_HUNTER_BOOTS"
+     ],
+     "have": {
+      "item": [
+       "BRONZE_HUNTER_HELMET",
+       "BRONZE_HUNTER_CHESTPLATE",
+       "BRONZE_HUNTER_LEGGINGS",
+       "BRONZE_HUNTER_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "manual": "Novice Trophy Fisher rank with Odger"
+      }
+     ],
+     "cost": {
+      "coins": 400000
+     },
+     "source": "npc",
+     "ironman": "Odger gives one set free at Novice Trophy Fisher, then 100,000 coins a piece. Stars come from trophy fish at Odger.",
+     "note": "2+ pieces stop Sea Creatures (good for trophy and treasure fishing, bad for SCC).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bronze_Hunter_Armor",
+     "gain": 5,
+     "slot": "armor",
+     "gain_text": "+3 / +4 / +5 for 2 / 3 / 4 pieces"
+    },
+    {
+     "id": "odgers_bronze_tooth",
+     "name": "Odger's Bronze Tooth",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "ODGERS_BRONZE_TOOTH"
+     ],
+     "have": {
+      "item": [
+       "ODGERS_BRONZE_TOOTH",
+       "ODGERS_SILVER_TOOTH",
+       "ODGERS_GOLD_TOOTH",
+       "ODGERS_DIAMOND_TOOTH"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Odger sells it for 100,000 coins after the matching Trophy Fisher rank.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Odger%27s_Bronze_Tooth",
+     "cost": {
+      "coins": 100000
+     },
+     "gain": 1,
+     "slot": "acc:odger"
+    },
+    {
+     "id": "applicant_statement",
+     "name": "Applicant's Statement",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "APPLICANT_STATEMENT"
+     ],
+     "have": {
+      "item": [
+       "APPLICANT_STATEMENT",
+       "STUDENT_STUDIES",
+       "MASTER_THESIS",
+       "PHD_GRIMOIRE"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Researcher Ribery (Lotus Atoll) for 100,000 coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Applicant%27s_Statement",
+     "cost": {
+      "coins": 100000
+     },
+     "gain": 1,
+     "slot": "acc:thesis"
+    },
+    {
+     "id": "attr_trophy_hunter",
+     "name": "Trophy Hunter X (attribute)",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [
+      "ATTRIBUTE_SHARD_TROPHY_HUNTER;1"
+     ],
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.trophy_hunter",
+        "min": 32
+       },
+       {
+        "manual": "Trophy Hunter at level X in the Hunting Box"
+       }
+      ],
+      "min": 1
+     },
+     "source": "drop",
+     "ironman": "Fire Eel Shards: Fire Eel kills or fuse Eel + Moray Eel.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Trophy_Hunter",
+     "gain": 20,
+     "gain_text": "+2 per level"
+    },
+    {
+     "id": "trophy_line",
+     "name": "Trophy Line",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "TROPHY_LINE"
+     ],
+     "have": {
+      "any": [
+       {
+        "item": [
+         "TROPHY_LINE"
+        ]
+       },
+       {
+        "manual": "Trophy Line on your rod"
+       }
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from 6 Gold Lotus (Lotus IX).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Trophy_Line",
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 20
+      },
+      {
+       "coll": "LOTUS",
+       "min": 9
+      }
+     ],
+     "gain": 5
+    },
+    {
+     "id": "red_sweater",
+     "name": "Red Sweater",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "RED_SWEATER"
+     ],
+     "have": {
+      "item": [
+       "RED_SWEATER"
+      ]
+     },
+     "req": [
+      {
+       "coll": "LOTUS",
+       "min": 2
+      }
+     ],
+     "source": "craft",
+     "ironman": "Craft from 64 Lotus + 128 Redstone (Lotus II).",
+     "note": "Takes an armor slot.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Red_Sweater",
+     "gain": 4
+    },
+    {
+     "id": "silver_hunter_armor",
+     "name": "Silver Hunter Armor",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "SILVER_HUNTER_HELMET",
+      "SILVER_HUNTER_CHESTPLATE",
+      "SILVER_HUNTER_LEGGINGS",
+      "SILVER_HUNTER_BOOTS"
+     ],
+     "have": {
+      "item": [
+       "SILVER_HUNTER_HELMET",
+       "SILVER_HUNTER_CHESTPLATE",
+       "SILVER_HUNTER_LEGGINGS",
+       "SILVER_HUNTER_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "manual": "Adept Trophy Fisher rank with Odger"
+      }
+     ],
+     "cost": {
+      "coins": 2000000
+     },
+     "source": "npc",
+     "ironman": "Odger gives one set free at Adept Trophy Fisher, then 500,000 coins a piece. Stars come from trophy fish at Odger.",
+     "note": "2+ pieces stop Sea Creatures (good for trophy and treasure fishing, bad for SCC).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Silver_Hunter_Armor",
+     "gain": 5,
+     "slot": "armor",
+     "gain_text": "+5 / +7.5 / +10 for 2 / 3 / 4 pieces"
+    },
+    {
+     "id": "odgers_silver_tooth",
+     "name": "Odger's Silver Tooth",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "ODGERS_SILVER_TOOTH"
+     ],
+     "have": {
+      "item": [
+       "ODGERS_SILVER_TOOTH",
+       "ODGERS_GOLD_TOOTH",
+       "ODGERS_DIAMOND_TOOTH"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Odger sells it for 500,000 coins after the matching Trophy Fisher rank.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Odger%27s_Bronze_Tooth",
+     "cost": {
+      "coins": 500000
+     },
+     "gain": 1,
+     "slot": "acc:odger"
+    },
+    {
+     "id": "student_studies",
+     "name": "Student's Studies",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "STUDENT_STUDIES"
+     ],
+     "have": {
+      "item": [
+       "STUDENT_STUDIES",
+       "MASTER_THESIS",
+       "PHD_GRIMOIRE"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Researcher Ribery (Lotus Atoll) for 250,000 coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Student%27s_Studies",
+     "cost": {
+      "coins": 250000
+     },
+     "gain": 1,
+     "slot": "acc:thesis"
+    },
+    {
+     "id": "attr_lotus_trophy",
+     "name": "Lotus Trophy X (attribute)",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [
+      "ATTRIBUTE_SHARD_LOTUS_TROPHY;1"
+     ],
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.lotus_trophy",
+        "min": 96
+       },
+       {
+        "manual": "Lotus Trophy at level X in the Hunting Box"
+       }
+      ],
+      "min": 1
+     },
+     "source": "drop",
+     "ironman": "Lotusfish Shards: traps on the Lotus Atoll.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Lotus_Trophy",
+     "note": "Lotus Atoll only.",
+     "gain": 10,
+     "gain_text": "+10 on the Lotus Atoll"
+    },
+    {
+     "id": "hotspot",
+     "name": "Fish in a Hotspot of that stat",
+     "kind": "other",
+     "phase": "Mid",
+     "items": [
+      "HOTSPOT_RADAR"
+     ],
+     "have": {
+      "manual": "Fishing in a matching Hotspot"
+     },
+     "source": "other",
+     "ironman": "Hotspots appear on the Hub, Spider's Den, Crimson Isle, Bayou and other fishing waters; the Hotspot Radar finds them.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fishing_Hotspot",
+     "gain": 5,
+     "gain_text": "+5 in a Trophy Hotspot"
+    },
+    {
+     "id": "hotspot_sinker",
+     "name": "Hotspot Sinker",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "HOTSPOT_SINKER"
+     ],
+     "have": {
+      "any": [
+       {
+        "item": [
+         "HOTSPOT_SINKER"
+        ]
+       },
+       {
+        "manual": "Hotspot Sinker on your rod"
+       }
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft: 16 Seared Escargot + 8 Singed Powder + Enchanted Clay Block (Fishing 20).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hotspot_Sinker",
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 20
+      }
+     ],
+     "note": "Doubles a Hotspot's bonus while fishing in one.",
+     "gain": 5,
+     "gain_text": "+5 more in a Trophy Hotspot"
+    },
+    {
+     "id": "weather",
+     "name": "Fish during the best Weather",
+     "kind": "other",
+     "phase": "Mid",
+     "have": {
+      "manual": "Fishing during the matching Weather"
+     },
+     "source": "other",
+     "ironman": "Free: wait for the island weather (Blizzard on Jerry's Workshop is the strongest).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Weather",
+     "gain": 5,
+     "gain_text": "+2.5 to +5 (Hellstorm / Blossoming)"
+    },
+    {
+     "id": "pet_kuudra",
+     "name": "Legendary Kuudra Pet (Lvl 100)",
+     "kind": "pet",
+     "phase": "Late",
+     "icon": "PET_KUUDRA",
+     "items": [
+      "KUUDRA;4"
+     ],
+     "have": {
+      "pet": "KUUDRA",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "quest",
+     "ironman": "Unlocked in the Kuudra collection (Kuudra I); upgrade with Kuudra Chunks.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Kuudra_Pet",
+     "note": "Works from the pet menu (no need to equip it) while on the Crimson Isle.",
+     "gain": 20,
+     "gain_text": "+20 on the Crimson Isle (from the pet menu)"
+    },
+    {
+     "id": "magma_rod",
+     "name": "Magma Rod",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "MAGMA_ROD"
+     ],
+     "have": {
+      "item": [
+       "MAGMA_ROD",
+       "INFERNO_ROD",
+       "HELLFIRE_ROD"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 27
+      },
+      {
+       "coll": "MAGMA_FISH",
+       "min": 4
+      }
+     ],
+     "cost": {
+      "items": {
+       "MAGMA_FISH_SILVER": 10
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft: 3 Sticks + 10 Silver Magmafish (Magmafish IV; fillet Trophy Fish at Odger).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Magma_Rod",
+     "gain": 10,
+     "slot": "rod:lava"
+    },
+    {
+     "id": "pearl_of_the_lotus",
+     "name": "Pearl of the Lotus",
+     "kind": "perk",
+     "phase": "Late",
+     "have": {
+      "manual": "Pearl of the Lotus earned (Lotus Atoll final chapter)"
+     },
+     "source": "quest",
+     "ironman": "Finish the last Lotus Atoll chapter.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ship",
+     "gain": 2.5
+    },
+    {
+     "id": "inferno_rod",
+     "name": "Inferno Rod",
+     "kind": "upgrade",
+     "phase": "Late",
+     "items": [
+      "INFERNO_ROD"
+     ],
+     "have": {
+      "item": [
+       "INFERNO_ROD",
+       "HELLFIRE_ROD"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 30
+      },
+      {
+       "coll": "MAGMA_FISH",
+       "min": 8
+      }
+     ],
+     "cost": {
+      "items": {
+       "MAGMA_ROD": 1,
+       "MAGMA_FISH_GOLD": 16
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft: Magma Rod + 16 Gold Magmafish (Magmafish VIII).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Inferno_Rod",
+     "gain": 5,
+     "slot": "rod:lava"
+    },
+    {
+     "id": "gold_hunter_armor",
+     "name": "Gold Hunter Armor",
+     "kind": "armor",
+     "phase": "Late",
+     "items": [
+      "GOLD_HUNTER_HELMET",
+      "GOLD_HUNTER_CHESTPLATE",
+      "GOLD_HUNTER_LEGGINGS",
+      "GOLD_HUNTER_BOOTS"
+     ],
+     "have": {
+      "item": [
+       "GOLD_HUNTER_HELMET",
+       "GOLD_HUNTER_CHESTPLATE",
+       "GOLD_HUNTER_LEGGINGS",
+       "GOLD_HUNTER_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "manual": "Expert Trophy Fisher rank with Odger"
+      }
+     ],
+     "cost": {
+      "coins": 4000000
+     },
+     "source": "npc",
+     "ironman": "Odger gives one set free at Expert Trophy Fisher, then 1,000,000 coins a piece. Stars come from trophy fish at Odger.",
+     "note": "2+ pieces stop Sea Creatures (good for trophy and treasure fishing, bad for SCC).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Gold_Hunter_Armor",
+     "gain": 10,
+     "slot": "armor",
+     "gain_text": "+10 / +15 / +20 for 2 / 3 / 4 pieces"
+    },
+    {
+     "id": "odgers_gold_tooth",
+     "name": "Odger's Gold Tooth",
+     "kind": "accessory",
+     "phase": "Late",
+     "items": [
+      "ODGERS_GOLD_TOOTH"
+     ],
+     "have": {
+      "item": [
+       "ODGERS_GOLD_TOOTH",
+       "ODGERS_DIAMOND_TOOTH"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Odger sells it for 1,000,000 coins after the matching Trophy Fisher rank.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Odger%27s_Bronze_Tooth",
+     "cost": {
+      "coins": 1000000
+     },
+     "gain": 1,
+     "slot": "acc:odger"
+    },
+    {
+     "id": "master_thesis",
+     "name": "Master's Thesis",
+     "kind": "accessory",
+     "phase": "Late",
+     "items": [
+      "MASTER_THESIS"
+     ],
+     "have": {
+      "item": [
+       "MASTER_THESIS",
+       "PHD_GRIMOIRE"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Researcher Ribery (Lotus Atoll) for 500,000 coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Master%27s_Thesis",
+     "cost": {
+      "coins": 500000
+     },
+     "gain": 1,
+     "slot": "acc:thesis"
+    },
+    {
+     "id": "pet_spinosaurus",
+     "name": "Legendary Spinosaurus Pet (Lvl 100)",
+     "kind": "pet",
+     "phase": "Late",
+     "icon": "PET_SPINOSAURUS",
+     "items": [
+      "SPINOSAURUS;4"
+     ],
+     "have": {
+      "pet": "SPINOSAURUS",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "forge",
+     "ironman": "Forge (HotM 7, 7 days) after donating a Spine Fossil to Dr. Stone: Spine Fossil + Flawless Aquamarine.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spinosaurus_Pet",
+     "req": [
+      {
+       "hotm": true,
+       "min": 7
+      }
+     ],
+     "note": "Base stats +50% during any Weather.",
+     "gain": 5,
+     "slot": "pet",
+     "gain_text": "+5 (+7.5 during Weather)"
+    },
+    {
+     "id": "blizzard_mixin",
+     "name": "Blizzard in a Bottle mixin",
+     "kind": "consumable",
+     "phase": "Late",
+     "items": [
+      "BLIZZARD_BOTTLE"
+     ],
+     "have": {
+      "manual": "Blizzard in a Bottle active"
+     },
+     "source": "craft",
+     "ironman": "Craft: Walnuts + Ice Hunks + Hilt of True Ice.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blizzard_in_a_Bottle_Mixin",
+     "note": "+10% of what Weather gives.",
+     "gain": 0.5,
+     "gain_text": "+10% of Weather Trophy Chance"
+    },
+    {
+     "id": "umberella",
+     "name": "Umberella",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "UMBERELLA"
+     ],
+     "have": {
+      "manual": "Standing near a deployed Umberella"
+     },
+     "source": "craft",
+     "ironman": "Craft from 6 Refined Umber + Stick (Umber IX).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Umberella",
+     "note": "+5, doubled during rain.",
+     "req": [
+      {
+       "coll": "UMBER",
+       "min": 9
+      }
+     ],
+     "gain": 10,
+     "gain_text": "+5 near it, +10 during rain"
+    },
+    {
+     "id": "frogcoin",
+     "name": "Frogcoin donation",
+     "kind": "other",
+     "phase": "Late",
+     "items": [
+      "FROGCOIN"
+     ],
+     "have": {
+      "manual": "Frogcoin bonus active"
+     },
+     "source": "drop",
+     "ironman": "Frogcoins drop from Lotus Guardians (5%); donate them in the Lotus Eater's Cave.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Frogcoin",
+     "gain": 5,
+     "gain_text": "chance to give +5"
+    },
+    {
+     "id": "diamond_froggles",
+     "name": "Diamond Froggles",
+     "kind": "armor",
+     "phase": "Late",
+     "items": [
+      "FROGGLES_DIAMOND"
+     ],
+     "have": {
+      "item": [
+       "FROGGLES_DIAMOND"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 25
+      },
+      {
+       "coll": "LOTUS",
+       "min": 11
+      }
+     ],
+     "source": "craft",
+     "ironman": "Craft Froggles -> Silver -> Golden -> Diamond from Lotus (Lotus I, IV, VII, XI).",
+     "note": "Wormhole bonus; the wiki suggests 3 Diamond Hunter pieces + these.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Froggles",
+     "gain": 7.5,
+     "gain_text": "+7.5 in Wormholes; wear with 3 Diamond Hunter pieces"
+    },
+    {
+     "id": "reforge_geometric",
+     "name": "Geometric Froggles (Geometric Oddity)",
+     "kind": "reforge",
+     "phase": "Late",
+     "items": [
+      "GEOMETRIC_ODDITY"
+     ],
+     "have": {
+      "any": [
+       {
+        "reforge": "geometric",
+        "on": [
+         "FROGGLES",
+         "FROGGLES_SILVER",
+         "FROGGLES_GOLD",
+         "FROGGLES_DIAMOND"
+        ]
+       },
+       {
+        "manual": "Geometric reforge applied"
+       }
+      ]
+     },
+     "source": "npc",
+     "ironman": "Craft the Geometric Oddity (Frogcoins, Rusty Coins, Treasure Bait, Reverse Reforge Stone Core).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Geometric_Oddity",
+     "gain": 3,
+     "gain_text": "+3 Legendary, +4 Mythic Froggles"
+    },
+    {
+     "id": "phd_grimoire",
+     "name": "PhD's Grimoire",
+     "kind": "accessory",
+     "phase": "Late",
+     "items": [
+      "PHD_GRIMOIRE"
+     ],
+     "have": {
+      "item": [
+       "PHD_GRIMOIRE"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Researcher Ribery (Lotus Atoll) for 1,000,000 coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/PhD%27s_Grimoire",
+     "cost": {
+      "coins": 1000000
+     },
+     "gain": 1,
+     "slot": "acc:thesis"
+    },
+    {
+     "id": "hellfire_rod",
+     "name": "Hellfire Rod",
+     "kind": "upgrade",
+     "phase": "End",
+     "items": [
+      "HELLFIRE_ROD"
+     ],
+     "have": {
+      "item": [
+       "HELLFIRE_ROD"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 35
+      },
+      {
+       "coll": "MAGMA_FISH",
+       "min": 12
+      }
+     ],
+     "cost": {
+      "items": {
+       "INFERNO_ROD": 1,
+       "MAGMA_FISH_GOLD": 80
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft: Inferno Rod + 80 Gold Magmafish, or + 4 Diamond Magmafish (Magmafish XII).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hellfire_Rod",
+     "gain": 5,
+     "slot": "rod:lava"
+    },
+    {
+     "id": "hellfire_stars",
+     "name": "Star the Hellfire Rod to 10",
+     "kind": "upgrade",
+     "phase": "End",
+     "items": [
+      "HELLFIRE_ROD"
+     ],
+     "levels": {
+      "max": 10,
+      "now": {
+       "attr": "upgrade_level",
+       "on": [
+        "HELLFIRE_ROD"
+       ]
+      },
+      "gain": 0.5
+     },
+     "source": "upgrade",
+     "ironman": "Crimson Essence (Kuudra, Crimson Isle) + Magmafish at the Blacksmith/anvil; stars 6-10 also need Heavy Pearls.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hellfire_Rod",
+     "gain": 5
+    },
+    {
+     "id": "diamond_hunter_armor",
+     "name": "Diamond Hunter Armor",
+     "kind": "armor",
+     "phase": "End",
+     "items": [
+      "DIAMOND_HUNTER_HELMET",
+      "DIAMOND_HUNTER_CHESTPLATE",
+      "DIAMOND_HUNTER_LEGGINGS",
+      "DIAMOND_HUNTER_BOOTS"
+     ],
+     "have": {
+      "item": [
+       "DIAMOND_HUNTER_HELMET",
+       "DIAMOND_HUNTER_CHESTPLATE",
+       "DIAMOND_HUNTER_LEGGINGS",
+       "DIAMOND_HUNTER_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "manual": "Master Trophy Fisher rank with Odger"
+      }
+     ],
+     "cost": {
+      "coins": 10000000
+     },
+     "source": "npc",
+     "ironman": "Odger gives one set free at Master Trophy Fisher, then 2,500,000 coins a piece. Stars come from trophy fish at Odger.",
+     "note": "2+ pieces stop Sea Creatures (good for trophy and treasure fishing, bad for SCC).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Diamond_Hunter_Armor",
+     "gain": 10,
+     "slot": "armor",
+     "gain_text": "+20 / +25 / +30 for 2 / 3 / 4 pieces"
+    },
+    {
+     "id": "odgers_diamond_tooth",
+     "name": "Odger's Diamond Tooth",
+     "kind": "accessory",
+     "phase": "End",
+     "items": [
+      "ODGERS_DIAMOND_TOOTH"
+     ],
+     "have": {
+      "item": [
+       "ODGERS_DIAMOND_TOOTH"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Odger sells it for 2,500,000 coins after the matching Trophy Fisher rank.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Odger%27s_Bronze_Tooth",
+     "cost": {
+      "coins": 2500000
+     },
+     "gain": 1,
+     "slot": "acc:odger"
+    },
+    {
+     "id": "pet_frog",
+     "name": "Mythic Frog Pet (Lvl 100)",
+     "kind": "pet",
+     "phase": "End",
+     "icon": "PET_FROG",
+     "items": [
+      "FROG;5"
+     ],
+     "have": {
+      "pet": "FROG",
+      "rarity": "MYTHIC",
+      "min": 100
+     },
+     "source": "npc",
+     "ironman": "Agatha (Galatea) for 20 Agatha's Coupons; upgrade at Kat.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Frog_Pet",
+     "gain": 5,
+     "gain_text": "+5 (Mythic)",
+     "note": "Another pet choice; Spinosaurus with a Hephaestus Relic is better in Weather."
+    },
+    {
+     "id": "hephaestus_relic",
+     "name": "Hephaestus Relic (pet item)",
+     "kind": "item",
+     "phase": "End",
+     "items": [
+      "HEPHAESTUS_RELIC"
+     ],
+     "have": {
+      "any": [
+       {
+        "item": [
+         "HEPHAESTUS_RELIC"
+        ]
+       },
+       {
+        "manual": "Hephaestus Relic on your pet"
+       }
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft: 3 Minos Relics (Minos Champion, needs a Legendary Griffin) + Hephaestus Anvil.",
+     "note": "+50% to all pet base stats.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hephaestus_Relic",
+     "gain": 3.75,
+     "gain_text": "+50% pet stats (Spinosaurus in Weather: +11.25 total)"
+    },
+    {
+     "id": "bobbin_time",
+     "name": "Bobbin' Time V on all armor",
+     "kind": "enchant",
+     "phase": "End",
+     "items": [
+      "ULTIMATE_BOBBIN_TIME;5"
+     ],
+     "have": {
+      "enchant": "ultimate_bobbin_time",
+      "min": 5
+     },
+     "req": [
+      {
+       "skill": "ENCHANTING",
+       "min": 24
+      }
+     ],
+     "source": "craft",
+     "ironman": "Craft Bobbin' Time III from Bobbin' Scriptures (Grim Reaper/Lord Jawbus/Reindrake drop) + 6 Water Orbs; combine to V.",
+     "note": "+20% of your boostable fishing stats with 5 bobbers within 30 blocks (party fishing).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bobbin%27_Time",
+     "gain": 25,
+     "gain_text": "+20% of boostable Trophy Chance with 5 bobbers nearby"
+    }
+   ]
+  },
+  {
+   "id": "double_hook_chance",
+   "name": "Double Hook Chance",
+   "aliases": [
+    "dhc",
+    "double hook"
+   ],
+   "symbol": "⚓",
+   "colour": "9",
+   "about": "Chance to fish up two Sea Creatures at once. Caps at 100.",
+   "cap": 100,
+   "steps": [
+    {
+     "id": "hotspot",
+     "name": "Fish in a Hotspot of that stat",
+     "kind": "other",
+     "phase": "Mid",
+     "items": [
+      "HOTSPOT_RADAR"
+     ],
+     "have": {
+      "manual": "Fishing in a matching Hotspot"
+     },
+     "source": "other",
+     "ironman": "Hotspots appear on the Hub, Spider's Den, Crimson Isle, Bayou and other fishing waters; the Hotspot Radar finds them.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fishing_Hotspot",
+     "gain": 2,
+     "gain_text": "+2 in a Double Hook Hotspot"
+    },
+    {
+     "id": "hotspot_sinker",
+     "name": "Hotspot Sinker",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "HOTSPOT_SINKER"
+     ],
+     "have": {
+      "any": [
+       {
+        "item": [
+         "HOTSPOT_SINKER"
+        ]
+       },
+       {
+        "manual": "Hotspot Sinker on your rod"
+       }
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft: 16 Seared Escargot + 8 Singed Powder + Enchanted Clay Block (Fishing 20).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hotspot_Sinker",
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 20
+      }
+     ],
+     "note": "Doubles a Hotspot's bonus while fishing in one.",
+     "gain": 2,
+     "gain_text": "+2 more in a Double Hook Hotspot"
+    },
+    {
+     "id": "attr_bayou_hook",
+     "name": "Bayou Hook X (attribute)",
+     "kind": "perk",
+     "phase": "Late",
+     "items": [
+      "ATTRIBUTE_SHARD_BAYOU_BITER;1"
+     ],
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.bayou_hook",
+        "min": 24
+       },
+       {
+        "manual": "Bayou Hook at level X in the Hunting Box"
+       }
+      ],
+      "min": 1
+     },
+     "source": "drop",
+     "ironman": "Titanoboa Shards (Charm, Bayou traps).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bayou_Hook",
+     "note": "Fishing islands only.",
+     "gain": 5,
+     "gain_text": "+5 on Fishing islands"
+    },
+    {
+     "id": "attr_loch_hook",
+     "name": "Loch Hook X (attribute)",
+     "kind": "perk",
+     "phase": "Late",
+     "items": [
+      "ATTRIBUTE_SHARD_LOCH_HOOK;1"
+     ],
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.loch_hook",
+        "min": 24
+       },
+       {
+        "manual": "Loch Hook at level X in the Hunting Box"
+       }
+      ],
+      "min": 1
+     },
+     "source": "drop",
+     "ironman": "Nessie Shards (Charm).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Loch_Hook",
+     "note": "Foraging islands only.",
+     "gain": 5,
+     "gain_text": "+5 on Foraging islands"
+    },
+    {
+     "id": "pet_ammonite",
+     "name": "Legendary Ammonite Pet (Lvl 100, HotM 10)",
+     "kind": "pet",
+     "phase": "Late",
+     "icon": "PET_AMMONITE",
+     "items": [
+      "AMMONITE;4"
+     ],
+     "have": {
+      "pet": "AMMONITE",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "forge",
+     "ironman": "Forge (HotM 4, 3 days): Helix Fossil (Glacite Mineshafts) + 300,000 coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ammonite_Pet",
+     "req": [
+      {
+       "hotm": true,
+       "min": 4
+      }
+     ],
+     "note": "+1 Sea Creature Chance per HotM level, so it needs HotM 10 for the full +15.",
+     "gain": 5,
+     "gain_text": "+0.5 per HotM level in the Crystal Hollows"
+    },
+    {
+     "id": "pet_bat",
+     "name": "Mythic Bat Pet (Lvl 100)",
+     "kind": "pet",
+     "phase": "Late",
+     "icon": "PET_BAT",
+     "items": [
+      "BAT;5"
+     ],
+     "have": {
+      "pet": "BAT",
+      "rarity": "MYTHIC",
+      "min": 100
+     },
+     "source": "craft",
+     "ironman": "Craft (Mushroom III) and upgrade at Kat; Mythic needs a Vampire Fang.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bat_Pet",
+     "note": "Its Double Hook Chance only counts against Spooky sea creatures.",
+     "gain": 5,
+     "gain_text": "+5 against Spooky sea creatures"
+    },
+    {
+     "id": "attr_crimson_hook",
+     "name": "Crimson Hook X (attribute)",
+     "kind": "perk",
+     "phase": "End",
+     "items": [
+      "ATTRIBUTE_SHARD_DOUBLE_HOOK;1"
+     ],
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.crimson_hook",
+        "min": 24
+       },
+       {
+        "manual": "Crimson Hook at level X in the Hunting Box"
+       }
+      ],
+      "min": 1
+     },
+     "source": "drop",
+     "ironman": "Lord Jawbus Shards (Charm, Black Hole, Kuudra).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Crimson_Hook",
+     "note": "Combat islands (Crimson Isle) only.",
+     "gain": 5,
+     "gain_text": "+5 on Combat islands (Crimson Isle)"
+    },
+    {
+     "id": "titan_line",
+     "name": "Titan Line",
+     "kind": "item",
+     "phase": "End",
+     "items": [
+      "TITAN_LINE"
+     ],
+     "have": {
+      "any": [
+       {
+        "item": [
+         "TITAN_LINE"
+        ]
+       },
+       {
+        "manual": "Titan Line on your rod"
+       }
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft: Condensed Lily Pad + Bayou Water Orb + Titanoboa Shed (Fishing 35).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Titan_Line",
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 35
+      }
+     ],
+     "gain": 2
+    },
+    {
+     "id": "tiki_mask",
+     "name": "Tiki Mask",
+     "kind": "armor",
+     "phase": "End",
+     "items": [
+      "TIKI_MASK"
+     ],
+     "have": {
+      "item": [
+       "TIKI_MASK"
+      ]
+     },
+     "req": [
+      {
+       "skill": "FISHING",
+       "min": 40
+      }
+     ],
+     "source": "drop",
+     "ironman": "Wiki Tiki drop (Fishing 40).",
+     "note": "Replaces your helmet.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tiki_Mask",
+     "gain": 2,
+     "gain_text": "+2 in a Hotspot"
+    },
+    {
+     "id": "burnt_texts",
+     "name": "Burnt Texts (pet item)",
+     "kind": "item",
+     "phase": "End",
+     "items": [
+      "BURNT_TEXTS"
+     ],
+     "have": {
+      "any": [
+       {
+        "item": [
+         "BURNT_TEXTS"
+        ]
+       },
+       {
+        "manual": "Burnt Texts on your pet"
+       }
+      ]
+     },
+     "source": "drop",
+     "ironman": "Ragnarok drop (1%).",
+     "note": "-50 Fishing Speed, and it replaces your other pet item.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Burnt_Texts",
+     "gain": 5
+    },
+    {
+     "id": "giant_fishing_rod",
+     "name": "Giant Fishing Rod",
+     "kind": "item",
+     "phase": "End",
+     "items": [
+      "GIANT_FISHING_ROD"
+     ],
+     "have": {
+      "item": [
+       "GIANT_FISHING_ROD"
+      ]
+     },
+     "source": "event",
+     "ironman": "Win it in Shen's Auction (top 10 bidders get one); bidding uses your own coins, so it works on Ironman.",
+     "note": "Replaces your main rod: about -16.8 Sea Creature Chance vs a Hellfire Rod.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Giant_Fishing_Rod",
+     "gain": 10
+    },
+    {
+     "id": "marina",
+     "name": "Mayor Marina",
+     "kind": "other",
+     "phase": "End",
+     "have": {
+      "manual": "Marina is mayor (or a minister with the perk)"
+     },
+     "source": "event",
+     "ironman": "Election: vote Marina (Luck of the Sea 2.0, Double Trouble, Fishing XP Buff).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Marina",
+     "gain": 16.7,
+     "gain_text": "+0.1 per Sea Creature Chance (Double Trouble), about +16.7 at max SCC"
+    },
+    {
+     "id": "bobbin_time",
+     "name": "Bobbin' Time V on all armor",
+     "kind": "enchant",
+     "phase": "End",
+     "items": [
+      "ULTIMATE_BOBBIN_TIME;5"
+     ],
+     "have": {
+      "enchant": "ultimate_bobbin_time",
+      "min": 5
+     },
+     "req": [
+      {
+       "skill": "ENCHANTING",
+       "min": 24
+      }
+     ],
+     "source": "craft",
+     "ironman": "Craft Bobbin' Time III from Bobbin' Scriptures (Grim Reaper/Lord Jawbus/Reindrake drop) + 6 Water Orbs; combine to V.",
+     "note": "+20% of your boostable fishing stats with 5 bobbers within 30 blocks (party fishing).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bobbin%27_Time",
+     "gain": 7,
+     "gain_text": "+20% of boostable Double Hook Chance with 5 bobbers nearby"
+    }
+   ]
+  },
+  {
+   "id": "fishing_wisdom",
+   "name": "Fishing Wisdom",
+   "aliases": [
+    "fishing wisdom",
+    "fw"
+   ],
+   "symbol": "☯",
+   "colour": "3",
+   "about": "More Fishing XP: 50 = 1.5x. Expertise multiplies on top of the rest.",
+   "steps": [
+    {
+     "id": "chumming_talisman",
+     "name": "Chumming Talisman",
+     "kind": "accessory",
+     "phase": "Early",
+     "items": [
+      "CHUMMING_TALISMAN"
+     ],
+     "have": {
+      "item": [
+       "CHUMMING_TALISMAN"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Moby (Mushroom Desert) for 32 Full Chum Buckets.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Chumming_Talisman",
+     "cost": {
+      "items": {
+       "FULL_CHUM_BUCKET": 32
+      }
+     },
+     "gain": 1
+    },
+    {
+     "id": "booster_cookie",
+     "name": "Booster Cookie",
+     "kind": "consumable",
+     "phase": "Early",
+     "items": [
+      "BOOSTER_COOKIE"
+     ],
+     "have": {
+      "manual": "Cookie Buff active"
+     },
+     "source": "shop",
+     "ironman": "Ironman can buy Booster Cookies on the Bazaar, or 325 Gems in the Community Shop.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Booster_Cookie",
+     "gain": 25
+    },
+    {
+     "id": "expertise",
+     "name": "Expertise I-X",
+     "kind": "enchant",
+     "phase": "Mid",
+     "levels": {
+      "max": 10,
+      "now": {
+       "enchant": "expertise",
+       "on": [
+        "FISHING_ROD",
+        "CHALLENGE_ROD",
+        "CHAMP_ROD",
+        "LEGEND_ROD",
+        "ROD_OF_THE_SEA",
+        "GIANT_FISHING_ROD",
+        "DIRT_ROD",
+        "STARTER_LAVA_ROD",
+        "POLISHED_TOPAZ_ROD",
+        "MAGMA_ROD",
+        "INFERNO_ROD",
+        "HELLFIRE_ROD"
+       ]
+      },
+      "gain": 2
+     },
+     "source": "craft",
+     "ironman": "Expertise I book from Elizabeth (4,000 Bits); it levels up by killing sea creatures with the rod (X at 15,000 kills).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Expertise",
+     "note": "Its Fishing Wisdom multiplies the rest of your Fishing Wisdom.",
+     "gain": 20
+    },
+    {
+     "id": "fishing_xp_potion",
+     "name": "Fishing XP Boost III Potion",
+     "kind": "consumable",
+     "phase": "Mid",
+     "items": [
+      "POTION_FISHING_XP_BOOST;3"
+     ],
+     "have": {
+      "manual": "Fishing XP Boost III active"
+     },
+     "source": "craft",
+     "ironman": "Brew it (Alchemy): Prismarine Crystals line, or from God Potions.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fishing_XP_Boost_Potion",
+     "gain": 20,
+     "gain_text": "+5 / +10 / +20 for I / II / III"
+    },
+    {
+     "id": "pet_squid",
+     "name": "Legendary Squid Pet (Lvl 100)",
+     "kind": "pet",
+     "phase": "Mid",
+     "icon": "PET_SQUID",
+     "items": [
+      "SQUID;4"
+     ],
+     "have": {
+      "pet": "SQUID",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "drop",
+     "ironman": "Inkling drop (0.5%) / rare fishing catch; upgrade at Kat.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Squid_Pet",
+     "gain": 30,
+     "slot": "pet"
+    },
+    {
+     "id": "ship_crew",
+     "name": "Ship: Captain Baha + Bronze ship parts",
+     "kind": "upgrade",
+     "phase": "Mid",
+     "items": [
+      "BRONZE_SHIP_HELM",
+      "BRONZE_SHIP_ENGINE",
+      "BRONZE_SHIP_HULL"
+     ],
+     "have": {
+      "manual": "Captain Baha in your Ship Crew and the 3 Bronze ship parts installed"
+     },
+     "source": "craft",
+     "ironman": "Bronze Ship Helm/Hull: craft from Bronze Bowls + Torn Cloth/logs; Engine: Junker Joel (64 Rusty Coins + 8 Belt Buckles). Baha joins on the Lotus Atoll.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ship",
+     "gain": 2,
+     "gain_text": "+0.5 Captain Baha, +0.5 per Bronze part"
+    },
+    {
+     "id": "attr_sea_wisdom",
+     "name": "Sea Wisdom X (attribute)",
+     "kind": "perk",
+     "phase": "Mid",
+     "items": [
+      "ATTRIBUTE_SHARD_FISHING_EXPERIENCE;1"
+     ],
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.sea_wisdom",
+        "min": 32
+       },
+       {
+        "manual": "Sea Wisdom at level X in the Hunting Box"
+       }
+      ],
+      "min": 1
+     },
+     "source": "drop",
+     "ironman": "Loch Emperor Shards (Black Hole, Charm).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sea_Wisdom",
+     "gain": 5,
+     "gain_text": "+0.5 per level"
+    },
+    {
+     "id": "agarimoo_artifact",
+     "name": "Agarimoo Artifact",
+     "kind": "accessory",
+     "phase": "Late",
+     "items": [
+      "AGARIMOO_ARTIFACT"
+     ],
+     "have": {
+      "item": [
+       "AGARIMOO_ARTIFACT"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft: Ring + 512 Agarimoo Tongues.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Agarimoo_Artifact",
+     "gain": 1
+    },
+    {
+     "id": "lighter_blue_abicase",
+     "name": "Lighter Blue™ Abicase",
+     "kind": "accessory",
+     "phase": "Late",
+     "items": [
+      "ABICASE_BLUE_AQUA"
+     ],
+     "have": {
+      "item": [
+       "ABICASE_BLUE_AQUA"
+      ]
+     },
+     "source": "shop",
+     "ironman": "Elizabeth (Community Shop) for 17,000 Bits; Bits come from Booster Cookies.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Lighter_Blue™_Abicase",
+     "cost": {
+      "bits": 17000
+     },
+     "note": "Goes on your Abiphone, not in the Accessory Bag.",
+     "gain": 1.5
+    },
+    {
+     "id": "moby_duck",
+     "name": "Moby-Duck: Collector's Edition",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "MOBY_DUCK_COLLECTOR_EDITION"
+     ],
+     "have": {
+      "item": [
+       "MOBY_DUCK",
+       "MOBY_DUCK_COLLECTOR_EDITION"
+      ]
+     },
+     "source": "drop",
+     "ironman": "OUTSTANDING junk catch with a Junk Sinker; it grows +0.1 per hour online and evolves at +30.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Moby-Duck",
+     "gain": 31,
+     "gain_text": "grows to +30 over 300 h online, then +31 Collector's Edition"
+    },
+    {
+     "id": "quantum",
+     "name": "Quantum V (necklace)",
+     "kind": "enchant",
+     "phase": "Late",
+     "levels": {
+      "max": 5,
+      "now": {
+       "enchant": "quantum",
+       "on": [
+        "ANGLER_NECKLACE",
+        "BACKWATER_NECKLACE",
+        "FROZEN_AMULET",
+        "THUNDERBOLT_NECKLACE",
+        "MAGMA_LORD_GAUNTLET"
+       ]
+      },
+      "gain": 0.4
+     },
+     "source": "craft",
+     "ironman": "Quantum books from the Enchanting Table; combine on an anvil.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Quantum",
+     "note": "Only on weekends when Fishing Wisdom is the picked stat.",
+     "gain": 2,
+     "gain_text": "+2 at Quantum V on Fishing Wisdom weekends"
+    },
+    {
+     "id": "celestial_mason_jar",
+     "name": "Celestial Mason Jar mixin",
+     "kind": "consumable",
+     "phase": "Late",
+     "items": [
+      "CELESTIAL_MASON_JAR"
+     ],
+     "have": {
+      "manual": "Celestial Mason Jar mixin active"
+     },
+     "source": "craft",
+     "ironman": "Craft from 4 Feast Flasks + Glass Bottle.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Celestial_Mason_Jar",
+     "gain": 3,
+     "gain_text": "+3 Global Wisdom"
+    },
+    {
+     "id": "attr_echo_of_wisdom",
+     "name": "Echo of Wisdom X (attribute)",
+     "kind": "perk",
+     "phase": "Late",
+     "items": [
+      "ATTRIBUTE_SHARD_ECHO_OF_WISDOM;1"
+     ],
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.echo_of_wisdom",
+        "min": 24
+       },
+       {
+        "manual": "Echo of Wisdom at level X in the Hunting Box"
+       }
+      ],
+      "min": 1
+     },
+     "source": "drop",
+     "ironman": "Wyvern Shards: fuse Komodo Dragon + a Forest Epic+.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Echo_of_Wisdom",
+     "gain": 1,
+     "gain_text": "+20% of Sea Wisdom"
+    },
+    {
+     "id": "doug_fishing_prodigy",
+     "name": "Doug: Fishing Prodigy V",
+     "kind": "perk",
+     "phase": "Late",
+     "have": {
+      "manual": "Fishing Prodigy V bought from Doug"
+     },
+     "source": "npc",
+     "ironman": "Doug (Carnival) for 750 Carnival Tokens total.",
+     "note": "Only during the Fishing Festival.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Doug",
+     "gain": 10,
+     "gain_text": "+10 during the Fishing Festival"
+    },
+    {
+     "id": "attr_echo_of_echoes",
+     "name": "Echo of Echoes X (attribute)",
+     "kind": "perk",
+     "phase": "End",
+     "items": [
+      "ATTRIBUTE_SHARD_ECHO_OF_ECHOES;1"
+     ],
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.echo_of_echoes",
+        "min": 24
+       },
+       {
+        "manual": "Echo of Echoes at level X in the Hunting Box"
+       }
+      ],
+      "min": 1
+     },
+     "source": "drop",
+     "ironman": "Tiamat Shards: fuse Caiman + a Combat Epic+.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Echo_of_Echoes",
+     "gain": 0.5,
+     "gain_text": "+50% of Echo of Wisdom"
+    },
+    {
+     "id": "magic_8_ball",
+     "name": "Magic 8 Ball",
+     "kind": "accessory",
+     "phase": "End",
+     "items": [
+      "MAGIC_8_BALL"
+     ],
+     "have": {
+      "item": [
+       "MAGIC_8_BALL"
+      ]
+     },
+     "source": "event",
+     "ironman": "Dark Auction (starting bid 20M), or the Raffle of the Century.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Magic_8_Ball",
+     "note": "Only while its 'As I see it, yes' fishing roll is active.",
+     "gain": 1,
+     "gain_text": "+1 while its fishing roll is active"
+    },
+    {
+     "id": "mysterious_package",
+     "name": "Mysterious Package",
+     "kind": "perk",
+     "phase": "End",
+     "items": [
+      "MYSTERIOUS_PACKAGE"
+     ],
+     "have": {
+      "manual": "Mysterious Package thrown to the Plhlegblast"
+     },
+     "source": "event",
+     "ironman": "Raffle of the Century minor reward; throw it into the Plhlegblast Pool after killing Kuudra.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Mysterious_Package",
+     "gain": 1
+    },
+    {
+     "id": "marina",
+     "name": "Mayor Marina",
+     "kind": "other",
+     "phase": "End",
+     "have": {
+      "manual": "Marina is mayor (or a minister with the perk)"
+     },
+     "source": "event",
+     "ironman": "Election: vote Marina (Luck of the Sea 2.0, Double Trouble, Fishing XP Buff).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Marina",
+     "gain": 50,
+     "gain_text": "+50 on public islands"
+    }
+   ]
+  }
+ ],
+ "setup": {
+  "variants": "water",
+  "extra": [
+   {
+    "id": "rusty_ship_engine",
+    "name": "Fix the Ship (Rusty Ship Engine)",
+    "kind": "other",
+    "phase": "Early",
+    "items": [
+     "RUSTY_SHIP_ENGINE"
+    ],
+    "gain": 0,
+    "have": {
+     "manual": "Ship repaired (can sail to the Backwater Bayou)"
+    },
+    "source": "quest",
+    "ironman": "Fish up the Rusty Ship Engine and give it to the Captain (Fishing 5): unlocks the Bayou, Junker Joel and Roddy.",
+    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ship",
+    "req": [
+     {
+      "skill": "FISHING",
+      "min": 5
+     }
+    ]
+   },
+   {
+    "id": "fishing_sack",
+    "name": "Fishing Sack",
+    "kind": "equipment",
+    "phase": "Early",
+    "items": [
+     "LARGE_FISHING_SACK"
+    ],
+    "gain": 0,
+    "have": {
+     "item": [
+      "SMALL_FISHING_SACK",
+      "MEDIUM_FISHING_SACK",
+      "LARGE_FISHING_SACK",
+      "LARGE_ENCHANTED_FISHING_SACK"
+     ]
+    },
+    "source": "craft",
+    "ironman": "Craft from the Raw Fish collection; upgrade Small -> Medium -> Large.",
+    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fishing_Sack"
+   },
+   {
+    "id": "hotspot_radar",
+    "name": "Hotspot Radar",
+    "kind": "item",
+    "phase": "Mid",
+    "items": [
+     "HOTSPOT_RADAR"
+    ],
+    "gain": 0,
+    "have": {
+     "item": [
+      "HOTSPOT_RADAR"
+     ]
+    },
+    "source": "craft",
+    "ironman": "Craft: Bronze Bowls + Broken Radar + Redstone + Iron.",
+    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hotspot_Radar",
+    "note": "Points at the nearest Fishing Hotspot."
+   },
+   {
+    "id": "treasure_hook",
+    "name": "Treasure Hook (treasure fishing)",
+    "kind": "item",
+    "phase": "Mid",
+    "items": [
+     "TREASURE_HOOK"
+    ],
+    "gain": 0,
+    "have": {
+     "any": [
+      {
+       "item": [
+        "TREASURE_HOOK"
+       ]
+      },
+      {
+       "manual": "Treasure Hook on a rod"
+      }
+     ]
+    },
+    "source": "npc",
+    "ironman": "Roddy / Junker Joel shop (Fishing 25).",
+    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Treasure_Hook",
+    "note": "Rod only catches items and treasure: for a dedicated treasure rod.",
+    "req": [
+     {
+      "skill": "FISHING",
+      "min": 25
+     }
+    ]
+   },
+   {
+    "id": "chum_sinker",
+    "name": "Chum Sinker",
+    "kind": "item",
+    "phase": "Early",
+    "items": [
+     "CHUM_SINKER"
+    ],
+    "gain": 0,
+    "have": {
+     "any": [
+      {
+       "item": [
+        "CHUM_SINKER"
+       ]
+      },
+      {
+       "manual": "Chum Sinker on your rod"
+      }
+     ]
+    },
+    "source": "npc",
+    "ironman": "Moby: 4 Full Chum Buckets + 15 Glowing Mushrooms.",
+    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Chum_Sinker",
+    "note": "Makes chum while you fish; chum buys Moby's talismans and baits."
+   },
+   {
+    "id": "trophy_fishing_sack",
+    "name": "Trophy Fishing Sack",
+    "kind": "equipment",
+    "phase": "Mid",
+    "items": [
+     "BRONZE_TROPHY_FISHING_SACK"
+    ],
+    "gain": 0,
+    "have": {
+     "item": [
+      "BRONZE_TROPHY_FISHING_SACK",
+      "SILVER_TROPHY_FISHING_SACK"
+     ]
+    },
+    "source": "npc",
+    "ironman": "Odger: Bronze 1M coins (Novice), Silver 5M (Adept).",
+    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Odger"
+   },
+   {
+    "id": "trophy_frog_sack",
+    "name": "Trophy Frog Sack",
+    "kind": "equipment",
+    "phase": "Late",
+    "items": [
+     "BRONZE_TROPHY_FROG_SACK"
+    ],
+    "gain": 0,
+    "have": {
+     "item": [
+      "BRONZE_TROPHY_FROG_SACK",
+      "SILVER_TROPHY_FROG_SACK"
+     ]
+    },
+    "source": "npc",
+    "ironman": "Lotus Atoll shop after Trophy Frog progress.",
+    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Trophy_Frogs"
+   },
+   {
+    "id": "tera_shell_necklace",
+    "name": "Tera Shell Necklace (lava treasure)",
+    "kind": "equipment",
+    "phase": "Late",
+    "items": [
+     "TERA_SHELL_NECKLACE"
+    ],
+    "gain": 0,
+    "have": {
+     "item": [
+      "TERA_SHELL_NECKLACE"
+     ]
+    },
+    "source": "craft",
+    "ironman": "Craft from Enchanted Red Sand / Mycelium Cubes + Gazing Pearls.",
+    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tera_Shell_Necklace",
+    "note": "Turns off Trophy Fish: better than the Frozen Amulet for Crimson Isle treasure fishing."
+   },
+   {
+    "id": "recombobulator",
+    "name": "Recombobulate rod, armor and equipment",
+    "kind": "upgrade",
+    "phase": "End",
+    "items": [
+     "RECOMBOBULATOR_3000"
+    ],
+    "gain": 0,
+    "have": {
+     "attr": "rarity_upgrades",
+     "on": [
+      "FISHING_ROD",
+      "CHALLENGE_ROD",
+      "CHAMP_ROD",
+      "LEGEND_ROD",
+      "ROD_OF_THE_SEA",
+      "GIANT_FISHING_ROD",
+      "DIRT_ROD",
+      "STARTER_LAVA_ROD",
+      "POLISHED_TOPAZ_ROD",
+      "MAGMA_ROD",
+      "INFERNO_ROD",
+      "HELLFIRE_ROD",
+      "ANGLER_HELMET",
+      "ANGLER_CHESTPLATE",
+      "ANGLER_LEGGINGS",
+      "ANGLER_BOOTS",
+      "BACKWATER_HELMET",
+      "BACKWATER_CHESTPLATE",
+      "BACKWATER_LEGGINGS",
+      "BACKWATER_BOOTS",
+      "SHARK_SCALE_HELMET",
+      "SHARK_SCALE_CHESTPLATE",
+      "SHARK_SCALE_LEGGINGS",
+      "SHARK_SCALE_BOOTS",
+      "TAURUS_HELMET",
+      "FLAMING_CHESTPLATE",
+      "MOOGMA_LEGGINGS",
+      "SLUG_BOOTS",
+      "THUNDER_HELMET",
+      "THUNDER_CHESTPLATE",
+      "THUNDER_LEGGINGS",
+      "THUNDER_BOOTS",
+      "MAGMA_LORD_HELMET",
+      "MAGMA_LORD_CHESTPLATE",
+      "MAGMA_LORD_LEGGINGS",
+      "MAGMA_LORD_BOOTS",
+      "BRONZE_HUNTER_HELMET",
+      "BRONZE_HUNTER_CHESTPLATE",
+      "BRONZE_HUNTER_LEGGINGS",
+      "BRONZE_HUNTER_BOOTS",
+      "SILVER_HUNTER_HELMET",
+      "SILVER_HUNTER_CHESTPLATE",
+      "SILVER_HUNTER_LEGGINGS",
+      "SILVER_HUNTER_BOOTS",
+      "GOLD_HUNTER_HELMET",
+      "GOLD_HUNTER_CHESTPLATE",
+      "GOLD_HUNTER_LEGGINGS",
+      "GOLD_HUNTER_BOOTS",
+      "DIAMOND_HUNTER_HELMET",
+      "DIAMOND_HUNTER_CHESTPLATE",
+      "DIAMOND_HUNTER_LEGGINGS",
+      "DIAMOND_HUNTER_BOOTS",
+      "ANGLER_CLOAK",
+      "ANGLER_BELT",
+      "ANGLER_BRACELET",
+      "BACKWATER_CLOAK",
+      "BACKWATER_BELT",
+      "BACKWATER_GLOVES",
+      "ICHTHYIC_CLOAK",
+      "ICHTHYIC_BELT",
+      "ICHTHYIC_GLOVES",
+      "FINWAVE_CLOAK",
+      "FINWAVE_BELT",
+      "FINWAVE_GLOVES",
+      "GILLSPLASH_CLOAK",
+      "GILLSPLASH_BELT",
+      "GILLSPLASH_GLOVES",
+      "ANGLER_NECKLACE",
+      "BACKWATER_NECKLACE",
+      "FROZEN_AMULET",
+      "THUNDERBOLT_NECKLACE",
+      "MAGMA_LORD_GAUNTLET"
+     ]
+    },
+    "source": "drop",
+    "ironman": "Recombobulator 3000 from Catacombs Obsidian+ chests (F1+), or Bits shop.",
+    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Recombobulator_3000",
+    "note": "+1 rarity: raises reforge and gemstone values on every fishing stat."
+   },
+   {
+    "id": "treasure_fishing_level",
+    "name": "Fishing 50",
+    "kind": "level",
+    "phase": "End",
+    "items": [
+     "FISHING_ROD"
+    ],
+    "gain": 0,
+    "have": {
+     "skill": "FISHING",
+     "min": 50
+    },
+    "source": "level",
+    "ironman": "Fish: Sea Creatures for XP, Trophy Fish and Hotspots help.",
+    "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fishing",
+    "note": "Unlocks Magma Lord (45) and Tiki Mask (40); wisdom steps speed it up."
+   }
+  ]
+ }
+}
