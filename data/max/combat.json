@@ -3856,7 +3856,8 @@
    "id": "crit_chance",
    "name": "Crit Chance",
    "aliases": [
-    "crit"
+    "crit",
+    "cc"
    ],
    "symbol": "☣",
    "colour": "9",
@@ -5649,7 +5650,8 @@
    "id": "magic_find",
    "name": "Magic Find",
    "aliases": [
-    "magicfind"
+    "magicfind",
+    "mf"
    ],
    "symbol": "✯",
    "colour": "b",
@@ -6766,7 +6768,8 @@
    "id": "combat_wisdom",
    "name": "Combat Wisdom",
    "aliases": [
-    "combat xp"
+    "combat xp",
+    "cw"
    ],
    "symbol": "☯",
    "colour": "3",

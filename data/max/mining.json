@@ -64,7 +64,6 @@
    "name": "Mining Speed",
    "aliases": [
     "ms",
-    "speed",
     "mspeed"
    ],
    "symbol": "⸕",
@@ -2009,7 +2008,6 @@
    "id": "mining_fortune",
    "name": "Mining Fortune",
    "aliases": [
-    "mf",
     "mnf"
    ],
    "symbol": "☘",
