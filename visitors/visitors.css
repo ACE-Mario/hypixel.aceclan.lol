@@ -1,0 +1,18 @@
+.vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.vcard { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.vcard.ready { border-color: #255a3c; }
+.vcard header { display: flex; gap: 10px; align-items: center; }
+.vcard h3 { margin: 0; font-size: 1.05rem; }
+.vcard .table.mini { margin: 0; }
+.vfoot { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .85rem; color: var(--muted); }
+.vfoot b { color: #ff9e6b; }
+.vh { border-radius: 4px; image-rendering: pixelated; flex: none; }
+.vh.letter { display: inline-grid; place-items: center; background: var(--card2); border: 1px solid var(--line); font: 700 16px/1 'Rajdhani', sans-serif; }
+.ok { color: var(--accent2); font-weight: 600; }
+.bad { color: #ff9b9b; font-weight: 600; }
+.chip.keep { color: #e3a8ff; border-color: #4f2a66; background: #22132b; }
+.keep-text { color: #e3a8ff; }
+h3.sub { margin: 18px 0 8px; font-size: 1rem; }
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.vbook td { vertical-align: top; }
+@media (max-width: 800px) { .cols2 { grid-template-columns: 1fr; } }
