@@ -6,9 +6,12 @@
   "jacobs_contest": { "perks": { "farming_level_cap": 3 } },
   "pets_data": { "pets": [ { "type": "ELEPHANT", "tier": "EPIC", "exp": 30000000, "heldItem": "PET_ITEM_TIER_BOOST" } ] },
   "inventory": { "sacks_counts": { "WHEAT": 1200 } },
-  "skill_tree": { "experience": { "mining": 200000 } }
+  "skill_tree": { "experience": { "mining": 200000 }, "selected_skill_tree_slot": { "mining": 2 },
+    "nodes": { "mining": { "mining_speed": "10" }, "mining_2": { "mining_speed": "40", "sky_mall": "1" } } },
+  "attributes": { "stacks": { "mossy_box": 56 } },
+  "profile": { "cookie_buff_active": true }
  },
- "garden": { "crop_upgrades_levels": { "WHEAT": 4 } },
+ "garden": { "crop_upgrade_levels": { "WHEAT": 4 } },
  "items": [
   { "id": "THEORETICAL_HOE_WHEAT_2", "count": 1, "ea": { "id": "THEORETICAL_HOE_WHEAT_2", "enchantments": { "harvesting": 5 }, "modifier": "blessed" } }
  ]

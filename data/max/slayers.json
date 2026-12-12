@@ -1,0 +1,5516 @@
+{
+ "v": 1,
+ "skill": "slayers",
+ "kind": "activity",
+ "name": "Slayers",
+ "icon": "AATROX_BATPHONE",
+ "updated": "2026-12-12",
+ "aliases": [
+  "slayer",
+  "slay"
+ ],
+ "sources": [
+  [
+   "Wiki: Slayer",
+   "https://hypixelskyblock.minecraft.wiki/w/Slayer"
+  ],
+  [
+   "Wiki: Revenant Horror",
+   "https://hypixelskyblock.minecraft.wiki/w/Revenant_Horror"
+  ],
+  [
+   "Wiki: Tarantula Broodfather",
+   "https://hypixelskyblock.minecraft.wiki/w/Tarantula_Broodfather"
+  ],
+  [
+   "Wiki: Sven Packmaster",
+   "https://hypixelskyblock.minecraft.wiki/w/Sven_Packmaster"
+  ],
+  [
+   "Wiki: Voidgloom Seraph",
+   "https://hypixelskyblock.minecraft.wiki/w/Voidgloom_Seraph"
+  ],
+  [
+   "Wiki: Inferno Demonlord",
+   "https://hypixelskyblock.minecraft.wiki/w/Inferno_Demonlord"
+  ],
+  [
+   "Wiki: Riftstalker Bloodfiend",
+   "https://hypixelskyblock.minecraft.wiki/w/Riftstalker_Bloodfiend"
+  ],
+  [
+   "Item stats, recipes and slayer requirements: data/lore.json + data/recipes.json (NEU)",
+   ""
+  ]
+ ],
+ "stats": [
+  {
+   "id": "revenant",
+   "name": "Revenant Horror",
+   "aliases": [
+    "rev",
+    "zombie",
+    "zombie_slayer",
+    "atoned"
+   ],
+   "symbol": "☠",
+   "colour": "2",
+   "about": "Zombie Slayer in the Hub Graveyard / Crypts: gear for each boss tier, in the order to get it.",
+   "phases": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "steps": [
+    {
+     "id": "zombie_slayer_level",
+     "name": "Zombie Slayer levels",
+     "kind": "level",
+     "phase": "T1",
+     "gain": 0,
+     "gain_text": "Slayer levels unlock the gear below (max 9)",
+     "levels": {
+      "max": 9,
+      "now": {
+       "slayer": "zombie"
+      },
+      "gain": 0
+     },
+     "source": "level",
+     "ironman": "Slayer XP from killing the boss (Maddox in the Hub tavern or the Batphone).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Zombie_Slayer"
+    },
+    {
+     "id": "zombie_t1",
+     "name": "Ready for Tier I",
+     "kind": "other",
+     "phase": "T1",
+     "gain": 0,
+     "gain_text": "Boss: 500 HP, hits ~15/s. Aim for ~8 DPS (~60s kill), ~200 EHP and healing above 15/s.",
+     "have": {
+      "path": "member.slayer.slayer_bosses.zombie.boss_kills_tier_0",
+      "min": 1,
+      "text": "Killed Revenant Horror Tier I"
+     },
+     "cost": {
+      "coins": 2000
+     },
+     "source": "other",
+     "ironman": "Start the quest with Maddox (2,000 coins).",
+     "note": "Targets are a rule of thumb from the boss stats on the wiki: DPS for a ~1 minute kill, EHP to take ~15s of hits without healing.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Revenant_Horror"
+    },
+    {
+     "id": "rev_undead_sword",
+     "name": "Undead Sword",
+     "kind": "item",
+     "phase": "T1",
+     "items": [
+      "UNDEAD_SWORD"
+     ],
+     "slot": "weapon",
+     "gain": 0,
+     "gain_text": "Double damage to Undead: the first Revenant weapon",
+     "adds": {
+      "damage": 30
+     },
+     "have": {
+      "item": [
+       "UNDEAD_SWORD"
+      ]
+     },
+     "cost": {
+      "coins": 100
+     },
+     "source": "npc",
+     "ironman": "Buy from the Hub Weaponsmith for 100 coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Undead_Sword"
+    },
+    {
+     "id": "rev_zombie_talisman",
+     "name": "Zombie Talisman",
+     "kind": "accessory",
+     "phase": "T1",
+     "items": [
+      "ZOMBIE_TALISMAN"
+     ],
+     "slot": "acc:zombie",
+     "gain": 0,
+     "gain_text": "Take less damage from Zombies",
+     "have": {
+      "item": [
+       "ZOMBIE_TALISMAN"
+      ]
+     },
+     "cost": {
+      "coins": 500
+     },
+     "source": "npc",
+     "ironman": "Buy from the Combat Merchant for 500 coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Zombie_Talisman"
+    },
+    {
+     "id": "rev_wand_healing",
+     "name": "Wand of Healing",
+     "kind": "item",
+     "phase": "T1",
+     "items": [
+      "WAND_OF_HEALING"
+     ],
+     "slot": "wand",
+     "gain": 0,
+     "gain_text": "Healing zone: Revenants drain Health, so carry a wand from day one",
+     "req": [
+      {
+       "slayer": "zombie",
+       "min": 1
+      }
+     ],
+     "have": {
+      "item": [
+       "WAND_OF_HEALING"
+      ]
+     },
+     "cost": {
+      "items": {
+       "REVENANT_FLESH": 16,
+       "STICK": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Zombie Slayer 1): 16 Revenant Flesh, Stick.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wand_of_Healing"
+    },
+    {
+     "id": "zombie_t2",
+     "name": "Ready for Tier II",
+     "kind": "other",
+     "phase": "T2",
+     "gain": 0,
+     "gain_text": "Boss: 20k HP, hits ~25/s. Aim for ~333 DPS (~60s kill), ~400 EHP and healing above 25/s.",
+     "req": [
+      {
+       "path": "member.slayer.slayer_bosses.zombie.boss_kills_tier_0",
+       "min": 1,
+       "text": "Killed Revenant Horror Tier I"
+      },
+      {
+       "skill": "COMBAT",
+       "min": 5
+      }
+     ],
+     "have": {
+      "path": "member.slayer.slayer_bosses.zombie.boss_kills_tier_1",
+      "min": 1,
+      "text": "Killed Revenant Horror Tier II"
+     },
+     "cost": {
+      "coins": 7500
+     },
+     "source": "other",
+     "ironman": "Start the quest with Maddox (7,500 coins).",
+     "note": "Targets are a rule of thumb from the boss stats on the wiki: DPS for a ~1 minute kill, EHP to take ~15s of hits without healing.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Revenant_Horror"
+    },
+    {
+     "id": "rev_zombie_ring",
+     "name": "Zombie Ring",
+     "kind": "accessory",
+     "phase": "T2",
+     "items": [
+      "ZOMBIE_RING"
+     ],
+     "slot": "acc:zombie",
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "zombie",
+       "min": 2
+      }
+     ],
+     "have": {
+      "item": [
+       "ZOMBIE_RING"
+      ]
+     },
+     "cost": {
+      "items": {
+       "REVENANT_FLESH": 64,
+       "ZOMBIE_TALISMAN": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Zombie Slayer 2): 64 Revenant Flesh, Zombie Talisman.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Zombie_Ring"
+    },
+    {
+     "id": "rev_smite",
+     "name": "Smite (on your Revenant sword)",
+     "kind": "enchant",
+     "phase": "T2",
+     "gain": 0,
+     "gain_text": "+10% damage to Undead per level (VII: +70%)",
+     "levels": {
+      "max": 7,
+      "now": {
+       "enchant": "smite",
+       "on": [
+        "UNDEAD_SWORD",
+        "REVENANT_SWORD",
+        "REAPER_SWORD",
+        "AXE_OF_THE_SHREDDED"
+       ]
+      },
+      "gain": 0
+     },
+     "source": "craft",
+     "ironman": "Smite I-V from the Enchanting Table; Smite VI drops from Revenant Horror Tier III+ (Zombie Slayer 4); VII = two VI books on an anvil.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Smite"
+    },
+    {
+     "id": "rev_life_steal",
+     "name": "Life Steal (on your Revenant sword)",
+     "kind": "enchant",
+     "phase": "T2",
+     "gain": 0,
+     "gain_text": "Heal on every hit: the main way to out-heal Pestilence and Enrage",
+     "levels": {
+      "max": 3,
+      "now": {
+       "enchant": "life_steal",
+       "on": [
+        "UNDEAD_SWORD",
+        "REVENANT_SWORD",
+        "REAPER_SWORD",
+        "AXE_OF_THE_SHREDDED"
+       ]
+      },
+      "gain": 0
+     },
+     "source": "craft",
+     "ironman": "Life Steal I-III from the Enchanting Table (or two of the level below on an anvil); IV from the Fear Mongerer during the Spooky Festival (Purple Candy + coins).",
+     "note": "Reaper Falchion and Halberd of the Shredded heal per hit by themselves; keep Life Steal anyway.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Life_Steal"
+    },
+    {
+     "id": "zombie_t3",
+     "name": "Ready for Tier III",
+     "kind": "other",
+     "phase": "T3",
+     "gain": 0,
+     "gain_text": "Boss: 400k HP, hits ~120/s. Aim for ~6.7k DPS (~60s kill), ~1.8k EHP and healing above 120/s. Run from Enrage (after ~40s) and keep moving so it can't Slam Dunk.",
+     "req": [
+      {
+       "path": "member.slayer.slayer_bosses.zombie.boss_kills_tier_1",
+       "min": 1,
+       "text": "Killed Revenant Horror Tier II"
+      },
+      {
+       "skill": "COMBAT",
+       "min": 10
+      }
+     ],
+     "have": {
+      "path": "member.slayer.slayer_bosses.zombie.boss_kills_tier_2",
+      "min": 1,
+      "text": "Killed Revenant Horror Tier III"
+     },
+     "cost": {
+      "coins": 20000
+     },
+     "source": "other",
+     "ironman": "Start the quest with Maddox (20,000 coins).",
+     "note": "Targets are a rule of thumb from the boss stats on the wiki: DPS for a ~1 minute kill, EHP to take ~15s of hits without healing.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Revenant_Horror"
+    },
+    {
+     "id": "rev_crystallized_heart",
+     "name": "Crystallized Heart",
+     "kind": "armor",
+     "phase": "T3",
+     "items": [
+      "CRYSTALLIZED_HEART"
+     ],
+     "slot": "helmet",
+     "gain": 0,
+     "adds": {
+      "health": 50,
+      "defense": 10,
+      "intelligence": 50,
+      "vitality": 40,
+      "mending": 40
+     },
+     "req": [
+      {
+       "slayer": "zombie",
+       "min": 3
+      }
+     ],
+     "have": {
+      "item": [
+       "CRYSTALLIZED_HEART"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ENCHANTED_DIAMOND": 256,
+       "ZOMBIE_HEART": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Zombie Slayer 3): 256 Enchanted Diamond, Zombie's Heart.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Crystallized_Heart"
+    },
+    {
+     "id": "rev_revenant_falchion",
+     "name": "Revenant Falchion",
+     "kind": "item",
+     "phase": "T3",
+     "items": [
+      "REVENANT_SWORD"
+     ],
+     "slot": "weapon",
+     "gain": 0,
+     "gain_text": "+150% damage to Undead",
+     "adds": {
+      "damage": 90,
+      "strength": 50,
+      "intelligence": 100
+     },
+     "req": [
+      {
+       "slayer": "zombie",
+       "min": 3
+      }
+     ],
+     "have": {
+      "item": [
+       "REVENANT_SWORD"
+      ]
+     },
+     "cost": {
+      "items": {
+       "CRYSTALLIZED_HEART": 1,
+       "UNDEAD_CATALYST": 1,
+       "UNDEAD_SWORD": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Revenant Horror 3): Crystallized Heart, Undead Catalyst, Undead Sword.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Revenant_Falchion"
+    },
+    {
+     "id": "rev_wand_mending",
+     "name": "Wand of Mending",
+     "kind": "item",
+     "phase": "T3",
+     "items": [
+      "WAND_OF_MENDING"
+     ],
+     "slot": "wand",
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "zombie",
+       "min": 3
+      }
+     ],
+     "have": {
+      "item": [
+       "WAND_OF_MENDING"
+      ]
+     },
+     "cost": {
+      "items": {
+       "REVENANT_VISCERA": 1,
+       "WAND_OF_HEALING": 1,
+       "ENCHANTED_DARK_OAK_LOG": 12
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Zombie Slayer 3): Revenant Viscera, Wand of Healing, 12 Enchanted Dark Oak Log.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wand_of_Mending"
+    },
+    {
+     "id": "rev_healing_talisman",
+     "name": "Healing Talisman",
+     "kind": "accessory",
+     "phase": "T3",
+     "items": [
+      "HEALING_TALISMAN"
+     ],
+     "slot": "acc:healing",
+     "gain": 0,
+     "gain_text": "Stronger healing from all sources",
+     "adds": {
+      "vitality": 2
+     },
+     "req": [
+      {
+       "slayer": "zombie",
+       "min": 3
+      }
+     ],
+     "have": {
+      "item": [
+       "HEALING_TALISMAN"
+      ]
+     },
+     "cost": {
+      "items": {
+       "REVENANT_VISCERA": 4,
+       "UNDEAD_CATALYST": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Zombie Slayer 3): 4 Revenant Viscera, Undead Catalyst.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Healing_Talisman"
+    },
+    {
+     "id": "zombie_t4",
+     "name": "Ready for Tier IV",
+     "kind": "other",
+     "phase": "T4",
+     "gain": 0,
+     "gain_text": "Boss: 1.5M HP, hits ~400/s. Aim for ~25k DPS (~60s kill), ~6k EHP and healing above 400/s.",
+     "req": [
+      {
+       "path": "member.slayer.slayer_bosses.zombie.boss_kills_tier_2",
+       "min": 1,
+       "text": "Killed Revenant Horror Tier III"
+      },
+      {
+       "skill": "COMBAT",
+       "min": 15
+      }
+     ],
+     "have": {
+      "path": "member.slayer.slayer_bosses.zombie.boss_kills_tier_3",
+      "min": 1,
+      "text": "Killed Revenant Horror Tier IV"
+     },
+     "cost": {
+      "coins": 50000
+     },
+     "source": "other",
+     "ironman": "Start the quest with Maddox (50,000 coins).",
+     "note": "Targets are a rule of thumb from the boss stats on the wiki: DPS for a ~1 minute kill, EHP to take ~15s of hits without healing.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Revenant_Horror"
+    },
+    {
+     "id": "rev_revenant_armor",
+     "name": "Revenant Armor (chest, legs, boots)",
+     "kind": "armor",
+     "phase": "T4",
+     "items": [
+      "REVENANT_CHESTPLATE",
+      "REVENANT_LEGGINGS",
+      "REVENANT_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 0,
+     "gain_text": "Tanky set with defense against Zombies",
+     "adds": {
+      "health": 400,
+      "defense": 150
+     },
+     "req": [
+      {
+       "slayer": "zombie",
+       "min": 5
+      }
+     ],
+     "have": {
+      "all": [
+       {
+        "item": [
+         "REVENANT_CHESTPLATE"
+        ]
+       },
+       {
+        "item": [
+         "REVENANT_LEGGINGS"
+        ]
+       },
+       {
+        "item": [
+         "REVENANT_BOOTS"
+        ]
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ENCHANTED_DIAMOND": 256,
+       "REVENANT_VISCERA": 9
+      }
+     },
+     "source": "craft",
+     "ironman": "Revenant Chestplate: Craft (Zombie Slayer 5): 128 Enchanted Diamond, 4 Revenant Viscera. Revenant Leggings: Craft (Zombie Slayer 4): 3 Revenant Viscera, 64 Enchanted Diamond. Revenant Boots: Craft (Zombie Slayer 4): 64 Enchanted Diamond, 2 Revenant Viscera.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Revenant_Armor"
+    },
+    {
+     "id": "rev_devour_ring",
+     "name": "Devour Ring",
+     "kind": "accessory",
+     "phase": "T4",
+     "items": [
+      "DEVOUR_RING"
+     ],
+     "gain": 0,
+     "gain_text": "Heal when you kill a mob",
+     "req": [
+      {
+       "slayer": "zombie",
+       "min": 5
+      }
+     ],
+     "have": {
+      "item": [
+       "DEVOUR_RING"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ENCHANTED_RAW_CHICKEN": 2,
+       "ENCHANTED_RAW_SALMON": 8,
+       "REVENANT_VISCERA": 39
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Zombie Slayer 5): 2 Enchanted Raw Chicken, 8 Enchanted Raw Salmon, 39 Revenant Viscera.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Devour_Ring"
+    },
+    {
+     "id": "rev_voodoo_doll",
+     "name": "Voodoo Doll",
+     "kind": "item",
+     "phase": "T4",
+     "items": [
+      "VOODOO_DOLL"
+     ],
+     "gain": 0,
+     "gain_text": "Damage-over-time that scales with Intelligence (good with Reaper / Falchion Intelligence)",
+     "req": [
+      {
+       "slayer": "zombie",
+       "min": 5
+      }
+     ],
+     "have": {
+      "item": [
+       "VOODOO_DOLL"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ARROW": 256,
+       "ENCHANTED_GHAST_TEAR": 32,
+       "ENCHANTED_PUFFERFISH": 2,
+       "PUMPKIN_GENERATOR_9": 1,
+       "CRYSTALLIZED_HEART": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Zombie Slayer 5): 256 Flint Arrow, 32 Enchanted Ghast Tear, 2 Enchanted Pufferfish, Pumpkin Minion IX, Crystallized Heart.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Voodoo_Doll"
+    },
+    {
+     "id": "rev_reaper_falchion",
+     "name": "Reaper Falchion",
+     "kind": "item",
+     "phase": "T4",
+     "items": [
+      "REAPER_SWORD"
+     ],
+     "slot": "weapon",
+     "gain": 0,
+     "gain_text": "+200% damage to Undead, heals 10 per hit",
+     "adds": {
+      "damage": 120,
+      "strength": 100,
+      "intelligence": 200
+     },
+     "req": [
+      {
+       "slayer": "zombie",
+       "min": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "REAPER_SWORD"
+      ]
+     },
+     "cost": {
+      "items": {
+       "REVIVED_HEART": 1,
+       "REVENANT_CATALYST": 1,
+       "REVENANT_SWORD": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Zombie Slayer 6): Revived Heart, Revenant Catalyst, Revenant Falchion.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Reaper_Falchion"
+    },
+    {
+     "id": "rev_revived_heart",
+     "name": "Revived Heart",
+     "kind": "armor",
+     "phase": "T4",
+     "items": [
+      "REVIVED_HEART"
+     ],
+     "slot": "helmet",
+     "gain": 0,
+     "adds": {
+      "health": 100,
+      "defense": 35,
+      "intelligence": 100,
+      "vitality": 50,
+      "mending": 50
+     },
+     "req": [
+      {
+       "slayer": "zombie",
+       "min": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "REVIVED_HEART"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ZOMBIE_HEART": 8,
+       "CRYSTALLIZED_HEART": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Zombie Slayer 6): 8 Zombie's Heart, Crystallized Heart.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Revived_Heart"
+    },
+    {
+     "id": "rev_wand_restoration",
+     "name": "Wand of Restoration",
+     "kind": "item",
+     "phase": "T4",
+     "items": [
+      "WAND_OF_RESTORATION"
+     ],
+     "slot": "wand",
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "zombie",
+       "min": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "WAND_OF_RESTORATION"
+      ]
+     },
+     "cost": {
+      "items": {
+       "REVENANT_VISCERA": 16,
+       "WAND_OF_MENDING": 1,
+       "ENCHANTED_DARK_OAK_LOG": 64
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Zombie Slayer 6): 16 Revenant Viscera, Wand of Mending, 64 Enchanted Dark Oak Log.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wand_of_Restoration"
+    },
+    {
+     "id": "rev_healing_ring",
+     "name": "Healing Ring",
+     "kind": "accessory",
+     "phase": "T4",
+     "items": [
+      "HEALING_RING"
+     ],
+     "slot": "acc:healing",
+     "gain": 0,
+     "adds": {
+      "vitality": 4
+     },
+     "req": [
+      {
+       "slayer": "zombie",
+       "min": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "HEALING_RING"
+      ]
+     },
+     "cost": {
+      "items": {
+       "REVENANT_CATALYST": 2,
+       "REVENANT_VISCERA": 8,
+       "HEALING_TALISMAN": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Zombie Slayer 6): 2 Revenant Catalyst, 8 Revenant Viscera, Healing Talisman.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Healing_Ring"
+    },
+    {
+     "id": "rev_tiger",
+     "name": "Tiger pet (Legendary)",
+     "kind": "pet",
+     "phase": "T4",
+     "items": [
+      "TIGER;4"
+     ],
+     "slot": "pet",
+     "gain": 0,
+     "gain_text": "Strength, Crit Damage and Ferocity for melee slayers",
+     "have": {
+      "pet": "TIGER",
+      "rarity": "LEGENDARY"
+     },
+     "cost": {
+      "coins": 15000000,
+      "items": {
+       "ENCHANTED_RAW_CHICKEN": 1024
+      }
+     },
+     "source": "npc",
+     "ironman": "Buy from Oringo when the Traveling Zoo visits (Rare/Epic/Legendary tiers), or upgrade at Kat.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tiger_Pet"
+    },
+    {
+     "id": "zombie_t5",
+     "name": "Ready for Tier V",
+     "kind": "other",
+     "phase": "T5",
+     "gain": 0,
+     "gain_text": "Boss: 10M HP, hits ~2,400/s. Aim for ~166.7k DPS (~60s kill), ~36k EHP and healing above 2,400/s. Atoned Horror is immune to ability and magic damage, so use melee. Step out of the TNT circles.",
+     "req": [
+      {
+       "path": "member.slayer.slayer_bosses.zombie.boss_kills_tier_3",
+       "min": 1,
+       "text": "Killed Revenant Horror Tier IV"
+      },
+      {
+       "skill": "COMBAT",
+       "min": 25
+      }
+     ],
+     "have": {
+      "path": "member.slayer.slayer_bosses.zombie.boss_kills_tier_4",
+      "min": 1,
+      "text": "Killed Revenant Horror Tier V"
+     },
+     "cost": {
+      "coins": 100000
+     },
+     "source": "other",
+     "ironman": "Start the quest with Maddox (100,000 coins).",
+     "note": "Targets are a rule of thumb from the boss stats on the wiki: DPS for a ~1 minute kill, EHP to take ~15s of hits without healing.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Atoned_Horror"
+    },
+    {
+     "id": "rev_reaper_armor",
+     "name": "Reaper Armor (chest, legs, boots)",
+     "kind": "armor",
+     "phase": "T5",
+     "items": [
+      "REAPER_CHESTPLATE",
+      "REAPER_LEGGINGS",
+      "REAPER_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 0,
+     "gain_text": "Enrage on sneak (+100 Strength, +100 Damage) and +100% damage to Undead",
+     "adds": {
+      "health": 400,
+      "defense": 150,
+      "strength": 75,
+      "intelligence": 750
+     },
+     "req": [
+      {
+       "slayer": "zombie",
+       "min": 7
+      }
+     ],
+     "have": {
+      "all": [
+       {
+        "item": [
+         "REAPER_CHESTPLATE"
+        ]
+       },
+       {
+        "item": [
+         "REAPER_LEGGINGS"
+        ]
+       },
+       {
+        "item": [
+         "REAPER_BOOTS"
+        ]
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ENCHANTED_DIAMOND_BLOCK": 18,
+       "REVENANT_CATALYST": 3,
+       "REVENANT_CHESTPLATE": 1,
+       "REVENANT_VISCERA": 192,
+       "REVENANT_LEGGINGS": 1,
+       "REVENANT_BOOTS": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Reaper Chestplate: Craft (Zombie Slayer 7): 6 Enchanted Diamond Block, Revenant Catalyst, Revenant Chestplate, 64 Revenant Viscera. Reaper Leggings: Craft (Zombie Slayer 7): 6 Enchanted Diamond Block, Revenant Catalyst, Revenant Leggings, 64 Revenant Viscera. Reaper Boots: Craft (Zombie Slayer 7): 6 Enchanted Diamond Block, Revenant Catalyst, Revenant Boots, 64 Revenant Viscera.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Reaper_Armor"
+    },
+    {
+     "id": "rev_reaper_mask",
+     "name": "Reaper Mask",
+     "kind": "armor",
+     "phase": "T5",
+     "items": [
+      "REAPER_MASK"
+     ],
+     "slot": "helmet",
+     "gain": 0,
+     "adds": {
+      "health": 150,
+      "defense": 100,
+      "intelligence": 100,
+      "vitality": 60,
+      "mending": 60
+     },
+     "req": [
+      {
+       "slayer": "zombie",
+       "min": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "REAPER_MASK"
+      ]
+     },
+     "cost": {
+      "items": {
+       "REVENANT_VISCERA": 128,
+       "BEHEADED_HORROR": 1,
+       "ENCHANTED_STRING": 32,
+       "REVIVED_HEART": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Zombie Slayer 7): 128 Revenant Viscera, Beheaded Horror, 32 Enchanted String, Revived Heart.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Reaper_Mask"
+    },
+    {
+     "id": "rev_zombie_artifact",
+     "name": "Zombie Artifact",
+     "kind": "accessory",
+     "phase": "T5",
+     "items": [
+      "ZOMBIE_ARTIFACT"
+     ],
+     "slot": "acc:zombie",
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "zombie",
+       "min": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "ZOMBIE_ARTIFACT"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ENCHANTED_IRON": 32,
+       "ENCHANTED_DIAMOND": 16,
+       "REVENANT_VISCERA": 48,
+       "ZOMBIE_RING": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Zombie Slayer 7): 32 Enchanted Iron Ingot, 16 Enchanted Diamond, 48 Revenant Viscera, Zombie Ring.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Zombie_Artifact"
+    },
+    {
+     "id": "rev_wand_atonement",
+     "name": "Wand of Atonement",
+     "kind": "item",
+     "phase": "T5",
+     "items": [
+      "WAND_OF_ATONEMENT"
+     ],
+     "slot": "wand",
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "zombie",
+       "min": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "WAND_OF_ATONEMENT"
+      ]
+     },
+     "cost": {
+      "items": {
+       "REVENANT_VISCERA": 64,
+       "WAND_OF_RESTORATION": 1,
+       "ENCHANTED_DARK_OAK_LOG": 64
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Zombie Slayer 7): 64 Revenant Viscera, Wand of Restoration, 64 Enchanted Dark Oak Log.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wand_of_Atonement"
+    },
+    {
+     "id": "rev_halberd",
+     "name": "Halberd of the Shredded",
+     "kind": "item",
+     "phase": "T5",
+     "items": [
+      "AXE_OF_THE_SHREDDED"
+     ],
+     "slot": "weapon",
+     "gain": 0,
+     "gain_text": "+250% damage to Undead, heals 25 per hit: the endgame Revenant weapon",
+     "adds": {
+      "damage": 140,
+      "strength": 115
+     },
+     "req": [
+      {
+       "slayer": "zombie",
+       "min": 8
+      }
+     ],
+     "have": {
+      "item": [
+       "AXE_OF_THE_SHREDDED"
+      ]
+     },
+     "cost": {
+      "items": {
+       "REVENANT_VISCERA": 256,
+       "SHARD_OF_THE_SHREDDED": 4,
+       "REAPER_SWORD": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Zombie Slayer 8): 256 Revenant Viscera, 4 Shredded Sinew, Reaper Falchion.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Halberd_of_the_Shredded"
+    },
+    {
+     "id": "rev_reaper_orb",
+     "name": "Reaper Orb",
+     "kind": "accessory",
+     "phase": "T5",
+     "items": [
+      "REAPER_ORB"
+     ],
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "zombie",
+       "min": 8
+      }
+     ],
+     "have": {
+      "item": [
+       "REAPER_ORB"
+      ]
+     },
+     "cost": {
+      "items": {
+       "SCYTHE_BLADE": 8
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Zombie Slayer 8): 8 Scythe Blade.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Reaper_Orb"
+    },
+    {
+     "id": "rev_warden_helmet",
+     "name": "Warden Helmet",
+     "kind": "armor",
+     "phase": "T5",
+     "items": [
+      "WARDEN_HELMET"
+     ],
+     "slot": "helmet",
+     "gain": 0,
+     "adds": {
+      "health": 300,
+      "defense": 100
+     },
+     "req": [
+      {
+       "slayer": "zombie",
+       "min": 8
+      }
+     ],
+     "have": {
+      "item": [
+       "WARDEN_HELMET"
+      ]
+     },
+     "cost": {
+      "items": {
+       "REVIVED_HEART": 2,
+       "WARDEN_HEART": 1,
+       "ENCHANTED_IRON_BLOCK": 128
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Zombie Slayer 8): 2 Revived Heart, Warden Heart, 128 Enchanted Iron Block.",
+     "note": "Needs a Warden Heart, a very rare Atoned Horror drop.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Warden_Helmet"
+    },
+    {
+     "id": "rev_zombie_brain_mixin",
+     "name": "Zombie Brain Mixin",
+     "kind": "consumable",
+     "phase": "T5",
+     "items": [
+      "ZOMBIE_BRAIN_MIXIN"
+     ],
+     "gain": 0,
+     "gain_text": "Booster Cookie-length buff for slayer fights (Zombie Slayer 8)",
+     "req": [
+      {
+       "slayer": "zombie",
+       "min": 8
+      }
+     ],
+     "have": {
+      "manual": "Drinking a Zombie Brain Mixin when you fight"
+     },
+     "cost": {
+      "coins": 150000
+     },
+     "source": "npc",
+     "ironman": "Buy from the Bartender (Hub tavern) for 150,000 coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Zombie_Brain_Mixin"
+    }
+   ]
+  },
+  {
+   "id": "tarantula",
+   "name": "Tarantula Broodfather",
+   "aliases": [
+    "tara",
+    "spider",
+    "spider_slayer",
+    "broodfather",
+    "primordial"
+   ],
+   "symbol": "☠",
+   "colour": "8",
+   "about": "Spider Slayer in the Spider's Den / Burning Desert: gear for each boss tier, in order.",
+   "phases": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "steps": [
+    {
+     "id": "spider_slayer_level",
+     "name": "Spider Slayer levels",
+     "kind": "level",
+     "phase": "T1",
+     "gain": 0,
+     "gain_text": "Slayer levels unlock the gear below (max 9)",
+     "levels": {
+      "max": 9,
+      "now": {
+       "slayer": "spider"
+      },
+      "gain": 0
+     },
+     "source": "level",
+     "ironman": "Slayer XP from killing the boss (Maddox in the Hub tavern or the Batphone).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spider_Slayer"
+    },
+    {
+     "id": "spider_t1",
+     "name": "Ready for Tier I",
+     "kind": "other",
+     "phase": "T1",
+     "gain": 0,
+     "gain_text": "Boss: 2.5k HP, hits ~40/s. Aim for ~42 DPS (~60s kill), ~600 EHP and healing above 40/s.",
+     "req": [
+      {
+       "path": "member.slayer.slayer_bosses.zombie.boss_kills_tier_1",
+       "min": 1,
+       "text": "Killed Revenant Horror Tier II"
+      }
+     ],
+     "have": {
+      "path": "member.slayer.slayer_bosses.spider.boss_kills_tier_0",
+      "min": 1,
+      "text": "Killed Tarantula Broodfather Tier I"
+     },
+     "cost": {
+      "coins": 2000
+     },
+     "source": "other",
+     "ironman": "Start the quest with Maddox (2,000 coins).",
+     "note": "Targets are a rule of thumb from the boss stats on the wiki: DPS for a ~1 minute kill, EHP to take ~15s of hits without healing.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tarantula_Broodfather"
+    },
+    {
+     "id": "tara_spider_talisman",
+     "name": "Spider Talisman",
+     "kind": "accessory",
+     "phase": "T1",
+     "items": [
+      "SPIDER_TALISMAN"
+     ],
+     "slot": "acc:spider",
+     "gain": 0,
+     "have": {
+      "item": [
+       "SPIDER_TALISMAN"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Drops from Broodmother (100%).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spider_Talisman"
+    },
+    {
+     "id": "tara_bane",
+     "name": "Bane of Arthropods (on your Spider sword)",
+     "kind": "enchant",
+     "phase": "T1",
+     "gain": 0,
+     "gain_text": "+10% damage to Arthropods per level (VI: +60%)",
+     "levels": {
+      "max": 6,
+      "now": {
+       "enchant": "bane_of_arthropods",
+       "on": [
+        "RECLUSE_FANG",
+        "SCORPION_FOIL",
+        "STING"
+       ]
+      },
+      "gain": 0
+     },
+     "source": "craft",
+     "ironman": "Bane of Arthropods I-V from the Enchanting Table; VI drops from Tarantula Broodfather Tier III+ (Spider Slayer 4).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bane_of_Arthropods"
+    },
+    {
+     "id": "tara_spider_ring",
+     "name": "Spider Ring",
+     "kind": "accessory",
+     "phase": "T1",
+     "items": [
+      "SPIDER_RING"
+     ],
+     "slot": "acc:spider",
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "spider",
+       "min": 1
+      }
+     ],
+     "have": {
+      "item": [
+       "SPIDER_RING"
+      ]
+     },
+     "cost": {
+      "items": {
+       "TARANTULA_WEB": 64,
+       "SPIDER_TALISMAN": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Spider Slayer 1): 64 Tarantula Web, Spider Talisman.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spider_Ring"
+    },
+    {
+     "id": "spider_t2",
+     "name": "Ready for Tier II",
+     "kind": "other",
+     "phase": "T2",
+     "gain": 0,
+     "gain_text": "Boss: 50k HP, hits ~80/s. Aim for ~833 DPS (~60s kill), ~1.2k EHP and healing above 80/s.",
+     "req": [
+      {
+       "path": "member.slayer.slayer_bosses.spider.boss_kills_tier_0",
+       "min": 1,
+       "text": "Killed Tarantula Broodfather Tier I"
+      }
+     ],
+     "have": {
+      "path": "member.slayer.slayer_bosses.spider.boss_kills_tier_1",
+      "min": 1,
+      "text": "Killed Tarantula Broodfather Tier II"
+     },
+     "cost": {
+      "coins": 7500
+     },
+     "source": "other",
+     "ironman": "Start the quest with Maddox (7,500 coins).",
+     "note": "Targets are a rule of thumb from the boss stats on the wiki: DPS for a ~1 minute kill, EHP to take ~15s of hits without healing.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tarantula_Broodfather"
+    },
+    {
+     "id": "tara_recluse_fang",
+     "name": "Recluse Fang",
+     "kind": "item",
+     "phase": "T2",
+     "items": [
+      "RECLUSE_FANG"
+     ],
+     "slot": "weapon",
+     "gain": 0,
+     "adds": {
+      "damage": 60,
+      "strength": 30,
+      "crit_damage": 10
+     },
+     "req": [
+      {
+       "slayer": "spider",
+       "min": 2
+      }
+     ],
+     "have": {
+      "item": [
+       "RECLUSE_FANG"
+      ]
+     },
+     "cost": {
+      "items": {
+       "TARANTULA_WEB": 16,
+       "SPIDER_CATALYST": 1,
+       "SPIDER_SWORD": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Spider Slayer 2): 16 Tarantula Web, Spider Catalyst, Spider Sword.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Recluse_Fang"
+    },
+    {
+     "id": "tara_life_steal",
+     "name": "Life Steal or Vampirism",
+     "kind": "enchant",
+     "phase": "T2",
+     "gain": 0,
+     "gain_text": "Healing on hit; Noxious Paralysis cuts your Vitality so you need it",
+     "levels": {
+      "max": 3,
+      "now": {
+       "enchant": "life_steal",
+       "on": [
+        "RECLUSE_FANG",
+        "SCORPION_FOIL",
+        "STING"
+       ]
+      },
+      "gain": 0
+     },
+     "source": "craft",
+     "ironman": "Life Steal I-III from the Enchanting Table (or two of the level below on an anvil); IV from the Fear Mongerer during the Spooky Festival (Purple Candy + coins).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Life_Steal_or_Vampirism"
+    },
+    {
+     "id": "spider_t3",
+     "name": "Ready for Tier III",
+     "kind": "other",
+     "phase": "T3",
+     "gain": 0,
+     "gain_text": "Boss: 1M HP, hits ~300/s. Aim for ~16.7k DPS (~60s kill), ~4.5k EHP and healing above 300/s. Break the Egg Sacs at 66% and 33% fast (a shortbow helps).",
+     "req": [
+      {
+       "path": "member.slayer.slayer_bosses.spider.boss_kills_tier_1",
+       "min": 1,
+       "text": "Killed Tarantula Broodfather Tier II"
+      }
+     ],
+     "have": {
+      "path": "member.slayer.slayer_bosses.spider.boss_kills_tier_2",
+      "min": 1,
+      "text": "Killed Tarantula Broodfather Tier III"
+     },
+     "cost": {
+      "coins": 20000
+     },
+     "source": "other",
+     "ironman": "Start the quest with Maddox (20,000 coins).",
+     "note": "Targets are a rule of thumb from the boss stats on the wiki: DPS for a ~1 minute kill, EHP to take ~15s of hits without healing.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tarantula_Broodfather"
+    },
+    {
+     "id": "tara_spider_shortbow",
+     "name": "Spider Shortbow",
+     "kind": "item",
+     "phase": "T3",
+     "items": [
+      "SCORPION_BOW"
+     ],
+     "slot": "bow",
+     "gain": 0,
+     "gain_text": "Pops Egg Sacs instantly",
+     "adds": {
+      "damage": 50,
+      "strength": 25,
+      "crit_chance": 10
+     },
+     "req": [
+      {
+       "slayer": "spider",
+       "min": 3
+      }
+     ],
+     "have": {
+      "item": [
+       "SCORPION_BOW"
+      ]
+     },
+     "cost": {
+      "items": {
+       "SPIDER_CATALYST": 3,
+       "TARANTULA_WEB": 3
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Spider Slayer 3): 3 Spider Catalyst, 3 Tarantula Web.",
+     "note": "On Ironman, grind Tier III until you have the 3 Spider Catalysts for it: they are rarer from higher tiers (wiki tip).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spider_Shortbow"
+    },
+    {
+     "id": "tara_tarantula_pet",
+     "name": "Tarantula pet (Legendary)",
+     "kind": "pet",
+     "phase": "T3",
+     "items": [
+      "TARANTULA;4"
+     ],
+     "slot": "pet",
+     "gain": 0,
+     "gain_text": "Strength/Crit Damage and fights Noxious Paralysis",
+     "have": {
+      "pet": "TARANTULA",
+      "rarity": "LEGENDARY"
+     },
+     "cost": {
+      "coins": 500000
+     },
+     "source": "upgrade",
+     "ironman": "Drops from Arachne (Spider's Den), then upgrade at Kat with Dark Queen's Soul Drops.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tarantula_Pet"
+    },
+    {
+     "id": "spider_t4",
+     "name": "Ready for Tier IV",
+     "kind": "other",
+     "phase": "T4",
+     "gain": 0,
+     "gain_text": "Boss: 2.5M HP, hits ~600/s. Aim for ~41.7k DPS (~60s kill), ~9k EHP and healing above 600/s. Bat Barrage makes the boss immune to magic damage: keep a melee or bow option.",
+     "req": [
+      {
+       "path": "member.slayer.slayer_bosses.spider.boss_kills_tier_2",
+       "min": 1,
+       "text": "Killed Tarantula Broodfather Tier III"
+      }
+     ],
+     "have": {
+      "path": "member.slayer.slayer_bosses.spider.boss_kills_tier_3",
+      "min": 1,
+      "text": "Killed Tarantula Broodfather Tier IV"
+     },
+     "cost": {
+      "coins": 50000
+     },
+     "source": "other",
+     "ironman": "Start the quest with Maddox (50,000 coins).",
+     "note": "Targets are a rule of thumb from the boss stats on the wiki: DPS for a ~1 minute kill, EHP to take ~15s of hits without healing.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tarantula_Broodfather"
+    },
+    {
+     "id": "tara_tarantula_armor",
+     "name": "Tarantula Armor",
+     "kind": "armor",
+     "phase": "T4",
+     "items": [
+      "TARANTULA_HELMET",
+      "TARANTULA_CHESTPLATE",
+      "TARANTULA_LEGGINGS",
+      "TARANTULA_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 0,
+     "gain_text": "Defense against spiders grows with kills (aim for 10,000 kills)",
+     "adds": {
+      "health": 395,
+      "defense": 340,
+      "intelligence": 310,
+      "speed": 5
+     },
+     "req": [
+      {
+       "slayer": "spider",
+       "min": 4
+      }
+     ],
+     "have": {
+      "all": [
+       {
+        "item": [
+         "TARANTULA_HELMET"
+        ]
+       },
+       {
+        "item": [
+         "TARANTULA_CHESTPLATE"
+        ]
+       },
+       {
+        "item": [
+         "TARANTULA_LEGGINGS"
+        ]
+       },
+       {
+        "item": [
+         "TARANTULA_BOOTS"
+        ]
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "TARANTULA_SILK": 14,
+       "ENCHANTED_IRON": 832,
+       "SPIDER_CATALYST": 1,
+       "SPIDER_BOOTS": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Tarantula Helmet: Craft (Spider Slayer 4): 3 Tarantula Silk, 128 Enchanted Iron Ingot. Tarantula Chestplate: Craft (Spider Slayer 4): 256 Enchanted Iron Ingot, 4 Tarantula Silk. Tarantula Leggings: Craft (Spider Slayer 4): 3 Tarantula Silk, 256 Enchanted Iron Ingot. Tarantula Boots: Craft (Spider Slayer 4): 4 Tarantula Silk, Spider Catalyst, 192 Enchanted Iron Ingot, Spider's Boots.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tarantula_Armor"
+    },
+    {
+     "id": "tara_tarantula_talisman",
+     "name": "Tarantula Talisman",
+     "kind": "accessory",
+     "phase": "T4",
+     "items": [
+      "TARANTULA_TALISMAN"
+     ],
+     "slot": "acc:tarantula",
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "spider",
+       "min": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "TARANTULA_TALISMAN"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Drops from Tarantula Broodfather III (0.25%), Tarantula Broodfather IV (0.25%), Tarantula Broodfather V (0.25%).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tarantula_Talisman"
+    },
+    {
+     "id": "tara_scorpion_foil",
+     "name": "Scorpion Foil",
+     "kind": "item",
+     "phase": "T4",
+     "items": [
+      "SCORPION_FOIL"
+     ],
+     "slot": "weapon",
+     "gain": 0,
+     "adds": {
+      "damage": 120,
+      "strength": 60,
+      "crit_damage": 30
+     },
+     "req": [
+      {
+       "slayer": "spider",
+       "min": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "SCORPION_FOIL"
+      ]
+     },
+     "cost": {
+      "items": {
+       "TARANTULA_SILK": 32,
+       "TARANTULA_CATALYST": 8,
+       "TARANTULA_FANG": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Spider Slayer 6): 32 Tarantula Silk, 8 Tarantula Catalyst, Tarantula Fang.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Scorpion_Foil"
+    },
+    {
+     "id": "tara_spider_artifact",
+     "name": "Spider Artifact",
+     "kind": "accessory",
+     "phase": "T4",
+     "items": [
+      "SPIDER_ARTIFACT"
+     ],
+     "slot": "acc:spider",
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "spider",
+       "min": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "SPIDER_ARTIFACT"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ENCHANTED_EMERALD": 32,
+       "TARANTULA_SILK": 32,
+       "SPIDER_RING": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Spider Slayer 6): 32 Enchanted Emerald, 32 Tarantula Silk, Spider Ring.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spider_Artifact"
+    },
+    {
+     "id": "spider_t5",
+     "name": "Ready for Tier V",
+     "kind": "other",
+     "phase": "T5",
+     "gain": 0,
+     "gain_text": "Boss: 10M HP, hits ~2,200/s. Aim for ~166.7k DPS (~60s kill), ~33k EHP and healing above 2,200/s. Then the Conjoined Brood: 20M HP, ~4,400/s. Absorption is disabled while the boss lives.",
+     "req": [
+      {
+       "path": "member.slayer.slayer_bosses.spider.boss_kills_tier_3",
+       "min": 1,
+       "text": "Killed Tarantula Broodfather Tier IV"
+      },
+      {
+       "skill": "COMBAT",
+       "min": 25
+      }
+     ],
+     "have": {
+      "path": "member.slayer.slayer_bosses.spider.boss_kills_tier_4",
+      "min": 1,
+      "text": "Killed Tarantula Broodfather Tier V"
+     },
+     "cost": {
+      "coins": 100000
+     },
+     "source": "other",
+     "ironman": "Start the quest with Maddox (100,000 coins).",
+     "note": "Targets are a rule of thumb from the boss stats on the wiki: DPS for a ~1 minute kill, EHP to take ~15s of hits without healing.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tarantula_Broodfather"
+    },
+    {
+     "id": "tara_primordial_armor",
+     "name": "Primordial Armor",
+     "kind": "armor",
+     "phase": "T5",
+     "items": [
+      "PRIMORDIAL_HELMET",
+      "PRIMORDIAL_CHESTPLATE",
+      "PRIMORDIAL_LEGGINGS",
+      "PRIMORDIAL_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 0,
+     "gain_text": "Octodexterity (+50% every 3rd hit), spider defense, Anti-Toxin vs Noxious Paralysis",
+     "adds": {
+      "health": 480,
+      "defense": 410,
+      "crit_damage": 40,
+      "intelligence": 390,
+      "speed": 15
+     },
+     "req": [
+      {
+       "slayer": "spider",
+       "min": 7
+      }
+     ],
+     "have": {
+      "all": [
+       {
+        "item": [
+         "PRIMORDIAL_HELMET"
+        ]
+       },
+       {
+        "item": [
+         "PRIMORDIAL_CHESTPLATE"
+        ]
+       },
+       {
+        "item": [
+         "PRIMORDIAL_LEGGINGS"
+        ]
+       },
+       {
+        "item": [
+         "PRIMORDIAL_BOOTS"
+        ]
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ENCHANTED_IRON_BLOCK": 24,
+       "TARANTULA_CATALYST": 4,
+       "TARANTULA_HELMET": 1,
+       "TARANTULA_SILK": 256,
+       "TARANTULA_CHESTPLATE": 1,
+       "TARANTULA_LEGGINGS": 1,
+       "TARANTULA_BOOTS": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Primordial Helmet: Craft (Tarantula Broodfather 7): 6 Enchanted Iron Block, Tarantula Catalyst, Tarantula Helmet, 64 Tarantula Silk. Primordial Chestplate: Craft (Tarantula Broodfather 7): 6 Enchanted Iron Block, Tarantula Catalyst, Tarantula Chestplate, 64 Tarantula Silk. Primordial Leggings: Craft (Tarantula Broodfather 7): 6 Enchanted Iron Block, Tarantula Catalyst, Tarantula Leggings, 64 Tarantula Silk. Primordial Boots: Craft (Tarantula Broodfather 7): 6 Enchanted Iron Block, Tarantula Catalyst, Tarantula Boots, 64 Tarantula Silk.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Primordial_Armor"
+    },
+    {
+     "id": "tara_mosquito_shortbow",
+     "name": "Mosquito Shortbow",
+     "kind": "item",
+     "phase": "T5",
+     "items": [
+      "MOSQUITO_BOW"
+     ],
+     "slot": "bow",
+     "gain": 0,
+     "adds": {
+      "damage": 319,
+      "strength": 151,
+      "crit_damage": 39,
+      "vitality": 20
+     },
+     "req": [
+      {
+       "slayer": "spider",
+       "min": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "MOSQUITO_BOW"
+      ]
+     },
+     "cost": {
+      "items": {
+       "TARANTULA_CATALYST": 2,
+       "TARANTULA_SILK": 128,
+       "DIGESTED_MOSQUITO": 1,
+       "SCORPION_BOW": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Spider Slayer 7): 2 Tarantula Catalyst, 128 Tarantula Silk, Digested Mosquito, Spider Shortbow.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Mosquito_Shortbow"
+    },
+    {
+     "id": "tara_mosquito_pet",
+     "name": "Mosquito pet",
+     "kind": "pet",
+     "phase": "T5",
+     "items": [
+      "MOSQUITO;4"
+     ],
+     "slot": "pet",
+     "gain": 0,
+     "gain_text": "Spider Slayer 7 pet",
+     "have": {
+      "pet": "MOSQUITO",
+      "rarity": "LEGENDARY"
+     },
+     "cost": {
+      "coins": 2500000
+     },
+     "source": "upgrade",
+     "ironman": "Craft (Spider Slayer 7): 4 Tarantula Silk, 4 Digested Mosquito, Super Enchanted Egg. Then upgrade at Kat with Tarantula Silk.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Mosquito_Pet"
+    },
+    {
+     "id": "tara_tarantula_ring",
+     "name": "Tarantula Ring",
+     "kind": "accessory",
+     "phase": "T5",
+     "items": [
+      "TARANTULA_RING"
+     ],
+     "slot": "acc:tarantula",
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "spider",
+       "min": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "TARANTULA_RING"
+      ]
+     },
+     "cost": {
+      "items": {
+       "TARANTULA_SILK": 64,
+       "TARANTULA_CATALYST": 1,
+       "SOUL_STRING": 64,
+       "TARANTULA_TALISMAN": 1,
+       "DIGESTED_MOSQUITO": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Spider Slayer 7): 64 Tarantula Silk, Tarantula Catalyst, 64 Soul String, Tarantula Talisman, Digested Mosquito.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tarantula_Ring"
+    },
+    {
+     "id": "tara_shriveled_bracelet",
+     "name": "Shriveled Bracelet",
+     "kind": "equipment",
+     "phase": "T5",
+     "items": [
+      "SHRIVELED_BRACELET"
+     ],
+     "slot": "equip:bracelet",
+     "gain": 0,
+     "adds": {
+      "strength": 10,
+      "crit_damage": 15
+     },
+     "req": [
+      {
+       "slayer": "spider",
+       "min": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "SHRIVELED_BRACELET"
+      ]
+     },
+     "cost": {
+      "items": {
+       "SOUL_STRING": 128,
+       "TARANTULA_SILK": 64,
+       "SHRIVELED_WASP": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Tarantula Broodfather 7): 128 Soul String, 64 Tarantula Silk, Shriveled Wasp.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Shriveled_Bracelet"
+    },
+    {
+     "id": "tara_survivor_cube",
+     "name": "Survivor Cube",
+     "kind": "accessory",
+     "phase": "T5",
+     "items": [
+      "SURVIVOR_CUBE"
+     ],
+     "gain": 0,
+     "gain_text": "Saves you from a killing blow",
+     "adds": {
+      "vitality": 3
+     },
+     "req": [
+      {
+       "slayer": "spider",
+       "min": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "SURVIVOR_CUBE"
+      ]
+     },
+     "source": "level",
+     "ironman": "Reward for reaching Spider Slayer 7.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Survivor_Cube"
+    },
+    {
+     "id": "tara_sting",
+     "name": "Sting",
+     "kind": "item",
+     "phase": "T5",
+     "items": [
+      "STING"
+     ],
+     "slot": "weapon",
+     "gain": 0,
+     "gain_text": "+300% damage to Arthropods, always crits, cuts boss webs",
+     "adds": {
+      "damage": 150,
+      "strength": 75,
+      "crit_damage": 40
+     },
+     "req": [
+      {
+       "slayer": "spider",
+       "min": 8
+      }
+     ],
+     "have": {
+      "item": [
+       "STING"
+      ]
+     },
+     "cost": {
+      "items": {
+       "TARANTULA_SILK": 256,
+       "SHRIVELED_WASP": 4,
+       "SCORPION_FOIL": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Tarantula Broodfather 8): 256 Tarantula Silk, 4 Shriveled Wasp, Scorpion Foil.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sting"
+    },
+    {
+     "id": "tara_the_primordial",
+     "name": "The Primordial (belt)",
+     "kind": "equipment",
+     "phase": "T5",
+     "items": [
+      "THE_PRIMORDIAL"
+     ],
+     "slot": "equip:belt",
+     "gain": 0,
+     "adds": {
+      "strength": 15,
+      "crit_damage": 20
+     },
+     "req": [
+      {
+       "slayer": "spider",
+       "min": 8
+      }
+     ],
+     "have": {
+      "item": [
+       "THE_PRIMORDIAL"
+      ]
+     },
+     "cost": {
+      "items": {
+       "SOUL_STRING": 192,
+       "TARANTULA_SILK": 128,
+       "SHRIVELED_WASP": 2,
+       "PRIMORDIAL_EYE": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Tarantula Broodfather 8): 192 Soul String, 128 Tarantula Silk, 2 Shriveled Wasp, Primordial Eye.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/The_Primordial"
+    },
+    {
+     "id": "tara_spider_egg_mixin",
+     "name": "Spider Egg Mixin",
+     "kind": "consumable",
+     "phase": "T5",
+     "items": [
+      "SPIDER_EGG_MIXIN"
+     ],
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "spider",
+       "min": 8
+      }
+     ],
+     "have": {
+      "manual": "Drinking a Spider Egg Mixin when you fight"
+     },
+     "cost": {
+      "coins": 150000
+     },
+     "source": "npc",
+     "ironman": "Buy from the Bartender (Hub tavern) for 150,000 coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spider_Egg_Mixin"
+    }
+   ]
+  },
+  {
+   "id": "sven",
+   "name": "Sven Packmaster",
+   "aliases": [
+    "wolf",
+    "wolf_slayer",
+    "packmaster",
+    "svens"
+   ],
+   "symbol": "☠",
+   "colour": "f",
+   "about": "Wolf Slayer at the Park / Howling Cave: gear for each boss tier, in order. Sven hits through defense with True Damage, so Health and healing count more than Defense.",
+   "phases": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "steps": [
+    {
+     "id": "wolf_slayer_level",
+     "name": "Wolf Slayer levels",
+     "kind": "level",
+     "phase": "T1",
+     "gain": 0,
+     "gain_text": "Slayer levels unlock the gear below (max 9)",
+     "levels": {
+      "max": 9,
+      "now": {
+       "slayer": "wolf"
+      },
+      "gain": 0
+     },
+     "source": "level",
+     "ironman": "Slayer XP from killing the boss (Maddox in the Hub tavern or the Batphone).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wolf_Slayer"
+    },
+    {
+     "id": "wolf_t1",
+     "name": "Ready for Tier I",
+     "kind": "other",
+     "phase": "T1",
+     "gain": 0,
+     "gain_text": "Boss: 10k HP, hits ~200/s. Aim for ~167 DPS (~60s kill), ~3k EHP and healing above 200/s.",
+     "req": [
+      {
+       "path": "member.slayer.slayer_bosses.spider.boss_kills_tier_1",
+       "min": 1,
+       "text": "Killed Tarantula Broodfather Tier II"
+      }
+     ],
+     "have": {
+      "path": "member.slayer.slayer_bosses.wolf.boss_kills_tier_0",
+      "min": 1,
+      "text": "Killed Sven Packmaster Tier I"
+     },
+     "cost": {
+      "coins": 2000
+     },
+     "source": "other",
+     "ironman": "Start the quest with Maddox (2,000 coins).",
+     "note": "Targets are a rule of thumb from the boss stats on the wiki: DPS for a ~1 minute kill, EHP to take ~15s of hits without healing.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sven_Packmaster"
+    },
+    {
+     "id": "sven_wolf_pet",
+     "name": "Wolf pet (Legendary)",
+     "kind": "pet",
+     "phase": "T1",
+     "items": [
+      "WOLF;4"
+     ],
+     "slot": "pet",
+     "gain": 0,
+     "gain_text": "Alpha Dog cuts damage from wolves by up to 30%; Pack Leader adds Crit Damage",
+     "have": {
+      "pet": "WOLF",
+      "rarity": "LEGENDARY"
+     },
+     "cost": {
+      "coins": 50000
+     },
+     "source": "upgrade",
+     "ironman": "Craft (Spruce Log III): 256 Spruce Log, Enchanted Egg. Then upgrade at Kat (cheap: Spruce Logs and coins).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wolf_Pet"
+    },
+    {
+     "id": "sven_red_claw_talisman",
+     "name": "Red Claw Talisman",
+     "kind": "accessory",
+     "phase": "T1",
+     "items": [
+      "RED_CLAW_TALISMAN"
+     ],
+     "slot": "acc:redclaw",
+     "gain": 0,
+     "adds": {
+      "crit_damage": 1
+     },
+     "req": [
+      {
+       "slayer": "wolf",
+       "min": 1
+      }
+     ],
+     "have": {
+      "item": [
+       "RED_CLAW_TALISMAN"
+      ]
+     },
+     "cost": {
+      "items": {
+       "WOLF_TOOTH": 8,
+       "ENCHANTED_BONE": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Wolf Slayer 1): 8 Wolf Tooth, Enchanted Bone.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Red_Claw_Talisman"
+    },
+    {
+     "id": "wolf_t2",
+     "name": "Ready for Tier II",
+     "kind": "other",
+     "phase": "T2",
+     "gain": 0,
+     "gain_text": "Boss: 500k HP, hits ~400/s + 10 true damage/s. Aim for ~8.3k DPS (~60s kill), ~6k EHP and healing above 400/s. Fight in water if you can't tank it: pups drown (wiki tip).",
+     "req": [
+      {
+       "path": "member.slayer.slayer_bosses.wolf.boss_kills_tier_0",
+       "min": 1,
+       "text": "Killed Sven Packmaster Tier I"
+      }
+     ],
+     "have": {
+      "path": "member.slayer.slayer_bosses.wolf.boss_kills_tier_1",
+      "min": 1,
+      "text": "Killed Sven Packmaster Tier II"
+     },
+     "cost": {
+      "coins": 7500
+     },
+     "source": "other",
+     "ironman": "Start the quest with Maddox (7,500 coins).",
+     "note": "Targets are a rule of thumb from the boss stats on the wiki: DPS for a ~1 minute kill, EHP to take ~15s of hits without healing.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sven_Packmaster"
+    },
+    {
+     "id": "kit_radiant_orb",
+     "name": "Radiant Power Orb",
+     "kind": "item",
+     "phase": "T2",
+     "items": [
+      "RADIANT_POWER_ORB"
+     ],
+     "slot": "orb",
+     "gain": 0,
+     "gain_text": "Healing zone that out-heals Maul at low tiers",
+     "req": [
+      {
+       "slayer": "wolf",
+       "min": 2
+      }
+     ],
+     "have": {
+      "item": [
+       "RADIANT_POWER_ORB"
+      ]
+     },
+     "cost": {
+      "items": {
+       "WOLF_TOOTH": 16,
+       "ENCHANTED_EMERALD": 8
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Wolf Slayer 2): 16 Wolf Tooth, 8 Enchanted Emerald.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Radiant_Power_Orb"
+    },
+    {
+     "id": "wolf_t3",
+     "name": "Ready for Tier III",
+     "kind": "other",
+     "phase": "T3",
+     "gain": 0,
+     "gain_text": "Boss: 2.5M HP, hits ~600/s + 50 true damage/s. Aim for ~41.7k DPS (~60s kill), ~9k EHP and healing above 600/s.",
+     "req": [
+      {
+       "path": "member.slayer.slayer_bosses.wolf.boss_kills_tier_1",
+       "min": 1,
+       "text": "Killed Sven Packmaster Tier II"
+      }
+     ],
+     "have": {
+      "path": "member.slayer.slayer_bosses.wolf.boss_kills_tier_2",
+      "min": 1,
+      "text": "Killed Sven Packmaster Tier III"
+     },
+     "cost": {
+      "coins": 20000
+     },
+     "source": "other",
+     "ironman": "Start the quest with Maddox (20,000 coins).",
+     "note": "Targets are a rule of thumb from the boss stats on the wiki: DPS for a ~1 minute kill, EHP to take ~15s of hits without healing.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sven_Packmaster"
+    },
+    {
+     "id": "sven_pack_armor",
+     "name": "Armor of the Pack",
+     "kind": "armor",
+     "phase": "T3",
+     "items": [
+      "HELMET_OF_THE_PACK",
+      "CHESTPLATE_OF_THE_PACK",
+      "LEGGINGS_OF_THE_PACK",
+      "BOOTS_OF_THE_PACK"
+     ],
+     "slot": "armor",
+     "gain": 0,
+     "gain_text": "Absolute Unit: Health from Crit Damage",
+     "adds": {
+      "health": 800,
+      "crit_damage": 20,
+      "intelligence": 75
+     },
+     "req": [
+      {
+       "slayer": "wolf",
+       "min": 3
+      }
+     ],
+     "have": {
+      "all": [
+       {
+        "item": [
+         "HELMET_OF_THE_PACK"
+        ]
+       },
+       {
+        "item": [
+         "CHESTPLATE_OF_THE_PACK"
+        ]
+       },
+       {
+        "item": [
+         "LEGGINGS_OF_THE_PACK"
+        ]
+       },
+       {
+        "item": [
+         "BOOTS_OF_THE_PACK"
+        ]
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "WOLF_TOOTH": 512,
+       "ENCHANTED_MUTTON": 256,
+       "GROWTH_HELMET": 1,
+       "GROWTH_CHESTPLATE": 1,
+       "GROWTH_LEGGINGS": 1,
+       "GROWTH_BOOTS": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Helmet of the Pack: Craft (Wolf Slayer 3): 128 Wolf Tooth, 64 Enchanted Raw Mutton, Helmet of Growth. Chestplate of the Pack: Craft (Wolf Slayer 3): 128 Wolf Tooth, 64 Enchanted Raw Mutton, Chestplate of Growth. Leggings of the Pack: Craft (Wolf Slayer 3): 128 Wolf Tooth, 64 Enchanted Raw Mutton, Leggings of Growth. Boots of the Pack: Craft (Wolf Slayer 3): 128 Wolf Tooth, 64 Enchanted Raw Mutton, Boots of Growth.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Armor_of_the_Pack"
+    },
+    {
+     "id": "sven_shaman_sword",
+     "name": "Shaman Sword",
+     "kind": "item",
+     "phase": "T3",
+     "items": [
+      "SHAMAN_SWORD"
+     ],
+     "slot": "weapon",
+     "gain": 0,
+     "adds": {
+      "damage": 100,
+      "strength": 20,
+      "speed": 5
+     },
+     "req": [
+      {
+       "slayer": "wolf",
+       "min": 4
+      }
+     ],
+     "have": {
+      "item": [
+       "SHAMAN_SWORD"
+      ]
+     },
+     "cost": {
+      "items": {
+       "WOLF_TOOTH": 12,
+       "ENCHANTED_IRON": 64,
+       "EDIBLE_MACE": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Wolf Slayer 4): 12 Wolf Tooth, 64 Enchanted Iron Ingot, Edible Mace.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Shaman_Sword"
+    },
+    {
+     "id": "sven_red_claw_ring",
+     "name": "Red Claw Ring",
+     "kind": "accessory",
+     "phase": "T3",
+     "items": [
+      "RED_CLAW_RING"
+     ],
+     "slot": "acc:redclaw",
+     "gain": 0,
+     "adds": {
+      "crit_damage": 3
+     },
+     "req": [
+      {
+       "slayer": "wolf",
+       "min": 4
+      }
+     ],
+     "have": {
+      "item": [
+       "RED_CLAW_RING"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ENCHANTED_LEATHER": 96,
+       "GOLDEN_TOOTH": 8,
+       "RED_CLAW_TALISMAN": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Wolf Slayer 4): 96 Enchanted Leather, 8 Golden Tooth, Red Claw Talisman.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Red_Claw_Ring"
+    },
+    {
+     "id": "sven_critical",
+     "name": "Critical (on your weapon)",
+     "kind": "enchant",
+     "phase": "T3",
+     "gain": 0,
+     "gain_text": "+10% Crit Damage per level; with Mastiff that is also Health",
+     "levels": {
+      "max": 6,
+      "now": {
+       "enchant": "critical"
+      },
+      "gain": 0
+     },
+     "source": "craft",
+     "ironman": "Critical I-V from the Enchanting Table; Critical VI drops from Sven Packmaster Tier III+ (Wolf Slayer 4).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Critical"
+    },
+    {
+     "id": "wolf_t4",
+     "name": "Ready for Tier IV",
+     "kind": "other",
+     "phase": "T4",
+     "gain": 0,
+     "gain_text": "Boss: 10M HP, hits ~800/s + 200 true damage/s. Aim for ~166.7k DPS (~60s kill), ~12k EHP and healing above 800/s. At 50% four pups make it fully immune: kill at least one.",
+     "req": [
+      {
+       "path": "member.slayer.slayer_bosses.wolf.boss_kills_tier_2",
+       "min": 1,
+       "text": "Killed Sven Packmaster Tier III"
+      }
+     ],
+     "have": {
+      "path": "member.slayer.slayer_bosses.wolf.boss_kills_tier_3",
+      "min": 1,
+      "text": "Killed Sven Packmaster Tier IV"
+     },
+     "cost": {
+      "coins": 50000
+     },
+     "source": "other",
+     "ironman": "Start the quest with Maddox (50,000 coins).",
+     "note": "Targets are a rule of thumb from the boss stats on the wiki: DPS for a ~1 minute kill, EHP to take ~15s of hits without healing.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sven_Packmaster"
+    },
+    {
+     "id": "sven_mastiff_armor",
+     "name": "Mastiff Armor",
+     "kind": "armor",
+     "phase": "T4",
+     "items": [
+      "MASTIFF_HELMET",
+      "MASTIFF_CHESTPLATE",
+      "MASTIFF_LEGGINGS",
+      "MASTIFF_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 0,
+     "gain_text": "Huge Health from Crit Damage, heals when hit",
+     "adds": {
+      "health": 1400,
+      "crit_damage": 60,
+      "intelligence": 150
+     },
+     "req": [
+      {
+       "slayer": "wolf",
+       "min": 5
+      }
+     ],
+     "have": {
+      "all": [
+       {
+        "item": [
+         "MASTIFF_HELMET"
+        ]
+       },
+       {
+        "item": [
+         "MASTIFF_CHESTPLATE"
+        ]
+       },
+       {
+        "item": [
+         "MASTIFF_LEGGINGS"
+        ]
+       },
+       {
+        "item": [
+         "MASTIFF_BOOTS"
+        ]
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "GOLDEN_TOOTH": 16,
+       "ENCHANTED_GOLD": 128,
+       "ENCHANTED_FIG_LOG": 256,
+       "HELMET_OF_THE_PACK": 1,
+       "CHESTPLATE_OF_THE_PACK": 1,
+       "ENCHANTED_DIAMOND": 128,
+       "LEGGINGS_OF_THE_PACK": 1,
+       "BOOTS_OF_THE_PACK": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Mastiff Crown: Craft (Wolf Slayer 5): 4 Golden Tooth, 64 Enchanted Gold Ingot, 64 Enchanted Fig Log, Helmet of the Pack. Mastiff Chestplate: Craft (Wolf Slayer 5): 4 Golden Tooth, 64 Enchanted Gold Ingot, 64 Enchanted Fig Log, Chestplate of the Pack. Mastiff Leggings: Craft (Wolf Slayer 5): 4 Golden Tooth, 64 Enchanted Diamond, 64 Enchanted Fig Log, Leggings of the Pack. Mastiff Boots: Craft (Wolf Slayer 5): 4 Golden Tooth, 64 Enchanted Diamond, 64 Enchanted Fig Log, Boots of the Pack.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Mastiff_Armor"
+    },
+    {
+     "id": "kit_mana_flux",
+     "name": "Mana Flux Power Orb",
+     "kind": "item",
+     "phase": "T4",
+     "items": [
+      "MANA_FLUX_POWER_ORB"
+     ],
+     "slot": "orb",
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "wolf",
+       "min": 4
+      }
+     ],
+     "have": {
+      "item": [
+       "MANA_FLUX_POWER_ORB"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ENCHANTED_LAPIS_LAZULI_BLOCK": 4,
+       "GOLDEN_TOOTH": 16,
+       "RADIANT_POWER_ORB": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Wolf Slayer 4): 4 Enchanted Lapis Lazuli Block, 16 Golden Tooth, Radiant Power Orb.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Mana_Flux_Power_Orb"
+    },
+    {
+     "id": "sven_red_claw_artifact",
+     "name": "Red Claw Artifact",
+     "kind": "accessory",
+     "phase": "T4",
+     "items": [
+      "RED_CLAW_ARTIFACT"
+     ],
+     "slot": "acc:redclaw",
+     "gain": 0,
+     "adds": {
+      "crit_damage": 5
+     },
+     "req": [
+      {
+       "slayer": "wolf",
+       "min": 5
+      }
+     ],
+     "have": {
+      "item": [
+       "RED_CLAW_ARTIFACT"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ENCHANTED_LEATHER": 256,
+       "GOLDEN_TOOTH": 54,
+       "RED_CLAW_RING": 1,
+       "RED_CLAW_EGG": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Wolf Slayer 5): 256 Enchanted Leather, 54 Golden Tooth, Red Claw Ring, Red Claw Egg.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Red_Claw_Artifact"
+    },
+    {
+     "id": "sven_pooch_sword",
+     "name": "Pooch Sword",
+     "kind": "item",
+     "phase": "T4",
+     "items": [
+      "POOCH_SWORD"
+     ],
+     "slot": "weapon",
+     "gain": 0,
+     "adds": {
+      "damage": 180,
+      "strength": 80,
+      "attack_speed": 5,
+      "speed": 10
+     },
+     "req": [
+      {
+       "slayer": "wolf",
+       "min": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "POOCH_SWORD"
+      ]
+     },
+     "cost": {
+      "items": {
+       "GOLDEN_TOOTH": 64,
+       "FIGSTONE": 32,
+       "GRIZZLY_BAIT": 2,
+       "SHAMAN_SWORD": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Wolf Slayer 6): 64 Golden Tooth, 32 Figstone, 2 Grizzly Salmon, Shaman Sword.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pooch_Sword"
+    },
+    {
+     "id": "kit_overflux",
+     "name": "Overflux Power Orb",
+     "kind": "item",
+     "phase": "T4",
+     "items": [
+      "OVERFLUX_POWER_ORB"
+     ],
+     "slot": "orb",
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "wolf",
+       "min": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "OVERFLUX_POWER_ORB"
+      ]
+     },
+     "cost": {
+      "items": {
+       "GOLDEN_TOOTH": 128,
+       "OVERFLUX_CAPACITOR": 1,
+       "ENCHANTED_REDSTONE_BLOCK": 24,
+       "MANA_FLUX_POWER_ORB": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Wolf Slayer 6): 128 Golden Tooth, Overflux Capacitor, 24 Enchanted Redstone Block, Mana Flux Power Orb.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Overflux_Power_Orb"
+    },
+    {
+     "id": "sven_ethologist_talisman",
+     "name": "Ethologist Talisman",
+     "kind": "accessory",
+     "phase": "T4",
+     "items": [
+      "HUNTER_TALISMAN"
+     ],
+     "slot": "acc:etho",
+     "gain": 0,
+     "adds": {
+      "combat_wisdom": 1
+     },
+     "req": [
+      {
+       "slayer": "wolf",
+       "min": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "HUNTER_TALISMAN"
+      ]
+     },
+     "cost": {
+      "items": {
+       "GOLDEN_TOOTH": 64,
+       "ENCHANTED_ROTTEN_FLESH": 32
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Wolf Slayer 6): 64 Golden Tooth, 32 Enchanted Rotten Flesh.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ethologist_Talisman"
+    },
+    {
+     "id": "wolf_t5",
+     "name": "Ready for Tier V",
+     "kind": "other",
+     "phase": "T5",
+     "gain": 0,
+     "gain_text": "Boss: 60M HP, hits ~1,500/s + 400 true damage/s. Aim for ~1M DPS (~60s kill), ~22.5k EHP and healing above 1,500/s. Hit the possessed Alpha Chief (1M damage forces the boss out); killing the wrong one triggers Spectrerush.",
+     "req": [
+      {
+       "path": "member.slayer.slayer_bosses.wolf.boss_kills_tier_3",
+       "min": 1,
+       "text": "Killed Sven Packmaster Tier IV"
+      },
+      {
+       "skill": "COMBAT",
+       "min": 25
+      }
+     ],
+     "have": {
+      "path": "member.slayer.slayer_bosses.wolf.boss_kills_tier_4",
+      "min": 1,
+      "text": "Killed Sven Packmaster Tier V"
+     },
+     "cost": {
+      "coins": 100000
+     },
+     "source": "other",
+     "ironman": "Start the quest with Maddox (100,000 coins).",
+     "note": "Targets are a rule of thumb from the boss stats on the wiki: DPS for a ~1 minute kill, EHP to take ~15s of hits without healing.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Packmaster_Soul"
+    },
+    {
+     "id": "sven_wolfhound_armor",
+     "name": "Wolfhound Armor",
+     "kind": "armor",
+     "phase": "T5",
+     "items": [
+      "WOLFHOUND_HELMET",
+      "WOLFHOUND_CHESTPLATE",
+      "WOLFHOUND_LEGGINGS",
+      "WOLFHOUND_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 0,
+     "gain_text": "Mastiff's upgrade: more Health per Crit Damage, Beast Swipe sweep",
+     "adds": {
+      "health": 1800,
+      "crit_damage": 100,
+      "intelligence": 250,
+      "strength": 40
+     },
+     "req": [
+      {
+       "slayer": "wolf",
+       "min": 7
+      }
+     ],
+     "have": {
+      "all": [
+       {
+        "item": [
+         "WOLFHOUND_HELMET"
+        ]
+       },
+       {
+        "item": [
+         "WOLFHOUND_CHESTPLATE"
+        ]
+       },
+       {
+        "item": [
+         "WOLFHOUND_LEGGINGS"
+        ]
+       },
+       {
+        "item": [
+         "WOLFHOUND_BOOTS"
+        ]
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "FIGSTONE": 256,
+       "RED_CLAW_EGG": 4,
+       "MANGCORE": 64,
+       "ENCHANTED_GOLD_BLOCK": 128,
+       "MASTIFF_HELMET": 1,
+       "GOLDEN_TOOTH": 256,
+       "MASTIFF_CHESTPLATE": 1,
+       "MASTIFF_LEGGINGS": 1,
+       "MASTIFF_BOOTS": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Wolfhound Helmet: Craft (Wolf Slayer 7): 64 Figstone, Red Claw Egg, 16 Mangcore, 32 Enchanted Gold Block, Mastiff Crown, 64 Golden Tooth. Wolfhound Chestplate: Craft (Wolf Slayer 7): 64 Figstone, Red Claw Egg, 16 Mangcore, 32 Enchanted Gold Block, Mastiff Chestplate, 64 Golden Tooth. Wolfhound Leggings: Craft (Wolf Slayer 7): 64 Figstone, Red Claw Egg, 16 Mangcore, 32 Enchanted Gold Block, Mastiff Leggings, 64 Golden Tooth. Wolfhound Boots: Craft (Wolf Slayer 7): 64 Figstone, Red Claw Egg, 16 Mangcore, 32 Enchanted Gold Block, Mastiff Boots, 64 Golden Tooth.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wolfhound_Armor"
+    },
+    {
+     "id": "sven_blood_injector",
+     "name": "Blood Injector",
+     "kind": "equipment",
+     "phase": "T5",
+     "items": [
+      "BLOOD_INJECTOR"
+     ],
+     "slot": "equip:bracelet",
+     "gain": 0,
+     "adds": {
+      "health": 50,
+      "vitality": 5
+     },
+     "req": [
+      {
+       "slayer": "wolf",
+       "min": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "BLOOD_INJECTOR"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ENCHANTED_LEATHER": 128,
+       "EVER_REGENERATING_HEART": 1,
+       "GOLDEN_TOOTH": 64,
+       "ENCHANTED_GOLD_BLOCK": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Wolf Slayer 7): 128 Enchanted Leather, Ever Regenerating Heart, 64 Golden Tooth, Enchanted Gold Block.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blood_Injector"
+    },
+    {
+     "id": "sven_ethologist_ring",
+     "name": "Ethologist Ring",
+     "kind": "accessory",
+     "phase": "T5",
+     "items": [
+      "HUNTER_RING"
+     ],
+     "slot": "acc:etho",
+     "gain": 0,
+     "adds": {
+      "combat_wisdom": 2
+     },
+     "req": [
+      {
+       "slayer": "wolf",
+       "min": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "HUNTER_RING"
+      ]
+     },
+     "cost": {
+      "items": {
+       "GOLDEN_TOOTH": 224,
+       "GRIZZLY_BAIT": 1,
+       "HUNTER_TALISMAN": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Wolf Slayer 7): 224 Golden Tooth, Grizzly Salmon, Ethologist Talisman.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ethologist_Ring"
+    },
+    {
+     "id": "kit_plasmaflux",
+     "name": "Plasmaflux Power Orb",
+     "kind": "item",
+     "phase": "T5",
+     "items": [
+      "PLASMAFLUX_POWER_ORB"
+     ],
+     "slot": "orb",
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "wolf",
+       "min": 8
+      }
+     ],
+     "have": {
+      "item": [
+       "PLASMAFLUX_POWER_ORB"
+      ]
+     },
+     "cost": {
+      "items": {
+       "HELIXIS": 128,
+       "PLASMA_NUCLEUS": 1,
+       "GOLDEN_TOOTH": 128,
+       "OVERFLUX_POWER_ORB": 1,
+       "OVERFLUX_CAPACITOR": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Wolf Slayer 8): 128 Helixis, Plasma Nucleus, 128 Golden Tooth, Overflux Power Orb, Overflux Capacitor.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Plasmaflux_Power_Orb"
+    },
+    {
+     "id": "sven_ethologist_artifact",
+     "name": "Ethologist Artifact",
+     "kind": "accessory",
+     "phase": "T5",
+     "items": [
+      "ETHOLOGIST_ARTIFACT"
+     ],
+     "slot": "acc:etho",
+     "gain": 0,
+     "adds": {
+      "combat_wisdom": 3
+     },
+     "req": [
+      {
+       "slayer": "wolf",
+       "min": 8
+      }
+     ],
+     "have": {
+      "item": [
+       "ETHOLOGIST_ARTIFACT"
+      ]
+     },
+     "cost": {
+      "items": {
+       "GOLDEN_TOOTH": 448,
+       "EVER_REGENERATING_HEART": 1,
+       "HUNTER_RING": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Wolf Slayer 8): 448 Golden Tooth, Ever Regenerating Heart, Ethologist Ring.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ethologist_Artifact"
+    },
+    {
+     "id": "sven_vengeful_monarch",
+     "name": "Vengeful Monarch Necklace",
+     "kind": "equipment",
+     "phase": "T5",
+     "items": [
+      "VENGEFUL_MONARCH_GLOVES"
+     ],
+     "slot": "equip:necklace",
+     "gain": 0,
+     "gain_text": "Stats +50% while fighting a Slayer boss",
+     "adds": {
+      "strength": 35,
+      "crit_damage": 10
+     },
+     "req": [
+      {
+       "slayer": "wolf",
+       "min": 8
+      }
+     ],
+     "have": {
+      "item": [
+       "VENGEFUL_MONARCH_GLOVES"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ENCHANTED_GOLD_BLOCK": 128,
+       "GOLDEN_TOOTH": 192,
+       "SOUL_OF_THE_OMEGA": 1,
+       "EVER_REGENERATING_HEART": 2
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Wolf Slayer 8): 128 Enchanted Gold Block, 192 Golden Tooth, Soul of the Omega, 2 Ever Regenerating Heart.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Vengeful_Monarch_Necklace"
+    },
+    {
+     "id": "sven_wolf_fur_mixin",
+     "name": "Wolf Fur Mixin",
+     "kind": "consumable",
+     "phase": "T5",
+     "items": [
+      "WOLF_FUR_MIXIN"
+     ],
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "wolf",
+       "min": 8
+      }
+     ],
+     "have": {
+      "manual": "Drinking a Wolf Fur Mixin when you fight"
+     },
+     "cost": {
+      "coins": 150000
+     },
+     "source": "npc",
+     "ironman": "Buy from the Bartender (Hub tavern) for 150,000 coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wolf_Fur_Mixin"
+    }
+   ]
+  },
+  {
+   "id": "voidgloom",
+   "name": "Voidgloom Seraph",
+   "aliases": [
+    "eman",
+    "enderman",
+    "enderman_slayer",
+    "voidgloom_seraph",
+    "seraph"
+   ],
+   "symbol": "☠",
+   "colour": "5",
+   "about": "Enderman Slayer in The End / Void Sepulture: gear for each boss tier, in order. Break the Hits shield, then the Nukekubi heads and beacons.",
+   "phases": [
+    "T1",
+    "T2",
+    "T3",
+    "T4"
+   ],
+   "steps": [
+    {
+     "id": "enderman_slayer_level",
+     "name": "Enderman Slayer levels",
+     "kind": "level",
+     "phase": "T1",
+     "gain": 0,
+     "gain_text": "Slayer levels unlock the gear below (max 9)",
+     "levels": {
+      "max": 9,
+      "now": {
+       "slayer": "enderman"
+      },
+      "gain": 0
+     },
+     "source": "level",
+     "ironman": "Slayer XP from killing the boss (Maddox in the Hub tavern or the Batphone).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Enderman_Slayer"
+    },
+    {
+     "id": "enderman_t1",
+     "name": "Ready for Tier I",
+     "kind": "other",
+     "phase": "T1",
+     "gain": 0,
+     "gain_text": "Boss: 300k HP, hits ~800/s. Aim for ~5k DPS (~60s kill), ~12k EHP and healing above 800/s.",
+     "req": [
+      {
+       "path": "member.slayer.slayer_bosses.wolf.boss_kills_tier_3",
+       "min": 1,
+       "text": "Killed Sven Packmaster Tier IV"
+      }
+     ],
+     "have": {
+      "path": "member.slayer.slayer_bosses.enderman.boss_kills_tier_0",
+      "min": 1,
+      "text": "Killed Voidgloom Seraph Tier I"
+     },
+     "cost": {
+      "coins": 2000
+     },
+     "source": "other",
+     "ironman": "Start the quest with Maddox (2,000 coins).",
+     "note": "Targets are a rule of thumb from the boss stats on the wiki: DPS for a ~1 minute kill, EHP to take ~15s of hits without healing.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Voidgloom_Seraph"
+    },
+    {
+     "id": "eman_voidwalker",
+     "name": "Voidwalker Katana",
+     "kind": "item",
+     "phase": "T1",
+     "items": [
+      "VOIDWALKER_KATANA"
+     ],
+     "slot": "weapon",
+     "gain": 0,
+     "adds": {
+      "damage": 105,
+      "strength": 40,
+      "crit_damage": 15
+     },
+     "req": [
+      {
+       "slayer": "enderman",
+       "min": 1
+      }
+     ],
+     "have": {
+      "item": [
+       "VOIDWALKER_KATANA"
+      ]
+     },
+     "cost": {
+      "items": {
+       "NULL_SPHERE": 32,
+       "STICK": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Voidgloom Seraph 1): 32 Null Sphere, Stick.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Voidwalker_Katana"
+    },
+    {
+     "id": "eman_enderman_pet",
+     "name": "Enderman pet (Legendary)",
+     "kind": "pet",
+     "phase": "T1",
+     "items": [
+      "ENDERMAN;4"
+     ],
+     "slot": "pet",
+     "gain": 0,
+     "gain_text": "Extra damage to Endermen",
+     "have": {
+      "pet": "ENDERMAN",
+      "rarity": "LEGENDARY"
+     },
+     "cost": {
+      "coins": 500000
+     },
+     "source": "upgrade",
+     "ironman": "Rare Enderman drop in The End, then upgrade at Kat with Enchanted / Absolute Ender Pearls.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Enderman_Pet"
+    },
+    {
+     "id": "enderman_t2",
+     "name": "Ready for Tier II",
+     "kind": "other",
+     "phase": "T2",
+     "gain": 0,
+     "gain_text": "Boss: 12M HP, hits ~2,720/s. Aim for ~200k DPS (~60s kill), ~40.8k EHP and healing above 2,720/s.",
+     "req": [
+      {
+       "path": "member.slayer.slayer_bosses.enderman.boss_kills_tier_0",
+       "min": 1,
+       "text": "Killed Voidgloom Seraph Tier I"
+      }
+     ],
+     "have": {
+      "path": "member.slayer.slayer_bosses.enderman.boss_kills_tier_1",
+      "min": 1,
+      "text": "Killed Voidgloom Seraph Tier II"
+     },
+     "cost": {
+      "coins": 7500
+     },
+     "source": "other",
+     "ironman": "Start the quest with Maddox (7,500 coins).",
+     "note": "Targets are a rule of thumb from the boss stats on the wiki: DPS for a ~1 minute kill, EHP to take ~15s of hits without healing.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Voidgloom_Seraph"
+    },
+    {
+     "id": "eman_soulflow_pile",
+     "name": "Soulflow Pile",
+     "kind": "accessory",
+     "phase": "T2",
+     "items": [
+      "SOULFLOW_PILE"
+     ],
+     "slot": "acc:soulflow",
+     "gain": 0,
+     "gain_text": "Turns Soulflow into Overflux for Final Destination / Atomsplit abilities",
+     "req": [
+      {
+       "slayer": "enderman",
+       "min": 2
+      }
+     ],
+     "have": {
+      "item": [
+       "SOULFLOW_PILE"
+      ]
+     },
+     "cost": {
+      "items": {
+       "NULL_SPHERE": 90
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Enderman Slayer 2): 90 Null Sphere.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soulflow_Pile"
+    },
+    {
+     "id": "eman_ender_slayer",
+     "name": "Ender Slayer (on your Katana)",
+     "kind": "enchant",
+     "phase": "T2",
+     "gain": 0,
+     "gain_text": "+15% damage to Endermen per level (on Ender mobs it beats Smite/Bane)",
+     "levels": {
+      "max": 7,
+      "now": {
+       "enchant": "ender_slayer",
+       "on": [
+        "VOIDWALKER_KATANA",
+        "VOIDEDGE_KATANA",
+        "VORPAL_KATANA",
+        "ATOMSPLIT_KATANA"
+       ]
+      },
+      "gain": 0
+     },
+     "source": "craft",
+     "ironman": "Ender Slayer I-V from the Enchanting Table; VI from the Pearl Dealer (The End, 1.5M coins) or 50 Enchanted Emeralds in Trades; VII = two VI books on an anvil.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ender_Slayer"
+    },
+    {
+     "id": "enderman_t3",
+     "name": "Ready for Tier III",
+     "kind": "other",
+     "phase": "T3",
+     "gain": 0,
+     "gain_text": "Boss: 50M HP, hits ~7,650/s. Aim for ~833.3k DPS (~60s kill), ~114.8k EHP and healing above 7,650/s. Kill the Nukekubi heads before they stack, and pick up the Yang Glyph beacon.",
+     "req": [
+      {
+       "path": "member.slayer.slayer_bosses.enderman.boss_kills_tier_1",
+       "min": 1,
+       "text": "Killed Voidgloom Seraph Tier II"
+      }
+     ],
+     "have": {
+      "path": "member.slayer.slayer_bosses.enderman.boss_kills_tier_2",
+      "min": 1,
+      "text": "Killed Voidgloom Seraph Tier III"
+     },
+     "cost": {
+      "coins": 20000
+     },
+     "source": "other",
+     "ironman": "Start the quest with Maddox (20,000 coins).",
+     "note": "Targets are a rule of thumb from the boss stats on the wiki: DPS for a ~1 minute kill, EHP to take ~15s of hits without healing.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Voidgloom_Seraph"
+    },
+    {
+     "id": "eman_final_destination",
+     "name": "Final Destination Armor",
+     "kind": "armor",
+     "phase": "T3",
+     "items": [
+      "FINAL_DESTINATION_HELMET",
+      "FINAL_DESTINATION_CHESTPLATE",
+      "FINAL_DESTINATION_LEGGINGS",
+      "FINAL_DESTINATION_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 0,
+     "gain_text": "Sneak in combat: +200 Ferocity and +100% damage against Endermen",
+     "adds": {
+      "health": 600,
+      "defense": 400,
+      "intelligence": 400
+     },
+     "req": [
+      {
+       "slayer": "enderman",
+       "min": 3
+      }
+     ],
+     "have": {
+      "all": [
+       {
+        "item": [
+         "FINAL_DESTINATION_HELMET"
+        ]
+       },
+       {
+        "item": [
+         "FINAL_DESTINATION_CHESTPLATE"
+        ]
+       },
+       {
+        "item": [
+         "FINAL_DESTINATION_LEGGINGS"
+        ]
+       },
+       {
+        "item": [
+         "FINAL_DESTINATION_BOOTS"
+        ]
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "NULL_OVOID": 12,
+       "ENCHANTED_REDSTONE": 768
+      }
+     },
+     "source": "craft",
+     "ironman": "Final Destination Helmet: Craft (Enderman Slayer 3): 3 Null Ovoid, 128 Enchanted Redstone Dust. Final Destination Chestplate: Craft (Enderman Slayer 3): 256 Enchanted Redstone Dust, 4 Null Ovoid. Final Destination Leggings: Craft (Enderman Slayer 3): 3 Null Ovoid, 256 Enchanted Redstone Dust. Final Destination Boots: Craft (Enderman Slayer 3): 128 Enchanted Redstone Dust, 2 Null Ovoid.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Final_Destination_Armor"
+    },
+    {
+     "id": "eman_voidedge",
+     "name": "Voidedge Katana",
+     "kind": "item",
+     "phase": "T3",
+     "items": [
+      "VOIDEDGE_KATANA"
+     ],
+     "slot": "weapon",
+     "gain": 0,
+     "adds": {
+      "damage": 155,
+      "strength": 60,
+      "crit_damage": 25,
+      "intelligence": 50
+     },
+     "req": [
+      {
+       "slayer": "enderman",
+       "min": 3
+      }
+     ],
+     "have": {
+      "item": [
+       "VOIDEDGE_KATANA"
+      ]
+     },
+     "cost": {
+      "items": {
+       "REFINED_MITHRIL": 1,
+       "NULL_OVOID": 1,
+       "VOIDWALKER_KATANA": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Enderman Slayer 3): Refined Mithril, Null Ovoid, Voidwalker Katana.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Voidedge_Katana"
+    },
+    {
+     "id": "eman_vorpal",
+     "name": "Vorpal Katana",
+     "kind": "item",
+     "phase": "T3",
+     "items": [
+      "VORPAL_KATANA"
+     ],
+     "slot": "weapon",
+     "gain": 0,
+     "adds": {
+      "damage": 190,
+      "strength": 80,
+      "crit_damage": 30,
+      "intelligence": 200
+     },
+     "req": [
+      {
+       "slayer": "enderman",
+       "min": 5
+      }
+     ],
+     "have": {
+      "item": [
+       "VORPAL_KATANA"
+      ]
+     },
+     "cost": {
+      "items": {
+       "NULL_EDGE": 1,
+       "NULL_OVOID": 8,
+       "REFINED_MITHRIL": 8,
+       "VOIDEDGE_KATANA": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Enderman Slayer 5): Null Edge, 8 Null Ovoid, 8 Refined Mithril, Voidedge Katana.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Vorpal_Katana"
+    },
+    {
+     "id": "eman_soulflow_battery",
+     "name": "Soulflow Battery",
+     "kind": "accessory",
+     "phase": "T3",
+     "items": [
+      "SOULFLOW_BATTERY"
+     ],
+     "slot": "acc:soulflow",
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "enderman",
+       "min": 5
+      }
+     ],
+     "have": {
+      "item": [
+       "SOULFLOW_BATTERY"
+      ]
+     },
+     "cost": {
+      "items": {
+       "NULL_OVOID": 8,
+       "SOULFLOW_PILE": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Enderman Slayer 5): 8 Null Ovoid, Soulflow Pile.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soulflow_Battery"
+    },
+    {
+     "id": "eman_juju",
+     "name": "Juju Shortbow",
+     "kind": "item",
+     "phase": "T3",
+     "items": [
+      "JUJU_SHORTBOW"
+     ],
+     "slot": "bow",
+     "gain": 0,
+     "gain_text": "Bow option for beacons and heads",
+     "adds": {
+      "damage": 310,
+      "strength": 40,
+      "crit_chance": 10,
+      "crit_damage": 110
+     },
+     "req": [
+      {
+       "slayer": "enderman",
+       "min": 5
+      }
+     ],
+     "have": {
+      "item": [
+       "JUJU_SHORTBOW"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ENCHANTED_EYE_OF_ENDER": 32,
+       "ENCHANTED_STRING": 192,
+       "NULL_OVOID": 32,
+       "ENCHANTED_QUARTZ_BLOCK": 32
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Enderman Slayer 5): 32 Enchanted Eye of Ender, 192 Enchanted String, 32 Null Ovoid, 32 Enchanted Quartz Block.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Juju_Shortbow"
+    },
+    {
+     "id": "eman_gloomlock",
+     "name": "Gloomlock Grimoire",
+     "kind": "item",
+     "phase": "T3",
+     "items": [
+      "GLOOMLOCK_GRIMOIRE"
+     ],
+     "gain": 0,
+     "gain_text": "Trade Health for Mana / Mana for Health on demand",
+     "req": [
+      {
+       "slayer": "enderman",
+       "min": 5
+      }
+     ],
+     "have": {
+      "item": [
+       "GLOOMLOCK_GRIMOIRE"
+      ]
+     },
+     "cost": {
+      "items": {
+       "NULL_OVOID": 16,
+       "ENCHANTED_GUNPOWDER": 128,
+       "ENCHANTED_QUARTZ_BLOCK": 8,
+       "BOOK": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Enderman Slayer 5): 16 Null Ovoid, 128 Enchanted Gunpowder, 8 Enchanted Quartz Block, Book.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Gloomlock_Grimoire"
+    },
+    {
+     "id": "enderman_t4",
+     "name": "Ready for Tier IV",
+     "kind": "other",
+     "phase": "T4",
+     "gain": 0,
+     "gain_text": "Boss: 210M HP, hits ~11,000/s. Aim for ~3.5M DPS (~60s kill), ~165k EHP and healing above 11,000/s.",
+     "req": [
+      {
+       "path": "member.slayer.slayer_bosses.enderman.boss_kills_tier_2",
+       "min": 1,
+       "text": "Killed Voidgloom Seraph Tier III"
+      }
+     ],
+     "have": {
+      "path": "member.slayer.slayer_bosses.enderman.boss_kills_tier_3",
+      "min": 1,
+      "text": "Killed Voidgloom Seraph Tier IV"
+     },
+     "cost": {
+      "coins": 50000
+     },
+     "source": "other",
+     "ironman": "Start the quest with Maddox (50,000 coins).",
+     "note": "Targets are a rule of thumb from the boss stats on the wiki: DPS for a ~1 minute kill, EHP to take ~15s of hits without healing.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Voidgloom_Seraph"
+    },
+    {
+     "id": "eman_atomsplit",
+     "name": "Atomsplit Katana",
+     "kind": "item",
+     "phase": "T4",
+     "items": [
+      "ATOMSPLIT_KATANA"
+     ],
+     "slot": "weapon",
+     "gain": 0,
+     "gain_text": "+300% damage to Endermen, Soulcry +400 Ferocity",
+     "adds": {
+      "damage": 305,
+      "strength": 100,
+      "crit_damage": 50,
+      "intelligence": 300
+     },
+     "req": [
+      {
+       "slayer": "enderman",
+       "min": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "ATOMSPLIT_KATANA"
+      ]
+     },
+     "cost": {
+      "items": {
+       "NULL_BLADE": 2,
+       "VORPAL_KATANA": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Enderman Slayer 6): 2 Null Blade, Vorpal Katana.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Atomsplit_Katana"
+    },
+    {
+     "id": "eman_pocket_espresso",
+     "name": "Pocket Espresso Machine",
+     "kind": "accessory",
+     "phase": "T4",
+     "items": [
+      "POCKET_ESPRESSO_MACHINE"
+     ],
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "enderman",
+       "min": 4
+      }
+     ],
+     "have": {
+      "item": [
+       "POCKET_ESPRESSO_MACHINE"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Drops from Voidgloom Seraph IV (0.5%).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pocket_Espresso_Machine"
+    },
+    {
+     "id": "eman_ender_artifact",
+     "name": "Ender Artifact",
+     "kind": "accessory",
+     "phase": "T4",
+     "items": [
+      "ENDER_ARTIFACT"
+     ],
+     "slot": "acc:ender",
+     "gain": 0,
+     "have": {
+      "item": [
+       "ENDER_ARTIFACT"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Trade 312 Enchanted Emeralds in the Trades menu (Dark Auction is off on Ironman).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ender_Artifact"
+    },
+    {
+     "id": "eman_ender_relic",
+     "name": "Ender Relic",
+     "kind": "accessory",
+     "phase": "T4",
+     "items": [
+      "ENDER_RELIC"
+     ],
+     "slot": "acc:ender",
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "enderman",
+       "min": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "ENDER_RELIC"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ENCHANTED_OBSIDIAN": 128,
+       "ENCHANTED_EYE_OF_ENDER": 96,
+       "ENDER_ARTIFACT": 1,
+       "EXCEEDINGLY_RARE_ENDER_ARTIFACT_UPGRADER": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Enderman Slayer 7): 128 Enchanted Obsidian, 96 Enchanted Eye of Ender, Ender Artifact, Exceedingly Rare Ender Artifact Upgrade.",
+     "note": "Needs the Exceedingly Rare Ender Artifact Upgrader, a rare Voidgloom drop.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ender_Relic"
+    },
+    {
+     "id": "eman_soulflow_supercell",
+     "name": "Soulflow Supercell",
+     "kind": "accessory",
+     "phase": "T4",
+     "items": [
+      "SOULFLOW_SUPERCELL"
+     ],
+     "slot": "acc:soulflow",
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "enderman",
+       "min": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "SOULFLOW_SUPERCELL"
+      ]
+     },
+     "cost": {
+      "items": {
+       "NULL_OVOID": 192,
+       "NULL_ATOM": 2,
+       "SOULFLOW_BATTERY": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Enderman Slayer 7): 192 Null Ovoid, 2 Null Atom, Soulflow Battery.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soulflow_Supercell"
+    },
+    {
+     "id": "eman_terminator",
+     "name": "Terminator",
+     "kind": "item",
+     "phase": "T4",
+     "items": [
+      "TERMINATOR"
+     ],
+     "slot": "bow",
+     "gain": 0,
+     "adds": {
+      "damage": 310,
+      "strength": 50,
+      "crit_damage": 250,
+      "attack_speed": 40
+     },
+     "req": [
+      {
+       "slayer": "enderman",
+       "min": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "TERMINATOR"
+      ]
+     },
+     "cost": {
+      "items": {
+       "TESSELLATED_ENDER_PEARL": 8,
+       "NULL_BLADE": 3,
+       "TARANTULA_SILK": 128,
+       "JUDGEMENT_CORE": 1,
+       "BRAIDED_GRIFFIN_FEATHER": 4
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Enderman Slayer 7): 8 Tessellated Ender Pearl, 3 Null Blade, 128 Tarantula Silk, Judgement Core, 4 Braided Griffin Feather.",
+     "note": "Needs a Judgement Core (0.075% from Tier IV) and Braided Griffin Feathers.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Terminator"
+    }
+   ]
+  },
+  {
+   "id": "inferno",
+   "name": "Inferno Demonlord",
+   "aliases": [
+    "blaze",
+    "blaze_slayer",
+    "demonlord",
+    "inferno_demonlord"
+   ],
+   "symbol": "☠",
+   "colour": "6",
+   "about": "Blaze Slayer on the Crimson Isle (Smoldering Tomb): gear for each boss tier, in order. From Tier II only attuned dagger hits get through the Hellion Shield, so the dagger pair is the core.",
+   "phases": [
+    "T1",
+    "T2",
+    "T3",
+    "T4"
+   ],
+   "steps": [
+    {
+     "id": "blaze_slayer_level",
+     "name": "Blaze Slayer levels",
+     "kind": "level",
+     "phase": "T1",
+     "gain": 0,
+     "gain_text": "Slayer levels unlock the gear below (max 9)",
+     "levels": {
+      "max": 9,
+      "now": {
+       "slayer": "blaze"
+      },
+      "gain": 0
+     },
+     "source": "level",
+     "ironman": "Slayer XP from killing the boss (Maddox in the Hub tavern or the Batphone).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blaze_Slayer"
+    },
+    {
+     "id": "blaze_t1",
+     "name": "Ready for Tier I",
+     "kind": "other",
+     "phase": "T1",
+     "gain": 0,
+     "gain_text": "Boss: 2.5M HP, hits ~100/s + 45-115 true damage/s. Aim for ~41.7k DPS (~60s kill), ~1.5k EHP and healing above 100/s. Its damage is True Damage (Immolate): True Defense and healing matter.",
+     "req": [
+      {
+       "path": "member.slayer.slayer_bosses.enderman.boss_kills_tier_2",
+       "min": 1,
+       "text": "Killed Voidgloom Seraph Tier III"
+      }
+     ],
+     "have": {
+      "path": "member.slayer.slayer_bosses.blaze.boss_kills_tier_0",
+      "min": 1,
+      "text": "Killed Inferno Demonlord Tier I"
+     },
+     "cost": {
+      "coins": 10000
+     },
+     "source": "other",
+     "ironman": "Start the quest with Maddox (10,000 coins).",
+     "note": "Targets are a rule of thumb from the boss stats on the wiki: DPS for a ~1 minute kill, EHP to take ~15s of hits without healing.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Inferno_Demonlord"
+    },
+    {
+     "id": "blaze_kuudra_armor",
+     "name": "Crimson Isle armor (Kuudra set)",
+     "kind": "armor",
+     "phase": "T1",
+     "items": [
+      "CRIMSON_HELMET",
+      "CRIMSON_CHESTPLATE",
+      "CRIMSON_LEGGINGS",
+      "CRIMSON_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 0,
+     "gain_text": "Any Kuudra set; Crimson is the usual pick for Blaze",
+     "adds": {
+      "health": 725,
+      "defense": 210,
+      "strength": 120,
+      "crit_damage": 80,
+      "intelligence": 30
+     },
+     "have": {
+      "any": [
+       {
+        "item": [
+         "CRIMSON_CHESTPLATE"
+        ]
+       },
+       {
+        "item": [
+         "AURORA_CHESTPLATE"
+        ]
+       },
+       {
+        "item": [
+         "TERROR_CHESTPLATE"
+        ]
+       },
+       {
+        "item": [
+         "FERVOR_CHESTPLATE"
+        ]
+       },
+       {
+        "item": [
+         "HOLLOW_CHESTPLATE"
+        ]
+       }
+      ]
+     },
+     "source": "drop",
+     "ironman": "Kuudra reward chests (and the faction shops), then upgraded with Crimson Essence and Heavy Pearls. See /ace setup kuudra.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Crimson_Armor"
+    },
+    {
+     "id": "blaze_droplet_wisp",
+     "name": "Droplet Wisp",
+     "kind": "pet",
+     "phase": "T1",
+     "items": [
+      "DROPLET_WISP;1"
+     ],
+     "slot": "pet",
+     "gain": 0,
+     "gain_text": "The Blaze Slayer pet line: Droplet → Frost → Glacial → Subzero",
+     "req": [
+      {
+       "slayer": "blaze",
+       "min": 1
+      }
+     ],
+     "have": {
+      "pet": "DROPLET_WISP",
+      "rarity": "UNCOMMON"
+     },
+     "cost": {
+      "items": {
+       "DERELICT_ASHE": 8,
+       "OMEGA_EGG": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft: 8 Derelict Ashe, Omega Enchanted Egg.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Droplet_Wisp_Pet"
+    },
+    {
+     "id": "blaze_t2",
+     "name": "Ready for Tier II",
+     "kind": "other",
+     "phase": "T2",
+     "gain": 0,
+     "gain_text": "Boss: 10M HP, hits ~100/s + 65-190 true damage/s. Aim for ~166.7k DPS (~60s kill), ~1.5k EHP and healing above 100/s. Hellion Shield: hit with the dagger attuned to the shield colour; Ferocity does nothing here.",
+     "req": [
+      {
+       "path": "member.slayer.slayer_bosses.blaze.boss_kills_tier_0",
+       "min": 1,
+       "text": "Killed Inferno Demonlord Tier I"
+      }
+     ],
+     "have": {
+      "path": "member.slayer.slayer_bosses.blaze.boss_kills_tier_1",
+      "min": 1,
+      "text": "Killed Inferno Demonlord Tier II"
+     },
+     "cost": {
+      "coins": 25000
+     },
+     "source": "other",
+     "ironman": "Start the quest with Maddox (25,000 coins).",
+     "note": "Targets are a rule of thumb from the boss stats on the wiki: DPS for a ~1 minute kill, EHP to take ~15s of hits without healing.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Inferno_Demonlord"
+    },
+    {
+     "id": "blaze_twilight_dagger",
+     "name": "Twilight Dagger (Spirit / Crystal)",
+     "kind": "item",
+     "phase": "T2",
+     "items": [
+      "MAWDUST_DAGGER"
+     ],
+     "slot": "dagger:twilight",
+     "gain": 0,
+     "adds": {
+      "damage": 90,
+      "strength": 45,
+      "crit_damage": 15
+     },
+     "req": [
+      {
+       "slayer": "blaze",
+       "min": 2
+      }
+     ],
+     "have": {
+      "item": [
+       "MAWDUST_DAGGER"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ENCHANTED_SULPHUR": 5,
+       "MOLTEN_POWDER": 1,
+       "STICK": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Blaze Slayer 2): 5 Enchanted Sulphur, Molten Powder, Stick.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Twilight_Dagger"
+    },
+    {
+     "id": "blaze_firedust_dagger",
+     "name": "Firedust Dagger (Ashen / Auric)",
+     "kind": "item",
+     "phase": "T2",
+     "items": [
+      "FIREDUST_DAGGER"
+     ],
+     "slot": "dagger:firedust",
+     "gain": 0,
+     "adds": {
+      "damage": 90,
+      "strength": 45,
+      "crit_damage": 15
+     },
+     "req": [
+      {
+       "slayer": "blaze",
+       "min": 2
+      }
+     ],
+     "have": {
+      "item": [
+       "FIREDUST_DAGGER"
+      ]
+     },
+     "cost": {
+      "items": {
+       "MAGMA_FISH_SILVER": 30,
+       "MOLTEN_POWDER": 1,
+       "STICK": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Blaze Slayer 2): 30 Silver Magmafish, Molten Powder, Stick.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Firedust_Dagger"
+    },
+    {
+     "id": "blaze_fire_aspect",
+     "name": "Fire Aspect III (on both daggers)",
+     "kind": "enchant",
+     "phase": "T2",
+     "gain": 0,
+     "gain_text": "Fire Aspect damage passes the Hellion Shield in full",
+     "levels": {
+      "max": 3,
+      "now": {
+       "enchant": "fire_aspect",
+       "on": [
+        "MAWDUST_DAGGER",
+        "FIREDUST_DAGGER",
+        "BURSTFIRE_DAGGER",
+        "BURSTMAW_DAGGER",
+        "HEARTFIRE_DAGGER",
+        "HEARTMAW_DAGGER"
+       ]
+      },
+      "gain": 0
+     },
+     "source": "craft",
+     "ironman": "Fire Aspect I-II from the Enchanting Table; III = two II books on an anvil (also a rare Inferno Demonlord / Millennia-Aged Blaze drop).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fire_Aspect_III"
+    },
+    {
+     "id": "blaze_burststopper_talisman",
+     "name": "Burststopper Talisman",
+     "kind": "accessory",
+     "phase": "T2",
+     "items": [
+      "BURSTSTOPPER_TALISMAN"
+     ],
+     "slot": "acc:burststopper",
+     "gain": 0,
+     "adds": {
+      "true_defense": 2,
+      "strength": 1
+     },
+     "req": [
+      {
+       "slayer": "blaze",
+       "min": 3
+      }
+     ],
+     "have": {
+      "item": [
+       "BURSTSTOPPER_TALISMAN"
+      ]
+     },
+     "cost": {
+      "items": {
+       "WHIPPED_MAGMA_CREAM": 4,
+       "MOLTEN_POWDER": 128,
+       "REFINED_TITANIUM": 6
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Blaze Slayer 3): 4 Whipped Magma Cream, 128 Molten Powder, 6 Refined Titanium.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Burststopper_Talisman"
+    },
+    {
+     "id": "blaze_frost_wisp",
+     "name": "Frost Wisp",
+     "kind": "pet",
+     "phase": "T2",
+     "items": [
+      "FROST_WISP;2",
+      "UPGRADE_STONE_FROST"
+     ],
+     "slot": "pet",
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "blaze",
+       "min": 3
+      }
+     ],
+     "have": {
+      "pet": "FROST_WISP"
+     },
+     "source": "upgrade",
+     "ironman": "Craft (Inferno Demonlord 3): 8 Molten Powder, 3 Enchanted Packed Ice, Inferno Vertex, Kelvin Inverter. Use it on a Droplet Wisp.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Frost_Wisp_Pet"
+    },
+    {
+     "id": "blaze_t3",
+     "name": "Ready for Tier III",
+     "kind": "other",
+     "phase": "T3",
+     "gain": 0,
+     "gain_text": "Boss: 45M HP, hits ~100/s + 80-320 true damage/s. Aim for ~750k DPS (~60s kill), ~1.5k EHP and healing above 100/s. Break each Fire Pillar in 7 seconds (8 hits) or everyone dies.",
+     "req": [
+      {
+       "path": "member.slayer.slayer_bosses.blaze.boss_kills_tier_1",
+       "min": 1,
+       "text": "Killed Inferno Demonlord Tier II"
+      }
+     ],
+     "have": {
+      "path": "member.slayer.slayer_bosses.blaze.boss_kills_tier_2",
+      "min": 1,
+      "text": "Killed Inferno Demonlord Tier III"
+     },
+     "cost": {
+      "coins": 60000
+     },
+     "source": "other",
+     "ironman": "Start the quest with Maddox (60,000 coins).",
+     "note": "Targets are a rule of thumb from the boss stats on the wiki: DPS for a ~1 minute kill, EHP to take ~15s of hits without healing.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Inferno_Demonlord"
+    },
+    {
+     "id": "blaze_kindlebane",
+     "name": "Kindlebane Dagger",
+     "kind": "item",
+     "phase": "T3",
+     "items": [
+      "BURSTFIRE_DAGGER"
+     ],
+     "slot": "dagger:firedust",
+     "gain": 0,
+     "adds": {
+      "damage": 130,
+      "strength": 55,
+      "crit_damage": 20,
+      "attack_speed": 10
+     },
+     "req": [
+      {
+       "slayer": "blaze",
+       "min": 4
+      }
+     ],
+     "have": {
+      "item": [
+       "BURSTFIRE_DAGGER"
+      ]
+     },
+     "cost": {
+      "items": {
+       "MAGMA_FISH_GOLD": 1,
+       "MOLTEN_POWDER": 8,
+       "FIREDUST_DAGGER": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Blaze Slayer 4): Gold Magmafish, 8 Molten Powder, Firedust Dagger.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Kindlebane_Dagger"
+    },
+    {
+     "id": "blaze_mawdredge",
+     "name": "Mawdredge Dagger",
+     "kind": "item",
+     "phase": "T3",
+     "items": [
+      "BURSTMAW_DAGGER"
+     ],
+     "slot": "dagger:twilight",
+     "gain": 0,
+     "adds": {
+      "damage": 130,
+      "strength": 55,
+      "crit_damage": 20,
+      "attack_speed": 10
+     },
+     "req": [
+      {
+       "slayer": "blaze",
+       "min": 4
+      }
+     ],
+     "have": {
+      "item": [
+       "BURSTMAW_DAGGER"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ENCHANTED_SULPHUR_CUBE": 1,
+       "MOLTEN_POWDER": 8,
+       "MAWDUST_DAGGER": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Blaze Slayer 4): Enchanted Sulphur Cube, 8 Molten Powder, Twilight Dagger.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Mawdredge_Dagger"
+    },
+    {
+     "id": "blaze_demonslayer_gauntlet",
+     "name": "Demonslayer Gauntlet",
+     "kind": "equipment",
+     "phase": "T3",
+     "items": [
+      "DEMONLORD_GAUNTLET"
+     ],
+     "slot": "equip:gloves",
+     "gain": 0,
+     "adds": {
+      "health": 40,
+      "defense": 20,
+      "true_defense": 20,
+      "crit_damage": 25
+     },
+     "req": [
+      {
+       "slayer": "blaze",
+       "min": 4
+      }
+     ],
+     "have": {
+      "item": [
+       "DEMONLORD_GAUNTLET"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ENCHANTED_GLOWSTONE": 64,
+       "MOLTEN_POWDER": 96,
+       "ENCHANTED_RABBIT_HIDE": 192
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Blaze Slayer 4): 64 Enchanted Glowstone, 96 Molten Powder, 192 Enchanted Rabbit Hide.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Demonslayer_Gauntlet"
+    },
+    {
+     "id": "blaze_destruction_cloak",
+     "name": "Destruction Cloak",
+     "kind": "equipment",
+     "phase": "T3",
+     "items": [
+      "DESTRUCTION_CLOAK"
+     ],
+     "slot": "equip:cloak",
+     "gain": 0,
+     "adds": {
+      "health": 60,
+      "defense": 15,
+      "strength": 20,
+      "crit_damage": 20,
+      "combat_wisdom": 2
+     },
+     "req": [
+      {
+       "slayer": "blaze",
+       "min": 5
+      }
+     ],
+     "have": {
+      "item": [
+       "DESTRUCTION_CLOAK"
+      ]
+     },
+     "cost": {
+      "items": {
+       "WOOD_SINGULARITY": 3,
+       "MOLTEN_POWDER": 192,
+       "ENCHANTED_SULPHUR_CUBE": 8
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Blaze Slayer 5): 3 Wood Singularity, 192 Molten Powder, 8 Enchanted Sulphur Cube.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Destruction_Cloak"
+    },
+    {
+     "id": "blaze_glacial_wisp",
+     "name": "Glacial Wisp",
+     "kind": "pet",
+     "phase": "T3",
+     "items": [
+      "GLACIAL_WISP;3",
+      "UPGRADE_STONE_GLACIAL"
+     ],
+     "slot": "pet",
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "blaze",
+       "min": 5
+      }
+     ],
+     "have": {
+      "pet": "GLACIAL_WISP"
+     },
+     "source": "upgrade",
+     "ironman": "Craft (Inferno Demonlord 5): 8 Inferno Vertex, 12 Enchanted Packed Ice, 48 Molten Powder, 6 Kelvin Inverter. Use it on a Frost Wisp.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Glacial_Wisp_Pet"
+    },
+    {
+     "id": "blaze_spirit_mask",
+     "name": "Spirit Mask",
+     "kind": "armor",
+     "phase": "T3",
+     "items": [
+      "SPIRIT_MASK"
+     ],
+     "slot": "helmet",
+     "gain": 0,
+     "gain_text": "Saves you once from a pillar or a burst (backup helmet)",
+     "adds": {
+      "health": 100,
+      "defense": 50,
+      "intelligence": 20,
+      "speed": 15
+     },
+     "have": {
+      "item": [
+       "SPIRIT_MASK"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Trade at the Trades menu: 75 Enchanted Emerald.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spirit_Mask"
+    },
+    {
+     "id": "blaze_t4",
+     "name": "Ready for Tier IV",
+     "kind": "other",
+     "phase": "T4",
+     "gain": 0,
+     "gain_text": "Boss: 150M HP, hits ~100/s + 385-955 true damage/s. Aim for ~2.5M DPS (~60s kill), ~1.5k EHP and healing above 100/s. DDR fire pits deal 2,865 true damage/s: watch the marked blocks.",
+     "req": [
+      {
+       "path": "member.slayer.slayer_bosses.blaze.boss_kills_tier_2",
+       "min": 1,
+       "text": "Killed Inferno Demonlord Tier III"
+      }
+     ],
+     "have": {
+      "path": "member.slayer.slayer_bosses.blaze.boss_kills_tier_3",
+      "min": 1,
+      "text": "Killed Inferno Demonlord Tier IV"
+     },
+     "cost": {
+      "coins": 150000
+     },
+     "source": "other",
+     "ironman": "Start the quest with Maddox (150,000 coins).",
+     "note": "Targets are a rule of thumb from the boss stats on the wiki: DPS for a ~1 minute kill, EHP to take ~15s of hits without healing.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Inferno_Demonlord"
+    },
+    {
+     "id": "blaze_pyrochaos",
+     "name": "Pyrochaos Dagger",
+     "kind": "item",
+     "phase": "T4",
+     "items": [
+      "HEARTFIRE_DAGGER"
+     ],
+     "slot": "dagger:firedust",
+     "gain": 0,
+     "adds": {
+      "damage": 160,
+      "strength": 75,
+      "crit_chance": 10,
+      "crit_damage": 25,
+      "attack_speed": 20
+     },
+     "req": [
+      {
+       "slayer": "blaze",
+       "min": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "HEARTFIRE_DAGGER"
+      ]
+     },
+     "cost": {
+      "items": {
+       "MAGMA_FISH_GOLD": 8,
+       "MOLTEN_POWDER": 64,
+       "INFERNO_VERTEX": 16,
+       "BURSTFIRE_DAGGER": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Blaze Slayer 6): 8 Gold Magmafish, 64 Molten Powder, 16 Inferno Vertex, Kindlebane Dagger.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pyrochaos_Dagger"
+    },
+    {
+     "id": "blaze_deathripper",
+     "name": "Deathripper Dagger",
+     "kind": "item",
+     "phase": "T4",
+     "items": [
+      "HEARTMAW_DAGGER"
+     ],
+     "slot": "dagger:twilight",
+     "gain": 0,
+     "adds": {
+      "damage": 160,
+      "strength": 75,
+      "crit_chance": 10,
+      "crit_damage": 25,
+      "attack_speed": 20
+     },
+     "req": [
+      {
+       "slayer": "blaze",
+       "min": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "HEARTMAW_DAGGER"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ENCHANTED_SULPHUR_CUBE": 16,
+       "MOLTEN_POWDER": 64,
+       "INFERNO_VERTEX": 16,
+       "BURSTMAW_DAGGER": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Blaze Slayer 6): 16 Enchanted Sulphur Cube, 64 Molten Powder, 16 Inferno Vertex, Mawdredge Dagger.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Deathripper_Dagger"
+    },
+    {
+     "id": "blaze_one_for_all",
+     "name": "One For All (on the daggers)",
+     "kind": "enchant",
+     "phase": "T4",
+     "gain": 0,
+     "gain_text": "The top DPS ultimate here, since Venomous is cut by the shield (wiki tip)",
+     "levels": {
+      "max": 1,
+      "now": {
+       "enchant": "ultimate_one_for_all",
+       "on": [
+        "MAWDUST_DAGGER",
+        "FIREDUST_DAGGER",
+        "BURSTFIRE_DAGGER",
+        "BURSTMAW_DAGGER",
+        "HEARTFIRE_DAGGER",
+        "HEARTMAW_DAGGER"
+       ]
+      },
+      "gain": 0
+     },
+     "source": "craft",
+     "ironman": "Necron drop / Floor 7 Obsidian chest in the Catacombs (also Master Mode 7).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/One_For_All"
+    },
+    {
+     "id": "blaze_annihilation_cloak",
+     "name": "Annihilation Cloak",
+     "kind": "equipment",
+     "phase": "T4",
+     "items": [
+      "ANNIHILATION_CLOAK"
+     ],
+     "slot": "equip:cloak",
+     "gain": 0,
+     "adds": {
+      "health": 80,
+      "defense": 20,
+      "strength": 25,
+      "crit_damage": 25,
+      "combat_wisdom": 4
+     },
+     "req": [
+      {
+       "slayer": "blaze",
+       "min": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "ANNIHILATION_CLOAK"
+      ]
+     },
+     "cost": {
+      "items": {
+       "WOOD_SINGULARITY": 2,
+       "DESTRUCTION_CLOAK": 1,
+       "MOLTEN_POWDER": 256,
+       "INFERNO_VERTEX": 8,
+       "ENCHANTED_SULPHUR_CUBE": 16
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Blaze Slayer 7): 2 Wood Singularity, Destruction Cloak, 256 Molten Powder, 8 Inferno Vertex, 16 Enchanted Sulphur Cube.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Annihilation_Cloak"
+    },
+    {
+     "id": "blaze_burststopper_artifact",
+     "name": "Burststopper Artifact",
+     "kind": "accessory",
+     "phase": "T4",
+     "items": [
+      "BURSTSTOPPER_ARTIFACT"
+     ],
+     "slot": "acc:burststopper",
+     "gain": 0,
+     "adds": {
+      "true_defense": 3,
+      "strength": 2
+     },
+     "req": [
+      {
+       "slayer": "blaze",
+       "min": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "BURSTSTOPPER_ARTIFACT"
+      ]
+     },
+     "cost": {
+      "items": {
+       "MOLTEN_POWDER": 128,
+       "WHIPPED_MAGMA_CREAM": 80,
+       "BURSTSTOPPER_TALISMAN": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Blaze Slayer 7): 128 Molten Powder, 80 Whipped Magma Cream, Burststopper Talisman.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Burststopper_Artifact"
+    },
+    {
+     "id": "blaze_subzero_wisp",
+     "name": "Subzero Wisp",
+     "kind": "pet",
+     "phase": "T4",
+     "items": [
+      "SUBZERO_WISP;4",
+      "UPGRADE_STONE_SUBZERO"
+     ],
+     "slot": "pet",
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "blaze",
+       "min": 7
+      }
+     ],
+     "have": {
+      "pet": "SUBZERO_WISP"
+     },
+     "source": "upgrade",
+     "ironman": "Craft (Inferno Demonlord 7): 128 Molten Powder, Inferno Apex, 2 Bluetooth Ring, 16 Inferno Vertex, Subzero Inverter, 64 Enchanted Packed Ice. Use it on a Glacial Wisp.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Subzero_Wisp_Pet"
+    },
+    {
+     "id": "blaze_gabagoey_mixin",
+     "name": "Gabagoey Mixin",
+     "kind": "consumable",
+     "phase": "T4",
+     "items": [
+      "GABAGOEY_MIXIN"
+     ],
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "blaze",
+       "min": 8
+      }
+     ],
+     "have": {
+      "manual": "Drinking a Gabagoey Mixin when you fight"
+     },
+     "cost": {
+      "coins": 150000
+     },
+     "source": "npc",
+     "ironman": "Buy from the Bartender (Hub tavern) for 150,000 coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Gabagoey_Mixin"
+    }
+   ]
+  },
+  {
+   "id": "riftstalker",
+   "name": "Riftstalker Bloodfiend",
+   "aliases": [
+    "vampire",
+    "vamp",
+    "vampire_slayer",
+    "bloodfiend",
+    "rift_slayer"
+   ],
+   "symbol": "☠",
+   "colour": "4",
+   "about": "Vampire Slayer in the Rift (Stillgore Château): Rift gear for each boss tier, in order. The fight uses Hearts and Rift Time, not normal stats.",
+   "phases": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "steps": [
+    {
+     "id": "vampire_slayer_level",
+     "name": "Vampire Slayer levels",
+     "kind": "level",
+     "phase": "T1",
+     "gain": 0,
+     "gain_text": "Slayer levels unlock the gear below (max 5)",
+     "levels": {
+      "max": 5,
+      "now": {
+       "slayer": "vampire"
+      },
+      "gain": 0
+     },
+     "source": "level",
+     "ironman": "Slayer XP from killing the boss (Maddox in the Hub tavern or the Batphone).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Vampire_Slayer"
+    },
+    {
+     "id": "vampire_t1",
+     "name": "Ready for Tier I",
+     "kind": "other",
+     "phase": "T1",
+     "gain": 0,
+     "gain_text": "Boss: 625 HP, drains 0.5 hearts/s. Aim to kill in ~40s (~16 damage/s in the Rift) and keep 8+ hearts spare.",
+     "req": [
+      {
+       "path": "member.slayer.slayer_bosses.wolf.boss_kills_tier_2",
+       "min": 1,
+       "text": "Killed Sven Packmaster Tier III"
+      }
+     ],
+     "have": {
+      "path": "member.slayer.slayer_bosses.vampire.boss_kills_tier_0",
+      "min": 1,
+      "text": "Killed Riftstalker Bloodfiend Tier I"
+     },
+     "cost": {
+      "motes": 2000
+     },
+     "source": "other",
+     "ironman": "Start the quest with Maddox (2,000 motes).",
+     "note": "Rift fights use hearts, not Health: the boss takes a fixed amount per hit, so Rift Damage and surviving the mechanics matter most.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Riftstalker_Bloodfiend"
+    },
+    {
+     "id": "vamp_karambit",
+     "name": "Silver-Laced Karambit",
+     "kind": "item",
+     "phase": "T1",
+     "items": [
+      "SILVER_LACED_KARAMBIT"
+     ],
+     "slot": "weapon",
+     "gain": 0,
+     "adds": {
+      "rift_damage": 5,
+      "speed": 10
+     },
+     "req": [
+      {
+       "slayer": "vampire",
+       "min": 1
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "item": [
+         "SILVER_LACED_KARAMBIT"
+        ]
+       },
+       {
+        "manual": "Have Silver-Laced Karambit in the Rift"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "SILVER_FANG": 12,
+       "SELF_RECURSIVE_PICKAXE": 1,
+       "COVEN_SEAL": 12
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Vampire Slayer 1): 12 Silver Fang, Self-Recursive Pickaxe, 12 Coven Seal.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Silver-Laced_Karambit"
+    },
+    {
+     "id": "vamp_scarf",
+     "name": "Anti-Bite Scarf",
+     "kind": "armor",
+     "phase": "T1",
+     "items": [
+      "ANTI_BITE_SCARF"
+     ],
+     "slot": "helmet",
+     "gain": 0,
+     "adds": {
+      "hearts": 1,
+      "intelligence": 20
+     },
+     "req": [
+      {
+       "slayer": "vampire",
+       "min": 1
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "item": [
+         "ANTI_BITE_SCARF"
+        ]
+       },
+       {
+        "manual": "Have Anti-Bite Scarf in the Rift"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "COVEN_SEAL": 32,
+       "DETRANSFIGURED_MASK": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Vampire Slayer 1): 32 Coven Seal, Used Detransfigured Face.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Anti-Bite_Scarf"
+    },
+    {
+     "id": "vamp_holy_ice",
+     "name": "Holy Ice",
+     "kind": "consumable",
+     "phase": "T1",
+     "items": [
+      "HOLY_ICE"
+     ],
+     "gain": 0,
+     "gain_text": "Used for the execute at low boss health",
+     "req": [
+      {
+       "slayer": "vampire",
+       "min": 1
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "item": [
+         "HOLY_ICE"
+        ]
+       },
+       {
+        "manual": "Have Holy Ice in the Rift"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "COVEN_SEAL": 16,
+       "FROZEN_WATER": 100
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Vampire Slayer 1): 16 Coven Seal, 100 Frozen Water.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Holy_Ice"
+    },
+    {
+     "id": "vampire_t2",
+     "name": "Ready for Tier II",
+     "kind": "other",
+     "phase": "T2",
+     "gain": 0,
+     "gain_text": "Boss: 1,100 HP, drains 1 heart/s. Aim to kill in ~45s (~24 damage/s in the Rift) and keep 8+ hearts spare. Kill the Clotgoyles and stay out of Stonewrath.",
+     "req": [
+      {
+       "path": "member.slayer.slayer_bosses.vampire.boss_kills_tier_0",
+       "min": 1,
+       "text": "Killed Riftstalker Bloodfiend Tier I"
+      }
+     ],
+     "have": {
+      "path": "member.slayer.slayer_bosses.vampire.boss_kills_tier_1",
+      "min": 1,
+      "text": "Killed Riftstalker Bloodfiend Tier II"
+     },
+     "cost": {
+      "motes": 4000
+     },
+     "source": "other",
+     "ironman": "Start the quest with Maddox (4,000 motes).",
+     "note": "Rift fights use hearts, not Health: the boss takes a fixed amount per hit, so Rift Damage and surviving the mechanics matter most.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Riftstalker_Bloodfiend"
+    },
+    {
+     "id": "vamp_steak_stake",
+     "name": "Steak Stake",
+     "kind": "item",
+     "phase": "T2",
+     "items": [
+      "STEAK_STAKE"
+     ],
+     "slot": "stake",
+     "gain": 0,
+     "gain_text": "Finishes the boss when its Health is low",
+     "req": [
+      {
+       "slayer": "vampire",
+       "min": 2
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "item": [
+         "STEAK_STAKE"
+        ]
+       },
+       {
+        "manual": "Have Steak Stake in the Rift"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "COVEN_SEAL": 18,
+       "WILTED_BERBERIS_BUNCH": 3
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Vampire Slayer 2): 18 Coven Seal, 3 Wilted Berberis Bunch.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Steak_Stake"
+    },
+    {
+     "id": "vamp_juicy_melon",
+     "name": "Juicy Healing Melon",
+     "kind": "consumable",
+     "phase": "T2",
+     "items": [
+      "JUICY_HEALING_MELON"
+     ],
+     "slot": "melon",
+     "gain": 0,
+     "gain_text": "Hearts back mid-fight",
+     "req": [
+      {
+       "slayer": "vampire",
+       "min": 2
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "item": [
+         "JUICY_HEALING_MELON"
+        ]
+       },
+       {
+        "manual": "Have Juicy Healing Melon in the Rift"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "COVEN_SEAL": 16,
+       "HEALING_MELON": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Vampire Slayer 2): 16 Coven Seal, Healing Melon.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Juicy_Healing_Melon"
+    },
+    {
+     "id": "vampire_t3",
+     "name": "Ready for Tier III",
+     "kind": "other",
+     "phase": "T3",
+     "gain": 0,
+     "gain_text": "Boss: 1,800 HP, drains 1 heart/s. Aim to kill in ~60s (~30 damage/s in the Rift) and keep 8+ hearts spare. Killer Spring: compact it in 15s (alternate left and right click).",
+     "req": [
+      {
+       "path": "member.slayer.slayer_bosses.vampire.boss_kills_tier_1",
+       "min": 1,
+       "text": "Killed Riftstalker Bloodfiend Tier II"
+      }
+     ],
+     "have": {
+      "path": "member.slayer.slayer_bosses.vampire.boss_kills_tier_2",
+      "min": 1,
+      "text": "Killed Riftstalker Bloodfiend Tier III"
+     },
+     "cost": {
+      "motes": 5000
+     },
+     "source": "other",
+     "ironman": "Start the quest with Maddox (5,000 motes).",
+     "note": "Rift fights use hearts, not Health: the boss takes a fixed amount per hit, so Rift Damage and surviving the mechanics matter most.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Riftstalker_Bloodfiend"
+    },
+    {
+     "id": "vamp_sharp_stake",
+     "name": "Super Sharp 'n Stabby Steak Stake",
+     "kind": "item",
+     "phase": "T3",
+     "items": [
+      "SHARP_STEAK_STAKE"
+     ],
+     "slot": "stake",
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "vampire",
+       "min": 3
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "item": [
+         "SHARP_STEAK_STAKE"
+        ]
+       },
+       {
+        "manual": "Have Super Sharp 'n Stabby Steak Stake in the Rift"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "CRUXMOTION": 8,
+       "STEAK_STAKE": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Vampire Slayer 3): 8 Cruxmotion, Steak Stake.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Super_Sharp_%27n_Stabby_Steak_Stake"
+    },
+    {
+     "id": "vamp_coven_leggings",
+     "name": "Leggings of the Coven",
+     "kind": "armor",
+     "phase": "T3",
+     "items": [
+      "LEGGINGS_OF_THE_COVEN"
+     ],
+     "slot": "legs",
+     "gain": 0,
+     "adds": {
+      "hearts": 1,
+      "mana_regen": 6
+     },
+     "req": [
+      {
+       "slayer": "vampire",
+       "min": 3
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "item": [
+         "LEGGINGS_OF_THE_COVEN"
+        ]
+       },
+       {
+        "manual": "Have Leggings of the Coven in the Rift"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "FEMURGROWTH_LEGGINGS": 1,
+       "BLOODBADGE": 1,
+       "LEGGINGS_OF_THE_PACK": 1,
+       "METAL_HEART": 24
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Vampire Slayer 3): Femurgrowth Leggings, Bloodbadge, Leggings of the Pack, 24 Living Metal Heart.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Leggings_of_the_Coven"
+    },
+    {
+     "id": "vamp_bloodbadge",
+     "name": "Bloodbadge",
+     "kind": "item",
+     "phase": "T3",
+     "items": [
+      "BLOODBADGE"
+     ],
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "vampire",
+       "min": 3
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "item": [
+         "BLOODBADGE"
+        ]
+       },
+       {
+        "manual": "Have Bloodbadge in the Rift"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "COVEN_SEAL": 64,
+       "BACTE_FRAGMENT": 2,
+       "CRUXMOTION": 2,
+       "LEECH_SUPREME_FRAGMENT": 2
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Vampire Slayer 3): 64 Coven Seal, 2 Bacte Fragment, 2 Cruxmotion, 2 Leech Supreme Fragment.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bloodbadge"
+    },
+    {
+     "id": "vamp_gummy",
+     "name": "Perma-Jelled Garlic-Flavored Re-Heated Gummy Polar Bear",
+     "kind": "consumable",
+     "phase": "T3",
+     "items": [
+      "GARLIC_FLAVORED_GUMMY_BEAR"
+     ],
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "vampire",
+       "min": 3
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "item": [
+         "GARLIC_FLAVORED_GUMMY_BEAR"
+        ]
+       },
+       {
+        "manual": "Have Perma-Jelled Garlic-Flavored Re-Heated Gummy Polar Bear in the Rift"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "NEARLY_WHOLE_CARROT": 16,
+       "BACTE_FRAGMENT": 16,
+       "BLOODBADGE": 8,
+       "REHEATED_GUMMY_POLAR_BEAR": 16
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Vampire Slayer 3): 16 Nearly-Whole Carrot, 16 Bacte Fragment, 8 Bloodbadge, 16 Re-heated Gummy Polar Bear.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Perma-Jelled_Garlic-Flavored_Re-Heated_Gummy_Polar_Bear"
+    },
+    {
+     "id": "vamp_timecharm",
+     "name": "Vampiric Timecharm",
+     "kind": "other",
+     "phase": "T3",
+     "items": [
+      "RIFT_TROPHY_VAMPIRIC"
+     ],
+     "gain": 0,
+     "gain_text": "Rift Timecharm (permanent Rift progress)",
+     "req": [
+      {
+       "slayer": "vampire",
+       "min": 3
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "item": [
+         "RIFT_TROPHY_VAMPIRIC"
+        ]
+       },
+       {
+        "manual": "Placed the Vampiric Timecharm"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "BLOODBADGE": 6,
+       "WILTED_BERBERIS_BUNCH": 3
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Vampire Slayer 3): 6 Bloodbadge, 3 Wilted Berberis Bunch.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Vampiric_Timecharm"
+    },
+    {
+     "id": "vampire_t4",
+     "name": "Ready for Tier IV",
+     "kind": "other",
+     "phase": "T4",
+     "gain": 0,
+     "gain_text": "Boss: 2,400 HP, drains 1 heart/s. Aim to kill in ~60s (~40 damage/s in the Rift) and keep 8+ hearts spare. Twinclaws now hit during Mania too.",
+     "req": [
+      {
+       "path": "member.slayer.slayer_bosses.vampire.boss_kills_tier_2",
+       "min": 1,
+       "text": "Killed Riftstalker Bloodfiend Tier III"
+      },
+      {
+       "skill": "COMBAT",
+       "min": 15
+      }
+     ],
+     "have": {
+      "path": "member.slayer.slayer_bosses.vampire.boss_kills_tier_3",
+      "min": 1,
+      "text": "Killed Riftstalker Bloodfiend Tier IV"
+     },
+     "cost": {
+      "motes": 7000
+     },
+     "source": "other",
+     "ironman": "Start the quest with Maddox (7,000 motes).",
+     "note": "Rift fights use hearts, not Health: the boss takes a fixed amount per hit, so Rift Damage and surviving the mechanics matter most.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Riftstalker_Bloodfiend"
+    },
+    {
+     "id": "vamp_silvertwist",
+     "name": "Silver-Twist Karambit",
+     "kind": "item",
+     "phase": "T4",
+     "items": [
+      "SILVERTWIST_KARAMBIT"
+     ],
+     "slot": "weapon",
+     "gain": 0,
+     "adds": {
+      "rift_damage": 6,
+      "speed": 15
+     },
+     "req": [
+      {
+       "slayer": "vampire",
+       "min": 4
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "item": [
+         "SILVERTWIST_KARAMBIT"
+        ]
+       },
+       {
+        "manual": "Have Silver-Twist Karambit in the Rift"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "SILVER_FANG": 64,
+       "SILVER_LACED_KARAMBIT": 1,
+       "BLOODBADGE": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Vampire Slayer 4): 64 Silver Fang, Silver-Laced Karambit, Bloodbadge.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Silver-Twist_Karambit"
+    },
+    {
+     "id": "vamp_luscious_melon",
+     "name": "Luscious Healing Melon",
+     "kind": "consumable",
+     "phase": "T4",
+     "items": [
+      "LUSCIOUS_HEALING_MELON"
+     ],
+     "slot": "melon",
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "vampire",
+       "min": 4
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "item": [
+         "LUSCIOUS_HEALING_MELON"
+        ]
+       },
+       {
+        "manual": "Have Luscious Healing Melon in the Rift"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "BLOODBADGE": 2,
+       "JUICY_HEALING_MELON": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Vampire Slayer 4): 2 Bloodbadge, Juicy Healing Melon.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Luscious_Healing_Melon"
+    },
+    {
+     "id": "vamp_scarf_mythic",
+     "name": "Anti-Bite Scarf (Mythic)",
+     "kind": "armor",
+     "phase": "T4",
+     "items": [
+      "ANTI_BITE_SCARF_2"
+     ],
+     "slot": "helmet",
+     "gain": 0,
+     "adds": {
+      "hearts": 1,
+      "intelligence": 22
+     },
+     "req": [
+      {
+       "slayer": "vampire",
+       "min": 4
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "item": [
+         "ANTI_BITE_SCARF_2"
+        ]
+       },
+       {
+        "manual": "Have Anti-Bite Scarf (Mythic) in the Rift"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "SCARF_STUDIES": 1,
+       "BLOODBADGE": 2,
+       "ANTI_BITE_SCARF": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Vampire Slayer 4): Scarf's Studies, 2 Bloodbadge, Anti-Bite Scarf.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Anti-Bite_Scarf"
+    },
+    {
+     "id": "vamp_warmer_face",
+     "name": "Warmer Wizard Face",
+     "kind": "armor",
+     "phase": "T4",
+     "items": [
+      "WARM_WIZARD_FACE_2"
+     ],
+     "slot": "helmet",
+     "gain": 0,
+     "adds": {
+      "hearts": 1,
+      "intelligence": 26
+     },
+     "req": [
+      {
+       "slayer": "vampire",
+       "min": 4
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "item": [
+         "WARM_WIZARD_FACE_2"
+        ]
+       },
+       {
+        "manual": "Have Warmer Wizard Face in the Rift"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "WIZARD_FACE": 1,
+       "ANTI_BITE_SCARF_2": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Vampire Slayer 4): Wizard Face, Anti-Bite Scarf.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Warmer_Wizard_Face"
+    },
+    {
+     "id": "vampire_t5",
+     "name": "Ready for Tier V",
+     "kind": "other",
+     "phase": "T5",
+     "gain": 0,
+     "gain_text": "Boss: 3,000 HP, drains 1.5 hearts/s. Aim to kill in ~75s (~40 damage/s in the Rift) and keep 8+ hearts spare. Blood Ichor: make the boss's Twinclaws hit it within 25s.",
+     "req": [
+      {
+       "path": "member.slayer.slayer_bosses.vampire.boss_kills_tier_3",
+       "min": 1,
+       "text": "Killed Riftstalker Bloodfiend Tier IV"
+      },
+      {
+       "skill": "COMBAT",
+       "min": 25
+      }
+     ],
+     "have": {
+      "path": "member.slayer.slayer_bosses.vampire.boss_kills_tier_4",
+      "min": 1,
+      "text": "Killed Riftstalker Bloodfiend Tier V"
+     },
+     "cost": {
+      "motes": 10000
+     },
+     "source": "other",
+     "ironman": "Start the quest with Maddox (10,000 motes).",
+     "note": "Rift fights use hearts, not Health: the boss takes a fixed amount per hit, so Rift Damage and surviving the mechanics matter most.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Riftstalker_Bloodfiend"
+    },
+    {
+     "id": "vamp_sepulture_chest",
+     "name": "Lively Sepulture Chestplate",
+     "kind": "armor",
+     "phase": "T5",
+     "items": [
+      "LIVELY_SEPULTURE_CHESTPLATE"
+     ],
+     "slot": "chest",
+     "gain": 0,
+     "adds": {
+      "hearts": 1,
+      "intelligence": 30,
+      "mana_regen": 25
+     },
+     "req": [
+      {
+       "slayer": "vampire",
+       "min": 5
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "item": [
+         "LIVELY_SEPULTURE_CHESTPLATE"
+        ]
+       },
+       {
+        "manual": "Have Lively Sepulture Chestplate in the Rift"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "METAL_HEART": 64,
+       "WILTED_BERBERIS_BUNCH": 24,
+       "ORANGE_CHESTPLATE": 1,
+       "BLOODBADGE": 12
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Vampire Slayer 5): 64 Living Metal Heart, 24 Wilted Berberis Bunch, Orange Chestplate, 12 Bloodbadge.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Lively_Sepulture_Chestplate"
+    },
+    {
+     "id": "vamp_dentist_relic",
+     "name": "Vampire Dentist Relic",
+     "kind": "accessory",
+     "phase": "T5",
+     "items": [
+      "VAMPIRE_DENTIST_RELIC"
+     ],
+     "gain": 0,
+     "adds": {
+      "vitality": 1
+     },
+     "req": [
+      {
+       "slayer": "vampire",
+       "min": 5
+      }
+     ],
+     "have": {
+      "item": [
+       "VAMPIRE_DENTIST_RELIC"
+      ]
+     },
+     "cost": {
+      "items": {
+       "BLOODBADGE": 8,
+       "UNFANGED_VAMPIRE_PART": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Vampire Slayer 5): 8 Bloodbadge, Unfanged Vampire Part.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Vampire_Dentist_Relic"
+    }
+   ]
+  },
+  {
+   "id": "slayer_kit",
+   "name": "Slayer kit (every boss)",
+   "aliases": [
+    "slayers_kit",
+    "kit"
+   ],
+   "symbol": "☠",
+   "colour": "c",
+   "about": "Things every slayer uses: healing orbs, the Batphone and sacks for the drops.",
+   "phases": [
+    "Early",
+    "Mid",
+    "Late",
+    "End"
+   ],
+   "steps": [
+    {
+     "id": "kit_radiant_orb",
+     "name": "Radiant Power Orb",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "RADIANT_POWER_ORB"
+     ],
+     "slot": "orb",
+     "gain": 0,
+     "gain_text": "Healing zone; the single best early slayer item",
+     "req": [
+      {
+       "slayer": "wolf",
+       "min": 2
+      }
+     ],
+     "have": {
+      "item": [
+       "RADIANT_POWER_ORB"
+      ]
+     },
+     "cost": {
+      "items": {
+       "WOLF_TOOTH": 16,
+       "ENCHANTED_EMERALD": 8
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Wolf Slayer 2): 16 Wolf Tooth, 8 Enchanted Emerald.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Radiant_Power_Orb"
+    },
+    {
+     "id": "kit_small_sack",
+     "name": "Small Slayer Sack",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "SMALL_SLAYER_SACK"
+     ],
+     "slot": "sack",
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "zombie",
+       "min": 5
+      }
+     ],
+     "have": {
+      "item": [
+       "SMALL_SLAYER_SACK"
+      ]
+     },
+     "cost": {
+      "items": {
+       "REVENANT_VISCERA": 8,
+       "ENCHANTED_LEATHER": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Zombie Slayer 5): 8 Revenant Viscera, Enchanted Leather.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Small_Slayer_Sack"
+    },
+    {
+     "id": "kit_batphone",
+     "name": "Maddox Batphone",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "AATROX_BATPHONE"
+     ],
+     "gain": 0,
+     "gain_text": "Start quests from anywhere",
+     "req": [
+      {
+       "slayer": "zombie",
+       "min": 3
+      }
+     ],
+     "have": {
+      "item": [
+       "AATROX_BATPHONE"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ENCHANTED_COBBLESTONE": 7,
+       "ENCHANTED_REDSTONE": 1,
+       "ENCHANTED_IRON": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Zombie Slayer 3): 7 Enchanted Cobblestone, Enchanted Redstone Dust, Enchanted Iron Ingot.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Maddox_Batphone"
+    },
+    {
+     "id": "kit_medium_sack",
+     "name": "Medium Slayer Sack",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "MEDIUM_SLAYER_SACK"
+     ],
+     "slot": "sack",
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "spider",
+       "min": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "MEDIUM_SLAYER_SACK"
+      ]
+     },
+     "cost": {
+      "items": {
+       "TARANTULA_SILK": 8,
+       "SMALL_SLAYER_SACK": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Spider Slayer 6): 8 Tarantula Silk, Small Slayer Sack.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Medium_Slayer_Sack"
+    },
+    {
+     "id": "kit_large_sack",
+     "name": "Large Slayer Sack",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "LARGE_SLAYER_SACK"
+     ],
+     "slot": "sack",
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "wolf",
+       "min": 2
+      }
+     ],
+     "have": {
+      "item": [
+       "LARGE_SLAYER_SACK"
+      ]
+     },
+     "cost": {
+      "items": {
+       "GOLDEN_TOOTH": 8,
+       "MEDIUM_SLAYER_SACK": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Wolf Slayer 2): 8 Golden Tooth, Medium Slayer Sack.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Large_Slayer_Sack"
+    },
+    {
+     "id": "kit_mana_flux",
+     "name": "Mana Flux Power Orb",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "MANA_FLUX_POWER_ORB"
+     ],
+     "slot": "orb",
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "wolf",
+       "min": 4
+      }
+     ],
+     "have": {
+      "item": [
+       "MANA_FLUX_POWER_ORB"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ENCHANTED_LAPIS_LAZULI_BLOCK": 4,
+       "GOLDEN_TOOTH": 16,
+       "RADIANT_POWER_ORB": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Wolf Slayer 4): 4 Enchanted Lapis Lazuli Block, 16 Golden Tooth, Radiant Power Orb.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Mana_Flux_Power_Orb"
+    },
+    {
+     "id": "kit_overflux",
+     "name": "Overflux Power Orb",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "OVERFLUX_POWER_ORB"
+     ],
+     "slot": "orb",
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "wolf",
+       "min": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "OVERFLUX_POWER_ORB"
+      ]
+     },
+     "cost": {
+      "items": {
+       "GOLDEN_TOOTH": 128,
+       "OVERFLUX_CAPACITOR": 1,
+       "ENCHANTED_REDSTONE_BLOCK": 24,
+       "MANA_FLUX_POWER_ORB": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Wolf Slayer 6): 128 Golden Tooth, Overflux Capacitor, 24 Enchanted Redstone Block, Mana Flux Power Orb.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Overflux_Power_Orb"
+    },
+    {
+     "id": "kit_plasmaflux",
+     "name": "Plasmaflux Power Orb",
+     "kind": "item",
+     "phase": "End",
+     "items": [
+      "PLASMAFLUX_POWER_ORB"
+     ],
+     "slot": "orb",
+     "gain": 0,
+     "req": [
+      {
+       "slayer": "wolf",
+       "min": 8
+      }
+     ],
+     "have": {
+      "item": [
+       "PLASMAFLUX_POWER_ORB"
+      ]
+     },
+     "cost": {
+      "items": {
+       "HELIXIS": 128,
+       "PLASMA_NUCLEUS": 1,
+       "GOLDEN_TOOTH": 128,
+       "OVERFLUX_POWER_ORB": 1,
+       "OVERFLUX_CAPACITOR": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft (Wolf Slayer 8): 128 Helixis, Plasma Nucleus, 128 Golden Tooth, Overflux Power Orb, Overflux Capacitor.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Plasmaflux_Power_Orb"
+    }
+   ]
+  }
+ ]
+}
