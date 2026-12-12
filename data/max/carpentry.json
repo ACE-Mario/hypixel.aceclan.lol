@@ -1,0 +1,340 @@
+{
+ "v": 1,
+ "skill": "carpentry",
+ "name": "Carpentry",
+ "icon": "WORKBENCH",
+ "updated": "2026-12-12",
+ "sources": [
+  [
+   "Wiki: Carpentry Wisdom",
+   "https://hypixelskyblock.minecraft.wiki/w/Carpentry_Wisdom"
+  ],
+  [
+   "Wiki: Carpentry",
+   "https://hypixelskyblock.minecraft.wiki/w/Carpentry"
+  ],
+  [
+   "Wiki: Booster Cookie",
+   "https://hypixelskyblock.minecraft.wiki/w/Booster_Cookie"
+  ]
+ ],
+ "stats": [
+  {
+   "id": "carpentry_wisdom",
+   "name": "Carpentry Wisdom",
+   "aliases": [
+    "carp_wisdom",
+    "carpentry_xp"
+   ],
+   "symbol": "☯",
+   "colour": "3",
+   "about": "Each point gives +1% Carpentry XP from crafting.",
+   "steps": [
+    {
+     "id": "booster_cookie",
+     "name": "Booster Cookie buff",
+     "kind": "consumable",
+     "phase": "Early",
+     "items": [
+      "BOOSTER_COOKIE"
+     ],
+     "gain": 25,
+     "gain_text": "+25 while the Cookie Buff is on (4 days per cookie)",
+     "have": {
+      "any": [
+       {
+        "path": "member.profile.cookie_buff_active"
+       },
+       {
+        "manual": "Cookie Buff is active"
+       }
+      ]
+     },
+     "cost": {
+      "gems": 325
+     },
+     "source": "shop",
+     "ironman": "Elizabeth (Community Shop) sells it for 325 Gems, which work on Ironman. Every account gets one free cookie from Elizabeth, plus one per profile for finishing the Security Hall quest.",
+     "note": "Gives +25 to every Wisdom stat, so it's the biggest single source. It wears off, so keep one running while you craft.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Booster_Cookie"
+    },
+    {
+     "id": "celestial_mason_jar",
+     "name": "Celestial Mason Jar in a God Potion",
+     "kind": "consumable",
+     "phase": "Mid",
+     "items": [
+      "CELESTIAL_MASON_JAR",
+      "GOD_POTION_2",
+      "FEAST_FLASK"
+     ],
+     "icon": "CELESTIAL_MASON_JAR",
+     "gain": 3,
+     "gain_text": "+3 Global Wisdom while the God Potion lasts",
+     "adds": {
+      "magic_find": 1,
+      "farming_fortune": 15,
+      "foraging_fortune": 15,
+      "mining_fortune": 15
+     },
+     "have": {
+      "manual": "God Potion with a Celestial Mason Jar is active"
+     },
+     "cost": {
+      "bits": 1500,
+      "items": {
+       "FEAST_FLASK": 4,
+       "GLASS_BOTTLE": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from 4 Feast Flasks (Harvest Feast milestones, up to 8 per event) and a Glass Bottle, then brew it into a God Potion (1,500 Bits from Elizabeth). With the Cookie Buff on you can also drink the jar straight from your inventory for 3x the time.",
+     "note": "Global Wisdom counts for Carpentry. It only lasts as long as the God Potion.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Celestial_Mason_Jar"
+    },
+    {
+     "id": "quantum",
+     "name": "Quantum enchant on your necklace",
+     "kind": "enchant",
+     "phase": "Mid",
+     "items": [
+      "ENCHANTED_BOOK_BUNDLE_QUANTUM"
+     ],
+     "gain": 2,
+     "gain_text": "+2 at Quantum V, only on weekends when Carpentry is the Wisdom Quantum picks",
+     "adds": {
+      "vitality": 3
+     },
+     "levels": {
+      "max": 5,
+      "now": {
+       "enchant": "quantum"
+      },
+      "gain": [
+       0,
+       0,
+       1.2,
+       0.4,
+       0.4
+      ]
+     },
+     "req": [
+      {
+       "slayer": "vampire",
+       "min": 2
+      }
+     ],
+     "cost": {
+      "items": {
+       "ENCHANTED_BOOK_BUNDLE_QUANTUM": 4
+      }
+     },
+     "source": "drop",
+     "ironman": "Riftstalker Bloodfiend drops the Quantum III bundle (needs Vampire Slayer LVL 2). Combine four Quantum III books on an Anvil to make Quantum V, then put it on a Necklace.",
+     "note": "On weekdays it gives Vitality instead. The weekend Wisdom stat is random but the same for everyone.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Quantum"
+    },
+    {
+     "id": "paint_drying_simulator",
+     "name": "Paint Drying Simulator (all 7 colours)",
+     "kind": "other",
+     "phase": "Late",
+     "items": [
+      "PAINT_CARTRIDGE"
+     ],
+     "gain": 3.5,
+     "gain_text": "+0.5 per colour watched, 7 colours",
+     "have": {
+      "manual": "Watched all 7 colours dry in the Paint Drying Simulator"
+     },
+     "req": [
+      {
+       "any": [
+        {
+         "item": [
+          "PAINT_CARTRIDGE"
+         ]
+        },
+        {
+         "manual": "Own a Paint Drying Simulator"
+        }
+       ]
+      }
+     ],
+     "source": "event",
+     "ironman": "Minor Reward from the Raffle of the Century (every 100 SkyBlock years), or pick it from the Gift Bag of the Century at Raffle Milestone VI.",
+     "note": "Permanent base Carpentry Wisdom. Each colour takes 8 to 42 minutes to dry while you watch.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Paint_Drying_Simulator"
+    },
+    {
+     "id": "refractive_paint_palette",
+     "name": "Refractive Paint Palette (7 unique dyes)",
+     "kind": "other",
+     "phase": "End",
+     "items": [
+      "REFRACTIVE_PAINT_PALETTE",
+      "SHENS_REGALIA"
+     ],
+     "icon": "REFRACTIVE_PAINT_PALETTE",
+     "gain": 1,
+     "adds": {
+      "intelligence": 1
+     },
+     "have": {
+      "manual": "Consumed a completed Refractive Paint Palette"
+     },
+     "req": [
+      {
+       "any": [
+        {
+         "item": [
+          "SHENS_REGALIA"
+         ]
+        },
+        {
+         "manual": "Own Shen's Regalia"
+        }
+       ]
+      }
+     ],
+     "cost": {
+      "coins": 75000000
+     },
+     "source": "shop",
+     "ironman": "Buy it in the Regalia Room under the Auction House for 75M coins (needs Shen's Regalia, which Ironman can win in its own Shen's Auction). It's the rotating item, so it isn't there every SkyBlock year. Then find 7 different Dyes (lifetime drops count) and consume it.",
+     "note": "Also gives +1 Intelligence and +1% dye chance. Easy Ironman dyes: Chocolate Dye (Chocolate Shop), Pure White and Pure Black (Bits shop), then Wild Strawberry, Dung, Mango.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Refractive_Paint_Palette"
+    },
+    {
+     "id": "calvin",
+     "name": "Calvin's returning-player buff",
+     "kind": "other",
+     "phase": "End",
+     "gain": 25,
+     "gain_text": "+5 to +25 Global Wisdom for 7 days, only after 90+ days offline",
+     "have": {
+      "manual": "Calvin's buff is active"
+     },
+     "source": "other",
+     "ironman": "Calvin appears on your Private Island if you come back after 90+ days offline: +5 at 90 days, +2.5 per extra 30 days, up to +25. Not something to plan for, but it stacks if you get it.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Calvin"
+    }
+   ]
+  },
+  {
+   "id": "carpentry_level",
+   "name": "Carpentry Level",
+   "aliases": [
+    "carpentry",
+    "carp",
+    "carp_level"
+   ],
+   "symbol": "⚒",
+   "colour": "a",
+   "about": "Max the Carpentry skill to level 50 (+50 Health in total).",
+   "cap": 50,
+   "steps": [
+    {
+     "id": "unlock_carpentry",
+     "name": "Unlock Carpentry (64 Wool to the Carpenter)",
+     "kind": "other",
+     "phase": "Early",
+     "items": [
+      "WOOL",
+      "WORKBENCH"
+     ],
+     "icon": "WORKBENCH",
+     "gain": 0,
+     "gain_text": "Unlocks the skill and the Carpentry Table",
+     "have": {
+      "any": [
+       {
+        "path": "member.player_data.experience.SKILL_CARPENTRY"
+       },
+       {
+        "manual": "Gave the Carpenter 64 Wool"
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "WOOL": 64
+      }
+     },
+     "source": "quest",
+     "ironman": "Give 64 White Wool to the Carpenter at the Foraging Camp (shear sheep or use a Sheep minion).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Carpenter"
+    },
+    {
+     "id": "booster_cookie",
+     "name": "Booster Cookie buff",
+     "kind": "consumable",
+     "phase": "Early",
+     "items": [
+      "BOOSTER_COOKIE"
+     ],
+     "gain": 0,
+     "gain_text": "+25% Carpentry XP while it's on",
+     "have": {
+      "any": [
+       {
+        "path": "member.profile.cookie_buff_active"
+       },
+       {
+        "manual": "Cookie Buff is active"
+       }
+      ]
+     },
+     "cost": {
+      "gems": 325
+     },
+     "source": "shop",
+     "ironman": "Elizabeth (Community Shop) sells it for 325 Gems, which work on Ironman. Every account gets one free cookie from Elizabeth, plus one per profile for finishing the Security Hall quest.",
+     "note": "Gives +25 to every Wisdom stat, so it's the biggest single source. It wears off, so keep one running while you craft.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Booster_Cookie"
+    },
+    {
+     "id": "carpentry_levels",
+     "name": "Carpentry levels 1 to 50",
+     "kind": "level",
+     "phase": "Mid",
+     "icon": "WORKBENCH",
+     "gain": 50,
+     "gain_text": "55,172,425 XP in total; +1 Health per level",
+     "adds": {
+      "health": 50
+     },
+     "levels": {
+      "max": 50,
+      "now": {
+       "skill": "CARPENTRY"
+      },
+      "gain": 1
+     },
+     "req": [
+      {
+       "any": [
+        {
+         "path": "member.player_data.experience.SKILL_CARPENTRY"
+        },
+        {
+         "manual": "Gave the Carpenter 64 Wool"
+        }
+       ]
+      }
+     ],
+     "source": "level",
+     "ironman": "Craft things in a 3x3 table: each craft gives 3% of the ingredients' combined NPC sell price as XP (most vanilla recipes and the 2x2 grid give none). Big tier-up crafts are best: Perfect Armor, Griffin Upgrade Stones, Sapphire Power Scrolls. Craft gear you need anyway, and keep your Carpentry Wisdom up while you do.",
+     "note": "Level 3 unlocks Quick Crafting (VIP rank or higher). Each level also gives coins and SkyBlock XP.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Carpentry"
+    }
+   ]
+  }
+ ],
+ "setup": {
+  "stats": [
+   "carpentry_wisdom",
+   "carpentry_level"
+  ]
+ }
+}

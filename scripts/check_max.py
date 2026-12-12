@@ -1,0 +1,398 @@
+#!/usr/bin/env python3
+"""Check data/max/<skill>.json files (format: data/max/README.md) and rebuild data/max/index.json.
+
+    python3 scripts/check_max.py                      # check every file
+    python3 scripts/check_max.py data/max/farming.json
+    python3 scripts/check_max.py --index              # check all, then write data/max/index.json
+
+Exit code 1 when there are errors. Warnings (unknown item ids etc.) don't fail.
+"""
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MAX = os.path.join(ROOT, 'data', 'max')
+SKILLS = ['farming', 'mining', 'combat', 'foraging', 'fishing', 'enchanting', 'alchemy', 'taming', 'carpentry',
+          'runecrafting', 'hunting', 'dungeons', 'slayers', 'kuudra']
+KINDS = {'item', 'armor', 'equipment', 'accessory', 'pet', 'enchant', 'reforge', 'upgrade', 'perk', 'level',
+         'consumable', 'other'}
+SOURCES = {'craft', 'npc', 'shop', 'drop', 'forge', 'quest', 'upgrade', 'bazaar', 'ah', 'event', 'level', 'other'}
+COST_KEYS = {'coins', 'bits', 'copper', 'motes', 'gems', 'pelts', 'north_stars', 'items', 'text'}
+RARITIES = {'COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHIC'}
+SKILL_NAMES = {'FARMING', 'MINING', 'COMBAT', 'FORAGING', 'FISHING', 'ENCHANTING', 'ALCHEMY', 'TAMING', 'CARPENTRY',
+               'RUNECRAFTING', 'SOCIAL', 'HUNTING'}
+ID_RE = re.compile(r'^[a-z0-9_]+$')
+STEP_KEYS = {'id', 'name', 'kind', 'phase', 'icon', 'items', 'slot', 'gain', 'gain_text', 'levels', 'only', 'req',
+             'have', 'cost', 'source', 'ironman', 'note', 'wiki', 'adds'}
+STAT_KEYS = {'id', 'name', 'aliases', 'symbol', 'colour', 'about', 'variants', 'cap', 'phases', 'steps', 'see'}
+
+
+def known_ids():
+    ids = set()
+    try:
+        with open(os.path.join(ROOT, 'data', 'codex', 'index.json'), encoding='utf-8') as f:
+            ids.update(r[0] for r in json.load(f)['items'])
+    except (OSError, ValueError, KeyError):
+        return None
+    try:  # attribute shards are Bazaar items but not in the Codex
+        with open(os.path.join(ROOT, 'data', 'shards.json'), encoding='utf-8') as f:
+            sh = json.load(f)
+        rows = sh.get('shards', sh) if isinstance(sh, dict) else sh
+        for r in (rows.values() if isinstance(rows, dict) else rows):
+            if isinstance(r, dict) and r.get('id'):
+                ids.add(r['id'])
+    except (OSError, ValueError):
+        pass
+    ids.update(f[:-4] for f in os.listdir(os.path.join(ROOT, 'icons')) if f.startswith('SHARD_') and f.endswith('.png'))
+    return ids
+
+
+class Checker:
+    def __init__(self, ids):
+        self.ids = ids
+        self.errors = []
+        self.warnings = []
+        self.options = {}
+
+    def err(self, where, msg):
+        self.errors.append(f'{where}: {msg}')
+
+    def warn(self, where, msg):
+        self.warnings.append(f'{where}: {msg}')
+
+    def item(self, where, i):
+        if not isinstance(i, str) or not i:
+            self.err(where, f'item id must be a string, got {i!r}')
+        elif self.ids is not None and i not in self.ids and not i.startswith('PET_'):
+            self.warn(where, f'item id {i} is not in the Codex (data/codex/index.json)')
+
+    def cond(self, where, c, numeric=False):
+        if not isinstance(c, dict):
+            return self.err(where, f'condition must be an object, got {c!r}')
+        if 'min' in c and not isinstance(c['min'], (int, float)):
+            self.err(where, 'min must be a number')
+        if 'any' in c or 'all' in c:
+            k = 'any' if 'any' in c else 'all'
+            if not isinstance(c[k], list) or not c[k]:
+                return self.err(where, f'{k} must be a non-empty list')
+            for j, x in enumerate(c[k]):
+                self.cond(f'{where}.{k}[{j}]', x, numeric)
+            return
+        if 'held' in c:
+            if not isinstance(c['held'], list) or not c['held']:
+                return self.err(where, 'held must be a non-empty list of pet item ids')
+            for i in c['held']:
+                self.item(where, i)
+        elif 'item' in c:
+            if not isinstance(c['item'], list) or not c['item']:
+                return self.err(where, 'item must be a non-empty list of ids')
+            for i in c['item']:
+                self.item(where, i)
+        elif 'pet' in c:
+            if c.get('rarity') and c['rarity'] not in RARITIES:
+                self.err(where, f'unknown rarity {c["rarity"]}')
+        elif 'enchant' in c or 'reforge' in c or 'attr' in c:
+            k = 'enchant' if 'enchant' in c else 'reforge' if 'reforge' in c else 'attr'
+            if not isinstance(c[k], str) or c[k] != c[k].strip():
+                self.err(where, f'{k} must be a string')
+            if k == 'enchant' and c[k] != c[k].lower():
+                self.err(where, 'enchant names are the API keys: lower case, e.g. "harvesting", "ultimate_legion"')
+            if 'on' in c:
+                if not isinstance(c['on'], list) or not c['on']:
+                    self.err(where, 'on must be a non-empty list of ids')
+                else:
+                    for i in c['on']:
+                        self.item(where, i)
+        elif 'skill' in c:
+            if c['skill'] not in SKILL_NAMES:
+                self.err(where, f'unknown skill {c["skill"]} (use {sorted(SKILL_NAMES)})')
+        elif 'hotm' in c or 'hotf' in c:
+            pass
+        elif 'coll' in c:
+            if not isinstance(c['coll'], str):
+                self.err(where, 'coll must be a collection id like WHEAT or INK_SACK:3')
+        elif 'slayer' in c:
+            if c['slayer'] not in {'zombie', 'spider', 'wolf', 'enderman', 'blaze', 'vampire'}:
+                self.err(where, f'unknown slayer {c["slayer"]}')
+        elif 'floor' in c or 'master' in c:
+            pass
+        elif 'path' in c:
+            p = c['path']
+            if not isinstance(p, str) or p.split('.')[0] not in {'member', 'profile', 'garden', 'museum'}:
+                self.err(where, 'path must start with member., profile., garden. or museum.')
+        elif 'manual' in c:
+            if numeric:
+                self.err(where, 'manual can\'t give a level (levels.now): use a path, or any [path, manual]')
+            if not isinstance(c['manual'], str) or len(c['manual']) < 6:
+                self.err(where, 'manual needs a text saying what to check')
+        else:
+            self.err(where, f'unknown condition {json.dumps(c)[:80]}')
+
+    def cost(self, where, c):
+        if not isinstance(c, dict):
+            return self.err(where, 'cost must be an object')
+        for k, v in c.items():
+            if k not in COST_KEYS:
+                self.err(where, f'unknown cost key {k}')
+            elif k == 'items':
+                if not isinstance(v, dict):
+                    self.err(where, 'cost.items must be {ID: qty}')
+                else:
+                    for i, q in v.items():
+                        self.item(where, i)
+                        if not isinstance(q, (int, float)) or q <= 0:
+                            self.err(where, f'cost.items {i} needs a positive number')
+            elif k == 'text':
+                if not isinstance(v, str):
+                    self.err(where, 'cost.text must be a string')
+            elif not isinstance(v, (int, float)) or v < 0:
+                self.err(where, f'cost.{k} must be a number')
+
+    def step(self, where, s, stat, phases, variants, seen):
+        for k in s:
+            if k not in STEP_KEYS:
+                self.err(where, f'unknown key {k}')
+        sid = s.get('id')
+        if not isinstance(sid, str) or not ID_RE.match(sid):
+            self.err(where, 'id must be snake_case')
+        elif sid in seen:
+            self.err(where, f'duplicate step id {sid}')
+        seen.add(sid)
+        where = f'{where} ({sid})'
+        if not s.get('name'):
+            self.err(where, 'name missing')
+        if s.get('kind') not in KINDS:
+            self.err(where, f'kind must be one of {sorted(KINDS)}')
+        if s.get('phase') not in phases:
+            self.err(where, f'phase must be one of {phases}')
+        if s.get('source') is not None and s['source'] not in SOURCES:
+            self.err(where, f'source must be one of {sorted(SOURCES)}')
+        if 'ironman' not in s:
+            self.err(where, 'ironman missing (how to get it on Ironman, or false)')
+        elif s['ironman'] is False:
+            if not s.get('note'):
+                self.err(where, 'ironman false needs a note saying why')
+        elif not isinstance(s['ironman'], str) or len(s['ironman']) < 8:
+            self.err(where, 'ironman must be a sentence, or false')
+        if not isinstance(s.get('gain'), (int, float)):
+            self.err(where, 'gain must be a number')
+        for i in s.get('items', []):
+            self.item(where, i)
+        if isinstance(s.get('only'), dict):
+            for k, l in s['only'].items():
+                o = self.options.get(k)
+                if o is None:
+                    self.err(where, f'only: {k} is not one of the file\'s options')
+                elif not isinstance(l, list) or not l:
+                    self.err(where, f'only.{k} must be a non-empty list')
+                else:
+                    for v in l:
+                        if v not in o:
+                            self.err(where, f'only.{k}: unknown choice {v}')
+        elif s.get('only'):
+            if not variants:
+                self.err(where, 'only used but the stat has no variants')
+            for v in s['only']:
+                if v not in variants:
+                    self.err(where, f'only: unknown variant {v}')
+        if 'adds' in s:
+            if not isinstance(s['adds'], dict) or not all(isinstance(v, (int, float)) for v in s['adds'].values()):
+                self.err(where, 'adds must be {stat_id: number}')
+        for j, c in enumerate(s.get('req', [])):
+            self.cond(f'{where}.req[{j}]', c)
+        if 'cost' in s:
+            self.cost(where, s['cost'])
+        lv = s.get('levels')
+        if lv is not None:
+            if 'have' in s:
+                self.err(where, 'a levelled step has no have (done when levels.now >= levels.max)')
+            if not isinstance(lv.get('max'), int) or lv['max'] < 1:
+                self.err(where, 'levels.max must be a whole number')
+            if 'now' not in lv:
+                self.err(where, 'levels.now missing')
+            else:
+                self.cond(f'{where}.levels.now', lv['now'], numeric=True)
+            g = lv.get('gain')
+            if isinstance(g, list):
+                if len(g) != lv.get('max'):
+                    self.err(where, 'levels.gain list must have levels.max entries')
+                tot = sum(g)
+            elif isinstance(g, (int, float)):
+                tot = g * (lv.get('max') or 0)
+            else:
+                tot = None
+                self.err(where, 'levels.gain must be a number or a list')
+            if tot is not None and isinstance(s.get('gain'), (int, float)) and abs(tot - s['gain']) > 1e-6:
+                self.err(where, f'gain ({s["gain"]}) must equal the sum of levels.gain ({tot})')
+            if isinstance(lv.get('cost'), list):
+                if len(lv['cost']) != lv.get('max'):
+                    self.err(where, 'levels.cost list must have levels.max entries')
+                for j, c in enumerate(lv['cost']):
+                    self.cost(f'{where}.levels.cost[{j}]', c)
+        else:
+            if 'have' not in s:
+                self.err(where, 'have missing (how to tell the player has it)')
+            else:
+                self.cond(f'{where}.have', s['have'])
+        if s.get('wiki') and not str(s['wiki']).startswith('https://'):
+            self.err(where, 'wiki must be a https link')
+        if s.get('wiki') and 'wiki.hypixel.net' in s['wiki']:
+            self.warn(where, 'wiki.hypixel.net is closed: use hypixelskyblock.minecraft.wiki')
+
+    def stat(self, where, st, stat_ids, aliases, skill):
+        for k in st:
+            if k not in STAT_KEYS:
+                self.err(where, f'unknown key {k}')
+        sid = st.get('id')
+        if not isinstance(sid, str) or not ID_RE.match(sid):
+            return self.err(where, 'stat id must be snake_case')
+        if sid in stat_ids:
+            self.err(where, f'stat id {sid} is also in {stat_ids[sid]}.json')
+        stat_ids.setdefault(sid, skill)
+        where = f'{where} ({sid})'
+        if not st.get('name'):
+            self.err(where, 'name missing')
+        for a in st.get('aliases', []):
+            if a != a.lower():
+                self.err(where, f'alias {a} must be lower case')
+            if a in stat_ids and a != sid:
+                self.err(where, f'alias {a} is another stat\'s id')
+            if a in aliases and aliases[a] != sid:
+                self.err(where, f'alias {a} is also used by {aliases[a]}')
+            aliases[a] = sid
+        if 'see' in st:
+            if st.get('steps'):
+                self.err(where, 'a stat with see has no steps')
+            return
+        phases = st.get('phases') or ['Early', 'Mid', 'Late', 'End']
+        variants = [v.get('id') for v in st.get('variants', [])]
+        seen = set()
+        steps = st.get('steps')
+        if not isinstance(steps, list):
+            return self.err(where, 'steps must be a list')
+        last_phase = 0
+        slot_seen = {}
+        for i, s in enumerate(steps):
+            self.step(f'{where}.steps[{i}]', s, st, phases, variants, seen)
+            p = phases.index(s['phase']) if s.get('phase') in phases else last_phase
+            if p < last_phase:
+                self.warn(f'{where}.steps[{i}] ({s.get("id")})', f'phase {s.get("phase")} after a later phase: check the order')
+            last_phase = max(last_phase, p)
+            if s.get('slot'):
+                slot_seen[s['slot']] = slot_seen.get(s['slot'], 0) + 1
+        if not steps:
+            self.warn(where, 'no steps yet')
+
+    def file(self, path, stat_ids, aliases):
+        name = os.path.basename(path)[:-5]
+        try:
+            with open(path, encoding='utf-8') as f:
+                d = json.load(f)
+        except ValueError as e:
+            return self.err(name, f'not valid JSON: {e}')
+        if d.get('v') != 1:
+            self.err(name, 'v must be 1')
+        if d.get('skill') != name:
+            self.err(name, f'skill must be "{name}" (the file name)')
+        if not d.get('name'):
+            self.err(name, 'name missing')
+        if d.get('kind', 'skill') not in ('skill', 'activity'):
+            self.err(name, 'kind must be skill or activity')
+        self.options = {}
+        for o in d.get('options') or []:
+            if not ID_RE.match(str(o.get('id', ''))) or not o.get('name') or not isinstance(o.get('choices'), list) or not o['choices']:
+                self.err(name, f'option needs id, name and choices: {json.dumps(o)[:80]}')
+                continue
+            if o['id'] == 'stat':
+                self.err(name, 'option id "stat" is reserved (a setup word naming a stat)')
+            self.options[o['id']] = [c.get('id') for c in o['choices']]
+            for c in o['choices']:
+                if not ID_RE.match(str(c.get('id', ''))) or not c.get('name'):
+                    self.err(name, f'option {o["id"]}: each choice needs a snake_case id and a name')
+        if not isinstance(d.get('stats'), list):
+            return self.err(name, 'stats must be a list')
+        for i, st in enumerate(d['stats']):
+            self.stat(f'{name}.stats[{i}]', st, stat_ids, aliases, name)
+        # Same step id in several stats = the same thing (setup view merges them): must be detected the same way.
+        first = {}
+        for st in d['stats']:
+            for s in st.get('steps') or []:
+                sig = json.dumps([s.get('have'), (s.get('levels') or {}).get('now'), (s.get('levels') or {}).get('max')], sort_keys=True)
+                if s.get('id') in first and first[s['id']][1] != sig:
+                    self.err(f'{name}.{st.get("id")}.{s["id"]}', f'same step id as in {first[s["id"]][0]} but a different have/levels: '
+                             'use the same id only for the same thing')
+                first.setdefault(s.get('id'), (st.get('id'), sig))
+        su = d.get('setup')
+        if su is not None:
+            if not isinstance(su, dict):
+                self.err(name, 'setup must be an object')
+            else:
+                for k in su:
+                    if k not in {'stats', 'variants', 'extra', 'phases'}:
+                        self.err(name, f'setup: unknown key {k}')
+                ids = {st.get('id') for st in d['stats']}
+                for x in su.get('stats', []):
+                    if x not in ids:
+                        self.err(name, f'setup.stats: {x} is not a stat in this file')
+                seen = set()
+                for i, s in enumerate(su.get('extra', [])):
+                    self.step(f'{name}.setup.extra[{i}]', s, {}, su.get('phases') or ['Early', 'Mid', 'Late', 'End'], [], seen)
+        return d
+
+
+def main(argv):
+    write_index = '--index' in argv
+    files = [a for a in argv if not a.startswith('--')]
+    all_files = sorted(os.path.join(MAX, f) for f in os.listdir(MAX)
+                       if f.endswith('.json') and f != 'index.json' and not f.startswith('_'))
+    c = Checker(known_ids())
+    stat_ids, aliases, loaded = {}, {}, {}
+    # Always load every file so ids/aliases clashing across files are caught; report only the asked ones.
+    for p in all_files + [os.path.abspath(f) for f in files if os.path.abspath(f) not in all_files]:
+        n0, w0 = len(c.errors), len(c.warnings)
+        d = c.file(p, stat_ids, aliases)
+        if files and os.path.abspath(p) not in [os.path.abspath(f) for f in files]:
+            del c.errors[n0:]
+            del c.warnings[w0:]
+        if d:
+            loaded[d.get('skill')] = d
+    for w in c.warnings:
+        print('warning:', w)
+    for e in c.errors:
+        print('ERROR:', e)
+    steps = sum(len(s.get('steps') or []) for d in loaded.values() for s in d.get('stats', []))
+    print(f'{len(loaded)} files, {len(stat_ids)} stats, {steps} steps: {len(c.errors)} errors, {len(c.warnings)} warnings')
+    if c.errors:
+        return 1
+    if write_index:
+        idx = {'v': 1, 'skills': [], 'stats': []}
+        for sk in SKILLS + sorted(k for k in loaded if k not in SKILLS):
+            d = loaded.get(sk)
+            if not d:
+                continue
+            idx['skills'].append({'skill': sk, 'name': d['name'], 'kind': d.get('kind', 'skill'), 'icon': d.get('icon'),
+                                  'updated': d.get('updated'), 'aliases': d.get('aliases') or [],
+                                  'options': d.get('options') or [],
+                                  'stats': [s['id'] for s in d['stats']],
+                                  'statList': [{'id': s['id'], 'name': s['name'], 'aliases': s.get('aliases') or []} for s in d['stats']],
+                                  'setup': len({x['id'] for s in d['stats'] for x in s.get('steps') or []}
+                                               | {x['id'] for x in (d.get('setup') or {}).get('extra', [])})})
+            for s in d['stats']:
+                idx['stats'].append({k: v for k, v in {
+                    'id': s['id'], 'name': s['name'], 'skill': sk, 'aliases': s.get('aliases') or None,
+                    'symbol': s.get('symbol'), 'colour': s.get('colour'), 'see': s.get('see'),
+                    'variants': [{'id': v['id'], 'name': v['name']} for v in s.get('variants', [])] or None,
+                    'steps': len(s.get('steps') or []),
+                    'total': sum(x.get('gain', 0) for x in s.get('steps') or []),
+                }.items() if v is not None})
+        with open(os.path.join(MAX, 'index.json'), 'w', encoding='utf-8') as f:
+            json.dump(idx, f, ensure_ascii=False, separators=(',', ':'))
+            f.write('\n')
+        print('wrote data/max/index.json')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

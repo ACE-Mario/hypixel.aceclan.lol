@@ -1,0 +1,714 @@
+{
+ "v": 1,
+ "skill": "enchanting",
+ "name": "Enchanting",
+ "icon": "ENCHANTMENT_TABLE",
+ "updated": "2026-12-12",
+ "sources": [
+  [
+   "Wiki: Enchanting Wisdom",
+   "https://hypixelskyblock.minecraft.wiki/w/Enchanting_Wisdom"
+  ],
+  [
+   "Wiki: Enchanting",
+   "https://hypixelskyblock.minecraft.wiki/w/Enchanting"
+  ],
+  [
+   "Wiki: Experiments",
+   "https://hypixelskyblock.minecraft.wiki/w/Experiments"
+  ],
+  [
+   "Wiki: Guardian Pet",
+   "https://hypixelskyblock.minecraft.wiki/w/Guardian_Pet"
+  ],
+  [
+   "Wiki: Metaphysical Serum",
+   "https://hypixelskyblock.minecraft.wiki/w/Metaphysical_Serum"
+  ]
+ ],
+ "stats": [
+  {
+   "id": "enchanting_wisdom",
+   "name": "Enchanting Wisdom",
+   "aliases": [
+    "ench wisdom",
+    "enchanting xp",
+    "enchwis"
+   ],
+   "symbol": "☯",
+   "colour": "3",
+   "about": "Multiplies Enchanting XP: each point is +1% (XP x (1 + wisdom/100)). Max is +87.5 (+85.5 without Quantum's weekend roll).",
+   "steps": [
+    {
+     "id": "booster_cookie",
+     "name": "Booster Cookie",
+     "kind": "consumable",
+     "phase": "Early",
+     "items": [
+      "BOOSTER_COOKIE"
+     ],
+     "gain": 25,
+     "gain_text": "+25 to every Wisdom while active (4 days per cookie)",
+     "have": {
+      "any": [
+       {
+        "path": "member.profile.cookie_buff_active"
+       },
+       {
+        "manual": "Booster Cookie buff is active"
+       }
+      ]
+     },
+     "cost": {
+      "gems": 325
+     },
+     "source": "shop",
+     "ironman": "Free one from Elizabeth (once per account) and one per profile from the Security Hall quest. After that, Booster Cookies are the one thing Ironman can buy on the Bazaar, or 325 Gems at the Community Shop.",
+     "note": "Also turns on Bits, which you need for the God Potion and extra Experiment charges.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Booster_Cookie"
+    },
+    {
+     "id": "guardian_rare",
+     "name": "Guardian Pet (Rare), level to 100",
+     "kind": "pet",
+     "phase": "Early",
+     "slot": "pet:guardian",
+     "icon": "GUARDIAN;2",
+     "items": [
+      "GUARDIAN;2"
+     ],
+     "gain": 25,
+     "levels": {
+      "max": 100,
+      "now": {
+       "pet": "GUARDIAN",
+       "rarity": "RARE"
+      },
+      "gain": 0.25
+     },
+     "req": [
+      {
+       "item": [
+        "EXPERIMENTATION_TABLE"
+       ]
+      }
+     ],
+     "source": "drop",
+     "ironman": "Drops as a Superpairs pair at the Experimentation Table (Beginner and up). Legendary can be picked in the Experimentation Table RNG Meter (150,000 XP). Level it by having it out while claiming Experiments.",
+     "note": "Common and Uncommon Guardians give no Enchanting Wisdom; Rare is the first that does.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Guardian_Pet"
+    },
+    {
+     "id": "guardian_epic",
+     "name": "Guardian Pet: upgrade to Epic or better",
+     "kind": "pet",
+     "phase": "Mid",
+     "slot": "pet:guardian",
+     "icon": "GUARDIAN;3",
+     "items": [
+      "GUARDIAN;3",
+      "GUARDIAN;4"
+     ],
+     "gain": 5,
+     "gain_text": "+0.30 per level instead of +0.25 (30 at level 100). Legendary/Mythic give the same Wisdom.",
+     "have": {
+      "pet": "GUARDIAN",
+      "rarity": "EPIC"
+     },
+     "cost": {
+      "coins": 3000000,
+      "items": {
+       "ENCHANTED_PRISMARINE_SHARD": 64
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Kat (Pet Care) upgrades Rare to Epic for 3,000,000 coins + 64 Enchanted Prismarine Shard (5 days). Or keep the Epic/Legendary that drops from Superpairs.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Guardian_Pet"
+    },
+    {
+     "id": "xp_boost_potion",
+     "name": "Enchanting XP Boost III Potion",
+     "kind": "consumable",
+     "phase": "Mid",
+     "slot": "potion",
+     "icon": "POTION_ENCHANTING_XP_BOOST;3",
+     "items": [
+      "POTION_ENCHANTING_XP_BOOST;3",
+      "POTION_ENCHANTING_XP_BOOST;1"
+     ],
+     "gain": 20,
+     "gain_text": "+5 at I, +10 at II, +20 at III",
+     "have": {
+      "manual": "Enchanting XP Boost III (or a God Potion) is active"
+     },
+     "source": "event",
+     "ironman": "Comes out of White/Green/Red/Party Gifts in the Season of Jerry. An unmodified I or II goes to III in a Brewing Stand with Enchanted Glowstone Dust (+2 levels) or an Enchanted Redstone Lamp.",
+     "note": "Doesn't stack with a God Potion, which already includes Enchanting XP Boost III.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Potions#Enchanting_XP_Boost"
+    },
+    {
+     "id": "god_potion",
+     "name": "God Potion",
+     "kind": "consumable",
+     "phase": "Mid",
+     "slot": "potion",
+     "items": [
+      "GOD_POTION_2"
+     ],
+     "gain": 0,
+     "gain_text": "Same +20 (has Enchanting XP Boost III) plus every other buff, 12h+",
+     "have": {
+      "manual": "God Potion is active"
+     },
+     "req": [
+      {
+       "any": [
+        {
+         "path": "member.profile.cookie_buff_active"
+        },
+        {
+         "manual": "Booster Cookie buff is active (needed to earn Bits)"
+        }
+       ]
+      }
+     ],
+     "cost": {
+      "bits": 1500
+     },
+     "source": "shop",
+     "ironman": "Bits Shop at Elizabeth for 1,500 Bits (Bits come from having a Booster Cookie active).",
+     "note": "Needed for the Celestial Mason Jar below.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/God_Potion"
+    },
+    {
+     "id": "rift_necklace",
+     "name": "Rift Necklace (7+ Timecharms)",
+     "kind": "equipment",
+     "phase": "Mid",
+     "items": [
+      "RIFT_NECKLACE_OUTSIDE"
+     ],
+     "gain": 1,
+     "have": {
+      "all": [
+       {
+        "item": [
+         "RIFT_NECKLACE_OUTSIDE"
+        ]
+       },
+       {
+        "manual": "7 or more Timecharms secured in the Rift Gallery"
+       }
+      ]
+     },
+     "source": "quest",
+     "ironman": "Place a Supreme Timecharm in the Rift Gallery, claim the necklace from Elise in the Rift, then ask Elise in the Wizard Tower (keyword CARAMEL) for the outside one. It reaches Legendary +1 Enchanting Wisdom at 7 of 8 Timecharms.",
+     "note": "Wear it in the Necklace equipment slot. Also the best early necklace for Intelligence.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Rift_Necklace"
+    },
+    {
+     "id": "celestial_mason_jar",
+     "name": "Celestial Mason Jar (God Potion mixin)",
+     "kind": "consumable",
+     "phase": "Late",
+     "items": [
+      "CELESTIAL_MASON_JAR"
+     ],
+     "gain": 3,
+     "gain_text": "+3 to every Wisdom (Global Wisdom)",
+     "have": {
+      "manual": "Celestial Mason Jar mixin is active"
+     },
+     "req": [
+      {
+       "manual": "God Potion is active"
+      }
+     ],
+     "cost": {
+      "items": {
+       "FEAST_FLASK": 4,
+       "GLASS_BOTTLE": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from 4 Feast Flasks + 1 Glass Bottle. Feast Flasks come from Feast Milestones in the Harvest Feast event (up to 8 a Feast, 16 in a Grand Feast). Brew it into a God Potion, or eat it while a God Potion and Cookie are active.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Celestial_Mason_Jar"
+    },
+    {
+     "id": "book_wisdom",
+     "name": "Book Wisdom attribute (Lapis Creeper Shard)",
+     "kind": "other",
+     "phase": "Late",
+     "icon": "ATTRIBUTE_SHARD_BOOK_WISDOM;1",
+     "items": [
+      "ATTRIBUTE_SHARD_BOOK_WISDOM;1"
+     ],
+     "gain": 5,
+     "gain_text": "+0.5 per level, +5 at level 10 (24 Legendary shards syphoned)",
+     "have": {
+      "path": "member.attributes.stacks.book_wisdom",
+      "min": 24
+     },
+     "req": [
+      {
+       "skill": "HUNTING",
+       "min": 20
+      }
+     ],
+     "source": "other",
+     "ironman": "Fuse a Lapis Skeleton Shard with a Ghost Shard (or any Legendary) at the Fusion Machine, then syphon 24 Lapis Creeper Shards in the Hunting Box.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Lapis_Creeper_Shard"
+    },
+    {
+     "id": "echo_of_wisdom",
+     "name": "Echo of Wisdom attribute (Wyvern Shard)",
+     "kind": "other",
+     "phase": "End",
+     "icon": "ATTRIBUTE_SHARD_ECHO_OF_WISDOM;1",
+     "items": [
+      "ATTRIBUTE_SHARD_ECHO_OF_WISDOM;1"
+     ],
+     "gain": 1,
+     "gain_text": "Book Wisdom +2% to +20% stronger (+1 at max)",
+     "have": {
+      "path": "member.attributes.stacks.echo_of_wisdom",
+      "min": 24
+     },
+     "req": [
+      {
+       "skill": "HUNTING",
+       "min": 20
+      }
+     ],
+     "source": "other",
+     "ironman": "Fuse a Komodo Dragon Shard with a Forest Epic-or-better shard, syphon 24 Wyvern Shards.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wyvern_Shard"
+    },
+    {
+     "id": "echo_of_echoes",
+     "name": "Echo of Echoes attribute (Tiamat Shard)",
+     "kind": "other",
+     "phase": "End",
+     "icon": "ATTRIBUTE_SHARD_ECHO_OF_ECHOES;1",
+     "items": [
+      "ATTRIBUTE_SHARD_ECHO_OF_ECHOES;1"
+     ],
+     "gain": 0.5,
+     "gain_text": "Echo of Wisdom +5% to +50% stronger (+0.5 at max, 6.5 total from attributes)",
+     "have": {
+      "path": "member.attributes.stacks.echo_of_echoes",
+      "min": 24
+     },
+     "req": [
+      {
+       "skill": "HUNTING",
+       "min": 20
+      }
+     ],
+     "source": "other",
+     "ironman": "Fuse a Caiman Shard with a Combat Epic-or-better shard, syphon 24 Tiamat Shards.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tiamat_Shard"
+    },
+    {
+     "id": "quantum",
+     "name": "Quantum V on your necklace",
+     "kind": "enchant",
+     "phase": "End",
+     "icon": "ENCHANTED_BOOK",
+     "items": [
+      "QUANTUM;5",
+      "ENCHANTED_BOOK_BUNDLE_QUANTUM"
+     ],
+     "gain": 2,
+     "gain_text": "+2 to one random Wisdom on weekends (same for everyone); only counts when it rolls Enchanting",
+     "levels": {
+      "max": 5,
+      "now": {
+       "enchant": "quantum"
+      },
+      "gain": [
+       0,
+       0,
+       1.2,
+       0.4,
+       0.4
+      ]
+     },
+     "source": "drop",
+     "ironman": "Enchanted Book Bundle (Quantum) drops from Riftstalker Bloodfiend II-V (10%) and opens into Quantum III. Combine 4 Quantum III in an Anvil for V, apply to a necklace.",
+     "note": "Weekdays it gives Vitality instead.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Quantum"
+    }
+   ]
+  },
+  {
+   "id": "enchanting_level",
+   "name": "Enchanting Skill (level 60)",
+   "aliases": [
+    "enchanting",
+    "enchanting skill",
+    "ench"
+   ],
+   "symbol": "☯",
+   "colour": "a",
+   "about": "Fastest ways to level Enchanting to 60 (111,672,425 XP). Each level gives +1-2 Intelligence, +0.5% Ability Damage and +5% Experience orbs (Conjurer).",
+   "steps": [
+    {
+     "id": "table_anvil",
+     "name": "Enchant gear at the Enchantment Table and Anvil",
+     "kind": "level",
+     "phase": "Early",
+     "items": [
+      "ENCHANTMENT_TABLE",
+      "ANVIL"
+     ],
+     "gain": 10,
+     "gain_text": "XP = 3.5 x levels^1.5 per enchant, capped at 500k XP a day",
+     "have": {
+      "skill": "ENCHANTING",
+      "min": 10
+     },
+     "source": "level",
+     "ironman": "Mine Lapis Lazuli (Lapis Quarry, Dwarven Mines) for XP levels, then spend them enchanting your own gear.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Enchanting"
+    },
+    {
+     "id": "experimentation_table",
+     "name": "Craft the Experimentation Table",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "EXPERIMENTATION_TABLE"
+     ],
+     "gain": 0,
+     "gain_text": "Unlocks daily Experiments, the main Enchanting XP source",
+     "have": {
+      "item": [
+       "EXPERIMENTATION_TABLE"
+      ]
+     },
+     "req": [
+      {
+       "skill": "ENCHANTING",
+       "min": 10
+      }
+     ],
+     "cost": {
+      "items": {
+       "LOG": 8,
+       "EXP_BOTTLE": 1
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from 8 Oak Logs around an Experience Bottle (recipe at Enchanting X). Place it on your Private Island.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Experimentation_Table"
+    },
+    {
+     "id": "experiments_daily",
+     "name": "Do Experiments every day, highest tier you can",
+     "kind": "level",
+     "phase": "Mid",
+     "items": [
+      "EXPERIMENTATION_TABLE"
+     ],
+     "slot": "experiments",
+     "gain": 0,
+     "gain_text": "Superpairs: Beginner 50k, High 75k (Ench 20), Grand 100k (25), Supreme 200k (30), Transcendent 300k (40), Metaphysical 400k (50) + pairs; Chronomatron up to 90k, Ultrasequencer up to 140k",
+     "levels": {
+      "max": 50,
+      "now": {
+       "skill": "ENCHANTING"
+      },
+      "gain": 0
+     },
+     "req": [
+      {
+       "item": [
+        "EXPERIMENTATION_TABLE"
+       ]
+      }
+     ],
+     "source": "other",
+     "ironman": "Free: 3 charges a day on your own table. Do both add-ons (Chronomatron + Ultrasequencer) first; Superpairs needs them.",
+     "note": "Bar shows progress to Enchanting 50 (Metaphysical). Mods like SkyHanni help with the add-on memory games.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Experiments"
+    },
+    {
+     "id": "extra_charges",
+     "name": "Buy the 3 extra Experiment charges each day",
+     "kind": "other",
+     "phase": "Mid",
+     "items": [
+      "EXPERIMENTATION_TABLE"
+     ],
+     "gain": 0,
+     "gain_text": "Up to 3 more runs a day (up to 1.2M XP each on Metaphysical)",
+     "have": {
+      "manual": "I buy the extra Experiment charges daily"
+     },
+     "req": [
+      {
+       "item": [
+        "EXPERIMENTATION_TABLE"
+       ]
+      }
+     ],
+     "cost": {
+      "bits": 950
+     },
+     "source": "shop",
+     "ironman": "Bits at the table: 150 + 50 XP levels, 300 + 100 levels, 500 + 200 levels. Resets at midnight GMT.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Experiments"
+    },
+    {
+     "id": "wisdom",
+     "name": "Stack Enchanting Wisdom while claiming",
+     "kind": "other",
+     "phase": "Mid",
+     "items": [
+      "BOOSTER_COOKIE"
+     ],
+     "gain": 0,
+     "gain_text": "Up to +87.5% Enchanting XP: see /ace max enchanting_wisdom",
+     "have": {
+      "manual": "Cookie, Guardian pet and XP Boost potion on while doing Experiments"
+     },
+     "source": "other",
+     "ironman": "See the Enchanting Wisdom list: Booster Cookie, Guardian Pet, God Potion and attributes are all Ironman-friendly.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Enchanting_Wisdom"
+    },
+    {
+     "id": "exp_bottles_fishing",
+     "name": "Fish up Grand and Titanic Experience Bottles",
+     "kind": "other",
+     "phase": "Late",
+     "items": [
+      "GRAND_EXP_BOTTLE",
+      "TITANIC_EXP_BOTTLE"
+     ],
+     "gain": 0,
+     "gain_text": "Small extra Enchanting XP",
+     "have": {
+      "manual": "Using fished Experience Bottles"
+     },
+     "source": "drop",
+     "ironman": "Fishing treasure (Grand and Titanic Experience Bottles); Superpairs also gives them as pairs.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Enchanting"
+    },
+    {
+     "id": "enchanting_60",
+     "name": "Enchanting 60",
+     "kind": "level",
+     "phase": "End",
+     "items": [
+      "ENCHANTED_BOOK"
+     ],
+     "gain": 60,
+     "gain_text": "Total at 60: +106 Intelligence, +30% Ability Damage, +300% Experience orbs",
+     "levels": {
+      "max": 60,
+      "now": {
+       "skill": "ENCHANTING"
+      },
+      "gain": 1
+     },
+     "source": "level",
+     "ironman": "Daily Experiments on Metaphysical with every charge, Wisdom stacked.",
+     "note": "Enchanting's level cap is 60 (wiki); about 111.7M XP total.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Enchanting",
+     "adds": {
+      "intelligence": 106,
+      "ability_damage": 30
+     }
+    }
+   ]
+  },
+  {
+   "id": "superpairs_clicks",
+   "name": "Superpairs Clicks",
+   "aliases": [
+    "superpairs",
+    "experiments",
+    "clicks"
+   ],
+   "symbol": "✦",
+   "colour": "d",
+   "about": "More clicks in Superpairs = more pairs found = more Enchanting XP, books and Titanic bottles.",
+   "steps": [
+    {
+     "id": "chronomatron",
+     "name": "Chronomatron add-on: chain of 9 (12 on Metaphysical)",
+     "kind": "other",
+     "phase": "Early",
+     "items": [
+      "EXPERIMENTATION_TABLE"
+     ],
+     "gain": 3,
+     "gain_text": "+1 at a chain of 5, +2 at 9, +3 at 12 (Metaphysical only)",
+     "have": {
+      "manual": "I reach the click-reward chain in Chronomatron"
+     },
+     "req": [
+      {
+       "skill": "ENCHANTING",
+       "min": 20
+      }
+     ],
+     "source": "other",
+     "ironman": "Free: play the add-on before Superpairs every run.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Experiments#Add-On_Experiment:_Chronomatron"
+    },
+    {
+     "id": "ultrasequencer",
+     "name": "Ultrasequencer add-on: sequence of 7 (9 on Metaphysical)",
+     "kind": "other",
+     "phase": "Early",
+     "items": [
+      "EXPERIMENTATION_TABLE"
+     ],
+     "gain": 3,
+     "gain_text": "+1 at 5, +2 at 7, +3 at 9 (Metaphysical only)",
+     "have": {
+      "manual": "I reach the click-reward sequence in Ultrasequencer"
+     },
+     "req": [
+      {
+       "skill": "ENCHANTING",
+       "min": 25
+      }
+     ],
+     "source": "other",
+     "ironman": "Free: the numbers follow a fixed colour order (white, light blue, blue, purple, magenta, pink, red, orange, yellow, lime, green, cyan) that repeats every 12.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Experiments#Add-On_Experiment:_Ultrasequencer"
+    },
+    {
+     "id": "metaphysical",
+     "name": "Metaphysical Superpairs (add-on clicks doubled)",
+     "kind": "level",
+     "phase": "Mid",
+     "items": [
+      "EXPERIMENTATION_TABLE"
+     ],
+     "gain": 6,
+     "gain_text": "12 base clicks and 2x clicks from add-ons (up to +12)",
+     "have": {
+      "skill": "ENCHANTING",
+      "min": 50
+     },
+     "source": "level",
+     "ironman": "Reach Enchanting 50.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Experiments#Main_Experiment:_Superpairs"
+    },
+    {
+     "id": "metaphysical_serum",
+     "name": "Drink 3 Metaphysical Serums",
+     "kind": "consumable",
+     "phase": "Late",
+     "items": [
+      "METAPHYSICAL_SERUM"
+     ],
+     "gain": 2,
+     "gain_text": "Each one: add-on chains need 1 fewer step. All 3: +2 Superpairs clicks forever (+15 SkyBlock XP)",
+     "levels": {
+      "max": 3,
+      "now": {
+       "path": "member.experimentation.serums_drank"
+      },
+      "gain": [
+       0,
+       0,
+       2
+      ]
+     },
+     "source": "drop",
+     "ironman": "Superpairs pair on Grand or higher (about 1%). Permanent, so drink them as they drop.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Metaphysical_Serum"
+    }
+   ]
+  },
+  {
+   "id": "ultra_rare_book_chance",
+   "name": "Ultra-rare book chance (Superpairs)",
+   "aliases": [
+    "ultra rare",
+    "endcap",
+    "urb"
+   ],
+   "symbol": "✯",
+   "colour": "5",
+   "about": "Boosts the chance of Ultra-Rare Books and Endcap upgrades in Supreme+ Experiments (base 1% on Metaphysical).",
+   "steps": [
+    {
+     "id": "enderman_8",
+     "name": "Enderman Slayer 8",
+     "kind": "level",
+     "phase": "Late",
+     "icon": "ENCHANTED_BOOK",
+     "items": [
+      "ENCHANTED_BOOK"
+     ],
+     "gain": 15,
+     "gain_text": "+15% ultra-rare chance",
+     "have": {
+      "slayer": "enderman",
+      "min": 8
+     },
+     "source": "level",
+     "ironman": "Voidgloom Seraph kills to 400,000 Enderman Slayer XP.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Experiments"
+    },
+    {
+     "id": "guardian_mythic",
+     "name": "Mythic Guardian Pet (Lucky Seven)",
+     "kind": "pet",
+     "phase": "End",
+     "icon": "GUARDIAN;5",
+     "items": [
+      "GUARDIAN;5",
+      "GUARDIAN_LUCKY_BLOCK"
+     ],
+     "gain": 7,
+     "gain_text": "+0.07% per level, +7% at level 100",
+     "levels": {
+      "max": 100,
+      "now": {
+       "pet": "GUARDIAN",
+       "rarity": "MYTHIC"
+      },
+      "gain": 0.07
+     },
+     "cost": {
+      "coins": 1000000,
+      "items": {
+       "GUARDIAN_LUCKY_BLOCK": 1
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Guardian Lucky Block drops from Riftstalker Bloodfiend III-V (5%). Give it to Kat with a level 1 Legendary Guardian and 1,000,000 coins.",
+     "note": "The Legendary has to be level 1 when you hand it in.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Guardian_Lucky_Block"
+    }
+   ]
+  },
+  {
+   "id": "enchanting_intelligence",
+   "name": "Intelligence",
+   "about": "Enchanting 60 gives +106 Intelligence; Big Brain, Smarty Pants, Reflection and Wisdom enchants add more. Full list in Combat.",
+   "see": "intelligence"
+  },
+  {
+   "id": "enchanting_ability_damage",
+   "name": "Ability Damage",
+   "about": "Enchanting 60 gives +30% Ability Damage (0.5% a level). Full list in Combat.",
+   "see": "ability_damage"
+  }
+ ],
+ "setup": {
+  "stats": [
+   "enchanting_wisdom",
+   "enchanting_level",
+   "superpairs_clicks",
+   "ultra_rare_book_chance"
+  ]
+ }
+}

@@ -1,0 +1,394 @@
+{
+  "v": 1,
+  "skill": "runecrafting",
+  "name": "Runecrafting",
+  "kind": "skill",
+  "icon": "RUNEBOOK",
+  "aliases": [
+    "rc",
+    "runes",
+    "rune"
+  ],
+  "updated": "2026-12-12",
+  "sources": [
+    [
+      "Wiki: Runecrafting Wisdom",
+      "https://hypixelskyblock.minecraft.wiki/w/Runecrafting_Wisdom"
+    ],
+    [
+      "Wiki: Runecrafting",
+      "https://hypixelskyblock.minecraft.wiki/w/Runecrafting"
+    ],
+    [
+      "Wiki: Runes",
+      "https://hypixelskyblock.minecraft.wiki/w/Runes"
+    ],
+    [
+      "Wiki: Runebook",
+      "https://hypixelskyblock.minecraft.wiki/w/Runebook"
+    ],
+    [
+      "Wiki: Quantum",
+      "https://hypixelskyblock.minecraft.wiki/w/Quantum"
+    ],
+    [
+      "Wiki: Booster Cookie",
+      "https://hypixelskyblock.minecraft.wiki/w/Booster_Cookie"
+    ]
+  ],
+  "setup": {
+    "extra": [
+      {
+        "id": "rune_sack",
+        "name": "Rune Sack",
+        "kind": "equipment",
+        "phase": "Mid",
+        "items": [
+          "RUNE_SACK"
+        ],
+        "gain": 0,
+        "gain_text": "Holds 64 of every rune and tier, so you can keep fusing fuel",
+        "req": [],
+        "have": {
+          "any": [
+            {
+              "item": [
+                "RUNE_SACK"
+              ]
+            },
+            {
+              "manual": "I have a Rune Sack"
+            }
+          ]
+        },
+        "cost": {
+          "bits": 14000
+        },
+        "source": "shop",
+        "ironman": "Elizabeth's Bits Shop in the Community Center, 14,000 Bits (Bits come from Booster Cookies, so fine on Ironman).",
+        "wiki": "https://hypixelskyblock.minecraft.wiki/w/Rune_Sack"
+      }
+    ]
+  },
+  "stats": [
+    {
+      "id": "runecrafting_wisdom",
+      "name": "Runecrafting Wisdom",
+      "aliases": [
+        "rc wisdom",
+        "rcw",
+        "runecrafting wisdom",
+        "rune wisdom"
+      ],
+      "symbol": "☯",
+      "colour": "3",
+      "about": "Each point gives +1% Runecrafting XP (XP x (1 + wisdom/100)). Only three things in the game give it: max is +31.",
+      "phases": [
+        "Early",
+        "Mid",
+        "Late",
+        "End"
+      ],
+      "steps": [
+        {
+          "id": "booster_cookie",
+          "name": "Booster Cookie",
+          "kind": "consumable",
+          "phase": "Early",
+          "items": [
+            "BOOSTER_COOKIE"
+          ],
+          "gain": 25,
+          "gain_text": "+25 (all wisdom stats) for 4 days per cookie",
+          "req": [],
+          "have": {
+            "any": [
+              {
+                "path": "member.profile.cookie_buff_active"
+              },
+              {
+                "manual": "A Booster Cookie is active right now"
+              }
+            ]
+          },
+          "cost": {
+            "gems": 325
+          },
+          "source": "bazaar",
+          "ironman": "Booster Cookies are the one item every profile, Ironman included, can buy from the Bazaar. Also 325 Gems from Elizabeth's Community Shop, plus a free one per account and one per profile for the Security Hall quest (both from Elizabeth).",
+          "note": "By far the biggest source. Lasts 4 days and ticks down while offline; eat several to stack the time, not the stat.",
+          "wiki": "https://hypixelskyblock.minecraft.wiki/w/Booster_Cookie"
+        },
+        {
+          "id": "quantum_3",
+          "name": "Quantum III on a necklace",
+          "kind": "enchant",
+          "phase": "Mid",
+          "icon": "QUANTUM;3",
+          "items": [
+            "QUANTUM;3",
+            "ENCHANTED_BOOK_BUNDLE_QUANTUM"
+          ],
+          "slot": "quantum",
+          "gain": 1.2,
+          "gain_text": "+1.2, weekends only, and only when that weekend's wisdom is Runecrafting",
+          "req": [
+            {
+              "slayer": "vampire",
+              "min": 2
+            }
+          ],
+          "have": {
+            "enchant": "quantum",
+            "min": 3
+          },
+          "cost": {
+            "items": {
+              "QUANTUM;3": 1
+            }
+          },
+          "source": "drop",
+          "ironman": "Enchanted Book Bundle (Quantum) drops from the Riftstalker Bloodfiend (Vampire Slayer, unlocked at Vampire Slayer 2); right-click it for a Quantum III book. Apply to any necklace at an Anvil (50 XP levels).",
+          "note": "Quantum gives Vitality on weekdays and one random wisdom stat on weekends, the same one for everyone. It only counts here on the weekends Runecrafting Wisdom is rolled.",
+          "wiki": "https://hypixelskyblock.minecraft.wiki/w/Quantum"
+        },
+        {
+          "id": "quantum_4",
+          "name": "Quantum IV",
+          "kind": "enchant",
+          "phase": "Mid",
+          "icon": "QUANTUM;4",
+          "items": [
+            "QUANTUM;4"
+          ],
+          "slot": "quantum",
+          "gain": 0.4,
+          "gain_text": "1.6 total (+0.4), weekends only",
+          "req": [
+            {
+              "slayer": "vampire",
+              "min": 2
+            }
+          ],
+          "have": {
+            "enchant": "quantum",
+            "min": 4
+          },
+          "cost": {
+            "items": {
+              "QUANTUM;3": 2
+            }
+          },
+          "source": "upgrade",
+          "ironman": "Combine two Quantum III books at an Anvil (2 Riftstalker Bloodfiend bundles).",
+          "wiki": "https://hypixelskyblock.minecraft.wiki/w/Quantum"
+        },
+        {
+          "id": "quantum_5",
+          "name": "Quantum V",
+          "kind": "enchant",
+          "phase": "Late",
+          "icon": "QUANTUM;5",
+          "items": [
+            "QUANTUM;5"
+          ],
+          "slot": "quantum",
+          "gain": 0.4,
+          "gain_text": "2 total (+0.4), weekends only",
+          "req": [
+            {
+              "slayer": "vampire",
+              "min": 2
+            }
+          ],
+          "have": {
+            "enchant": "quantum",
+            "min": 5
+          },
+          "cost": {
+            "items": {
+              "QUANTUM;3": 4
+            }
+          },
+          "source": "upgrade",
+          "ironman": "Combine two Quantum IV books at an Anvil (4 Quantum III books in all). Applying Quantum V costs 100 XP levels.",
+          "wiki": "https://hypixelskyblock.minecraft.wiki/w/Quantum"
+        },
+        {
+          "id": "runebook",
+          "name": "Runebook (counting runic kills)",
+          "kind": "accessory",
+          "phase": "Late",
+          "items": [
+            "RUNEBOOK"
+          ],
+          "slot": "runebook",
+          "gain": 1,
+          "gain_text": "+1 at 1 runic kill, +2 at 10, +3 at 100",
+          "req": [],
+          "have": {
+            "item": [
+              "RUNEBOOK"
+            ]
+          },
+          "source": "drop",
+          "ironman": "0.1% (1 in 1,000) drop from any Runic mob, not boosted by Magic Find. Runic mobs are 0.5% of normal mob spawns, so it's luck: roughly 1 in 200,000 kills. Also a Raffle of the Century minor reward / Gift Bag of the Century during that event.",
+          "note": "Keep it in your Accessory Bag or inventory: it counts runic mobs killed and gains a rarity and +1 wisdom per digit of the counter. Only one Runebook counts at a time.",
+          "wiki": "https://hypixelskyblock.minecraft.wiki/w/Runebook"
+        },
+        {
+          "id": "runebook_legendary",
+          "name": "Runebook at Legendary (1,000 runic kills)",
+          "kind": "accessory",
+          "phase": "End",
+          "items": [
+            "RUNEBOOK"
+          ],
+          "slot": "runebook",
+          "gain": 3,
+          "gain_text": "+4 total at 1,000 runic mob kills",
+          "req": [
+            {
+              "item": [
+                "RUNEBOOK"
+              ]
+            }
+          ],
+          "have": {
+            "manual": "My Runebook says Legendary (counter at 1,000 or more)"
+          },
+          "source": "upgrade",
+          "ironman": "Kill 1,000 Runic mobs with the Runebook in your bag. Runic mobs are 0.5% of spawns, so camp a fast-respawning mob spot.",
+          "note": "The Runebook always counts as Common on the Auction House and can't be recombobulated.",
+          "wiki": "https://hypixelskyblock.minecraft.wiki/w/Runebook"
+        }
+      ]
+    },
+    {
+      "id": "runecrafting_level",
+      "name": "Runecrafting level",
+      "aliases": [
+        "runecrafting",
+        "rc level",
+        "runecrafting xp"
+      ],
+      "symbol": "☯",
+      "colour": "5",
+      "about": "Runecrafting skill level 1 to 25 (94,400 XP). Cosmetic only: each level lets you apply higher-level runes.",
+      "cap": 25,
+      "phases": [
+        "Early",
+        "Mid",
+        "Late",
+        "End"
+      ],
+      "steps": [
+        {
+          "id": "rank",
+          "name": "Any Hypixel rank (needed past level 3)",
+          "kind": "other",
+          "phase": "Early",
+          "gain": 0,
+          "gain_text": "Unlocks levels 4 to 25. XP x1.1 VIP, x1.25 VIP+, x1.5 MVP, x2 MVP+, x3 MVP++",
+          "req": [],
+          "have": {
+            "any": [
+              {
+                "skill": "RUNECRAFTING",
+                "min": 4
+              },
+              {
+                "manual": "I have a Hypixel rank (VIP or higher)"
+              }
+            ]
+          },
+          "source": "other",
+          "ironman": "Ranks come from the Hypixel store and work the same on Ironman. Without one you're capped at level 3 (275 XP) and reset back if you go over.",
+          "note": "The rank multiplier is separate from Runecrafting Wisdom and stacks with it."
+        },
+        {
+          "id": "booster_cookie",
+          "name": "Keep a Booster Cookie on",
+          "kind": "consumable",
+          "phase": "Early",
+          "items": [
+            "BOOSTER_COOKIE"
+          ],
+          "gain": 0,
+          "gain_text": "+25% Runecrafting XP (Runecrafting Wisdom +25)",
+          "req": [],
+          "have": {
+            "any": [
+              {
+                "path": "member.profile.cookie_buff_active"
+              },
+              {
+                "manual": "A Booster Cookie is active right now"
+              }
+            ]
+          },
+          "source": "bazaar",
+          "ironman": "Bazaar (allowed on Ironman for cookies) or 325 Gems from Elizabeth. See Runecrafting Wisdom for the full list.",
+          "wiki": "https://hypixelskyblock.minecraft.wiki/w/Runecrafting_Wisdom",
+          "cost": {
+            "gems": 325
+          }
+        },
+        {
+          "id": "runic_mobs",
+          "name": "Kill Runic mobs and bosses",
+          "kind": "other",
+          "phase": "Early",
+          "gain": 0,
+          "gain_text": "Runecrafting XP per kill, plus a guaranteed rune",
+          "req": [],
+          "have": {
+            "skill": "RUNECRAFTING",
+            "min": 5
+          },
+          "source": "drop",
+          "ironman": "Any mob has a 0.5% chance to spawn Runic (purple name, 4x Health, 2x damage) and always drops a rune. Not Runic: Ender Dragons, Crimson Isle minibosses, slayer bosses/minibosses, dungeon bosses and their minions, Rift mobs. Bosses (e.g. Headless Horseman) also give Runecrafting XP.",
+          "note": "Keep every rune: they're your fusing fuel. Dusk also brings standard runes when they visit your Garden.",
+          "wiki": "https://hypixelskyblock.minecraft.wiki/w/Runes"
+        },
+        {
+          "id": "fuse_runes",
+          "name": "Fuse runes at the Runic Pedestal",
+          "kind": "other",
+          "phase": "Mid",
+          "gain": 0,
+          "gain_text": "XP per fuse: Common 10, Uncommon 15, Rare 25, Epic 30, Legendary 35 (more on success)",
+          "req": [],
+          "have": {
+            "skill": "RUNECRAFTING",
+            "min": 10
+          },
+          "source": "other",
+          "ironman": "Runic Pedestal next to Dusk behind the Blacksmith in the Hub. Fusing two runes always gives XP; the second rune is used up either way. Merge chance 25% Common to 50% Legendary, up to rune level III.",
+          "note": "Higher-rarity runes give the most XP per rune. Applying a rune to a sword, bow, chestplate, boots, helmet or axe also gives XP (needs Runecrafting level at or above the rune's level).",
+          "wiki": "https://hypixelskyblock.minecraft.wiki/w/Runic_Pedestal"
+        },
+        {
+          "id": "level",
+          "name": "Runecrafting level 25",
+          "kind": "level",
+          "phase": "End",
+          "gain": 25,
+          "gain_text": "94,400 XP in total; level 20 to 25 alone is 64,200 XP",
+          "levels": {
+            "max": 25,
+            "now": {
+              "skill": "RUNECRAFTING"
+            },
+            "gain": 1
+          },
+          "req": [],
+          "source": "level",
+          "ironman": "Same on Ironman: runic mobs, bosses and fusing/applying runes.",
+          "note": "XP per level: 50, 100, 125, 160, 200, 250, 315, 400, 500, 625, 785, 1000, 1250, 1600, 2000, 2465, 3125, 4000, 5000, 6200, 7800, 9800, 12200, 15300, 19000.",
+          "wiki": "https://hypixelskyblock.minecraft.wiki/w/Runecrafting"
+        }
+      ]
+    }
+  ]
+}

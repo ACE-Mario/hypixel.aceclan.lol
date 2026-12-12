@@ -1,0 +1,7376 @@
+{
+ "v": 1,
+ "skill": "farming",
+ "name": "Farming",
+ "icon": "DIAMOND_HOE",
+ "updated": "2026-12-12",
+ "sources": [
+  [
+   "Wiki: Farming Fortune",
+   "https://hypixelskyblock.minecraft.wiki/w/Farming_Fortune"
+  ],
+  [
+   "Wiki: Farming Wisdom",
+   "https://hypixelskyblock.minecraft.wiki/w/Farming_Wisdom"
+  ],
+  [
+   "Wiki: Bonus Pest Chance",
+   "https://hypixelskyblock.minecraft.wiki/w/Bonus_Pest_Chance"
+  ],
+  [
+   "Wiki: Farming Tools",
+   "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+  ],
+  [
+   "Wiki: Anita",
+   "https://hypixelskyblock.minecraft.wiki/w/Anita"
+  ]
+ ],
+ "stats": [
+  {
+   "id": "farming_fortune",
+   "name": "Farming Fortune",
+   "aliases": [
+    "ff",
+    "crop_fortune",
+    "farming"
+   ],
+   "symbol": "☘",
+   "colour": "6",
+   "about": "Each 100 is one extra drop per crop or Pest broken. Crop Fortune adds for one crop only.",
+   "variants": [
+    {
+     "id": "wheat",
+     "name": "Wheat",
+     "icon": "WHEAT"
+    },
+    {
+     "id": "carrot",
+     "name": "Carrot",
+     "icon": "CARROT_ITEM"
+    },
+    {
+     "id": "potato",
+     "name": "Potato",
+     "icon": "POTATO_ITEM"
+    },
+    {
+     "id": "pumpkin",
+     "name": "Pumpkin",
+     "icon": "PUMPKIN"
+    },
+    {
+     "id": "sugar_cane",
+     "name": "Sugar Cane",
+     "icon": "SUGAR_CANE"
+    },
+    {
+     "id": "melon",
+     "name": "Melon",
+     "icon": "MELON"
+    },
+    {
+     "id": "cactus",
+     "name": "Cactus",
+     "icon": "CACTUS"
+    },
+    {
+     "id": "cocoa_beans",
+     "name": "Cocoa Beans",
+     "icon": "COCOA"
+    },
+    {
+     "id": "mushroom",
+     "name": "Mushroom",
+     "icon": "RED_MUSHROOM"
+    },
+    {
+     "id": "nether_wart",
+     "name": "Nether Wart",
+     "icon": "NETHER_STALK"
+    },
+    {
+     "id": "sunflower",
+     "name": "Sunflower",
+     "icon": "DOUBLE_PLANT"
+    },
+    {
+     "id": "moonflower",
+     "name": "Moonflower",
+     "icon": "MOONFLOWER"
+    },
+    {
+     "id": "wild_rose",
+     "name": "Wild Rose",
+     "icon": "WILD_ROSE"
+    },
+    {
+     "id": "pests",
+     "name": "Pests",
+     "icon": "PEST_TRAP"
+    }
+   ],
+   "steps": [
+    {
+     "id": "farming_levels",
+     "name": "Farming levels 1-50",
+     "kind": "level",
+     "phase": "Early",
+     "icon": "DIAMOND_HOE",
+     "items": [],
+     "gain": 200,
+     "gain_text": "+4 per level, +200 at Farming 50",
+     "levels": {
+      "max": 50,
+      "now": {
+       "skill": "FARMING"
+      },
+      "gain": 4
+     },
+     "source": "level",
+     "ironman": "Farm crops anywhere (the Garden is best). +4 Farming Fortune per level.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Farming"
+    },
+    {
+     "id": "rookie_hoe",
+     "name": "Rookie Hoe / Rookie Farming Axe",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "ROOKIE_HOE",
+      "ROOKIE_FARMING_AXE"
+     ],
+     "slot": "tool",
+     "gain": 5,
+     "only": [
+      "wheat",
+      "carrot",
+      "potato",
+      "pumpkin",
+      "sugar_cane",
+      "melon",
+      "cactus",
+      "cocoa_beans",
+      "mushroom",
+      "nether_wart",
+      "sunflower",
+      "moonflower",
+      "wild_rose"
+     ],
+     "have": {
+      "item": [
+       "CACTUS_KNIFE",
+       "CACTUS_KNIFE_2",
+       "CACTUS_KNIFE_3",
+       "COCO_CHOPPER",
+       "COCO_CHOPPER_2",
+       "COCO_CHOPPER_3",
+       "FUNGI_CUTTER",
+       "FUNGI_CUTTER_2",
+       "FUNGI_CUTTER_3",
+       "MELON_DICER",
+       "MELON_DICER_2",
+       "MELON_DICER_3",
+       "PUMPKIN_DICER",
+       "PUMPKIN_DICER_2",
+       "PUMPKIN_DICER_3",
+       "THEORETICAL_HOE_CANE_1",
+       "THEORETICAL_HOE_CANE_2",
+       "THEORETICAL_HOE_CANE_3",
+       "THEORETICAL_HOE_CARROT_1",
+       "THEORETICAL_HOE_CARROT_2",
+       "THEORETICAL_HOE_CARROT_3",
+       "THEORETICAL_HOE_POTATO_1",
+       "THEORETICAL_HOE_POTATO_2",
+       "THEORETICAL_HOE_POTATO_3",
+       "THEORETICAL_HOE_SUNFLOWER_1",
+       "THEORETICAL_HOE_SUNFLOWER_2",
+       "THEORETICAL_HOE_SUNFLOWER_3",
+       "THEORETICAL_HOE_WARTS_1",
+       "THEORETICAL_HOE_WARTS_2",
+       "THEORETICAL_HOE_WARTS_3",
+       "THEORETICAL_HOE_WHEAT_1",
+       "THEORETICAL_HOE_WHEAT_2",
+       "THEORETICAL_HOE_WHEAT_3",
+       "THEORETICAL_HOE_WILD_ROSE_1",
+       "THEORETICAL_HOE_WILD_ROSE_2",
+       "THEORETICAL_HOE_WILD_ROSE_3",
+       "ROOKIE_HOE",
+       "ROOKIE_FARMING_AXE",
+       "BASIC_GARDENING_HOE",
+       "BASIC_GARDENING_AXE",
+       "ADVANCED_GARDENING_HOE",
+       "ADVANCED_GARDENING_AXE"
+      ]
+     },
+     "cost": {
+      "coins": 10
+     },
+     "source": "npc",
+     "ironman": "Buy from the Farm Merchant in the Hub for 10 coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Rookie_Hoe"
+    },
+    {
+     "id": "farmhand_armor",
+     "name": "Farmhand Armor",
+     "kind": "armor",
+     "phase": "Early",
+     "items": [
+      "FARM_SUIT_HELMET",
+      "FARM_SUIT_CHESTPLATE",
+      "FARM_SUIT_LEGGINGS",
+      "FARM_SUIT_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 20,
+     "req": [
+      {
+       "coll": "WHEAT",
+       "min": 2
+      },
+      {
+       "skill": "FARMING",
+       "min": 3
+      }
+     ],
+     "have": {
+      "item": [
+       "FARM_SUIT_HELMET",
+       "FARM_SUIT_CHESTPLATE",
+       "FARM_SUIT_LEGGINGS",
+       "FARM_SUIT_BOOTS",
+       "FARM_ARMOR_HELMET",
+       "FARM_ARMOR_CHESTPLATE",
+       "FARM_ARMOR_LEGGINGS",
+       "FARM_ARMOR_BOOTS",
+       "PUMPKIN_HELMET",
+       "PUMPKIN_CHESTPLATE",
+       "PUMPKIN_LEGGINGS",
+       "PUMPKIN_BOOTS",
+       "MELON_HELMET",
+       "MELON_CHESTPLATE",
+       "MELON_LEGGINGS",
+       "MELON_BOOTS",
+       "CROPIE_HELMET",
+       "CROPIE_CHESTPLATE",
+       "CROPIE_LEGGINGS",
+       "CROPIE_BOOTS",
+       "SQUASH_HELMET",
+       "SQUASH_CHESTPLATE",
+       "SQUASH_LEGGINGS",
+       "SQUASH_BOOTS",
+       "FERMENTO_HELMET",
+       "FERMENTO_CHESTPLATE",
+       "FERMENTO_LEGGINGS",
+       "FERMENTO_BOOTS",
+       "HELIANTHUS_HELMET",
+       "HELIANTHUS_CHESTPLATE",
+       "HELIANTHUS_LEGGINGS",
+       "HELIANTHUS_BOOTS"
+      ],
+      "min": 4
+     },
+     "cost": {
+      "items": {
+       "WHEAT": 192
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from 192 Wheat (unlocked at Wheat II, needs Farming 3).",
+     "note": "Each set below is crafted from the one before it, so keep the pieces.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Farmhand_Armor"
+    },
+    {
+     "id": "farming_talisman",
+     "name": "Farming Talisman",
+     "kind": "accessory",
+     "phase": "Early",
+     "items": [
+      "FARMING_TALISMAN"
+     ],
+     "gain": 3,
+     "req": [
+      {
+       "coll": "WHEAT",
+       "min": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "FARMING_TALISMAN"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ENCHANTED_WHEAT": 80,
+       "ENCHANTED_SEEDS": 16
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from 80 Enchanted Wheat and 16 Enchanted Seeds (Wheat VII).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Farming_Talisman"
+    },
+    {
+     "id": "garden_plots",
+     "name": "Unlock all 24 Garden plots",
+     "kind": "upgrade",
+     "phase": "Early",
+     "icon": "COMPOST",
+     "items": [
+      "COMPOST"
+     ],
+     "gain": 72,
+     "gain_text": "+3 per plot",
+     "levels": {
+      "max": 24,
+      "now": {
+       "path": "garden.unlocked_plots_ids"
+      },
+      "gain": 3,
+      "cost": [
+       {
+        "items": {
+         "COMPOST": 1
+        }
+       },
+       {
+        "items": {
+         "COMPOST": 2
+        }
+       },
+       {
+        "items": {
+         "COMPOST": 4
+        }
+       },
+       {
+        "items": {
+         "COMPOST": 8
+        }
+       },
+       {
+        "items": {
+         "COMPOST": 16
+        }
+       },
+       {
+        "items": {
+         "COMPOST": 24
+        }
+       },
+       {
+        "items": {
+         "COMPOST": 32
+        }
+       },
+       {
+        "items": {
+         "COMPOST": 48
+        }
+       },
+       {
+        "items": {
+         "COMPOST": 64
+        }
+       },
+       {
+        "items": {
+         "COMPOST": 96
+        }
+       },
+       {
+        "items": {
+         "COMPOST": 128
+        }
+       },
+       {
+        "items": {
+         "COMPOST": 160
+        }
+       },
+       {
+        "items": {
+         "COMPOST": 160
+        }
+       },
+       {
+        "items": {
+         "COMPOST": 320
+        }
+       },
+       {
+        "items": {
+         "COMPOST": 320
+        }
+       },
+       {
+        "items": {
+         "COMPOST": 480
+        }
+       },
+       {
+        "items": {
+         "COMPOST": 480
+        }
+       },
+       {
+        "items": {
+         "COMPOST": 640
+        }
+       },
+       {
+        "items": {
+         "COMPOST": 800
+        }
+       },
+       {
+        "items": {
+         "COMPOST": 1120
+        }
+       },
+       {
+        "items": {
+         "COMPOST": 1280
+        }
+       },
+       {
+        "items": {
+         "COMPOST": 1600
+        }
+       },
+       {
+        "items": {
+         "COMPOST": 1920
+        }
+       },
+       {
+        "items": {
+         "COMPOST": 2400
+        }
+       }
+      ]
+     },
+     "source": "upgrade",
+     "ironman": "Make Compost in your Composter and spend it at the Desk. Plots also need Garden levels 1/3/5/7.",
+     "note": "Cost depends on the plot tier and how many of that tier you own; listed cheapest-first.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/The_Garden#Plots"
+    },
+    {
+     "id": "basic_gardening_hoe",
+     "name": "Basic Gardening Hoe / Axe",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "BASIC_GARDENING_HOE",
+      "BASIC_GARDENING_AXE"
+     ],
+     "slot": "tool",
+     "gain": 5,
+     "only": [
+      "wheat",
+      "carrot",
+      "potato",
+      "pumpkin",
+      "sugar_cane",
+      "melon",
+      "cactus",
+      "cocoa_beans",
+      "mushroom",
+      "nether_wart",
+      "sunflower",
+      "moonflower",
+      "wild_rose"
+     ],
+     "have": {
+      "item": [
+       "CACTUS_KNIFE",
+       "CACTUS_KNIFE_2",
+       "CACTUS_KNIFE_3",
+       "COCO_CHOPPER",
+       "COCO_CHOPPER_2",
+       "COCO_CHOPPER_3",
+       "FUNGI_CUTTER",
+       "FUNGI_CUTTER_2",
+       "FUNGI_CUTTER_3",
+       "MELON_DICER",
+       "MELON_DICER_2",
+       "MELON_DICER_3",
+       "PUMPKIN_DICER",
+       "PUMPKIN_DICER_2",
+       "PUMPKIN_DICER_3",
+       "THEORETICAL_HOE_CANE_1",
+       "THEORETICAL_HOE_CANE_2",
+       "THEORETICAL_HOE_CANE_3",
+       "THEORETICAL_HOE_CARROT_1",
+       "THEORETICAL_HOE_CARROT_2",
+       "THEORETICAL_HOE_CARROT_3",
+       "THEORETICAL_HOE_POTATO_1",
+       "THEORETICAL_HOE_POTATO_2",
+       "THEORETICAL_HOE_POTATO_3",
+       "THEORETICAL_HOE_SUNFLOWER_1",
+       "THEORETICAL_HOE_SUNFLOWER_2",
+       "THEORETICAL_HOE_SUNFLOWER_3",
+       "THEORETICAL_HOE_WARTS_1",
+       "THEORETICAL_HOE_WARTS_2",
+       "THEORETICAL_HOE_WARTS_3",
+       "THEORETICAL_HOE_WHEAT_1",
+       "THEORETICAL_HOE_WHEAT_2",
+       "THEORETICAL_HOE_WHEAT_3",
+       "THEORETICAL_HOE_WILD_ROSE_1",
+       "THEORETICAL_HOE_WILD_ROSE_2",
+       "THEORETICAL_HOE_WILD_ROSE_3",
+       "BASIC_GARDENING_HOE",
+       "BASIC_GARDENING_AXE",
+       "ADVANCED_GARDENING_HOE",
+       "ADVANCED_GARDENING_AXE"
+      ]
+     },
+     "cost": {
+      "copper": 5
+     },
+     "source": "shop",
+     "ironman": "SkyMart at the Garden Desk for 5 Brass (Copper).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Basic_Gardening_Hoe"
+    },
+    {
+     "id": "advanced_gardening_hoe",
+     "name": "Advanced Gardening Hoe / Axe",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "ADVANCED_GARDENING_HOE",
+      "ADVANCED_GARDENING_AXE"
+     ],
+     "slot": "tool",
+     "gain": 5,
+     "only": [
+      "wheat",
+      "carrot",
+      "potato",
+      "pumpkin",
+      "sugar_cane",
+      "melon",
+      "cactus",
+      "cocoa_beans",
+      "mushroom",
+      "nether_wart",
+      "sunflower",
+      "moonflower",
+      "wild_rose"
+     ],
+     "have": {
+      "item": [
+       "CACTUS_KNIFE",
+       "CACTUS_KNIFE_2",
+       "CACTUS_KNIFE_3",
+       "COCO_CHOPPER",
+       "COCO_CHOPPER_2",
+       "COCO_CHOPPER_3",
+       "FUNGI_CUTTER",
+       "FUNGI_CUTTER_2",
+       "FUNGI_CUTTER_3",
+       "MELON_DICER",
+       "MELON_DICER_2",
+       "MELON_DICER_3",
+       "PUMPKIN_DICER",
+       "PUMPKIN_DICER_2",
+       "PUMPKIN_DICER_3",
+       "THEORETICAL_HOE_CANE_1",
+       "THEORETICAL_HOE_CANE_2",
+       "THEORETICAL_HOE_CANE_3",
+       "THEORETICAL_HOE_CARROT_1",
+       "THEORETICAL_HOE_CARROT_2",
+       "THEORETICAL_HOE_CARROT_3",
+       "THEORETICAL_HOE_POTATO_1",
+       "THEORETICAL_HOE_POTATO_2",
+       "THEORETICAL_HOE_POTATO_3",
+       "THEORETICAL_HOE_SUNFLOWER_1",
+       "THEORETICAL_HOE_SUNFLOWER_2",
+       "THEORETICAL_HOE_SUNFLOWER_3",
+       "THEORETICAL_HOE_WARTS_1",
+       "THEORETICAL_HOE_WARTS_2",
+       "THEORETICAL_HOE_WARTS_3",
+       "THEORETICAL_HOE_WHEAT_1",
+       "THEORETICAL_HOE_WHEAT_2",
+       "THEORETICAL_HOE_WHEAT_3",
+       "THEORETICAL_HOE_WILD_ROSE_1",
+       "THEORETICAL_HOE_WILD_ROSE_2",
+       "THEORETICAL_HOE_WILD_ROSE_3",
+       "ADVANCED_GARDENING_HOE",
+       "ADVANCED_GARDENING_AXE"
+      ]
+     },
+     "cost": {
+      "copper": 20
+     },
+     "source": "shop",
+     "ironman": "SkyMart: trade in the Basic Gardening Hoe/Axe + 20 Brass (Copper).",
+     "note": "Fine for any crop until you get the Specialized tool for your crop.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Advanced_Gardening_Hoe"
+    },
+    {
+     "id": "haymaker_armor",
+     "name": "Haymaker Armor",
+     "kind": "armor",
+     "phase": "Early",
+     "items": [
+      "FARM_ARMOR_HELMET",
+      "FARM_ARMOR_CHESTPLATE",
+      "FARM_ARMOR_LEGGINGS",
+      "FARM_ARMOR_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 20,
+     "gain_text": "40 for the set (+20 over Farmhand)",
+     "req": [
+      {
+       "coll": "WHEAT",
+       "min": 6
+      },
+      {
+       "skill": "FARMING",
+       "min": 10
+      }
+     ],
+     "have": {
+      "item": [
+       "FARM_ARMOR_HELMET",
+       "FARM_ARMOR_CHESTPLATE",
+       "FARM_ARMOR_LEGGINGS",
+       "FARM_ARMOR_BOOTS",
+       "PUMPKIN_HELMET",
+       "PUMPKIN_CHESTPLATE",
+       "PUMPKIN_LEGGINGS",
+       "PUMPKIN_BOOTS",
+       "MELON_HELMET",
+       "MELON_CHESTPLATE",
+       "MELON_LEGGINGS",
+       "MELON_BOOTS",
+       "CROPIE_HELMET",
+       "CROPIE_CHESTPLATE",
+       "CROPIE_LEGGINGS",
+       "CROPIE_BOOTS",
+       "SQUASH_HELMET",
+       "SQUASH_CHESTPLATE",
+       "SQUASH_LEGGINGS",
+       "SQUASH_BOOTS",
+       "FERMENTO_HELMET",
+       "FERMENTO_CHESTPLATE",
+       "FERMENTO_LEGGINGS",
+       "FERMENTO_BOOTS",
+       "HELIANTHUS_HELMET",
+       "HELIANTHUS_CHESTPLATE",
+       "HELIANTHUS_LEGGINGS",
+       "HELIANTHUS_BOOTS"
+      ],
+      "min": 4
+     },
+     "cost": {
+      "items": {
+       "ENCHANTED_WHEAT": 32
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from your Farmhand pieces + 32 Enchanted Wheat (Wheat VI, Farming 10).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Haymaker_Armor"
+    },
+    {
+     "id": "crop_upgrade_wheat",
+     "name": "Wheat crop upgrades",
+     "kind": "upgrade",
+     "phase": "Early",
+     "icon": "WHEAT",
+     "items": [],
+     "gain": 45,
+     "gain_text": "+5 Wheat Fortune per level",
+     "levels": {
+      "max": 9,
+      "now": {
+       "any": [
+        {
+         "path": "garden.crop_upgrade_levels.WHEAT"
+        },
+        {
+         "path": "garden.crop_upgrades_levels.WHEAT"
+        }
+       ]
+      },
+      "gain": 5,
+      "cost": [
+       {
+        "copper": 5
+       },
+       {
+        "copper": 10
+       },
+       {
+        "copper": 20
+       },
+       {
+        "copper": 50
+       },
+       {
+        "copper": 100
+       },
+       {
+        "copper": 500
+       },
+       {
+        "copper": 1000
+       },
+       {
+        "copper": 2000
+       },
+       {
+        "copper": 4000
+       }
+      ]
+     },
+     "only": [
+      "wheat"
+     ],
+     "source": "upgrade",
+     "ironman": "Buy at the Garden Desk (Crop Upgrades) with Brass (Copper) from Garden visitors.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/The_Garden#Crop_Upgrades"
+    },
+    {
+     "id": "crop_upgrade_carrot",
+     "name": "Carrot crop upgrades",
+     "kind": "upgrade",
+     "phase": "Early",
+     "icon": "CARROT_ITEM",
+     "items": [],
+     "gain": 45,
+     "gain_text": "+5 Carrot Fortune per level",
+     "levels": {
+      "max": 9,
+      "now": {
+       "any": [
+        {
+         "path": "garden.crop_upgrade_levels.CARROT_ITEM"
+        },
+        {
+         "path": "garden.crop_upgrades_levels.CARROT_ITEM"
+        }
+       ]
+      },
+      "gain": 5,
+      "cost": [
+       {
+        "copper": 5
+       },
+       {
+        "copper": 10
+       },
+       {
+        "copper": 20
+       },
+       {
+        "copper": 50
+       },
+       {
+        "copper": 100
+       },
+       {
+        "copper": 500
+       },
+       {
+        "copper": 1000
+       },
+       {
+        "copper": 2000
+       },
+       {
+        "copper": 4000
+       }
+      ]
+     },
+     "only": [
+      "carrot"
+     ],
+     "source": "upgrade",
+     "ironman": "Buy at the Garden Desk (Crop Upgrades) with Brass (Copper) from Garden visitors.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/The_Garden#Crop_Upgrades"
+    },
+    {
+     "id": "crop_upgrade_potato",
+     "name": "Potato crop upgrades",
+     "kind": "upgrade",
+     "phase": "Early",
+     "icon": "POTATO_ITEM",
+     "items": [],
+     "gain": 45,
+     "gain_text": "+5 Potato Fortune per level",
+     "levels": {
+      "max": 9,
+      "now": {
+       "any": [
+        {
+         "path": "garden.crop_upgrade_levels.POTATO_ITEM"
+        },
+        {
+         "path": "garden.crop_upgrades_levels.POTATO_ITEM"
+        }
+       ]
+      },
+      "gain": 5,
+      "cost": [
+       {
+        "copper": 5
+       },
+       {
+        "copper": 10
+       },
+       {
+        "copper": 20
+       },
+       {
+        "copper": 50
+       },
+       {
+        "copper": 100
+       },
+       {
+        "copper": 500
+       },
+       {
+        "copper": 1000
+       },
+       {
+        "copper": 2000
+       },
+       {
+        "copper": 4000
+       }
+      ]
+     },
+     "only": [
+      "potato"
+     ],
+     "source": "upgrade",
+     "ironman": "Buy at the Garden Desk (Crop Upgrades) with Brass (Copper) from Garden visitors.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/The_Garden#Crop_Upgrades"
+    },
+    {
+     "id": "crop_upgrade_pumpkin",
+     "name": "Pumpkin crop upgrades",
+     "kind": "upgrade",
+     "phase": "Early",
+     "icon": "PUMPKIN",
+     "items": [],
+     "gain": 45,
+     "gain_text": "+5 Pumpkin Fortune per level",
+     "levels": {
+      "max": 9,
+      "now": {
+       "any": [
+        {
+         "path": "garden.crop_upgrade_levels.PUMPKIN"
+        },
+        {
+         "path": "garden.crop_upgrades_levels.PUMPKIN"
+        }
+       ]
+      },
+      "gain": 5,
+      "cost": [
+       {
+        "copper": 5
+       },
+       {
+        "copper": 10
+       },
+       {
+        "copper": 20
+       },
+       {
+        "copper": 50
+       },
+       {
+        "copper": 100
+       },
+       {
+        "copper": 500
+       },
+       {
+        "copper": 1000
+       },
+       {
+        "copper": 2000
+       },
+       {
+        "copper": 4000
+       }
+      ]
+     },
+     "only": [
+      "pumpkin"
+     ],
+     "source": "upgrade",
+     "ironman": "Buy at the Garden Desk (Crop Upgrades) with Brass (Copper) from Garden visitors.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/The_Garden#Crop_Upgrades"
+    },
+    {
+     "id": "crop_upgrade_sugar_cane",
+     "name": "Sugar Cane crop upgrades",
+     "kind": "upgrade",
+     "phase": "Early",
+     "icon": "SUGAR_CANE",
+     "items": [],
+     "gain": 45,
+     "gain_text": "+5 Sugar Cane Fortune per level",
+     "levels": {
+      "max": 9,
+      "now": {
+       "any": [
+        {
+         "path": "garden.crop_upgrade_levels.SUGAR_CANE"
+        },
+        {
+         "path": "garden.crop_upgrades_levels.SUGAR_CANE"
+        }
+       ]
+      },
+      "gain": 5,
+      "cost": [
+       {
+        "copper": 5
+       },
+       {
+        "copper": 10
+       },
+       {
+        "copper": 20
+       },
+       {
+        "copper": 50
+       },
+       {
+        "copper": 100
+       },
+       {
+        "copper": 500
+       },
+       {
+        "copper": 1000
+       },
+       {
+        "copper": 2000
+       },
+       {
+        "copper": 4000
+       }
+      ]
+     },
+     "only": [
+      "sugar_cane"
+     ],
+     "source": "upgrade",
+     "ironman": "Buy at the Garden Desk (Crop Upgrades) with Brass (Copper) from Garden visitors.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/The_Garden#Crop_Upgrades"
+    },
+    {
+     "id": "crop_upgrade_melon",
+     "name": "Melon crop upgrades",
+     "kind": "upgrade",
+     "phase": "Early",
+     "icon": "MELON",
+     "items": [],
+     "gain": 45,
+     "gain_text": "+5 Melon Fortune per level",
+     "levels": {
+      "max": 9,
+      "now": {
+       "any": [
+        {
+         "path": "garden.crop_upgrade_levels.MELON"
+        },
+        {
+         "path": "garden.crop_upgrades_levels.MELON"
+        }
+       ]
+      },
+      "gain": 5,
+      "cost": [
+       {
+        "copper": 5
+       },
+       {
+        "copper": 10
+       },
+       {
+        "copper": 20
+       },
+       {
+        "copper": 50
+       },
+       {
+        "copper": 100
+       },
+       {
+        "copper": 500
+       },
+       {
+        "copper": 1000
+       },
+       {
+        "copper": 2000
+       },
+       {
+        "copper": 4000
+       }
+      ]
+     },
+     "only": [
+      "melon"
+     ],
+     "source": "upgrade",
+     "ironman": "Buy at the Garden Desk (Crop Upgrades) with Brass (Copper) from Garden visitors.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/The_Garden#Crop_Upgrades"
+    },
+    {
+     "id": "crop_upgrade_cactus",
+     "name": "Cactus crop upgrades",
+     "kind": "upgrade",
+     "phase": "Early",
+     "icon": "CACTUS",
+     "items": [],
+     "gain": 45,
+     "gain_text": "+5 Cactus Fortune per level",
+     "levels": {
+      "max": 9,
+      "now": {
+       "any": [
+        {
+         "path": "garden.crop_upgrade_levels.CACTUS"
+        },
+        {
+         "path": "garden.crop_upgrades_levels.CACTUS"
+        }
+       ]
+      },
+      "gain": 5,
+      "cost": [
+       {
+        "copper": 5
+       },
+       {
+        "copper": 10
+       },
+       {
+        "copper": 20
+       },
+       {
+        "copper": 50
+       },
+       {
+        "copper": 100
+       },
+       {
+        "copper": 500
+       },
+       {
+        "copper": 1000
+       },
+       {
+        "copper": 2000
+       },
+       {
+        "copper": 4000
+       }
+      ]
+     },
+     "only": [
+      "cactus"
+     ],
+     "source": "upgrade",
+     "ironman": "Buy at the Garden Desk (Crop Upgrades) with Brass (Copper) from Garden visitors.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/The_Garden#Crop_Upgrades"
+    },
+    {
+     "id": "crop_upgrade_cocoa_beans",
+     "name": "Cocoa Beans crop upgrades",
+     "kind": "upgrade",
+     "phase": "Early",
+     "icon": "COCOA",
+     "items": [],
+     "gain": 45,
+     "gain_text": "+5 Cocoa Beans Fortune per level",
+     "levels": {
+      "max": 9,
+      "now": {
+       "any": [
+        {
+         "path": "garden.crop_upgrade_levels.INK_SACK:3"
+        },
+        {
+         "path": "garden.crop_upgrades_levels.INK_SACK:3"
+        }
+       ]
+      },
+      "gain": 5,
+      "cost": [
+       {
+        "copper": 5
+       },
+       {
+        "copper": 10
+       },
+       {
+        "copper": 20
+       },
+       {
+        "copper": 50
+       },
+       {
+        "copper": 100
+       },
+       {
+        "copper": 500
+       },
+       {
+        "copper": 1000
+       },
+       {
+        "copper": 2000
+       },
+       {
+        "copper": 4000
+       }
+      ]
+     },
+     "only": [
+      "cocoa_beans"
+     ],
+     "source": "upgrade",
+     "ironman": "Buy at the Garden Desk (Crop Upgrades) with Brass (Copper) from Garden visitors.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/The_Garden#Crop_Upgrades"
+    },
+    {
+     "id": "crop_upgrade_mushroom",
+     "name": "Mushroom crop upgrades",
+     "kind": "upgrade",
+     "phase": "Early",
+     "icon": "RED_MUSHROOM",
+     "items": [],
+     "gain": 45,
+     "gain_text": "+5 Mushroom Fortune per level",
+     "levels": {
+      "max": 9,
+      "now": {
+       "any": [
+        {
+         "path": "garden.crop_upgrade_levels.MUSHROOM_COLLECTION"
+        },
+        {
+         "path": "garden.crop_upgrades_levels.MUSHROOM_COLLECTION"
+        }
+       ]
+      },
+      "gain": 5,
+      "cost": [
+       {
+        "copper": 5
+       },
+       {
+        "copper": 10
+       },
+       {
+        "copper": 20
+       },
+       {
+        "copper": 50
+       },
+       {
+        "copper": 100
+       },
+       {
+        "copper": 500
+       },
+       {
+        "copper": 1000
+       },
+       {
+        "copper": 2000
+       },
+       {
+        "copper": 4000
+       }
+      ]
+     },
+     "only": [
+      "mushroom"
+     ],
+     "source": "upgrade",
+     "ironman": "Buy at the Garden Desk (Crop Upgrades) with Brass (Copper) from Garden visitors.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/The_Garden#Crop_Upgrades"
+    },
+    {
+     "id": "crop_upgrade_nether_wart",
+     "name": "Nether Wart crop upgrades",
+     "kind": "upgrade",
+     "phase": "Early",
+     "icon": "NETHER_STALK",
+     "items": [],
+     "gain": 45,
+     "gain_text": "+5 Nether Wart Fortune per level",
+     "levels": {
+      "max": 9,
+      "now": {
+       "any": [
+        {
+         "path": "garden.crop_upgrade_levels.NETHER_STALK"
+        },
+        {
+         "path": "garden.crop_upgrades_levels.NETHER_STALK"
+        }
+       ]
+      },
+      "gain": 5,
+      "cost": [
+       {
+        "copper": 5
+       },
+       {
+        "copper": 10
+       },
+       {
+        "copper": 20
+       },
+       {
+        "copper": 50
+       },
+       {
+        "copper": 100
+       },
+       {
+        "copper": 500
+       },
+       {
+        "copper": 1000
+       },
+       {
+        "copper": 2000
+       },
+       {
+        "copper": 4000
+       }
+      ]
+     },
+     "only": [
+      "nether_wart"
+     ],
+     "source": "upgrade",
+     "ironman": "Buy at the Garden Desk (Crop Upgrades) with Brass (Copper) from Garden visitors.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/The_Garden#Crop_Upgrades"
+    },
+    {
+     "id": "crop_upgrade_sunflower",
+     "name": "Sunflower crop upgrades",
+     "kind": "upgrade",
+     "phase": "Early",
+     "icon": "DOUBLE_PLANT",
+     "items": [],
+     "gain": 45,
+     "gain_text": "+5 Sunflower Fortune per level",
+     "levels": {
+      "max": 9,
+      "now": {
+       "any": [
+        {
+         "path": "garden.crop_upgrade_levels.DOUBLE_PLANT"
+        },
+        {
+         "path": "garden.crop_upgrades_levels.DOUBLE_PLANT"
+        }
+       ]
+      },
+      "gain": 5,
+      "cost": [
+       {
+        "copper": 5
+       },
+       {
+        "copper": 10
+       },
+       {
+        "copper": 20
+       },
+       {
+        "copper": 50
+       },
+       {
+        "copper": 100
+       },
+       {
+        "copper": 500
+       },
+       {
+        "copper": 1000
+       },
+       {
+        "copper": 2000
+       },
+       {
+        "copper": 4000
+       }
+      ]
+     },
+     "only": [
+      "sunflower"
+     ],
+     "source": "upgrade",
+     "ironman": "Buy at the Garden Desk (Crop Upgrades) with Brass (Copper) from Garden visitors.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/The_Garden#Crop_Upgrades"
+    },
+    {
+     "id": "crop_upgrade_moonflower",
+     "name": "Moonflower crop upgrades",
+     "kind": "upgrade",
+     "phase": "Early",
+     "icon": "MOONFLOWER",
+     "items": [],
+     "gain": 45,
+     "gain_text": "+5 Moonflower Fortune per level",
+     "levels": {
+      "max": 9,
+      "now": {
+       "any": [
+        {
+         "path": "garden.crop_upgrade_levels.MOONFLOWER"
+        },
+        {
+         "path": "garden.crop_upgrades_levels.MOONFLOWER"
+        }
+       ]
+      },
+      "gain": 5,
+      "cost": [
+       {
+        "copper": 5
+       },
+       {
+        "copper": 10
+       },
+       {
+        "copper": 20
+       },
+       {
+        "copper": 50
+       },
+       {
+        "copper": 100
+       },
+       {
+        "copper": 500
+       },
+       {
+        "copper": 1000
+       },
+       {
+        "copper": 2000
+       },
+       {
+        "copper": 4000
+       }
+      ]
+     },
+     "only": [
+      "moonflower"
+     ],
+     "source": "upgrade",
+     "ironman": "Buy at the Garden Desk (Crop Upgrades) with Brass (Copper) from Garden visitors.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/The_Garden#Crop_Upgrades"
+    },
+    {
+     "id": "crop_upgrade_wild_rose",
+     "name": "Wild Rose crop upgrades",
+     "kind": "upgrade",
+     "phase": "Early",
+     "icon": "WILD_ROSE",
+     "items": [],
+     "gain": 45,
+     "gain_text": "+5 Wild Rose Fortune per level",
+     "levels": {
+      "max": 9,
+      "now": {
+       "any": [
+        {
+         "path": "garden.crop_upgrade_levels.WILD_ROSE"
+        },
+        {
+         "path": "garden.crop_upgrades_levels.WILD_ROSE"
+        }
+       ]
+      },
+      "gain": 5,
+      "cost": [
+       {
+        "copper": 5
+       },
+       {
+        "copper": 10
+       },
+       {
+        "copper": 20
+       },
+       {
+        "copper": 50
+       },
+       {
+        "copper": 100
+       },
+       {
+        "copper": 500
+       },
+       {
+        "copper": 1000
+       },
+       {
+        "copper": 2000
+       },
+       {
+        "copper": 4000
+       }
+      ]
+     },
+     "only": [
+      "wild_rose"
+     ],
+     "source": "upgrade",
+     "ironman": "Buy at the Garden Desk (Crop Upgrades) with Brass (Copper) from Garden visitors.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/The_Garden#Crop_Upgrades"
+    },
+    {
+     "id": "tool1_wheat",
+     "name": "Euclid's Wheat Sickle Mk. I (level 14)",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "THEORETICAL_HOE_WHEAT_1"
+     ],
+     "slot": "tool",
+     "gain": 41,
+     "gain_text": "+4 Wheat Fortune at level 1, +56 at level 14 (+41 over the Advanced hoe)",
+     "only": [
+      "wheat"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 10
+      }
+     ],
+     "have": {
+      "item": [
+       "THEORETICAL_HOE_WHEAT_1",
+       "THEORETICAL_HOE_WHEAT_2",
+       "THEORETICAL_HOE_WHEAT_3"
+      ]
+     },
+     "cost": {
+      "copper": 250
+     },
+     "source": "shop",
+     "ironman": "SkyMart at the Garden Desk for 250 Brass (Copper). Levels up as you farm Wheat.",
+     "note": "Also +1 Farming Wisdom. The Advanced hoe's flat +15 is lost, so it's worth it from about level 4.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool1_carrot",
+     "name": "Gauss Carrot Shovel Mk. I (level 14)",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "THEORETICAL_HOE_CARROT_1"
+     ],
+     "slot": "tool",
+     "gain": 41,
+     "gain_text": "+4 Carrot Fortune at level 1, +56 at level 14 (+41 over the Advanced hoe)",
+     "only": [
+      "carrot"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 10
+      }
+     ],
+     "have": {
+      "item": [
+       "THEORETICAL_HOE_CARROT_1",
+       "THEORETICAL_HOE_CARROT_2",
+       "THEORETICAL_HOE_CARROT_3"
+      ]
+     },
+     "cost": {
+      "copper": 250
+     },
+     "source": "shop",
+     "ironman": "SkyMart at the Garden Desk for 250 Brass (Copper). Levels up as you farm Carrot.",
+     "note": "Also +1 Farming Wisdom. The Advanced hoe's flat +15 is lost, so it's worth it from about level 4.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool1_potato",
+     "name": "Pythagorean Potato Shovel Mk. I (level 14)",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "THEORETICAL_HOE_POTATO_1"
+     ],
+     "slot": "tool",
+     "gain": 41,
+     "gain_text": "+4 Potato Fortune at level 1, +56 at level 14 (+41 over the Advanced hoe)",
+     "only": [
+      "potato"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 10
+      }
+     ],
+     "have": {
+      "item": [
+       "THEORETICAL_HOE_POTATO_1",
+       "THEORETICAL_HOE_POTATO_2",
+       "THEORETICAL_HOE_POTATO_3"
+      ]
+     },
+     "cost": {
+      "copper": 250
+     },
+     "source": "shop",
+     "ironman": "SkyMart at the Garden Desk for 250 Brass (Copper). Levels up as you farm Potato.",
+     "note": "Also +1 Farming Wisdom. The Advanced hoe's flat +15 is lost, so it's worth it from about level 4.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool1_pumpkin",
+     "name": "Pumpkin Dicer Mk. I (level 14)",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "PUMPKIN_DICER"
+     ],
+     "slot": "tool",
+     "gain": 41,
+     "gain_text": "+4 Pumpkin Fortune at level 1, +56 at level 14 (+41 over the Advanced hoe)",
+     "only": [
+      "pumpkin"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 10
+      }
+     ],
+     "have": {
+      "item": [
+       "PUMPKIN_DICER",
+       "PUMPKIN_DICER_2",
+       "PUMPKIN_DICER_3"
+      ]
+     },
+     "cost": {
+      "copper": 250
+     },
+     "source": "shop",
+     "ironman": "SkyMart at the Garden Desk for 250 Brass (Copper). Levels up as you farm Pumpkin.",
+     "note": "Also +1 Farming Wisdom. The Advanced hoe's flat +15 is lost, so it's worth it from about level 4.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool1_sugar_cane",
+     "name": "Turing Sugar Cane Cutter Mk. I (level 14)",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "THEORETICAL_HOE_CANE_1"
+     ],
+     "slot": "tool",
+     "gain": 41,
+     "gain_text": "+4 Sugar Cane Fortune at level 1, +56 at level 14 (+41 over the Advanced hoe)",
+     "only": [
+      "sugar_cane"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 10
+      }
+     ],
+     "have": {
+      "item": [
+       "THEORETICAL_HOE_CANE_1",
+       "THEORETICAL_HOE_CANE_2",
+       "THEORETICAL_HOE_CANE_3"
+      ]
+     },
+     "cost": {
+      "copper": 250
+     },
+     "source": "shop",
+     "ironman": "SkyMart at the Garden Desk for 250 Brass (Copper). Levels up as you farm Sugar Cane.",
+     "note": "Also +1 Farming Wisdom. The Advanced hoe's flat +15 is lost, so it's worth it from about level 4.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool1_melon",
+     "name": "Melon Dicer Mk. I (level 14)",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "MELON_DICER"
+     ],
+     "slot": "tool",
+     "gain": 41,
+     "gain_text": "+4 Melon Fortune at level 1, +56 at level 14 (+41 over the Advanced hoe)",
+     "only": [
+      "melon"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 10
+      }
+     ],
+     "have": {
+      "item": [
+       "MELON_DICER",
+       "MELON_DICER_2",
+       "MELON_DICER_3"
+      ]
+     },
+     "cost": {
+      "copper": 250
+     },
+     "source": "shop",
+     "ironman": "SkyMart at the Garden Desk for 250 Brass (Copper). Levels up as you farm Melon.",
+     "note": "Also +1 Farming Wisdom. The Advanced hoe's flat +15 is lost, so it's worth it from about level 4.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool1_cactus",
+     "name": "Cactus Knife Mk. I (level 14)",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "CACTUS_KNIFE"
+     ],
+     "slot": "tool",
+     "gain": 41,
+     "gain_text": "+4 Cactus Fortune at level 1, +56 at level 14 (+41 over the Advanced hoe)",
+     "only": [
+      "cactus"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 10
+      }
+     ],
+     "have": {
+      "item": [
+       "CACTUS_KNIFE",
+       "CACTUS_KNIFE_2",
+       "CACTUS_KNIFE_3"
+      ]
+     },
+     "cost": {
+      "copper": 250
+     },
+     "source": "shop",
+     "ironman": "SkyMart at the Garden Desk for 250 Brass (Copper). Levels up as you farm Cactus.",
+     "note": "Also +1 Farming Wisdom. The Advanced hoe's flat +15 is lost, so it's worth it from about level 4.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool1_cocoa_beans",
+     "name": "Cocoa Chopper Mk. I (level 14)",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "COCO_CHOPPER"
+     ],
+     "slot": "tool",
+     "gain": 41,
+     "gain_text": "+4 Cocoa Beans Fortune at level 1, +56 at level 14 (+41 over the Advanced hoe)",
+     "only": [
+      "cocoa_beans"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 10
+      }
+     ],
+     "have": {
+      "item": [
+       "COCO_CHOPPER",
+       "COCO_CHOPPER_2",
+       "COCO_CHOPPER_3"
+      ]
+     },
+     "cost": {
+      "copper": 250
+     },
+     "source": "shop",
+     "ironman": "SkyMart at the Garden Desk for 250 Brass (Copper). Levels up as you farm Cocoa Beans.",
+     "note": "Also +1 Farming Wisdom. The Advanced hoe's flat +15 is lost, so it's worth it from about level 4.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool1_mushroom",
+     "name": "Fungi Cutter Mk. I (level 14)",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "FUNGI_CUTTER"
+     ],
+     "slot": "tool",
+     "gain": 41,
+     "gain_text": "+4 Mushroom Fortune at level 1, +56 at level 14 (+41 over the Advanced hoe)",
+     "only": [
+      "mushroom"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 10
+      }
+     ],
+     "have": {
+      "item": [
+       "FUNGI_CUTTER",
+       "FUNGI_CUTTER_2",
+       "FUNGI_CUTTER_3"
+      ]
+     },
+     "cost": {
+      "copper": 250
+     },
+     "source": "shop",
+     "ironman": "SkyMart at the Garden Desk for 250 Brass (Copper). Levels up as you farm Mushroom.",
+     "note": "Also +1 Farming Wisdom. The Advanced hoe's flat +15 is lost, so it's worth it from about level 4.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool1_nether_wart",
+     "name": "Newton Nether Wart Cutter Mk. I (level 14)",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "THEORETICAL_HOE_WARTS_1"
+     ],
+     "slot": "tool",
+     "gain": 41,
+     "gain_text": "+4 Nether Wart Fortune at level 1, +56 at level 14 (+41 over the Advanced hoe)",
+     "only": [
+      "nether_wart"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 10
+      }
+     ],
+     "have": {
+      "item": [
+       "THEORETICAL_HOE_WARTS_1",
+       "THEORETICAL_HOE_WARTS_2",
+       "THEORETICAL_HOE_WARTS_3"
+      ]
+     },
+     "cost": {
+      "copper": 250
+     },
+     "source": "shop",
+     "ironman": "SkyMart at the Garden Desk for 250 Brass (Copper). Levels up as you farm Nether Wart.",
+     "note": "Also +1 Farming Wisdom. The Advanced hoe's flat +15 is lost, so it's worth it from about level 4.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool1_sunflower",
+     "name": "Eclipse Sickle Mk. I (level 14)",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "THEORETICAL_HOE_SUNFLOWER_1"
+     ],
+     "slot": "tool",
+     "gain": 41,
+     "gain_text": "+4 Sunflower Fortune at level 1, +56 at level 14 (+41 over the Advanced hoe)",
+     "only": [
+      "sunflower"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 10
+      }
+     ],
+     "have": {
+      "item": [
+       "THEORETICAL_HOE_SUNFLOWER_1",
+       "THEORETICAL_HOE_SUNFLOWER_2",
+       "THEORETICAL_HOE_SUNFLOWER_3"
+      ]
+     },
+     "cost": {
+      "copper": 250
+     },
+     "source": "shop",
+     "ironman": "SkyMart at the Garden Desk for 250 Brass (Copper). Levels up as you farm Sunflower.",
+     "note": "Also +1 Farming Wisdom. The Advanced hoe's flat +15 is lost, so it's worth it from about level 4.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool1_moonflower",
+     "name": "Eclipse Sickle Mk. I (level 14)",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "THEORETICAL_HOE_SUNFLOWER_1"
+     ],
+     "slot": "tool",
+     "gain": 41,
+     "gain_text": "+4 Moonflower Fortune at level 1, +56 at level 14 (+41 over the Advanced hoe)",
+     "only": [
+      "moonflower"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 10
+      }
+     ],
+     "have": {
+      "item": [
+       "THEORETICAL_HOE_SUNFLOWER_1",
+       "THEORETICAL_HOE_SUNFLOWER_2",
+       "THEORETICAL_HOE_SUNFLOWER_3"
+      ]
+     },
+     "cost": {
+      "copper": 250
+     },
+     "source": "shop",
+     "ironman": "SkyMart at the Garden Desk for 250 Brass (Copper). Levels up as you farm Moonflower.",
+     "note": "Also +1 Farming Wisdom. The Advanced hoe's flat +15 is lost, so it's worth it from about level 4.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool1_wild_rose",
+     "name": "Wild Rose Cutter Mk. I (level 14)",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "THEORETICAL_HOE_WILD_ROSE_1"
+     ],
+     "slot": "tool",
+     "gain": 41,
+     "gain_text": "+4 Wild Rose Fortune at level 1, +56 at level 14 (+41 over the Advanced hoe)",
+     "only": [
+      "wild_rose"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 10
+      }
+     ],
+     "have": {
+      "item": [
+       "THEORETICAL_HOE_WILD_ROSE_1",
+       "THEORETICAL_HOE_WILD_ROSE_2",
+       "THEORETICAL_HOE_WILD_ROSE_3"
+      ]
+     },
+     "cost": {
+      "copper": 250
+     },
+     "source": "shop",
+     "ironman": "SkyMart at the Garden Desk for 250 Brass (Copper). Levels up as you farm Wild Rose.",
+     "note": "Also +1 Farming Wisdom. The Advanced hoe's flat +15 is lost, so it's worth it from about level 4.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "cropie_talisman",
+     "name": "Cropie Talisman",
+     "kind": "accessory",
+     "phase": "Early",
+     "items": [
+      "CROPIE_TALISMAN"
+     ],
+     "slot": "acc:cropie",
+     "gain": 10,
+     "gain_text": "+10 Crop Fortune for Wheat, Carrot, Potato",
+     "only": [
+      "wheat",
+      "carrot",
+      "potato"
+     ],
+     "have": {
+      "item": [
+       "CROPIE_TALISMAN",
+       "SQUASH_RING",
+       "FERMENTO_ARTIFACT",
+       "HELIANTHUS_RELIC"
+      ]
+     },
+     "cost": {
+      "items": {
+       "CROPIE": 256
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from 256 Cropie (drops while farming Wheat/Carrot/Potato in Tater/Cropie armor or from mutations).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Cropie_Talisman"
+    },
+    {
+     "id": "sprout_armor",
+     "name": "Sprout Armor",
+     "kind": "armor",
+     "phase": "Early",
+     "items": [
+      "PUMPKIN_HELMET",
+      "PUMPKIN_CHESTPLATE",
+      "PUMPKIN_LEGGINGS",
+      "PUMPKIN_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 20,
+     "gain_text": "60 for the set (+20 over Haymaker)",
+     "req": [
+      {
+       "coll": "CARROT_ITEM",
+       "min": 8
+      },
+      {
+       "skill": "FARMING",
+       "min": 15
+      }
+     ],
+     "have": {
+      "item": [
+       "PUMPKIN_HELMET",
+       "PUMPKIN_CHESTPLATE",
+       "PUMPKIN_LEGGINGS",
+       "PUMPKIN_BOOTS",
+       "MELON_HELMET",
+       "MELON_CHESTPLATE",
+       "MELON_LEGGINGS",
+       "MELON_BOOTS",
+       "CROPIE_HELMET",
+       "CROPIE_CHESTPLATE",
+       "CROPIE_LEGGINGS",
+       "CROPIE_BOOTS",
+       "SQUASH_HELMET",
+       "SQUASH_CHESTPLATE",
+       "SQUASH_LEGGINGS",
+       "SQUASH_BOOTS",
+       "FERMENTO_HELMET",
+       "FERMENTO_CHESTPLATE",
+       "FERMENTO_LEGGINGS",
+       "FERMENTO_BOOTS",
+       "HELIANTHUS_HELMET",
+       "HELIANTHUS_CHESTPLATE",
+       "HELIANTHUS_LEGGINGS",
+       "HELIANTHUS_BOOTS"
+      ],
+      "min": 4
+     },
+     "cost": {
+      "items": {
+       "ENCHANTED_CARROT": 256
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from your Haymaker pieces + 256 Enchanted Carrot (Carrot VIII, Farming 15).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sprout_Armor"
+    },
+    {
+     "id": "garden_account_upgrade",
+     "name": "Garden Farming Fortune account upgrade",
+     "kind": "upgrade",
+     "phase": "Early",
+     "icon": "WHEAT",
+     "items": [],
+     "gain": 40,
+     "gain_text": "+4 per tier, Garden only",
+     "have": {
+      "manual": "Garden Farming Fortune account upgrade is at tier X (Community Shop)"
+     },
+     "source": "upgrade",
+     "ironman": "Free: start it at Elizabeth (Community Shop, Account & Profile Upgrades). 10 tiers, 3 to 30+ days each.",
+     "note": "Takes real days, so start it early and let it run. Not in the profile API, tick it yourself.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Account_%26_Profile_Upgrades"
+    },
+    {
+     "id": "peony_set",
+     "name": "Peony equipment (all 4)",
+     "kind": "equipment",
+     "phase": "Early",
+     "items": [
+      "LOTUS_NECKLACE",
+      "LOTUS_CLOAK",
+      "LOTUS_BELT",
+      "LOTUS_BRACELET"
+     ],
+     "slot": "equipment",
+     "gain": 80,
+     "gain_text": "+5 to +20 per piece, grows with visitors served (max at 2,500)",
+     "only": [
+      "wheat",
+      "carrot",
+      "potato",
+      "pumpkin",
+      "sugar_cane",
+      "melon",
+      "cactus",
+      "cocoa_beans",
+      "mushroom",
+      "nether_wart",
+      "sunflower",
+      "moonflower",
+      "wild_rose",
+      "pests"
+     ],
+     "have": {
+      "item": [
+       "LOTUS_NECKLACE",
+       "LOTUS_CLOAK",
+       "LOTUS_BELT",
+       "LOTUS_BRACELET",
+       "BLOSSOM_NECKLACE",
+       "BLOSSOM_CLOAK",
+       "BLOSSOM_BELT",
+       "BLOSSOM_BRACELET"
+      ],
+      "min": 4
+     },
+     "cost": {
+      "copper": 850
+     },
+     "source": "shop",
+     "ironman": "SkyMart: Necklace 200, Cloak 500, Belt 100, Bracelet 50 Brass (Copper).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Peony_Set"
+    },
+    {
+     "id": "yellow_bandana",
+     "name": "Yellow Bandana (pet item)",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "YELLOW_BANDANA"
+     ],
+     "slot": "pet_item",
+     "gain": 30,
+     "have": {
+      "item": [
+       "YELLOW_BANDANA",
+       "GREEN_BANDANA"
+      ]
+     },
+     "cost": {
+      "copper": 300
+     },
+     "source": "shop",
+     "ironman": "SkyMart for 300 Brass (Copper).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Yellow_Bandana"
+    },
+    {
+     "id": "mooshroom_pet",
+     "name": "Mooshroom Cow pet",
+     "kind": "pet",
+     "phase": "Early",
+     "icon": "PET_MOOSHROOM_COW",
+     "items": [
+      "PET_MOOSHROOM_COW"
+     ],
+     "slot": "pet",
+     "gain": 100,
+     "gain_text": "+100 at level 100, plus +0.7 per 20 Strength (Legendary)",
+     "req": [
+      {
+       "coll": "MYCELIUM",
+       "min": 3
+      }
+     ],
+     "have": {
+      "pet": "MOOSHROOM_COW",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "craft",
+     "ironman": "Craft a Common one (Mycelium III), level it and upgrade rarity at Kat.",
+     "note": "Best pet for mushrooms. Elephant and Rose Dragon later beat it for other crops.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Mooshroom_Cow_Pet"
+    },
+    {
+     "id": "harvesting_5",
+     "name": "Harvesting V",
+     "kind": "enchant",
+     "phase": "Mid",
+     "icon": "ENCHANTED_BOOK",
+     "items": [],
+     "gain": 62.5,
+     "gain_text": "+12.5 per level",
+     "only": [
+      "wheat",
+      "carrot",
+      "potato",
+      "pumpkin",
+      "sugar_cane",
+      "melon",
+      "cactus",
+      "cocoa_beans",
+      "mushroom",
+      "nether_wart",
+      "sunflower",
+      "moonflower",
+      "wild_rose"
+     ],
+     "have": {
+      "enchant": "harvesting",
+      "on": [
+       "CACTUS_KNIFE",
+       "CACTUS_KNIFE_2",
+       "CACTUS_KNIFE_3",
+       "COCO_CHOPPER",
+       "COCO_CHOPPER_2",
+       "COCO_CHOPPER_3",
+       "FUNGI_CUTTER",
+       "FUNGI_CUTTER_2",
+       "FUNGI_CUTTER_3",
+       "MELON_DICER",
+       "MELON_DICER_2",
+       "MELON_DICER_3",
+       "PUMPKIN_DICER",
+       "PUMPKIN_DICER_2",
+       "PUMPKIN_DICER_3",
+       "THEORETICAL_HOE_CANE_1",
+       "THEORETICAL_HOE_CANE_2",
+       "THEORETICAL_HOE_CANE_3",
+       "THEORETICAL_HOE_CARROT_1",
+       "THEORETICAL_HOE_CARROT_2",
+       "THEORETICAL_HOE_CARROT_3",
+       "THEORETICAL_HOE_POTATO_1",
+       "THEORETICAL_HOE_POTATO_2",
+       "THEORETICAL_HOE_POTATO_3",
+       "THEORETICAL_HOE_SUNFLOWER_1",
+       "THEORETICAL_HOE_SUNFLOWER_2",
+       "THEORETICAL_HOE_SUNFLOWER_3",
+       "THEORETICAL_HOE_WARTS_1",
+       "THEORETICAL_HOE_WARTS_2",
+       "THEORETICAL_HOE_WARTS_3",
+       "THEORETICAL_HOE_WHEAT_1",
+       "THEORETICAL_HOE_WHEAT_2",
+       "THEORETICAL_HOE_WHEAT_3",
+       "THEORETICAL_HOE_WILD_ROSE_1",
+       "THEORETICAL_HOE_WILD_ROSE_2",
+       "THEORETICAL_HOE_WILD_ROSE_3",
+       "ROOKIE_HOE",
+       "ROOKIE_FARMING_AXE",
+       "BASIC_GARDENING_HOE",
+       "BASIC_GARDENING_AXE",
+       "ADVANCED_GARDENING_HOE",
+       "ADVANCED_GARDENING_AXE"
+      ],
+      "min": 5
+     },
+     "source": "other",
+     "ironman": "Enchanting Table on your farming tool.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Harvesting"
+    },
+    {
+     "id": "cultivating",
+     "name": "Cultivating (to X)",
+     "kind": "enchant",
+     "phase": "Mid",
+     "icon": "ENCHANTED_BOOK",
+     "items": [],
+     "gain": 20,
+     "gain_text": "+2 per level, +20 at X (also +10 Farming Wisdom)",
+     "levels": {
+      "max": 10,
+      "now": {
+       "enchant": "cultivating",
+       "on": [
+        "CACTUS_KNIFE",
+        "CACTUS_KNIFE_2",
+        "CACTUS_KNIFE_3",
+        "COCO_CHOPPER",
+        "COCO_CHOPPER_2",
+        "COCO_CHOPPER_3",
+        "FUNGI_CUTTER",
+        "FUNGI_CUTTER_2",
+        "FUNGI_CUTTER_3",
+        "MELON_DICER",
+        "MELON_DICER_2",
+        "MELON_DICER_3",
+        "PUMPKIN_DICER",
+        "PUMPKIN_DICER_2",
+        "PUMPKIN_DICER_3",
+        "THEORETICAL_HOE_CANE_1",
+        "THEORETICAL_HOE_CANE_2",
+        "THEORETICAL_HOE_CANE_3",
+        "THEORETICAL_HOE_CARROT_1",
+        "THEORETICAL_HOE_CARROT_2",
+        "THEORETICAL_HOE_CARROT_3",
+        "THEORETICAL_HOE_POTATO_1",
+        "THEORETICAL_HOE_POTATO_2",
+        "THEORETICAL_HOE_POTATO_3",
+        "THEORETICAL_HOE_SUNFLOWER_1",
+        "THEORETICAL_HOE_SUNFLOWER_2",
+        "THEORETICAL_HOE_SUNFLOWER_3",
+        "THEORETICAL_HOE_WARTS_1",
+        "THEORETICAL_HOE_WARTS_2",
+        "THEORETICAL_HOE_WARTS_3",
+        "THEORETICAL_HOE_WHEAT_1",
+        "THEORETICAL_HOE_WHEAT_2",
+        "THEORETICAL_HOE_WHEAT_3",
+        "THEORETICAL_HOE_WILD_ROSE_1",
+        "THEORETICAL_HOE_WILD_ROSE_2",
+        "THEORETICAL_HOE_WILD_ROSE_3",
+        "ROOKIE_HOE",
+        "ROOKIE_FARMING_AXE",
+        "BASIC_GARDENING_HOE",
+        "BASIC_GARDENING_AXE",
+        "ADVANCED_GARDENING_HOE",
+        "ADVANCED_GARDENING_AXE"
+       ]
+      },
+      "gain": 2
+     },
+     "only": [
+      "wheat",
+      "carrot",
+      "potato",
+      "pumpkin",
+      "sugar_cane",
+      "melon",
+      "cactus",
+      "cocoa_beans",
+      "mushroom",
+      "nether_wart",
+      "sunflower",
+      "moonflower",
+      "wild_rose"
+     ],
+     "cost": {
+      "bits": 4000
+     },
+     "source": "shop",
+     "ironman": "Cultivating I from Elizabeth for 4,000 Bits (or a Librarian visitor). It levels itself as you farm.",
+     "note": "Put it on your Specialized tool, not a hoe you will replace: it can't be moved.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Cultivating"
+    },
+    {
+     "id": "tater_armor",
+     "name": "Tater Armor",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "MELON_HELMET",
+      "MELON_CHESTPLATE",
+      "MELON_LEGGINGS",
+      "MELON_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 40,
+     "gain_text": "100 for the set (+40 over Sprout). Starts dropping Cropie.",
+     "req": [
+      {
+       "coll": "POTATO_ITEM",
+       "min": 9
+      },
+      {
+       "skill": "FARMING",
+       "min": 20
+      }
+     ],
+     "have": {
+      "item": [
+       "MELON_HELMET",
+       "MELON_CHESTPLATE",
+       "MELON_LEGGINGS",
+       "MELON_BOOTS",
+       "CROPIE_HELMET",
+       "CROPIE_CHESTPLATE",
+       "CROPIE_LEGGINGS",
+       "CROPIE_BOOTS",
+       "SQUASH_HELMET",
+       "SQUASH_CHESTPLATE",
+       "SQUASH_LEGGINGS",
+       "SQUASH_BOOTS",
+       "FERMENTO_HELMET",
+       "FERMENTO_CHESTPLATE",
+       "FERMENTO_LEGGINGS",
+       "FERMENTO_BOOTS",
+       "HELIANTHUS_HELMET",
+       "HELIANTHUS_CHESTPLATE",
+       "HELIANTHUS_LEGGINGS",
+       "HELIANTHUS_BOOTS"
+      ],
+      "min": 4
+     },
+     "cost": {
+      "items": {
+       "ENCHANTED_POTATO": 1024
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from Sprout pieces + 1,024 Enchanted Potato (Potato IX, Farming 20).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tater_Armor"
+    },
+    {
+     "id": "turbo_wheat",
+     "name": "Turbo-Wheat V",
+     "kind": "enchant",
+     "phase": "Mid",
+     "icon": "ENCHANTED_BOOK",
+     "items": [],
+     "gain": 25,
+     "gain_text": "+5 Wheat Fortune per level",
+     "levels": {
+      "max": 5,
+      "now": {
+       "enchant": "turbo_wheat",
+       "on": [
+        "THEORETICAL_HOE_WHEAT_1",
+        "THEORETICAL_HOE_WHEAT_2",
+        "THEORETICAL_HOE_WHEAT_3"
+       ]
+      },
+      "gain": 5
+     },
+     "only": [
+      "wheat"
+     ],
+     "source": "other",
+     "ironman": "Turbo-Crop I books from Jacob's Farming Contests or a Librarian visitor; combine 16 on an Anvil for V.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Turbo-Crop"
+    },
+    {
+     "id": "turbo_carrot",
+     "name": "Turbo-Carrot V",
+     "kind": "enchant",
+     "phase": "Mid",
+     "icon": "ENCHANTED_BOOK",
+     "items": [],
+     "gain": 25,
+     "gain_text": "+5 Carrot Fortune per level",
+     "levels": {
+      "max": 5,
+      "now": {
+       "enchant": "turbo_carrot",
+       "on": [
+        "THEORETICAL_HOE_CARROT_1",
+        "THEORETICAL_HOE_CARROT_2",
+        "THEORETICAL_HOE_CARROT_3"
+       ]
+      },
+      "gain": 5
+     },
+     "only": [
+      "carrot"
+     ],
+     "source": "other",
+     "ironman": "Turbo-Crop I books from Jacob's Farming Contests or a Librarian visitor; combine 16 on an Anvil for V.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Turbo-Crop"
+    },
+    {
+     "id": "turbo_potato",
+     "name": "Turbo-Potato V",
+     "kind": "enchant",
+     "phase": "Mid",
+     "icon": "ENCHANTED_BOOK",
+     "items": [],
+     "gain": 25,
+     "gain_text": "+5 Potato Fortune per level",
+     "levels": {
+      "max": 5,
+      "now": {
+       "enchant": "turbo_potato",
+       "on": [
+        "THEORETICAL_HOE_POTATO_1",
+        "THEORETICAL_HOE_POTATO_2",
+        "THEORETICAL_HOE_POTATO_3"
+       ]
+      },
+      "gain": 5
+     },
+     "only": [
+      "potato"
+     ],
+     "source": "other",
+     "ironman": "Turbo-Crop I books from Jacob's Farming Contests or a Librarian visitor; combine 16 on an Anvil for V.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Turbo-Crop"
+    },
+    {
+     "id": "turbo_pumpkin",
+     "name": "Turbo-Pumpkin V",
+     "kind": "enchant",
+     "phase": "Mid",
+     "icon": "ENCHANTED_BOOK",
+     "items": [],
+     "gain": 25,
+     "gain_text": "+5 Pumpkin Fortune per level",
+     "levels": {
+      "max": 5,
+      "now": {
+       "enchant": "turbo_pumpkin",
+       "on": [
+        "PUMPKIN_DICER",
+        "PUMPKIN_DICER_2",
+        "PUMPKIN_DICER_3"
+       ]
+      },
+      "gain": 5
+     },
+     "only": [
+      "pumpkin"
+     ],
+     "source": "other",
+     "ironman": "Turbo-Crop I books from Jacob's Farming Contests or a Librarian visitor; combine 16 on an Anvil for V.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Turbo-Crop"
+    },
+    {
+     "id": "turbo_sugar_cane",
+     "name": "Turbo-Sugar Cane V",
+     "kind": "enchant",
+     "phase": "Mid",
+     "icon": "ENCHANTED_BOOK",
+     "items": [],
+     "gain": 25,
+     "gain_text": "+5 Sugar Cane Fortune per level",
+     "levels": {
+      "max": 5,
+      "now": {
+       "enchant": "turbo_cane",
+       "on": [
+        "THEORETICAL_HOE_CANE_1",
+        "THEORETICAL_HOE_CANE_2",
+        "THEORETICAL_HOE_CANE_3"
+       ]
+      },
+      "gain": 5
+     },
+     "only": [
+      "sugar_cane"
+     ],
+     "source": "other",
+     "ironman": "Turbo-Crop I books from Jacob's Farming Contests or a Librarian visitor; combine 16 on an Anvil for V.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Turbo-Crop"
+    },
+    {
+     "id": "turbo_melon",
+     "name": "Turbo-Melon V",
+     "kind": "enchant",
+     "phase": "Mid",
+     "icon": "ENCHANTED_BOOK",
+     "items": [],
+     "gain": 25,
+     "gain_text": "+5 Melon Fortune per level",
+     "levels": {
+      "max": 5,
+      "now": {
+       "enchant": "turbo_melon",
+       "on": [
+        "MELON_DICER",
+        "MELON_DICER_2",
+        "MELON_DICER_3"
+       ]
+      },
+      "gain": 5
+     },
+     "only": [
+      "melon"
+     ],
+     "source": "other",
+     "ironman": "Turbo-Crop I books from Jacob's Farming Contests or a Librarian visitor; combine 16 on an Anvil for V.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Turbo-Crop"
+    },
+    {
+     "id": "turbo_cactus",
+     "name": "Turbo-Cactus V",
+     "kind": "enchant",
+     "phase": "Mid",
+     "icon": "ENCHANTED_BOOK",
+     "items": [],
+     "gain": 25,
+     "gain_text": "+5 Cactus Fortune per level",
+     "levels": {
+      "max": 5,
+      "now": {
+       "enchant": "turbo_cactus",
+       "on": [
+        "CACTUS_KNIFE",
+        "CACTUS_KNIFE_2",
+        "CACTUS_KNIFE_3"
+       ]
+      },
+      "gain": 5
+     },
+     "only": [
+      "cactus"
+     ],
+     "source": "other",
+     "ironman": "Turbo-Crop I books from Jacob's Farming Contests or a Librarian visitor; combine 16 on an Anvil for V.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Turbo-Crop"
+    },
+    {
+     "id": "turbo_cocoa_beans",
+     "name": "Turbo-Cocoa Beans V",
+     "kind": "enchant",
+     "phase": "Mid",
+     "icon": "ENCHANTED_BOOK",
+     "items": [],
+     "gain": 25,
+     "gain_text": "+5 Cocoa Beans Fortune per level",
+     "levels": {
+      "max": 5,
+      "now": {
+       "enchant": "turbo_coco",
+       "on": [
+        "COCO_CHOPPER",
+        "COCO_CHOPPER_2",
+        "COCO_CHOPPER_3"
+       ]
+      },
+      "gain": 5
+     },
+     "only": [
+      "cocoa_beans"
+     ],
+     "source": "other",
+     "ironman": "Turbo-Crop I books from Jacob's Farming Contests or a Librarian visitor; combine 16 on an Anvil for V.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Turbo-Crop"
+    },
+    {
+     "id": "turbo_mushroom",
+     "name": "Turbo-Mushroom V",
+     "kind": "enchant",
+     "phase": "Mid",
+     "icon": "ENCHANTED_BOOK",
+     "items": [],
+     "gain": 25,
+     "gain_text": "+5 Mushroom Fortune per level",
+     "levels": {
+      "max": 5,
+      "now": {
+       "enchant": "turbo_mushrooms",
+       "on": [
+        "FUNGI_CUTTER",
+        "FUNGI_CUTTER_2",
+        "FUNGI_CUTTER_3"
+       ]
+      },
+      "gain": 5
+     },
+     "only": [
+      "mushroom"
+     ],
+     "source": "other",
+     "ironman": "Turbo-Crop I books from Jacob's Farming Contests or a Librarian visitor; combine 16 on an Anvil for V.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Turbo-Crop"
+    },
+    {
+     "id": "turbo_nether_wart",
+     "name": "Turbo-Nether Wart V",
+     "kind": "enchant",
+     "phase": "Mid",
+     "icon": "ENCHANTED_BOOK",
+     "items": [],
+     "gain": 25,
+     "gain_text": "+5 Nether Wart Fortune per level",
+     "levels": {
+      "max": 5,
+      "now": {
+       "enchant": "turbo_warts",
+       "on": [
+        "THEORETICAL_HOE_WARTS_1",
+        "THEORETICAL_HOE_WARTS_2",
+        "THEORETICAL_HOE_WARTS_3"
+       ]
+      },
+      "gain": 5
+     },
+     "only": [
+      "nether_wart"
+     ],
+     "source": "other",
+     "ironman": "Turbo-Crop I books from Jacob's Farming Contests or a Librarian visitor; combine 16 on an Anvil for V.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Turbo-Crop"
+    },
+    {
+     "id": "turbo_sunflower",
+     "name": "Turbo-Sunflower V",
+     "kind": "enchant",
+     "phase": "Mid",
+     "icon": "ENCHANTED_BOOK",
+     "items": [],
+     "gain": 25,
+     "gain_text": "+5 Sunflower Fortune per level",
+     "levels": {
+      "max": 5,
+      "now": {
+       "enchant": "turbo_sunflower",
+       "on": [
+        "THEORETICAL_HOE_SUNFLOWER_1",
+        "THEORETICAL_HOE_SUNFLOWER_2",
+        "THEORETICAL_HOE_SUNFLOWER_3"
+       ]
+      },
+      "gain": 5
+     },
+     "only": [
+      "sunflower"
+     ],
+     "source": "other",
+     "ironman": "Turbo-Crop I books from Jacob's Farming Contests or a Librarian visitor; combine 16 on an Anvil for V.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Turbo-Crop"
+    },
+    {
+     "id": "turbo_moonflower",
+     "name": "Turbo-Moonflower V",
+     "kind": "enchant",
+     "phase": "Mid",
+     "icon": "ENCHANTED_BOOK",
+     "items": [],
+     "gain": 25,
+     "gain_text": "+5 Moonflower Fortune per level",
+     "levels": {
+      "max": 5,
+      "now": {
+       "enchant": "turbo_moonflower",
+       "on": [
+        "THEORETICAL_HOE_SUNFLOWER_1",
+        "THEORETICAL_HOE_SUNFLOWER_2",
+        "THEORETICAL_HOE_SUNFLOWER_3"
+       ]
+      },
+      "gain": 5
+     },
+     "only": [
+      "moonflower"
+     ],
+     "source": "other",
+     "ironman": "Turbo-Crop I books from Jacob's Farming Contests or a Librarian visitor; combine 16 on an Anvil for V.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Turbo-Crop"
+    },
+    {
+     "id": "turbo_wild_rose",
+     "name": "Turbo-Wild Rose V",
+     "kind": "enchant",
+     "phase": "Mid",
+     "icon": "ENCHANTED_BOOK",
+     "items": [],
+     "gain": 25,
+     "gain_text": "+5 Wild Rose Fortune per level",
+     "levels": {
+      "max": 5,
+      "now": {
+       "enchant": "turbo_rose",
+       "on": [
+        "THEORETICAL_HOE_WILD_ROSE_1",
+        "THEORETICAL_HOE_WILD_ROSE_2",
+        "THEORETICAL_HOE_WILD_ROSE_3"
+       ]
+      },
+      "gain": 5
+     },
+     "only": [
+      "wild_rose"
+     ],
+     "source": "other",
+     "ironman": "Turbo-Crop I books from Jacob's Farming Contests or a Librarian visitor; combine 16 on an Anvil for V.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Turbo-Crop"
+    },
+    {
+     "id": "tool2_wheat",
+     "name": "Euclid's Wheat Sickle Mk. II (level 29)",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "THEORETICAL_HOE_WHEAT_2"
+     ],
+     "slot": "tool",
+     "gain": 60,
+     "gain_text": "+116 Wheat Fortune at level 29 (+60 over Mk. I)",
+     "only": [
+      "wheat"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 15
+      }
+     ],
+     "have": {
+      "item": [
+       "THEORETICAL_HOE_WHEAT_2",
+       "THEORETICAL_HOE_WHEAT_3"
+      ]
+     },
+     "cost": {
+      "items": {
+       "JACOBS_TICKET": 64,
+       "ENCHANTED_HAY_BALE": 20
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft at level 14+ from your Mk. I, Jacob's Tickets and crops (see cost).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool2_carrot",
+     "name": "Gauss Carrot Shovel Mk. II (level 29)",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "THEORETICAL_HOE_CARROT_2"
+     ],
+     "slot": "tool",
+     "gain": 60,
+     "gain_text": "+116 Carrot Fortune at level 29 (+60 over Mk. I)",
+     "only": [
+      "carrot"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 15
+      }
+     ],
+     "have": {
+      "item": [
+       "THEORETICAL_HOE_CARROT_2",
+       "THEORETICAL_HOE_CARROT_3"
+      ]
+     },
+     "cost": {
+      "items": {
+       "JACOBS_TICKET": 64,
+       "ENCHANTED_GOLDEN_CARROT": 64
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft at level 14+ from your Mk. I, Jacob's Tickets and crops (see cost).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool2_potato",
+     "name": "Pythagorean Potato Shovel Mk. II (level 29)",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "THEORETICAL_HOE_POTATO_2"
+     ],
+     "slot": "tool",
+     "gain": 60,
+     "gain_text": "+116 Potato Fortune at level 29 (+60 over Mk. I)",
+     "only": [
+      "potato"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 15
+      }
+     ],
+     "have": {
+      "item": [
+       "THEORETICAL_HOE_POTATO_2",
+       "THEORETICAL_HOE_POTATO_3"
+      ]
+     },
+     "cost": {
+      "items": {
+       "JACOBS_TICKET": 64,
+       "ENCHANTED_BAKED_POTATO": 60
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft at level 14+ from your Mk. I, Jacob's Tickets and crops (see cost).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool2_pumpkin",
+     "name": "Pumpkin Dicer Mk. II (level 29)",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "PUMPKIN_DICER_2"
+     ],
+     "slot": "tool",
+     "gain": 60,
+     "gain_text": "+116 Pumpkin Fortune at level 29 (+60 over Mk. I)",
+     "only": [
+      "pumpkin"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 15
+      }
+     ],
+     "have": {
+      "item": [
+       "PUMPKIN_DICER_2",
+       "PUMPKIN_DICER_3"
+      ]
+     },
+     "cost": {
+      "items": {
+       "JACOBS_TICKET": 64,
+       "POLISHED_PUMPKIN": 20
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft at level 14+ from your Mk. I, Jacob's Tickets and crops (see cost).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool2_sugar_cane",
+     "name": "Turing Sugar Cane Cutter Mk. II (level 29)",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "THEORETICAL_HOE_CANE_2"
+     ],
+     "slot": "tool",
+     "gain": 60,
+     "gain_text": "+116 Sugar Cane Fortune at level 29 (+60 over Mk. I)",
+     "only": [
+      "sugar_cane"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 15
+      }
+     ],
+     "have": {
+      "item": [
+       "THEORETICAL_HOE_CANE_2",
+       "THEORETICAL_HOE_CANE_3"
+      ]
+     },
+     "cost": {
+      "items": {
+       "JACOBS_TICKET": 64,
+       "ENCHANTED_SUGAR_CANE": 40
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft at level 14+ from your Mk. I, Jacob's Tickets and crops (see cost).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool2_melon",
+     "name": "Melon Dicer Mk. II (level 29)",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "MELON_DICER_2"
+     ],
+     "slot": "tool",
+     "gain": 60,
+     "gain_text": "+116 Melon Fortune at level 29 (+60 over Mk. I)",
+     "only": [
+      "melon"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 15
+      }
+     ],
+     "have": {
+      "item": [
+       "MELON_DICER_2",
+       "MELON_DICER_3"
+      ]
+     },
+     "cost": {
+      "items": {
+       "JACOBS_TICKET": 64,
+       "ENCHANTED_MELON_BLOCK": 64
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft at level 14+ from your Mk. I, Jacob's Tickets and crops (see cost).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool2_cactus",
+     "name": "Cactus Knife Mk. II (level 29)",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "CACTUS_KNIFE_2"
+     ],
+     "slot": "tool",
+     "gain": 60,
+     "gain_text": "+116 Cactus Fortune at level 29 (+60 over Mk. I)",
+     "only": [
+      "cactus"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 15
+      }
+     ],
+     "have": {
+      "item": [
+       "CACTUS_KNIFE_2",
+       "CACTUS_KNIFE_3"
+      ]
+     },
+     "cost": {
+      "items": {
+       "JACOBS_TICKET": 64,
+       "ENCHANTED_CACTUS": 32
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft at level 14+ from your Mk. I, Jacob's Tickets and crops (see cost).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool2_cocoa_beans",
+     "name": "Cocoa Chopper Mk. II (level 29)",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "COCO_CHOPPER_2"
+     ],
+     "slot": "tool",
+     "gain": 60,
+     "gain_text": "+116 Cocoa Beans Fortune at level 29 (+60 over Mk. I)",
+     "only": [
+      "cocoa_beans"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 15
+      }
+     ],
+     "have": {
+      "item": [
+       "COCO_CHOPPER_2",
+       "COCO_CHOPPER_3"
+      ]
+     },
+     "cost": {
+      "items": {
+       "JACOBS_TICKET": 64,
+       "ENCHANTED_COOKIE": 40
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft at level 14+ from your Mk. I, Jacob's Tickets and crops (see cost).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool2_mushroom",
+     "name": "Fungi Cutter Mk. II (level 29)",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "FUNGI_CUTTER_2"
+     ],
+     "slot": "tool",
+     "gain": 60,
+     "gain_text": "+116 Mushroom Fortune at level 29 (+60 over Mk. I)",
+     "only": [
+      "mushroom"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 15
+      }
+     ],
+     "have": {
+      "item": [
+       "FUNGI_CUTTER_2",
+       "FUNGI_CUTTER_3"
+      ]
+     },
+     "cost": {
+      "items": {
+       "JACOBS_TICKET": 64,
+       "ENCHANTED_HUGE_MUSHROOM_2": 10,
+       "ENCHANTED_HUGE_MUSHROOM_1": 10
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft at level 14+ from your Mk. I, Jacob's Tickets and crops (see cost).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool2_nether_wart",
+     "name": "Newton Nether Wart Cutter Mk. II (level 29)",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "THEORETICAL_HOE_WARTS_2"
+     ],
+     "slot": "tool",
+     "gain": 60,
+     "gain_text": "+116 Nether Wart Fortune at level 29 (+60 over Mk. I)",
+     "only": [
+      "nether_wart"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 15
+      }
+     ],
+     "have": {
+      "item": [
+       "THEORETICAL_HOE_WARTS_2",
+       "THEORETICAL_HOE_WARTS_3"
+      ]
+     },
+     "cost": {
+      "items": {
+       "JACOBS_TICKET": 64,
+       "MUTANT_NETHER_STALK": 60
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft at level 14+ from your Mk. I, Jacob's Tickets and crops (see cost).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool2_sunflower",
+     "name": "Eclipse Sickle Mk. II (level 29)",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "THEORETICAL_HOE_SUNFLOWER_2"
+     ],
+     "slot": "tool",
+     "gain": 60,
+     "gain_text": "+116 Sunflower Fortune at level 29 (+60 over Mk. I)",
+     "only": [
+      "sunflower"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 15
+      }
+     ],
+     "have": {
+      "item": [
+       "THEORETICAL_HOE_SUNFLOWER_2",
+       "THEORETICAL_HOE_SUNFLOWER_3"
+      ]
+     },
+     "cost": {
+      "items": {
+       "JACOBS_TICKET": 64,
+       "COMPACTED_MOONFLOWER": 20,
+       "COMPACTED_SUNFLOWER": 20
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft at level 14+ from your Mk. I, Jacob's Tickets and crops (see cost).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool2_moonflower",
+     "name": "Eclipse Sickle Mk. II (level 29)",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "THEORETICAL_HOE_SUNFLOWER_2"
+     ],
+     "slot": "tool",
+     "gain": 60,
+     "gain_text": "+116 Moonflower Fortune at level 29 (+60 over Mk. I)",
+     "only": [
+      "moonflower"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 15
+      }
+     ],
+     "have": {
+      "item": [
+       "THEORETICAL_HOE_SUNFLOWER_2",
+       "THEORETICAL_HOE_SUNFLOWER_3"
+      ]
+     },
+     "cost": {
+      "items": {
+       "JACOBS_TICKET": 64,
+       "COMPACTED_MOONFLOWER": 20,
+       "COMPACTED_SUNFLOWER": 20
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft at level 14+ from your Mk. I, Jacob's Tickets and crops (see cost).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool2_wild_rose",
+     "name": "Wild Rose Cutter Mk. II (level 29)",
+     "kind": "item",
+     "phase": "Mid",
+     "items": [
+      "THEORETICAL_HOE_WILD_ROSE_2"
+     ],
+     "slot": "tool",
+     "gain": 60,
+     "gain_text": "+116 Wild Rose Fortune at level 29 (+60 over Mk. I)",
+     "only": [
+      "wild_rose"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 15
+      }
+     ],
+     "have": {
+      "item": [
+       "THEORETICAL_HOE_WILD_ROSE_2",
+       "THEORETICAL_HOE_WILD_ROSE_3"
+      ]
+     },
+     "cost": {
+      "items": {
+       "JACOBS_TICKET": 64,
+       "COMPACTED_WILD_ROSE": 40
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft at level 14+ from your Mk. I, Jacob's Tickets and crops (see cost).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "dedication_3",
+     "name": "Dedication III",
+     "kind": "enchant",
+     "phase": "Mid",
+     "icon": "ENCHANTED_BOOK",
+     "items": [],
+     "slot": "dedication",
+     "gain": 69,
+     "gain_text": "+1 Crop Fortune per crop milestone tier (max +46 at milestone 46 for that crop)",
+     "only": [
+      "wheat",
+      "carrot",
+      "potato",
+      "pumpkin",
+      "sugar_cane",
+      "melon",
+      "cactus",
+      "cocoa_beans",
+      "mushroom",
+      "nether_wart",
+      "sunflower",
+      "moonflower",
+      "wild_rose"
+     ],
+     "have": {
+      "enchant": "dedication",
+      "on": [
+       "CACTUS_KNIFE",
+       "CACTUS_KNIFE_2",
+       "CACTUS_KNIFE_3",
+       "COCO_CHOPPER",
+       "COCO_CHOPPER_2",
+       "COCO_CHOPPER_3",
+       "FUNGI_CUTTER",
+       "FUNGI_CUTTER_2",
+       "FUNGI_CUTTER_3",
+       "MELON_DICER",
+       "MELON_DICER_2",
+       "MELON_DICER_3",
+       "PUMPKIN_DICER",
+       "PUMPKIN_DICER_2",
+       "PUMPKIN_DICER_3",
+       "THEORETICAL_HOE_CANE_1",
+       "THEORETICAL_HOE_CANE_2",
+       "THEORETICAL_HOE_CANE_3",
+       "THEORETICAL_HOE_CARROT_1",
+       "THEORETICAL_HOE_CARROT_2",
+       "THEORETICAL_HOE_CARROT_3",
+       "THEORETICAL_HOE_POTATO_1",
+       "THEORETICAL_HOE_POTATO_2",
+       "THEORETICAL_HOE_POTATO_3",
+       "THEORETICAL_HOE_SUNFLOWER_1",
+       "THEORETICAL_HOE_SUNFLOWER_2",
+       "THEORETICAL_HOE_SUNFLOWER_3",
+       "THEORETICAL_HOE_WARTS_1",
+       "THEORETICAL_HOE_WARTS_2",
+       "THEORETICAL_HOE_WARTS_3",
+       "THEORETICAL_HOE_WHEAT_1",
+       "THEORETICAL_HOE_WHEAT_2",
+       "THEORETICAL_HOE_WHEAT_3",
+       "THEORETICAL_HOE_WILD_ROSE_1",
+       "THEORETICAL_HOE_WILD_ROSE_2",
+       "THEORETICAL_HOE_WILD_ROSE_3"
+      ],
+      "min": 3
+     },
+     "cost": {
+      "copper": 1000
+     },
+     "source": "shop",
+     "ironman": "Dedication I from SkyMart for 250 Brass (Copper); combine 4 on an Anvil for III.",
+     "note": "Strength depends on that crop's Garden milestone, so it grows as you farm.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dedication"
+    },
+    {
+     "id": "squash_ring",
+     "name": "Squash Ring",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "SQUASH_RING"
+     ],
+     "slot": "acc:cropie",
+     "gain": 10,
+     "gain_text": "+20 Crop Fortune for Wheat, Carrot, Potato, Pumpkin, Melon, Cocoa",
+     "only": [
+      "wheat",
+      "carrot",
+      "potato",
+      "pumpkin",
+      "melon",
+      "cocoa_beans"
+     ],
+     "have": {
+      "item": [
+       "SQUASH_RING",
+       "FERMENTO_ARTIFACT",
+       "HELIANTHUS_RELIC"
+      ]
+     },
+     "cost": {
+      "items": {
+       "SQUASH": 128
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from your Cropie Talisman + 128 Squash (drops in Cropie armor).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Squash_Ring"
+    },
+    {
+     "id": "cropie_armor",
+     "name": "Cropie Armor",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "CROPIE_HELMET",
+      "CROPIE_CHESTPLATE",
+      "CROPIE_LEGGINGS",
+      "CROPIE_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 35,
+     "gain_text": "135 for the set. Starts dropping Squash.",
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 30
+      }
+     ],
+     "have": {
+      "item": [
+       "CROPIE_HELMET",
+       "CROPIE_CHESTPLATE",
+       "CROPIE_LEGGINGS",
+       "CROPIE_BOOTS",
+       "SQUASH_HELMET",
+       "SQUASH_CHESTPLATE",
+       "SQUASH_LEGGINGS",
+       "SQUASH_BOOTS",
+       "FERMENTO_HELMET",
+       "FERMENTO_CHESTPLATE",
+       "FERMENTO_LEGGINGS",
+       "FERMENTO_BOOTS",
+       "HELIANTHUS_HELMET",
+       "HELIANTHUS_CHESTPLATE",
+       "HELIANTHUS_LEGGINGS",
+       "HELIANTHUS_BOOTS"
+      ],
+      "min": 4
+     },
+     "cost": {
+      "items": {
+       "CROPIE": 80,
+       "ENCHANTED_HAY_BALE": 40,
+       "BOX_OF_SEEDS": 18,
+       "ENCHANTED_BAKED_POTATO": 45,
+       "ENCHANTED_GOLDEN_CARROT": 30
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from Tater pieces + Cropie, Enchanted Hay Bales and Box of Seeds (Farming 30).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Cropie_Armor"
+    },
+    {
+     "id": "pesthunter_guide_bug_blender",
+     "name": "Bug Blender V",
+     "kind": "enchant",
+     "phase": "Mid",
+     "icon": "ENCHANTED_BOOK",
+     "items": [],
+     "gain": 100,
+     "gain_text": "+20 Farming Fortune on Pests per level",
+     "levels": {
+      "max": 5,
+      "now": {
+       "enchant": "bug_blender",
+       "on": [
+        "CACTUS_KNIFE",
+        "CACTUS_KNIFE_2",
+        "CACTUS_KNIFE_3",
+        "COCO_CHOPPER",
+        "COCO_CHOPPER_2",
+        "COCO_CHOPPER_3",
+        "FUNGI_CUTTER",
+        "FUNGI_CUTTER_2",
+        "FUNGI_CUTTER_3",
+        "MELON_DICER",
+        "MELON_DICER_2",
+        "MELON_DICER_3",
+        "PUMPKIN_DICER",
+        "PUMPKIN_DICER_2",
+        "PUMPKIN_DICER_3",
+        "THEORETICAL_HOE_CANE_1",
+        "THEORETICAL_HOE_CANE_2",
+        "THEORETICAL_HOE_CANE_3",
+        "THEORETICAL_HOE_CARROT_1",
+        "THEORETICAL_HOE_CARROT_2",
+        "THEORETICAL_HOE_CARROT_3",
+        "THEORETICAL_HOE_POTATO_1",
+        "THEORETICAL_HOE_POTATO_2",
+        "THEORETICAL_HOE_POTATO_3",
+        "THEORETICAL_HOE_SUNFLOWER_1",
+        "THEORETICAL_HOE_SUNFLOWER_2",
+        "THEORETICAL_HOE_SUNFLOWER_3",
+        "THEORETICAL_HOE_WARTS_1",
+        "THEORETICAL_HOE_WARTS_2",
+        "THEORETICAL_HOE_WARTS_3",
+        "THEORETICAL_HOE_WHEAT_1",
+        "THEORETICAL_HOE_WHEAT_2",
+        "THEORETICAL_HOE_WHEAT_3",
+        "THEORETICAL_HOE_WILD_ROSE_1",
+        "THEORETICAL_HOE_WILD_ROSE_2",
+        "THEORETICAL_HOE_WILD_ROSE_3",
+        "ROOKIE_HOE",
+        "ROOKIE_FARMING_AXE",
+        "BASIC_GARDENING_HOE",
+        "BASIC_GARDENING_AXE",
+        "ADVANCED_GARDENING_HOE",
+        "ADVANCED_GARDENING_AXE"
+       ]
+      },
+      "gain": 20
+     },
+     "only": [
+      "pests"
+     ],
+     "source": "craft",
+     "ironman": "Craft Bug Blender I (Pest drops), combine on an Anvil to V.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bug_Blender"
+    },
+    {
+     "id": "green_thumb",
+     "name": "Green Thumb V on equipment",
+     "kind": "enchant",
+     "phase": "Mid",
+     "icon": "ENCHANTED_BOOK",
+     "items": [],
+     "gain": 146,
+     "gain_text": "+0.05 per level per unique visitor served, on each piece (max +146 for all 4)",
+     "req": [
+      {
+       "path": "garden.commission_data.unique_npcs_served",
+       "min": 20
+      }
+     ],
+     "have": {
+      "enchant": "green_thumb",
+      "on": [
+       "LOTUS_NECKLACE",
+       "LOTUS_CLOAK",
+       "LOTUS_BELT",
+       "LOTUS_BRACELET",
+       "BLOSSOM_NECKLACE",
+       "BLOSSOM_CLOAK",
+       "BLOSSOM_BELT",
+       "BLOSSOM_BRACELET",
+       "ZORROS_CAPE"
+      ],
+      "min": 5
+     },
+     "cost": {
+      "copper": 24000
+     },
+     "source": "shop",
+     "ironman": "Green Thumb I from SkyMart for 1,500 Brass (Copper); combine on an Anvil to V; put it on all 4 equipment pieces.",
+     "note": "Grows with unique visitors served (garden.commission_data.unique_npcs_served). Needs 4 books at V.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Green_Thumb"
+    },
+    {
+     "id": "pesterminator",
+     "name": "Pesterminator VI on all armor",
+     "kind": "enchant",
+     "phase": "Mid",
+     "icon": "ENCHANTED_BOOK",
+     "items": [
+      "PESTHUNTING_GUIDE"
+     ],
+     "gain": 48,
+     "gain_text": "+2 per level per piece (+12 each at VI)",
+     "have": {
+      "enchant": "pesterminator",
+      "on": [
+       "FARM_SUIT_HELMET",
+       "FARM_SUIT_CHESTPLATE",
+       "FARM_SUIT_LEGGINGS",
+       "FARM_SUIT_BOOTS",
+       "FARM_ARMOR_HELMET",
+       "FARM_ARMOR_CHESTPLATE",
+       "FARM_ARMOR_LEGGINGS",
+       "FARM_ARMOR_BOOTS",
+       "PUMPKIN_HELMET",
+       "PUMPKIN_CHESTPLATE",
+       "PUMPKIN_LEGGINGS",
+       "PUMPKIN_BOOTS",
+       "MELON_HELMET",
+       "MELON_CHESTPLATE",
+       "MELON_LEGGINGS",
+       "MELON_BOOTS",
+       "CROPIE_HELMET",
+       "CROPIE_CHESTPLATE",
+       "CROPIE_LEGGINGS",
+       "CROPIE_BOOTS",
+       "SQUASH_HELMET",
+       "SQUASH_CHESTPLATE",
+       "SQUASH_LEGGINGS",
+       "SQUASH_BOOTS",
+       "FERMENTO_HELMET",
+       "FERMENTO_CHESTPLATE",
+       "FERMENTO_LEGGINGS",
+       "FERMENTO_BOOTS",
+       "HELIANTHUS_HELMET",
+       "HELIANTHUS_CHESTPLATE",
+       "HELIANTHUS_LEGGINGS",
+       "HELIANTHUS_BOOTS"
+      ],
+      "min": 6
+     },
+     "source": "drop",
+     "ironman": "Pesterminator I drops from Pests; combine on an Anvil to V; VI with A Beginner's Guide to Pesthunting (Phillip, 500 Pests).",
+     "note": "Needs it on all 4 pieces; the profile check only sees the best piece.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pesterminator"
+    },
+    {
+     "id": "squash_armor",
+     "name": "Squash Armor",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "SQUASH_HELMET",
+      "SQUASH_CHESTPLATE",
+      "SQUASH_LEGGINGS",
+      "SQUASH_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 35,
+     "gain_text": "170 for the set. Starts dropping Fermento.",
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 35
+      }
+     ],
+     "have": {
+      "item": [
+       "SQUASH_HELMET",
+       "SQUASH_CHESTPLATE",
+       "SQUASH_LEGGINGS",
+       "SQUASH_BOOTS",
+       "FERMENTO_HELMET",
+       "FERMENTO_CHESTPLATE",
+       "FERMENTO_LEGGINGS",
+       "FERMENTO_BOOTS",
+       "HELIANTHUS_HELMET",
+       "HELIANTHUS_CHESTPLATE",
+       "HELIANTHUS_LEGGINGS",
+       "HELIANTHUS_BOOTS"
+      ],
+      "min": 4
+     },
+     "cost": {
+      "items": {
+       "SQUASH": 80,
+       "POLISHED_PUMPKIN": 36,
+       "ENCHANTED_MELON_BLOCK": 144,
+       "ENCHANTED_COOKIE": 50
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from Cropie pieces + Squash, Enchanted Melon Blocks, Polished Pumpkin, Enchanted Cookies (Farming 35).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Squash_Armor"
+    },
+    {
+     "id": "fermento_artifact",
+     "name": "Fermento Artifact",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "FERMENTO_ARTIFACT"
+     ],
+     "slot": "acc:cropie",
+     "gain": 10,
+     "gain_text": "+30 Crop Fortune for every crop except Sunflower, Moonflower, Wild Rose",
+     "only": [
+      "wheat",
+      "carrot",
+      "potato",
+      "pumpkin",
+      "sugar_cane",
+      "melon",
+      "cactus",
+      "cocoa_beans",
+      "mushroom",
+      "nether_wart"
+     ],
+     "have": {
+      "item": [
+       "FERMENTO_ARTIFACT",
+       "HELIANTHUS_RELIC"
+      ]
+     },
+     "cost": {
+      "items": {
+       "CONDENSED_FERMENTO": 8
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from your Squash Ring + 8 Condensed Fermento.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fermento_Artifact"
+    },
+    {
+     "id": "elephant_pet",
+     "name": "Elephant pet (Legendary, level 100)",
+     "kind": "pet",
+     "phase": "Mid",
+     "icon": "PET_ELEPHANT",
+     "items": [
+      "PET_ELEPHANT"
+     ],
+     "slot": "pet",
+     "gain": 50,
+     "gain_text": "+150 at level 100 (+50 over Mooshroom); Mythic +200",
+     "have": {
+      "pet": "ELEPHANT",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "event",
+     "ironman": "Buy from Oringo during the Traveling Zoo (coins + items), then level it.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Elephant_Pet"
+    },
+    {
+     "id": "earthy_reforge",
+     "name": "Earthy reforge on your tool (+ Recombobulator)",
+     "kind": "reforge",
+     "phase": "Mid",
+     "items": [
+      "LARGE_WALNUT"
+     ],
+     "slot": "reforge:tool",
+     "gain": 25,
+     "gain_text": "+20 on an Epic Mk. III, +25 once recombobulated to Legendary",
+     "only": [
+      "wheat",
+      "carrot",
+      "potato",
+      "pumpkin",
+      "sugar_cane",
+      "melon",
+      "cactus",
+      "cocoa_beans",
+      "mushroom",
+      "nether_wart",
+      "sunflower",
+      "moonflower",
+      "wild_rose"
+     ],
+     "have": {
+      "reforge": "earthy",
+      "on": [
+       "CACTUS_KNIFE",
+       "CACTUS_KNIFE_2",
+       "CACTUS_KNIFE_3",
+       "COCO_CHOPPER",
+       "COCO_CHOPPER_2",
+       "COCO_CHOPPER_3",
+       "FUNGI_CUTTER",
+       "FUNGI_CUTTER_2",
+       "FUNGI_CUTTER_3",
+       "MELON_DICER",
+       "MELON_DICER_2",
+       "MELON_DICER_3",
+       "PUMPKIN_DICER",
+       "PUMPKIN_DICER_2",
+       "PUMPKIN_DICER_3",
+       "THEORETICAL_HOE_CANE_1",
+       "THEORETICAL_HOE_CANE_2",
+       "THEORETICAL_HOE_CANE_3",
+       "THEORETICAL_HOE_CARROT_1",
+       "THEORETICAL_HOE_CARROT_2",
+       "THEORETICAL_HOE_CARROT_3",
+       "THEORETICAL_HOE_POTATO_1",
+       "THEORETICAL_HOE_POTATO_2",
+       "THEORETICAL_HOE_POTATO_3",
+       "THEORETICAL_HOE_SUNFLOWER_1",
+       "THEORETICAL_HOE_SUNFLOWER_2",
+       "THEORETICAL_HOE_SUNFLOWER_3",
+       "THEORETICAL_HOE_WARTS_1",
+       "THEORETICAL_HOE_WARTS_2",
+       "THEORETICAL_HOE_WARTS_3",
+       "THEORETICAL_HOE_WHEAT_1",
+       "THEORETICAL_HOE_WHEAT_2",
+       "THEORETICAL_HOE_WHEAT_3",
+       "THEORETICAL_HOE_WILD_ROSE_1",
+       "THEORETICAL_HOE_WILD_ROSE_2",
+       "THEORETICAL_HOE_WILD_ROSE_3"
+      ]
+     },
+     "cost": {
+      "copper": 150
+     },
+     "source": "shop",
+     "ironman": "Large Walnut from SkyMart for 150 Brass (Copper), apply at the Reforge Anvil.",
+     "note": "Overpriced (crafted Overpriced Drink) is the same +25. Blessed trades fortune for Farming Wisdom.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Large_Walnut"
+    },
+    {
+     "id": "bustling_reforge",
+     "name": "Bustling reforge on armor",
+     "kind": "reforge",
+     "phase": "Mid",
+     "items": [
+      "SKYMART_BROCHURE"
+     ],
+     "slot": "reforge:armor",
+     "gain": 32,
+     "gain_text": "+1 to +10 per piece by rarity (+8 each on Legendary)",
+     "have": {
+      "reforge": "bustling",
+      "on": [
+       "FARM_SUIT_HELMET",
+       "FARM_SUIT_CHESTPLATE",
+       "FARM_SUIT_LEGGINGS",
+       "FARM_SUIT_BOOTS",
+       "FARM_ARMOR_HELMET",
+       "FARM_ARMOR_CHESTPLATE",
+       "FARM_ARMOR_LEGGINGS",
+       "FARM_ARMOR_BOOTS",
+       "PUMPKIN_HELMET",
+       "PUMPKIN_CHESTPLATE",
+       "PUMPKIN_LEGGINGS",
+       "PUMPKIN_BOOTS",
+       "MELON_HELMET",
+       "MELON_CHESTPLATE",
+       "MELON_LEGGINGS",
+       "MELON_BOOTS",
+       "CROPIE_HELMET",
+       "CROPIE_CHESTPLATE",
+       "CROPIE_LEGGINGS",
+       "CROPIE_BOOTS",
+       "SQUASH_HELMET",
+       "SQUASH_CHESTPLATE",
+       "SQUASH_LEGGINGS",
+       "SQUASH_BOOTS",
+       "FERMENTO_HELMET",
+       "FERMENTO_CHESTPLATE",
+       "FERMENTO_LEGGINGS",
+       "FERMENTO_BOOTS",
+       "HELIANTHUS_HELMET",
+       "HELIANTHUS_CHESTPLATE",
+       "HELIANTHUS_LEGGINGS",
+       "HELIANTHUS_BOOTS"
+      ]
+     },
+     "cost": {
+      "copper": 400
+     },
+     "source": "shop",
+     "ironman": "SkyMart Brochure from SkyMart for 100 Brass (Copper) each, apply at the Reforge Anvil.",
+     "note": "Cheap stand-in until you find Overgrown Grass for Mossy.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/SkyMart_Brochure"
+    },
+    {
+     "id": "peridot_tool_fine",
+     "name": "Fine Peridot gems in your tool",
+     "kind": "other",
+     "phase": "Mid",
+     "icon": "FINE_PERIDOT_GEM",
+     "items": [
+      "FINE_PERIDOT_GEM"
+     ],
+     "slot": "gems:tool",
+     "gain": 12,
+     "gain_text": "+3 per Fine gem on an Epic tool (4 slots by level 50)",
+     "only": [
+      "wheat",
+      "carrot",
+      "potato",
+      "pumpkin",
+      "sugar_cane",
+      "melon",
+      "cactus",
+      "cocoa_beans",
+      "mushroom",
+      "nether_wart",
+      "sunflower",
+      "moonflower",
+      "wild_rose"
+     ],
+     "have": {
+      "attr": "gems",
+      "on": [
+       "CACTUS_KNIFE",
+       "CACTUS_KNIFE_2",
+       "CACTUS_KNIFE_3",
+       "COCO_CHOPPER",
+       "COCO_CHOPPER_2",
+       "COCO_CHOPPER_3",
+       "FUNGI_CUTTER",
+       "FUNGI_CUTTER_2",
+       "FUNGI_CUTTER_3",
+       "MELON_DICER",
+       "MELON_DICER_2",
+       "MELON_DICER_3",
+       "PUMPKIN_DICER",
+       "PUMPKIN_DICER_2",
+       "PUMPKIN_DICER_3",
+       "THEORETICAL_HOE_CANE_1",
+       "THEORETICAL_HOE_CANE_2",
+       "THEORETICAL_HOE_CANE_3",
+       "THEORETICAL_HOE_CARROT_1",
+       "THEORETICAL_HOE_CARROT_2",
+       "THEORETICAL_HOE_CARROT_3",
+       "THEORETICAL_HOE_POTATO_1",
+       "THEORETICAL_HOE_POTATO_2",
+       "THEORETICAL_HOE_POTATO_3",
+       "THEORETICAL_HOE_SUNFLOWER_1",
+       "THEORETICAL_HOE_SUNFLOWER_2",
+       "THEORETICAL_HOE_SUNFLOWER_3",
+       "THEORETICAL_HOE_WARTS_1",
+       "THEORETICAL_HOE_WARTS_2",
+       "THEORETICAL_HOE_WARTS_3",
+       "THEORETICAL_HOE_WHEAT_1",
+       "THEORETICAL_HOE_WHEAT_2",
+       "THEORETICAL_HOE_WHEAT_3",
+       "THEORETICAL_HOE_WILD_ROSE_1",
+       "THEORETICAL_HOE_WILD_ROSE_2",
+       "THEORETICAL_HOE_WILD_ROSE_3"
+      ]
+     },
+     "source": "other",
+     "ironman": "Mine Peridot in the Crystal Hollows / Glacite Tunnels and refine it yourself; unlock slots with coins + Fine Peridot.",
+     "note": "Slots open at tool level 5, 15, 25 and 50.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Peridot_Gemstone"
+    },
+    {
+     "id": "tool3_wheat",
+     "name": "Euclid's Wheat Sickle Mk. III (level 40)",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "THEORETICAL_HOE_WHEAT_3"
+     ],
+     "slot": "tool",
+     "gain": 44,
+     "gain_text": "+160 Wheat Fortune at level 40 (+44 over Mk. II)",
+     "only": [
+      "wheat"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 20
+      }
+     ],
+     "have": {
+      "item": [
+       "THEORETICAL_HOE_WHEAT_3"
+      ]
+     },
+     "cost": {
+      "items": {
+       "JACOBS_TICKET": 256,
+       "ENCHANTED_HAY_BALE": 80
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft at level 29 from your Mk. II, 256 Jacob's Tickets and crops (see cost).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool3_carrot",
+     "name": "Gauss Carrot Shovel Mk. III (level 40)",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "THEORETICAL_HOE_CARROT_3"
+     ],
+     "slot": "tool",
+     "gain": 44,
+     "gain_text": "+160 Carrot Fortune at level 40 (+44 over Mk. II)",
+     "only": [
+      "carrot"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 20
+      }
+     ],
+     "have": {
+      "item": [
+       "THEORETICAL_HOE_CARROT_3"
+      ]
+     },
+     "cost": {
+      "items": {
+       "JACOBS_TICKET": 256,
+       "ENCHANTED_GOLDEN_CARROT": 256
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft at level 29 from your Mk. II, 256 Jacob's Tickets and crops (see cost).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool3_potato",
+     "name": "Pythagorean Potato Shovel Mk. III (level 40)",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "THEORETICAL_HOE_POTATO_3"
+     ],
+     "slot": "tool",
+     "gain": 44,
+     "gain_text": "+160 Potato Fortune at level 40 (+44 over Mk. II)",
+     "only": [
+      "potato"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 20
+      }
+     ],
+     "have": {
+      "item": [
+       "THEORETICAL_HOE_POTATO_3"
+      ]
+     },
+     "cost": {
+      "items": {
+       "JACOBS_TICKET": 256,
+       "ENCHANTED_BAKED_POTATO": 240
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft at level 29 from your Mk. II, 256 Jacob's Tickets and crops (see cost).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool3_pumpkin",
+     "name": "Pumpkin Dicer Mk. III (level 40)",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "PUMPKIN_DICER_3"
+     ],
+     "slot": "tool",
+     "gain": 44,
+     "gain_text": "+160 Pumpkin Fortune at level 40 (+44 over Mk. II)",
+     "only": [
+      "pumpkin"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 20
+      }
+     ],
+     "have": {
+      "item": [
+       "PUMPKIN_DICER_3"
+      ]
+     },
+     "cost": {
+      "items": {
+       "JACOBS_TICKET": 256,
+       "POLISHED_PUMPKIN": 80
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft at level 29 from your Mk. II, 256 Jacob's Tickets and crops (see cost).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool3_sugar_cane",
+     "name": "Turing Sugar Cane Cutter Mk. III (level 40)",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "THEORETICAL_HOE_CANE_3"
+     ],
+     "slot": "tool",
+     "gain": 44,
+     "gain_text": "+160 Sugar Cane Fortune at level 40 (+44 over Mk. II)",
+     "only": [
+      "sugar_cane"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 20
+      }
+     ],
+     "have": {
+      "item": [
+       "THEORETICAL_HOE_CANE_3"
+      ]
+     },
+     "cost": {
+      "items": {
+       "JACOBS_TICKET": 256,
+       "ENCHANTED_SUGAR_CANE": 160
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft at level 29 from your Mk. II, 256 Jacob's Tickets and crops (see cost).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool3_melon",
+     "name": "Melon Dicer Mk. III (level 40)",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "MELON_DICER_3"
+     ],
+     "slot": "tool",
+     "gain": 44,
+     "gain_text": "+160 Melon Fortune at level 40 (+44 over Mk. II)",
+     "only": [
+      "melon"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 20
+      }
+     ],
+     "have": {
+      "item": [
+       "MELON_DICER_3"
+      ]
+     },
+     "cost": {
+      "items": {
+       "JACOBS_TICKET": 256,
+       "ENCHANTED_MELON_BLOCK": 256
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft at level 29 from your Mk. II, 256 Jacob's Tickets and crops (see cost).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool3_cactus",
+     "name": "Cactus Knife Mk. III (level 40)",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "CACTUS_KNIFE_3"
+     ],
+     "slot": "tool",
+     "gain": 44,
+     "gain_text": "+160 Cactus Fortune at level 40 (+44 over Mk. II)",
+     "only": [
+      "cactus"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 20
+      }
+     ],
+     "have": {
+      "item": [
+       "CACTUS_KNIFE_3"
+      ]
+     },
+     "cost": {
+      "items": {
+       "JACOBS_TICKET": 256,
+       "ENCHANTED_CACTUS": 128
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft at level 29 from your Mk. II, 256 Jacob's Tickets and crops (see cost).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool3_cocoa_beans",
+     "name": "Cocoa Chopper Mk. III (level 40)",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "COCO_CHOPPER_3"
+     ],
+     "slot": "tool",
+     "gain": 44,
+     "gain_text": "+160 Cocoa Beans Fortune at level 40 (+44 over Mk. II)",
+     "only": [
+      "cocoa_beans"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 20
+      }
+     ],
+     "have": {
+      "item": [
+       "COCO_CHOPPER_3"
+      ]
+     },
+     "cost": {
+      "items": {
+       "JACOBS_TICKET": 256,
+       "ENCHANTED_COOKIE": 160
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft at level 29 from your Mk. II, 256 Jacob's Tickets and crops (see cost).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool3_mushroom",
+     "name": "Fungi Cutter Mk. III (level 40)",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "FUNGI_CUTTER_3"
+     ],
+     "slot": "tool",
+     "gain": 44,
+     "gain_text": "+160 Mushroom Fortune at level 40 (+44 over Mk. II)",
+     "only": [
+      "mushroom"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 20
+      }
+     ],
+     "have": {
+      "item": [
+       "FUNGI_CUTTER_3"
+      ]
+     },
+     "cost": {
+      "items": {
+       "JACOBS_TICKET": 256,
+       "ENCHANTED_HUGE_MUSHROOM_2": 40,
+       "ENCHANTED_HUGE_MUSHROOM_1": 40
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft at level 29 from your Mk. II, 256 Jacob's Tickets and crops (see cost).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool3_nether_wart",
+     "name": "Newton Nether Wart Cutter Mk. III (level 40)",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "THEORETICAL_HOE_WARTS_3"
+     ],
+     "slot": "tool",
+     "gain": 44,
+     "gain_text": "+160 Nether Wart Fortune at level 40 (+44 over Mk. II)",
+     "only": [
+      "nether_wart"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 20
+      }
+     ],
+     "have": {
+      "item": [
+       "THEORETICAL_HOE_WARTS_3"
+      ]
+     },
+     "cost": {
+      "items": {
+       "JACOBS_TICKET": 256,
+       "MUTANT_NETHER_STALK": 240
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft at level 29 from your Mk. II, 256 Jacob's Tickets and crops (see cost).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool3_sunflower",
+     "name": "Eclipse Sickle Mk. III (level 40)",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "THEORETICAL_HOE_SUNFLOWER_3"
+     ],
+     "slot": "tool",
+     "gain": 44,
+     "gain_text": "+160 Sunflower Fortune at level 40 (+44 over Mk. II)",
+     "only": [
+      "sunflower"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 20
+      }
+     ],
+     "have": {
+      "item": [
+       "THEORETICAL_HOE_SUNFLOWER_3"
+      ]
+     },
+     "cost": {
+      "items": {
+       "JACOBS_TICKET": 256,
+       "COMPACTED_MOONFLOWER": 80,
+       "COMPACTED_SUNFLOWER": 80
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft at level 29 from your Mk. II, 256 Jacob's Tickets and crops (see cost).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool3_moonflower",
+     "name": "Eclipse Sickle Mk. III (level 40)",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "THEORETICAL_HOE_SUNFLOWER_3"
+     ],
+     "slot": "tool",
+     "gain": 44,
+     "gain_text": "+160 Moonflower Fortune at level 40 (+44 over Mk. II)",
+     "only": [
+      "moonflower"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 20
+      }
+     ],
+     "have": {
+      "item": [
+       "THEORETICAL_HOE_SUNFLOWER_3"
+      ]
+     },
+     "cost": {
+      "items": {
+       "JACOBS_TICKET": 256,
+       "COMPACTED_MOONFLOWER": 80,
+       "COMPACTED_SUNFLOWER": 80
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft at level 29 from your Mk. II, 256 Jacob's Tickets and crops (see cost).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "tool3_wild_rose",
+     "name": "Wild Rose Cutter Mk. III (level 40)",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "THEORETICAL_HOE_WILD_ROSE_3"
+     ],
+     "slot": "tool",
+     "gain": 44,
+     "gain_text": "+160 Wild Rose Fortune at level 40 (+44 over Mk. II)",
+     "only": [
+      "wild_rose"
+     ],
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 20
+      }
+     ],
+     "have": {
+      "item": [
+       "THEORETICAL_HOE_WILD_ROSE_3"
+      ]
+     },
+     "cost": {
+      "items": {
+       "JACOBS_TICKET": 256,
+       "COMPACTED_WILD_ROSE": 160
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft at level 29 from your Mk. II, 256 Jacob's Tickets and crops (see cost).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "fermento_armor",
+     "name": "Fermento Armor",
+     "kind": "armor",
+     "phase": "Late",
+     "items": [
+      "FERMENTO_HELMET",
+      "FERMENTO_CHESTPLATE",
+      "FERMENTO_LEGGINGS",
+      "FERMENTO_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 35,
+     "gain_text": "205 for the set. Starts dropping Helianthus.",
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 40
+      }
+     ],
+     "have": {
+      "item": [
+       "FERMENTO_HELMET",
+       "FERMENTO_CHESTPLATE",
+       "FERMENTO_LEGGINGS",
+       "FERMENTO_BOOTS",
+       "HELIANTHUS_HELMET",
+       "HELIANTHUS_CHESTPLATE",
+       "HELIANTHUS_LEGGINGS",
+       "HELIANTHUS_BOOTS"
+      ],
+      "min": 4
+     },
+     "cost": {
+      "items": {
+       "CONDENSED_FERMENTO": 8,
+       "ENCHANTED_SUGAR_CANE": 96,
+       "ENCHANTED_HUGE_MUSHROOM_2": 64,
+       "ENCHANTED_HUGE_MUSHROOM_1": 64,
+       "MUTANT_NETHER_STALK": 70,
+       "ENCHANTED_CACTUS": 25
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from Squash pieces + Condensed Fermento and enchanted crops (Farming 40).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fermento_Armor"
+    },
+    {
+     "id": "dedication_4",
+     "name": "Dedication IV",
+     "kind": "enchant",
+     "phase": "Late",
+     "icon": "ENCHANTED_BOOK",
+     "items": [],
+     "slot": "dedication",
+     "gain": 23,
+     "gain_text": "up to +92 Crop Fortune with that crop's milestone maxed (+23 over III)",
+     "only": [
+      "wheat",
+      "carrot",
+      "potato",
+      "pumpkin",
+      "sugar_cane",
+      "melon",
+      "cactus",
+      "cocoa_beans",
+      "mushroom",
+      "nether_wart",
+      "sunflower",
+      "moonflower",
+      "wild_rose"
+     ],
+     "have": {
+      "enchant": "dedication",
+      "on": [
+       "CACTUS_KNIFE",
+       "CACTUS_KNIFE_2",
+       "CACTUS_KNIFE_3",
+       "COCO_CHOPPER",
+       "COCO_CHOPPER_2",
+       "COCO_CHOPPER_3",
+       "FUNGI_CUTTER",
+       "FUNGI_CUTTER_2",
+       "FUNGI_CUTTER_3",
+       "MELON_DICER",
+       "MELON_DICER_2",
+       "MELON_DICER_3",
+       "PUMPKIN_DICER",
+       "PUMPKIN_DICER_2",
+       "PUMPKIN_DICER_3",
+       "THEORETICAL_HOE_CANE_1",
+       "THEORETICAL_HOE_CANE_2",
+       "THEORETICAL_HOE_CANE_3",
+       "THEORETICAL_HOE_CARROT_1",
+       "THEORETICAL_HOE_CARROT_2",
+       "THEORETICAL_HOE_CARROT_3",
+       "THEORETICAL_HOE_POTATO_1",
+       "THEORETICAL_HOE_POTATO_2",
+       "THEORETICAL_HOE_POTATO_3",
+       "THEORETICAL_HOE_SUNFLOWER_1",
+       "THEORETICAL_HOE_SUNFLOWER_2",
+       "THEORETICAL_HOE_SUNFLOWER_3",
+       "THEORETICAL_HOE_WARTS_1",
+       "THEORETICAL_HOE_WARTS_2",
+       "THEORETICAL_HOE_WARTS_3",
+       "THEORETICAL_HOE_WHEAT_1",
+       "THEORETICAL_HOE_WHEAT_2",
+       "THEORETICAL_HOE_WHEAT_3",
+       "THEORETICAL_HOE_WILD_ROSE_1",
+       "THEORETICAL_HOE_WILD_ROSE_2",
+       "THEORETICAL_HOE_WILD_ROSE_3"
+      ],
+      "min": 4
+     },
+     "source": "other",
+     "ironman": "From the Librarian visitor (0.5% chance) or guaranteed from the Ravenous Rhino visitor.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dedication"
+    },
+    {
+     "id": "turbo_6_7",
+     "name": "Turbo-Crop VI-VII (Turbo Gourds)",
+     "kind": "enchant",
+     "phase": "Late",
+     "items": [
+      "TURBO_GOURD",
+      "ENCHANTED_TURBO_GOURD"
+     ],
+     "gain": 10,
+     "gain_text": "+5 per level, +35 at VII",
+     "only": [
+      "wheat",
+      "carrot",
+      "potato",
+      "pumpkin",
+      "sugar_cane",
+      "melon",
+      "cactus",
+      "cocoa_beans",
+      "mushroom",
+      "nether_wart",
+      "sunflower",
+      "moonflower",
+      "wild_rose"
+     ],
+     "have": {
+      "any": [
+       {
+        "enchant": "turbo_wheat",
+        "on": [
+         "THEORETICAL_HOE_WHEAT_1",
+         "THEORETICAL_HOE_WHEAT_2",
+         "THEORETICAL_HOE_WHEAT_3"
+        ]
+       },
+       {
+        "enchant": "turbo_carrot",
+        "on": [
+         "THEORETICAL_HOE_CARROT_1",
+         "THEORETICAL_HOE_CARROT_2",
+         "THEORETICAL_HOE_CARROT_3"
+        ]
+       },
+       {
+        "enchant": "turbo_potato",
+        "on": [
+         "THEORETICAL_HOE_POTATO_1",
+         "THEORETICAL_HOE_POTATO_2",
+         "THEORETICAL_HOE_POTATO_3"
+        ]
+       },
+       {
+        "enchant": "turbo_pumpkin",
+        "on": [
+         "PUMPKIN_DICER",
+         "PUMPKIN_DICER_2",
+         "PUMPKIN_DICER_3"
+        ]
+       },
+       {
+        "enchant": "turbo_cane",
+        "on": [
+         "THEORETICAL_HOE_CANE_1",
+         "THEORETICAL_HOE_CANE_2",
+         "THEORETICAL_HOE_CANE_3"
+        ]
+       },
+       {
+        "enchant": "turbo_melon",
+        "on": [
+         "MELON_DICER",
+         "MELON_DICER_2",
+         "MELON_DICER_3"
+        ]
+       },
+       {
+        "enchant": "turbo_cactus",
+        "on": [
+         "CACTUS_KNIFE",
+         "CACTUS_KNIFE_2",
+         "CACTUS_KNIFE_3"
+        ]
+       },
+       {
+        "enchant": "turbo_coco",
+        "on": [
+         "COCO_CHOPPER",
+         "COCO_CHOPPER_2",
+         "COCO_CHOPPER_3"
+        ]
+       },
+       {
+        "enchant": "turbo_mushrooms",
+        "on": [
+         "FUNGI_CUTTER",
+         "FUNGI_CUTTER_2",
+         "FUNGI_CUTTER_3"
+        ]
+       },
+       {
+        "enchant": "turbo_warts",
+        "on": [
+         "THEORETICAL_HOE_WARTS_1",
+         "THEORETICAL_HOE_WARTS_2",
+         "THEORETICAL_HOE_WARTS_3"
+        ]
+       },
+       {
+        "enchant": "turbo_sunflower",
+        "on": [
+         "THEORETICAL_HOE_SUNFLOWER_1",
+         "THEORETICAL_HOE_SUNFLOWER_2",
+         "THEORETICAL_HOE_SUNFLOWER_3"
+        ]
+       },
+       {
+        "enchant": "turbo_moonflower",
+        "on": [
+         "THEORETICAL_HOE_SUNFLOWER_1",
+         "THEORETICAL_HOE_SUNFLOWER_2",
+         "THEORETICAL_HOE_SUNFLOWER_3"
+        ]
+       },
+       {
+        "enchant": "turbo_rose",
+        "on": [
+         "THEORETICAL_HOE_WILD_ROSE_1",
+         "THEORETICAL_HOE_WILD_ROSE_2",
+         "THEORETICAL_HOE_WILD_ROSE_3"
+        ]
+       }
+      ],
+      "min": 7
+     },
+     "cost": {
+      "items": {
+       "AGGOURDIAN": 2,
+       "GLOOMGOURD": 2,
+       "SQUASH": 2,
+       "POLISHED_PUMPKIN": 2
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft a Turbo Gourd (Aggourdian, Gloomgourd, Squash, Polished Pumpkin) for VI, then 5 of them into an Enchanted Turbo Gourd for VII.",
+     "note": "Endcap upgrades for the Turbo enchant of that tool's crop.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Turbo-Crop"
+    },
+    {
+     "id": "blossom_set",
+     "name": "Blossom equipment (all 4)",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "BLOSSOM_NECKLACE",
+      "BLOSSOM_CLOAK",
+      "BLOSSOM_BELT",
+      "BLOSSOM_BRACELET"
+     ],
+     "slot": "equipment",
+     "gain": 38,
+     "gain_text": "+7 to +29.5 per piece (+118 for 4 at 2,500 visitors served)",
+     "only": [
+      "wheat",
+      "carrot",
+      "potato",
+      "pumpkin",
+      "sugar_cane",
+      "melon",
+      "cactus",
+      "cocoa_beans",
+      "mushroom",
+      "nether_wart",
+      "sunflower",
+      "moonflower",
+      "wild_rose",
+      "pests"
+     ],
+     "have": {
+      "item": [
+       "BLOSSOM_NECKLACE",
+       "BLOSSOM_CLOAK",
+       "BLOSSOM_BELT",
+       "BLOSSOM_BRACELET"
+      ],
+      "min": 4
+     },
+     "cost": {
+      "copper": 25000
+     },
+     "source": "shop",
+     "ironman": "SkyMart: trade each Peony piece + Brass (Copper): Necklace 7,500, Cloak 10,000, Belt 5,000, Bracelet 2,500.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blossom_Set"
+    },
+    {
+     "id": "mossy_reforge",
+     "name": "Mossy reforge on armor",
+     "kind": "reforge",
+     "phase": "Late",
+     "items": [
+      "OVERGROWN_GRASS"
+     ],
+     "slot": "reforge:armor",
+     "gain": 88,
+     "gain_text": "+25 per Legendary piece, +30 per Mythic (recombobulated) piece: +120 for the set",
+     "have": {
+      "reforge": "mossy",
+      "on": [
+       "FARM_SUIT_HELMET",
+       "FARM_SUIT_CHESTPLATE",
+       "FARM_SUIT_LEGGINGS",
+       "FARM_SUIT_BOOTS",
+       "FARM_ARMOR_HELMET",
+       "FARM_ARMOR_CHESTPLATE",
+       "FARM_ARMOR_LEGGINGS",
+       "FARM_ARMOR_BOOTS",
+       "PUMPKIN_HELMET",
+       "PUMPKIN_CHESTPLATE",
+       "PUMPKIN_LEGGINGS",
+       "PUMPKIN_BOOTS",
+       "MELON_HELMET",
+       "MELON_CHESTPLATE",
+       "MELON_LEGGINGS",
+       "MELON_BOOTS",
+       "CROPIE_HELMET",
+       "CROPIE_CHESTPLATE",
+       "CROPIE_LEGGINGS",
+       "CROPIE_BOOTS",
+       "SQUASH_HELMET",
+       "SQUASH_CHESTPLATE",
+       "SQUASH_LEGGINGS",
+       "SQUASH_BOOTS",
+       "FERMENTO_HELMET",
+       "FERMENTO_CHESTPLATE",
+       "FERMENTO_LEGGINGS",
+       "FERMENTO_BOOTS",
+       "HELIANTHUS_HELMET",
+       "HELIANTHUS_CHESTPLATE",
+       "HELIANTHUS_LEGGINGS",
+       "HELIANTHUS_BOOTS"
+      ]
+     },
+     "source": "other",
+     "ironman": "Overgrown Grass: Garden visitors (0.1%), Harvest Bounties (0.1%), one from DNA Analysis Milestone II.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Overgrown_Grass"
+    },
+    {
+     "id": "rooted_reforge",
+     "name": "Rooted reforge on equipment",
+     "kind": "reforge",
+     "phase": "Late",
+     "items": [
+      "BURROWING_SPORES"
+     ],
+     "slot": "reforge:equipment",
+     "gain": 72,
+     "gain_text": "+15 per Epic piece, +18 recombobulated (+72 for 4)",
+     "only": [
+      "wheat",
+      "carrot",
+      "potato",
+      "pumpkin",
+      "sugar_cane",
+      "melon",
+      "cactus",
+      "cocoa_beans",
+      "mushroom",
+      "nether_wart",
+      "sunflower",
+      "moonflower",
+      "wild_rose",
+      "pests"
+     ],
+     "have": {
+      "reforge": "rooted",
+      "on": [
+       "LOTUS_NECKLACE",
+       "LOTUS_CLOAK",
+       "LOTUS_BELT",
+       "LOTUS_BRACELET",
+       "BLOSSOM_NECKLACE",
+       "BLOSSOM_CLOAK",
+       "BLOSSOM_BELT",
+       "BLOSSOM_BRACELET",
+       "ZORROS_CAPE"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Burrowing Spores: rare drop farming Mushrooms on the Garden, or a Greenhouse Harvest Bounty (0.2%).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Burrowing_Spores"
+    },
+    {
+     "id": "helianthus_armor",
+     "name": "Helianthus Armor",
+     "kind": "armor",
+     "phase": "Late",
+     "items": [
+      "HELIANTHUS_HELMET",
+      "HELIANTHUS_CHESTPLATE",
+      "HELIANTHUS_LEGGINGS",
+      "HELIANTHUS_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 20,
+     "gain_text": "225 for the set (+20 over Fermento)",
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 50
+      }
+     ],
+     "have": {
+      "item": [
+       "HELIANTHUS_HELMET",
+       "HELIANTHUS_CHESTPLATE",
+       "HELIANTHUS_LEGGINGS",
+       "HELIANTHUS_BOOTS"
+      ],
+      "min": 4
+     },
+     "cost": {
+      "items": {
+       "CONDENSED_HELIANTHUS": 8,
+       "COMPACTED_WILD_ROSE": 192,
+       "COMPACTED_SUNFLOWER": 256,
+       "COMPACTED_MOONFLOWER": 256
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from Fermento pieces + Condensed Helianthus and Compacted Sunflower/Moonflower/Wild Rose (Farming 50).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Helianthus_Armor"
+    },
+    {
+     "id": "helianthus_relic",
+     "name": "Helianthus Relic",
+     "kind": "accessory",
+     "phase": "Late",
+     "items": [
+      "HELIANTHUS_RELIC"
+     ],
+     "slot": "acc:cropie",
+     "gain": 10,
+     "gain_text": "+40 Farming Fortune (all crops)",
+     "only": [
+      "wheat",
+      "carrot",
+      "potato",
+      "pumpkin",
+      "sugar_cane",
+      "melon",
+      "cactus",
+      "cocoa_beans",
+      "mushroom",
+      "nether_wart"
+     ],
+     "have": {
+      "item": [
+       "HELIANTHUS_RELIC"
+      ]
+     },
+     "cost": {
+      "items": {
+       "CONDENSED_HELIANTHUS": 8
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from your Fermento Artifact + 8 Condensed Helianthus.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Helianthus_Relic"
+    },
+    {
+     "id": "helianthus_relic_flowers",
+     "name": "Helianthus Relic",
+     "kind": "accessory",
+     "phase": "Late",
+     "items": [
+      "HELIANTHUS_RELIC"
+     ],
+     "gain": 40,
+     "gain_text": "+40 Farming Fortune (the Cropie line adds nothing here before it)",
+     "only": [
+      "sunflower",
+      "moonflower",
+      "wild_rose",
+      "pests"
+     ],
+     "have": {
+      "item": [
+       "HELIANTHUS_RELIC"
+      ]
+     },
+     "cost": {
+      "items": {
+       "CONDENSED_HELIANTHUS": 8
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from a Fermento Artifact + 8 Condensed Helianthus.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Helianthus_Relic"
+    },
+    {
+     "id": "anita_bonus",
+     "name": "Anita: Extra Farming Fortune",
+     "kind": "perk",
+     "phase": "Late",
+     "icon": "WHEAT",
+     "items": [
+      "JACOBS_TICKET"
+     ],
+     "gain": 60,
+     "gain_text": "+4 per tier, 15 tiers",
+     "levels": {
+      "max": 15,
+      "now": {
+       "path": "member.jacobs_contest.perks.double_drops"
+      },
+      "gain": 4,
+      "cost": [
+       {},
+       {
+        "items": {
+         "JACOBS_TICKET": 50
+        }
+       },
+       {
+        "items": {
+         "JACOBS_TICKET": 50
+        }
+       },
+       {
+        "items": {
+         "JACOBS_TICKET": 100
+        }
+       },
+       {
+        "items": {
+         "JACOBS_TICKET": 100
+        }
+       },
+       {
+        "items": {
+         "JACOBS_TICKET": 150
+        }
+       },
+       {
+        "items": {
+         "JACOBS_TICKET": 150
+        }
+       },
+       {
+        "items": {
+         "JACOBS_TICKET": 200
+        }
+       },
+       {
+        "items": {
+         "JACOBS_TICKET": 200
+        }
+       },
+       {
+        "items": {
+         "JACOBS_TICKET": 250
+        }
+       },
+       {
+        "items": {
+         "JACOBS_TICKET": 300
+        }
+       },
+       {
+        "items": {
+         "JACOBS_TICKET": 350
+        }
+       },
+       {
+        "items": {
+         "JACOBS_TICKET": 400
+        }
+       },
+       {
+        "items": {
+         "JACOBS_TICKET": 450
+        }
+       },
+       {
+        "items": {
+         "JACOBS_TICKET": 1000
+        }
+       }
+      ]
+     },
+     "source": "shop",
+     "ironman": "Buy from Anita with Gold medals and Jacob's Tickets from Jacob's Farming Contests.",
+     "note": "Also costs 1,1,1,2,2,3,3,4,4,5,6,7,8,9,10 Gold medals per tier.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Anita#Extra_Farming_Fortune"
+    },
+    {
+     "id": "farming_cap",
+     "name": "Farming levels 51-60 (Anita level cap)",
+     "kind": "level",
+     "phase": "Late",
+     "icon": "HAY_BLOCK",
+     "items": [
+      "JACOBS_TICKET"
+     ],
+     "gain": 40,
+     "gain_text": "+4 per level",
+     "levels": {
+      "max": 10,
+      "now": {
+       "path": "member.jacobs_contest.perks.farming_level_cap"
+      },
+      "gain": 4,
+      "cost": [
+       {},
+       {
+        "items": {
+         "JACOBS_TICKET": 50
+        }
+       },
+       {
+        "items": {
+         "JACOBS_TICKET": 50
+        }
+       },
+       {
+        "items": {
+         "JACOBS_TICKET": 100
+        }
+       },
+       {
+        "items": {
+         "JACOBS_TICKET": 100
+        }
+       },
+       {
+        "items": {
+         "JACOBS_TICKET": 150
+        }
+       },
+       {
+        "items": {
+         "JACOBS_TICKET": 150
+        }
+       },
+       {
+        "items": {
+         "JACOBS_TICKET": 200
+        }
+       },
+       {
+        "items": {
+         "JACOBS_TICKET": 250
+        }
+       },
+       {
+        "items": {
+         "JACOBS_TICKET": 500
+        }
+       }
+      ]
+     },
+     "source": "shop",
+     "ironman": "Buy +1 Farming Level Cap from Anita (Gold medals + Jacob's Tickets, needs Gold in 1-10 crops), then earn the XP.",
+     "note": "Each cap also costs 1,1,1,1,1,2,2,2,2,3 Gold medals. The cap counts once you reach the level.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Anita#+1_Farming_Level_Cap"
+    },
+    {
+     "id": "personal_bests",
+     "name": "Anita: Personal Bests",
+     "kind": "perk",
+     "phase": "Late",
+     "icon": "PAPER",
+     "items": [
+      "JACOBS_TICKET"
+     ],
+     "gain": 100,
+     "gain_text": "up to +100 Crop Fortune per crop, from your best contest score in it",
+     "only": [
+      "wheat",
+      "carrot",
+      "potato",
+      "pumpkin",
+      "sugar_cane",
+      "melon",
+      "cactus",
+      "cocoa_beans",
+      "mushroom",
+      "nether_wart",
+      "sunflower",
+      "moonflower",
+      "wild_rose"
+     ],
+     "have": {
+      "path": "member.jacobs_contest.perks.personal_bests"
+     },
+     "cost": {
+      "items": {
+       "JACOBS_TICKET": 64
+      }
+     },
+     "source": "shop",
+     "ironman": "Buy from Anita for 2 Gold medals + 64 Jacob's Tickets; then beat your contest records.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Anita#Personal_Bests"
+    },
+    {
+     "id": "rose_dragon",
+     "name": "Rose Dragon pet (level 200)",
+     "kind": "pet",
+     "phase": "Late",
+     "icon": "PET_ROSE_DRAGON",
+     "items": [
+      "PET_ROSE_DRAGON"
+     ],
+     "slot": "pet",
+     "gain": 186.7,
+     "gain_text": "+336.7 maxed: 40 base, 180 at Farming 60, 89.7 with all crop milestones, 27 for 9 other maxed farming pets",
+     "req": [
+      {
+       "skill": "FARMING",
+       "min": 50
+      }
+     ],
+     "have": {
+      "pet": "ROSE_DRAGON",
+      "min": 200
+     },
+     "cost": {
+      "coins": 500000000,
+      "copper": 20000
+     },
+     "source": "npc",
+     "ironman": "Buy the Rose Dragon Egg from Ludleth (500m coins, 20k Brass, Condensed Helianthus + mutations); level the egg to 100 to hatch it.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Rose_Dragon_Pet"
+    },
+    {
+     "id": "green_bandana",
+     "name": "Green Bandana (pet item)",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "GREEN_BANDANA"
+     ],
+     "slot": "pet_item",
+     "gain": 30,
+     "gain_text": "+4 per Garden level, +60 at Garden 15 (+30 over Yellow)",
+     "have": {
+      "item": [
+       "GREEN_BANDANA"
+      ]
+     },
+     "source": "other",
+     "ironman": "Rare Garden visitor reward (0.4% from Rare+ visitors).",
+     "note": "Hephaestus Relic (+50% pet base stats) is the other choice; Green Bandana wins on Rose Dragon.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Green_Bandana"
+    },
+    {
+     "id": "peridot_armor",
+     "name": "Perfect Peridot in all armor slots",
+     "kind": "other",
+     "phase": "Late",
+     "icon": "PERFECT_PERIDOT_GEM",
+     "items": [
+      "PERFECT_PERIDOT_GEM"
+     ],
+     "gain": 80,
+     "gain_text": "+10 per Perfect gem on Mythic armor (8 slots on Fermento/Helianthus)",
+     "have": {
+      "attr": "gems",
+      "on": [
+       "CROPIE_HELMET",
+       "CROPIE_CHESTPLATE",
+       "CROPIE_LEGGINGS",
+       "CROPIE_BOOTS",
+       "SQUASH_HELMET",
+       "SQUASH_CHESTPLATE",
+       "SQUASH_LEGGINGS",
+       "SQUASH_BOOTS",
+       "FERMENTO_HELMET",
+       "FERMENTO_CHESTPLATE",
+       "FERMENTO_LEGGINGS",
+       "FERMENTO_BOOTS",
+       "HELIANTHUS_HELMET",
+       "HELIANTHUS_CHESTPLATE",
+       "HELIANTHUS_LEGGINGS",
+       "HELIANTHUS_BOOTS"
+      ]
+     },
+     "source": "other",
+     "ironman": "Mine and refine Peridot yourself (Crystal Hollows); unlock the 8 slots with coins + Fine/Flawless Peridot.",
+     "note": "Flawless (+8) is a fine stop on the way.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Peridot_Gemstone"
+    },
+    {
+     "id": "peridot_tool_perfect",
+     "name": "Perfect Peridot in your tool",
+     "kind": "other",
+     "phase": "Late",
+     "icon": "PERFECT_PERIDOT_GEM",
+     "items": [
+      "PERFECT_PERIDOT_GEM"
+     ],
+     "slot": "gems:tool",
+     "gain": 20,
+     "gain_text": "+8 per Perfect gem on a Legendary tool (+32 for 4)",
+     "only": [
+      "wheat",
+      "carrot",
+      "potato",
+      "pumpkin",
+      "sugar_cane",
+      "melon",
+      "cactus",
+      "cocoa_beans",
+      "mushroom",
+      "nether_wart",
+      "sunflower",
+      "moonflower",
+      "wild_rose"
+     ],
+     "have": {
+      "attr": "gems",
+      "on": [
+       "CACTUS_KNIFE",
+       "CACTUS_KNIFE_2",
+       "CACTUS_KNIFE_3",
+       "COCO_CHOPPER",
+       "COCO_CHOPPER_2",
+       "COCO_CHOPPER_3",
+       "FUNGI_CUTTER",
+       "FUNGI_CUTTER_2",
+       "FUNGI_CUTTER_3",
+       "MELON_DICER",
+       "MELON_DICER_2",
+       "MELON_DICER_3",
+       "PUMPKIN_DICER",
+       "PUMPKIN_DICER_2",
+       "PUMPKIN_DICER_3",
+       "THEORETICAL_HOE_CANE_1",
+       "THEORETICAL_HOE_CANE_2",
+       "THEORETICAL_HOE_CANE_3",
+       "THEORETICAL_HOE_CARROT_1",
+       "THEORETICAL_HOE_CARROT_2",
+       "THEORETICAL_HOE_CARROT_3",
+       "THEORETICAL_HOE_POTATO_1",
+       "THEORETICAL_HOE_POTATO_2",
+       "THEORETICAL_HOE_POTATO_3",
+       "THEORETICAL_HOE_SUNFLOWER_1",
+       "THEORETICAL_HOE_SUNFLOWER_2",
+       "THEORETICAL_HOE_SUNFLOWER_3",
+       "THEORETICAL_HOE_WARTS_1",
+       "THEORETICAL_HOE_WARTS_2",
+       "THEORETICAL_HOE_WARTS_3",
+       "THEORETICAL_HOE_WHEAT_1",
+       "THEORETICAL_HOE_WHEAT_2",
+       "THEORETICAL_HOE_WHEAT_3",
+       "THEORETICAL_HOE_WILD_ROSE_1",
+       "THEORETICAL_HOE_WILD_ROSE_2",
+       "THEORETICAL_HOE_WILD_ROSE_3"
+      ]
+     },
+     "source": "other",
+     "ironman": "As above; the 4th slot opens at tool level 50.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Peridot_Gemstone"
+    },
+    {
+     "id": "harvesting_6",
+     "name": "Harvesting VI",
+     "kind": "enchant",
+     "phase": "Late",
+     "icon": "ENCHANTED_BOOK",
+     "items": [],
+     "gain": 12.5,
+     "only": [
+      "wheat",
+      "carrot",
+      "potato",
+      "pumpkin",
+      "sugar_cane",
+      "melon",
+      "cactus",
+      "cocoa_beans",
+      "mushroom",
+      "nether_wart",
+      "sunflower",
+      "moonflower",
+      "wild_rose"
+     ],
+     "have": {
+      "enchant": "harvesting",
+      "on": [
+       "CACTUS_KNIFE",
+       "CACTUS_KNIFE_2",
+       "CACTUS_KNIFE_3",
+       "COCO_CHOPPER",
+       "COCO_CHOPPER_2",
+       "COCO_CHOPPER_3",
+       "FUNGI_CUTTER",
+       "FUNGI_CUTTER_2",
+       "FUNGI_CUTTER_3",
+       "MELON_DICER",
+       "MELON_DICER_2",
+       "MELON_DICER_3",
+       "PUMPKIN_DICER",
+       "PUMPKIN_DICER_2",
+       "PUMPKIN_DICER_3",
+       "THEORETICAL_HOE_CANE_1",
+       "THEORETICAL_HOE_CANE_2",
+       "THEORETICAL_HOE_CANE_3",
+       "THEORETICAL_HOE_CARROT_1",
+       "THEORETICAL_HOE_CARROT_2",
+       "THEORETICAL_HOE_CARROT_3",
+       "THEORETICAL_HOE_POTATO_1",
+       "THEORETICAL_HOE_POTATO_2",
+       "THEORETICAL_HOE_POTATO_3",
+       "THEORETICAL_HOE_SUNFLOWER_1",
+       "THEORETICAL_HOE_SUNFLOWER_2",
+       "THEORETICAL_HOE_SUNFLOWER_3",
+       "THEORETICAL_HOE_WARTS_1",
+       "THEORETICAL_HOE_WARTS_2",
+       "THEORETICAL_HOE_WARTS_3",
+       "THEORETICAL_HOE_WHEAT_1",
+       "THEORETICAL_HOE_WHEAT_2",
+       "THEORETICAL_HOE_WHEAT_3",
+       "THEORETICAL_HOE_WILD_ROSE_1",
+       "THEORETICAL_HOE_WILD_ROSE_2",
+       "THEORETICAL_HOE_WILD_ROSE_3",
+       "ROOKIE_HOE",
+       "ROOKIE_FARMING_AXE",
+       "BASIC_GARDENING_HOE",
+       "BASIC_GARDENING_AXE",
+       "ADVANCED_GARDENING_HOE",
+       "ADVANCED_GARDENING_AXE"
+      ],
+      "min": 6
+     },
+     "source": "drop",
+     "ironman": "Drops from Shiny Pigs (Shiny Pig bestiary, about 1%).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Harvesting"
+    },
+    {
+     "id": "farming_for_dummies",
+     "name": "Farming for Dummies x5",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "FARMING_FOR_DUMMIES"
+     ],
+     "gain": 5,
+     "gain_text": "+1 each",
+     "only": [
+      "wheat",
+      "carrot",
+      "potato",
+      "pumpkin",
+      "sugar_cane",
+      "melon",
+      "cactus",
+      "cocoa_beans",
+      "mushroom",
+      "nether_wart",
+      "sunflower",
+      "moonflower",
+      "wild_rose"
+     ],
+     "have": {
+      "attr": "farming_for_dummies_count",
+      "on": [
+       "CACTUS_KNIFE",
+       "CACTUS_KNIFE_2",
+       "CACTUS_KNIFE_3",
+       "COCO_CHOPPER",
+       "COCO_CHOPPER_2",
+       "COCO_CHOPPER_3",
+       "FUNGI_CUTTER",
+       "FUNGI_CUTTER_2",
+       "FUNGI_CUTTER_3",
+       "MELON_DICER",
+       "MELON_DICER_2",
+       "MELON_DICER_3",
+       "PUMPKIN_DICER",
+       "PUMPKIN_DICER_2",
+       "PUMPKIN_DICER_3",
+       "THEORETICAL_HOE_CANE_1",
+       "THEORETICAL_HOE_CANE_2",
+       "THEORETICAL_HOE_CANE_3",
+       "THEORETICAL_HOE_CARROT_1",
+       "THEORETICAL_HOE_CARROT_2",
+       "THEORETICAL_HOE_CARROT_3",
+       "THEORETICAL_HOE_POTATO_1",
+       "THEORETICAL_HOE_POTATO_2",
+       "THEORETICAL_HOE_POTATO_3",
+       "THEORETICAL_HOE_SUNFLOWER_1",
+       "THEORETICAL_HOE_SUNFLOWER_2",
+       "THEORETICAL_HOE_SUNFLOWER_3",
+       "THEORETICAL_HOE_WARTS_1",
+       "THEORETICAL_HOE_WARTS_2",
+       "THEORETICAL_HOE_WARTS_3",
+       "THEORETICAL_HOE_WHEAT_1",
+       "THEORETICAL_HOE_WHEAT_2",
+       "THEORETICAL_HOE_WHEAT_3",
+       "THEORETICAL_HOE_WILD_ROSE_1",
+       "THEORETICAL_HOE_WILD_ROSE_2",
+       "THEORETICAL_HOE_WILD_ROSE_3"
+      ],
+      "min": 5
+     },
+     "source": "drop",
+     "ironman": "Drops from Shiny Pigs (about 4.8%). Apply 5 to your tool.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Farming_for_Dummies"
+    },
+    {
+     "id": "overclock",
+     "name": "Overclock your tool to level 50",
+     "kind": "upgrade",
+     "phase": "Late",
+     "items": [
+      "OVERCLOCKER_3000"
+     ],
+     "gain": 40,
+     "gain_text": "+4 Crop Fortune per level 41-50 (+200 at 50)",
+     "only": [
+      "wheat",
+      "carrot",
+      "potato",
+      "pumpkin",
+      "sugar_cane",
+      "melon",
+      "cactus",
+      "cocoa_beans",
+      "mushroom",
+      "nether_wart",
+      "sunflower",
+      "moonflower",
+      "wild_rose"
+     ],
+     "have": {
+      "manual": "Your Specialized tool is level 50 (10 Overclockers applied)"
+     },
+     "cost": {
+      "items": {
+       "OVERCLOCKER_3000": 10
+      }
+     },
+     "source": "other",
+     "ironman": "Overclocker 3000s come from Garden activities (pity system) and Greenhouse Harvest Bounties. Apply 10.",
+     "note": "Also opens the 4th gem slot. Each crop's tool is separate.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Overclocker_3000"
+    },
+    {
+     "id": "cropshot_chip",
+     "name": "Cropshot Chip (level 20)",
+     "kind": "upgrade",
+     "phase": "Late",
+     "items": [
+      "CROPSHOT_GARDEN_CHIP"
+     ],
+     "gain": 100,
+     "gain_text": "+100 at level 20 (Legendary: 21 chips)",
+     "have": {
+      "manual": "Cropshot Chip at level 20"
+     },
+     "cost": {
+      "copper": 10000
+     },
+     "source": "shop",
+     "ironman": "Jeff gives the first one (Garden Chips tutorial); more from SkyMart for 500 Brass (Copper). Level with Sowdust.",
+     "note": "Levels cost Sowdust (25M for 1 to 20). Rarity caps the level: get 21 chips for Legendary.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Cropshot_Chip"
+    },
+    {
+     "id": "dna_milestones",
+     "name": "Crop Analyzer DNA milestones I-VI",
+     "kind": "perk",
+     "phase": "Late",
+     "icon": "WHEAT",
+     "items": [],
+     "gain": 30,
+     "gain_text": "+5 per milestone",
+     "have": {
+      "any": [
+       {
+        "path": "member.garden_player_data.analyzed_greenhouse_crops"
+       },
+       {
+        "manual": "Reached DNA Analysis Milestone VI"
+       }
+      ],
+      "min": 1
+     },
+     "source": "other",
+     "ironman": "Analyze mutations at Jake's Crop Analyzer in the Greenhouse.",
+     "note": "Milestone VI needs a lot of different mutations analyzed.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Crop_Analyzer#Milestones"
+    },
+    {
+     "id": "pest_bestiary",
+     "name": "Garden (Pest) bestiary",
+     "kind": "perk",
+     "phase": "Late",
+     "icon": "PEST_TRAP",
+     "items": [],
+     "gain": 100,
+     "gain_text": "up to +100 with every Pest bestiary maxed",
+     "have": {
+      "manual": "All Pest bestiaries maxed"
+     },
+     "source": "drop",
+     "ironman": "Kill Pests on the Garden.",
+     "note": "Hedgehog pet's Hunter's Insight also scales with this.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pest"
+    },
+    {
+     "id": "carrolyn_wheat",
+     "name": "Carrolyn: Wheat export",
+     "kind": "perk",
+     "phase": "Late",
+     "icon": "FINE_FLOUR",
+     "items": [
+      "FINE_FLOUR"
+     ],
+     "gain": 12,
+     "only": [
+      "wheat"
+     ],
+     "have": {
+      "manual": "Gave Carrolyn 3,000 Fine Flour"
+     },
+     "cost": {
+      "items": {
+       "FINE_FLOUR": 3000
+      }
+     },
+     "source": "quest",
+     "ironman": "Give Carrolyn in Scarleton 3,000 of the export item (rare drop farming that crop).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Carrolyn"
+    },
+    {
+     "id": "carrolyn_carrot",
+     "name": "Carrolyn: Carrot export",
+     "kind": "perk",
+     "phase": "Late",
+     "icon": "EXPORTABLE_CARROTS",
+     "items": [
+      "EXPORTABLE_CARROTS"
+     ],
+     "gain": 12,
+     "only": [
+      "carrot"
+     ],
+     "have": {
+      "manual": "Gave Carrolyn 3,000 Exportable Carrots"
+     },
+     "cost": {
+      "items": {
+       "EXPORTABLE_CARROTS": 3000
+      }
+     },
+     "source": "quest",
+     "ironman": "Give Carrolyn in Scarleton 3,000 of the export item (rare drop farming that crop).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Carrolyn"
+    },
+    {
+     "id": "carrolyn_pumpkin",
+     "name": "Carrolyn: Pumpkin export",
+     "kind": "perk",
+     "phase": "Late",
+     "icon": "EXPIRED_PUMPKIN",
+     "items": [
+      "EXPIRED_PUMPKIN"
+     ],
+     "gain": 12,
+     "only": [
+      "pumpkin"
+     ],
+     "have": {
+      "manual": "Gave Carrolyn 3,000 Expired Pumpkin"
+     },
+     "cost": {
+      "items": {
+       "EXPIRED_PUMPKIN": 3000
+      }
+     },
+     "source": "quest",
+     "ironman": "Give Carrolyn in Scarleton 3,000 of the export item (rare drop farming that crop).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Carrolyn"
+    },
+    {
+     "id": "carrolyn_cactus",
+     "name": "Carrolyn: Cactus export",
+     "kind": "perk",
+     "phase": "Late",
+     "icon": "POTTED_CACTUS",
+     "items": [
+      "POTTED_CACTUS"
+     ],
+     "gain": 12,
+     "only": [
+      "cactus"
+     ],
+     "have": {
+      "manual": "Gave Carrolyn 3,000 Potted Cactus"
+     },
+     "cost": {
+      "items": {
+       "POTTED_CACTUS": 3000
+      }
+     },
+     "source": "quest",
+     "ironman": "Give Carrolyn in Scarleton 3,000 of the export item (rare drop farming that crop).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Carrolyn"
+    },
+    {
+     "id": "carrolyn_cocoa_beans",
+     "name": "Carrolyn: Cocoa Beans export",
+     "kind": "perk",
+     "phase": "Late",
+     "icon": "SUPREME_CHOCOLATE_BAR",
+     "items": [
+      "SUPREME_CHOCOLATE_BAR"
+     ],
+     "gain": 12,
+     "only": [
+      "cocoa_beans"
+     ],
+     "have": {
+      "manual": "Gave Carrolyn 3,000 Supreme Chocolate Bar"
+     },
+     "cost": {
+      "items": {
+       "SUPREME_CHOCOLATE_BAR": 3000
+      }
+     },
+     "source": "quest",
+     "ironman": "Give Carrolyn in Scarleton 3,000 of the export item (rare drop farming that crop).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Carrolyn"
+    },
+    {
+     "id": "carrolyn_mushroom",
+     "name": "Carrolyn: Mushroom export",
+     "kind": "perk",
+     "phase": "Late",
+     "icon": "HALF_EATEN_MUSHROOM",
+     "items": [
+      "HALF_EATEN_MUSHROOM"
+     ],
+     "gain": 12,
+     "only": [
+      "mushroom"
+     ],
+     "have": {
+      "manual": "Gave Carrolyn 3,000 Half Eaten Mushroom"
+     },
+     "cost": {
+      "items": {
+       "HALF_EATEN_MUSHROOM": 3000
+      }
+     },
+     "source": "quest",
+     "ironman": "Give Carrolyn in Scarleton 3,000 of the export item (rare drop farming that crop).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Carrolyn"
+    },
+    {
+     "id": "carrolyn_nether_wart",
+     "name": "Carrolyn: Nether Wart export",
+     "kind": "perk",
+     "phase": "Late",
+     "icon": "WARTY",
+     "items": [
+      "WARTY"
+     ],
+     "gain": 12,
+     "only": [
+      "nether_wart"
+     ],
+     "have": {
+      "manual": "Gave Carrolyn 3,000 Warty"
+     },
+     "cost": {
+      "items": {
+       "WARTY": 3000
+      }
+     },
+     "source": "quest",
+     "ironman": "Give Carrolyn in Scarleton 3,000 of the export item (rare drop farming that crop).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Carrolyn"
+    },
+    {
+     "id": "carrolyn_wild_rose",
+     "name": "Carrolyn: Wild Rose export",
+     "kind": "perk",
+     "phase": "Late",
+     "icon": "PRICKLY_KISS",
+     "items": [
+      "PRICKLY_KISS"
+     ],
+     "gain": 12,
+     "only": [
+      "wild_rose"
+     ],
+     "have": {
+      "manual": "Gave Carrolyn 3,000 Prickly Kiss"
+     },
+     "cost": {
+      "items": {
+       "PRICKLY_KISS": 3000
+      }
+     },
+     "source": "quest",
+     "ironman": "Give Carrolyn in Scarleton 3,000 of the export item (rare drop farming that crop).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Carrolyn"
+    },
+    {
+     "id": "rosewater",
+     "name": "Rosewater Flask x5",
+     "kind": "consumable",
+     "phase": "Late",
+     "items": [
+      "ROSEWATER_FLASK"
+     ],
+     "gain": 5,
+     "gain_text": "+1 each, 5 max",
+     "req": [
+      {
+       "coll": "WILD_ROSE",
+       "min": 6
+      }
+     ],
+     "have": {
+      "manual": "Drank 5 Rosewater Flasks"
+     },
+     "cost": {
+      "items": {
+       "COMPACTED_WILD_ROSE": 160,
+       "NEW_BOTTLE_OF_JYRRE": 5
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from Compacted Wild Rose + a Bottle of Jyrre (Wild Rose VI). Drink 5.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Rosewater_Flask"
+    },
+    {
+     "id": "chocolate_fortune",
+     "name": "Chocolate Fortune (Chocolate Shop)",
+     "kind": "perk",
+     "phase": "Late",
+     "icon": "COCOA",
+     "items": [],
+     "gain": 25,
+     "gain_text": "+1 Cocoa Beans Fortune per tier",
+     "only": [
+      "cocoa_beans"
+     ],
+     "have": {
+      "manual": "Bought all 25 Chocolate Fortune tiers"
+     },
+     "source": "shop",
+     "ironman": "Chocolate Shop (Chocolate Factory level 6), 25 tiers.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Chocolate_Shop"
+    },
+    {
+     "id": "refined_truffle",
+     "name": "Refined Dark Cacao Truffle x5",
+     "kind": "consumable",
+     "phase": "Late",
+     "items": [
+      "REFINED_DARK_CACAO_TRUFFLE"
+     ],
+     "gain": 5,
+     "gain_text": "+1 Cocoa Beans Fortune each",
+     "only": [
+      "cocoa_beans"
+     ],
+     "have": {
+      "manual": "Ate 5 Refined Dark Cacao Truffles"
+     },
+     "source": "craft",
+     "ironman": "Refine Dark Cacao Truffles (Chocolate Factory) and eat 5.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Refined_Dark_Cacao_Truffle"
+    },
+    {
+     "id": "shard_fortunate_farmer",
+     "name": "Fortunate Farmer X",
+     "kind": "other",
+     "phase": "End",
+     "items": [
+      "ATTRIBUTE_SHARD_FORTUNATE_FARMER;1"
+     ],
+     "gain": 25,
+     "have": {
+      "path": "member.attributes.stacks.fortunate_farmer",
+      "min": 96
+     },
+     "cost": {
+      "items": {
+       "ATTRIBUTE_SHARD_FORTUNATE_FARMER;1": 96
+      }
+     },
+     "source": "other",
+     "ironman": "Hunt the shard yourself (Hunting skill: nets, traps and Fusion at the Fusion Machine), then fuse it into the attribute. Fly shards.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Attributes"
+    },
+    {
+     "id": "shard_solar_lunar",
+     "name": "Solar Power / Lunar Power X",
+     "kind": "other",
+     "phase": "End",
+     "items": [
+      "ATTRIBUTE_SHARD_SOLAR_POWER;1"
+     ],
+     "gain": 50,
+     "gain_text": "+50 during the day (Solar) or night (Lunar)",
+     "have": {
+      "path": "member.attributes.stacks.solar_power",
+      "min": 32
+     },
+     "cost": {
+      "items": {
+       "ATTRIBUTE_SHARD_SOLAR_POWER;1": 32
+      }
+     },
+     "source": "other",
+     "ironman": "Hunt the shard yourself (Hunting skill: nets, traps and Fusion at the Fusion Machine), then fuse it into the attribute. Firefly (day) or Lunar Moth (night) shards.",
+     "note": "Lunar Power (Lunar Moth shard) is the night version; the check looks at Solar.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Attributes"
+    },
+    {
+     "id": "shard_ultimate_dna",
+     "name": "Ultimate DNA X",
+     "kind": "other",
+     "phase": "End",
+     "items": [
+      "ATTRIBUTE_SHARD_ULTIMATE_DNA;1"
+     ],
+     "gain": 10,
+     "have": {
+      "path": "member.attributes.stacks.ultimate_dna",
+      "min": 24
+     },
+     "cost": {
+      "items": {
+       "ATTRIBUTE_SHARD_ULTIMATE_DNA;1": 24
+      }
+     },
+     "source": "other",
+     "ironman": "Hunt the shard yourself (Hunting skill: nets, traps and Fusion at the Fusion Machine), then fuse it into the attribute. Galaxy Fish shards.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Attributes"
+    },
+    {
+     "id": "shard_infiltration",
+     "name": "Infiltration X",
+     "kind": "other",
+     "phase": "End",
+     "items": [
+      "ATTRIBUTE_SHARD_INFILTRATION;1"
+     ],
+     "gain": 30,
+     "gain_text": "+30 only while your plot has a Pest in it",
+     "have": {
+      "path": "member.attributes.stacks.infiltration",
+      "min": 64
+     },
+     "cost": {
+      "items": {
+       "ATTRIBUTE_SHARD_INFILTRATION;1": 64
+      }
+     },
+     "source": "other",
+     "ironman": "Hunt the shard yourself (Hunting skill: nets, traps and Fusion at the Fusion Machine), then fuse it into the attribute. Earthworm shards.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Attributes"
+    },
+    {
+     "id": "shard_pest_fortune",
+     "name": "Pest Fortune X",
+     "kind": "other",
+     "phase": "End",
+     "items": [
+      "ATTRIBUTE_SHARD_PEST_FORTUNE;1"
+     ],
+     "gain": 50,
+     "only": [
+      "pests"
+     ],
+     "have": {
+      "path": "member.attributes.stacks.pest_fortune",
+      "min": 64
+     },
+     "cost": {
+      "items": {
+       "ATTRIBUTE_SHARD_PEST_FORTUNE;1": 64
+      }
+     },
+     "source": "other",
+     "ironman": "Hunt the shard yourself (Hunting skill: nets, traps and Fusion at the Fusion Machine), then fuse it into the attribute. Cricket shards.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Attributes"
+    },
+    {
+     "id": "hedgehog_pet",
+     "name": "Hedgehog pet (Legendary)",
+     "kind": "pet",
+     "phase": "End",
+     "icon": "PET_HEDGEHOG",
+     "items": [
+      "PET_HEDGEHOG"
+     ],
+     "gain": 0,
+     "gain_text": "+100 on Pests, +157.5 more with the Pest bestiary maxed",
+     "only": [
+      "pests"
+     ],
+     "have": {
+      "pet": "HEDGEHOG",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "npc",
+     "ironman": "Buy from the Hedgehog merchant listed on the wiki, then level it.",
+     "note": "Only beats your main pet before you have a maxed Rose Dragon (+336.7 counts on Pests too).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hedgehog_Pet"
+    },
+    {
+     "id": "relic_of_power",
+     "name": "Relic of Power (all Perfect gems)",
+     "kind": "accessory",
+     "phase": "End",
+     "items": [
+      "POWER_RELIC"
+     ],
+     "gain": 5,
+     "gain_text": "+5 with all Perfect gems (+4 with just Peridot)",
+     "req": [
+      {
+       "hotm": true,
+       "min": 10
+      }
+     ],
+     "have": {
+      "item": [
+       "POWER_RELIC"
+      ]
+     },
+     "source": "forge",
+     "ironman": "Forge at HotM 10 from a Power Artifact, Perfect Plate and Glacite Amalgamation; fill every slot with Perfect gems.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Relic_of_Power"
+    },
+    {
+     "id": "atmospheric_filter",
+     "name": "Atmospheric Filter",
+     "kind": "accessory",
+     "phase": "End",
+     "items": [
+      "ATMOSPHERIC_FILTER"
+     ],
+     "gain": 25,
+     "gain_text": "+25 on the Garden in Spring (+20% more with Filter Upgrade X, Mite shards)",
+     "have": {
+      "item": [
+       "ATMOSPHERIC_FILTER"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Drops from Mites (Pests, 0.5%).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Atmospheric_Filter"
+    },
+    {
+     "id": "magic_8_ball",
+     "name": "Magic 8 Ball",
+     "kind": "accessory",
+     "phase": "End",
+     "items": [
+      "MAGIC_8_BALL"
+     ],
+     "gain": 25,
+     "gain_text": "+25 for one random SkyBlock season",
+     "have": {
+      "item": [
+       "MAGIC_8_BALL"
+      ]
+     },
+     "source": "other",
+     "ironman": "Rare reward; see the wiki for where it drops.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Magic_8_Ball"
+    },
+    {
+     "id": "anita_artifact",
+     "name": "Anita's Talisman / Ring / Artifact",
+     "kind": "accessory",
+     "phase": "End",
+     "items": [
+      "ANITA_ARTIFACT"
+     ],
+     "gain": 25,
+     "gain_text": "+25 Crop Fortune for one contest crop, contests only",
+     "only": [
+      "wheat",
+      "carrot",
+      "potato",
+      "pumpkin",
+      "sugar_cane",
+      "melon",
+      "cactus",
+      "cocoa_beans",
+      "mushroom",
+      "nether_wart",
+      "sunflower",
+      "moonflower",
+      "wild_rose"
+     ],
+     "have": {
+      "item": [
+       "ANITA_ARTIFACT"
+      ]
+     },
+     "cost": {
+      "items": {
+       "JACOBS_TICKET": 196
+      }
+     },
+     "source": "shop",
+     "ironman": "Anita: Talisman 2 Bronze + 32 Tickets, Ring 2 Silver + 64, Artifact 2 Gold + 100.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Anita%27s_Artifact"
+    },
+    {
+     "id": "zorros_cape",
+     "name": "Zorro's Cape (contests)",
+     "kind": "equipment",
+     "phase": "End",
+     "items": [
+      "ZORROS_CAPE"
+     ],
+     "gain": 49.5,
+     "gain_text": "+10, doubled in Jacob's Contests: beats a Blossom Cloak by +49.5 there",
+     "only": [
+      "wheat",
+      "carrot",
+      "potato",
+      "pumpkin",
+      "sugar_cane",
+      "melon",
+      "cactus",
+      "cocoa_beans",
+      "mushroom",
+      "nether_wart",
+      "sunflower",
+      "moonflower",
+      "wild_rose"
+     ],
+     "have": {
+      "item": [
+       "ZORROS_CAPE"
+      ]
+     },
+     "source": "shop",
+     "ironman": "Chocolate Shop for 20b Chocolate after Chocolate Factory V and finding Zorro.",
+     "note": "Swap it in for contests only.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Zorro%27s_Cape"
+    },
+    {
+     "id": "overdrive_chip",
+     "name": "Overdrive Chip (level 20)",
+     "kind": "upgrade",
+     "phase": "End",
+     "items": [
+      "OVERDRIVE_GARDEN_CHIP"
+     ],
+     "gain": 140,
+     "gain_text": "+140 Crop Fortune for contest crops, contests only",
+     "only": [
+      "wheat",
+      "carrot",
+      "potato",
+      "pumpkin",
+      "sugar_cane",
+      "melon",
+      "cactus",
+      "cocoa_beans",
+      "mushroom",
+      "nether_wart",
+      "sunflower",
+      "moonflower",
+      "wild_rose"
+     ],
+     "have": {
+      "manual": "Overdrive Chip at level 20"
+     },
+     "source": "shop",
+     "ironman": "Anita for 2 Gold medals (after the Gearing Up quest). Level with Sowdust.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Overdrive_Chip"
+    },
+    {
+     "id": "hypercharge_chip",
+     "name": "Hypercharge Chip (level 20)",
+     "kind": "upgrade",
+     "phase": "End",
+     "items": [
+      "HYPERCHARGE_GARDEN_CHIP"
+     ],
+     "gain": 0,
+     "gain_text": "Temporary Farming Fortune buffs +100% stronger",
+     "have": {
+      "manual": "Hypercharge Chip at level 20"
+     },
+     "source": "other",
+     "ironman": "Garden visitor reward (2%). Level with Sowdust.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hypercharge_Chip"
+    },
+    {
+     "id": "pest_turn_in",
+     "name": "Pesthunter Phillip vacuum turn-in",
+     "kind": "consumable",
+     "phase": "End",
+     "icon": "PEST_TRAP",
+     "items": [],
+     "gain": 200,
+     "gain_text": "+5 per Pest, +200 for 40 (temporary)",
+     "have": {
+      "manual": "Using the Phillip buff"
+     },
+     "source": "npc",
+     "ironman": "Hand Phillip up to 40 Pests from your vacuum.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pesthunter_Phillip"
+    },
+    {
+     "id": "harvest_harbinger",
+     "name": "Harvest Harbinger V potion",
+     "kind": "consumable",
+     "phase": "End",
+     "items": [
+      "POTION_HARVEST_HARBINGER;5"
+     ],
+     "gain": 50,
+     "gain_text": "+50 for 25 min",
+     "have": {
+      "manual": "Harvest Harbinger active"
+     },
+     "source": "npc",
+     "ironman": "Brew it, or buy from Maeve.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Harvest_Harbinger_Potion"
+    },
+    {
+     "id": "mixins",
+     "name": "Celestial Mason Jar or Melon Juice Mixin",
+     "kind": "consumable",
+     "phase": "End",
+     "items": [
+      "CELESTIAL_MASON_JAR",
+      "MELON_JUICE_MIXIN"
+     ],
+     "gain": 15,
+     "gain_text": "+15 while active",
+     "have": {
+      "manual": "Mixin active"
+     },
+     "source": "other",
+     "ironman": "Mixins with a God Potion.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Celestial_Mason_Jar"
+    },
+    {
+     "id": "century_cake",
+     "name": "Chocolate Century Cake",
+     "kind": "consumable",
+     "phase": "End",
+     "items": [
+      "EPOCH_CAKE_BROWN"
+     ],
+     "gain": 5,
+     "gain_text": "+5 while active",
+     "have": {
+      "manual": "Chocolate Century Cake active"
+     },
+     "source": "event",
+     "ironman": "Century Cakes from the Raffle of the Century / Century Cake parties.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Century_Cakes"
+    },
+    {
+     "id": "crop_fever",
+     "name": "Crop Fever V",
+     "kind": "enchant",
+     "phase": "End",
+     "icon": "ENCHANTED_BOOK",
+     "items": [],
+     "gain": 100,
+     "gain_text": "+100 for 60s on a 0.005% proc per crop",
+     "only": [
+      "wheat",
+      "carrot",
+      "potato",
+      "pumpkin",
+      "sugar_cane",
+      "melon",
+      "cactus",
+      "cocoa_beans",
+      "mushroom",
+      "nether_wart",
+      "sunflower",
+      "moonflower",
+      "wild_rose"
+     ],
+     "req": [
+      {
+       "coll": "MOONFLOWER",
+       "min": 7
+      }
+     ],
+     "have": {
+      "enchant": "ultimate_crop_fever",
+      "on": [
+       "CACTUS_KNIFE",
+       "CACTUS_KNIFE_2",
+       "CACTUS_KNIFE_3",
+       "COCO_CHOPPER",
+       "COCO_CHOPPER_2",
+       "COCO_CHOPPER_3",
+       "FUNGI_CUTTER",
+       "FUNGI_CUTTER_2",
+       "FUNGI_CUTTER_3",
+       "MELON_DICER",
+       "MELON_DICER_2",
+       "MELON_DICER_3",
+       "PUMPKIN_DICER",
+       "PUMPKIN_DICER_2",
+       "PUMPKIN_DICER_3",
+       "THEORETICAL_HOE_CANE_1",
+       "THEORETICAL_HOE_CANE_2",
+       "THEORETICAL_HOE_CANE_3",
+       "THEORETICAL_HOE_CARROT_1",
+       "THEORETICAL_HOE_CARROT_2",
+       "THEORETICAL_HOE_CARROT_3",
+       "THEORETICAL_HOE_POTATO_1",
+       "THEORETICAL_HOE_POTATO_2",
+       "THEORETICAL_HOE_POTATO_3",
+       "THEORETICAL_HOE_SUNFLOWER_1",
+       "THEORETICAL_HOE_SUNFLOWER_2",
+       "THEORETICAL_HOE_SUNFLOWER_3",
+       "THEORETICAL_HOE_WARTS_1",
+       "THEORETICAL_HOE_WARTS_2",
+       "THEORETICAL_HOE_WARTS_3",
+       "THEORETICAL_HOE_WHEAT_1",
+       "THEORETICAL_HOE_WHEAT_2",
+       "THEORETICAL_HOE_WHEAT_3",
+       "THEORETICAL_HOE_WILD_ROSE_1",
+       "THEORETICAL_HOE_WILD_ROSE_2",
+       "THEORETICAL_HOE_WILD_ROSE_3"
+      ],
+      "min": 5
+     },
+     "source": "craft",
+     "ironman": "Crop Fever I is crafted after Moonflower VII; combine on an Anvil to V.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Crop_Fever"
+    },
+    {
+     "id": "feast",
+     "name": "Fortunate Feasting (Harvest Feast)",
+     "kind": "perk",
+     "phase": "End",
+     "icon": "WHEAT",
+     "items": [],
+     "gain": 25,
+     "gain_text": "+25 during a Feast",
+     "have": {
+      "manual": "Fortunate Feasting perk unlocked"
+     },
+     "source": "event",
+     "ironman": "Doug's Fortunate Feasting perk while a Harvest Feast or Grand Feast is on.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Doug#Harvest_Feast"
+    },
+    {
+     "id": "mosquito_pet",
+     "name": "Mosquito pet (Sugar Cane)",
+     "kind": "pet",
+     "phase": "End",
+     "icon": "PET_MOSQUITO",
+     "items": [
+      "PET_MOSQUITO"
+     ],
+     "gain": 0,
+     "gain_text": "+175 Sugar Cane Fortune with all unique visitors served (level 64+ Epic)",
+     "only": [
+      "sugar_cane"
+     ],
+     "req": [
+      {
+       "slayer": "spider",
+       "min": 7
+      }
+     ],
+     "have": {
+      "pet": "MOSQUITO",
+      "rarity": "EPIC",
+      "min": 100
+     },
+     "source": "craft",
+     "ironman": "Craft a Common one (Spider Slayer VII), upgrade at Kat.",
+     "note": "You can only use one pet: this is a swap for that crop, not on top. Worth it until your Rose Dragon is maxed.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Mosquito_Pet"
+    },
+    {
+     "id": "pig_pet",
+     "name": "Pig pet + Flying Pig (Potato)",
+     "kind": "pet",
+     "phase": "End",
+     "icon": "PET_PIG",
+     "items": [
+      "PET_PIG",
+      "PET_ITEM_FLYING_PIG"
+     ],
+     "gain": 0,
+     "gain_text": "up to +195 Potato Fortune (Year of the Pig, maxed Shiny Pig bestiary)",
+     "only": [
+      "potato"
+     ],
+     "have": {
+      "pet": "PIG",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "craft",
+     "ironman": "Pig pet from the Pig collection recipe; Flying Pig pet item; bestiary for Shiny Pigs.",
+     "note": "You can only use one pet: this is a swap for that crop, not on top. Worth it until your Rose Dragon is maxed.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pig_Pet"
+    },
+    {
+     "id": "bee_pet",
+     "name": "Bee pet + Bee Mask (flowers)",
+     "kind": "pet",
+     "phase": "End",
+     "icon": "PET_BEE",
+     "items": [
+      "PET_BEE",
+      "BEE_MASK"
+     ],
+     "gain": 0,
+     "gain_text": "+40 (+80 with Bee Mask); Mythic adds +160 Sunflower/Moonflower/Wild Rose Fortune",
+     "only": [
+      "sunflower",
+      "moonflower",
+      "wild_rose"
+     ],
+     "have": {
+      "pet": "BEE",
+      "min": 100
+     },
+     "source": "craft",
+     "ironman": "Craft the Bee pet, upgrade at Kat; Bee Mask doubles its fortune.",
+     "note": "You can only use one pet: this is a swap for that crop, not on top. Worth it until your Rose Dragon is maxed.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bee_Pet"
+    },
+    {
+     "id": "slug_pet",
+     "name": "Slug pet (sprayed plots)",
+     "kind": "pet",
+     "phase": "End",
+     "icon": "PET_SLUG",
+     "items": [
+      "PET_SLUG"
+     ],
+     "gain": 0,
+     "gain_text": "+100 in a plot sprayed with a Sprayonator (doubled by Hypercharge)",
+     "have": {
+      "pet": "SLUG",
+      "rarity": "LEGENDARY",
+      "min": 100
+     },
+     "source": "drop",
+     "ironman": "Drops from Slugs (Epic 1%, Legendary 0.2%).",
+     "note": "You can only use one pet: this is a swap for that crop, not on top. Worth it until your Rose Dragon is maxed.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Slug_Pet"
+    }
+   ]
+  },
+  {
+   "id": "farming_wisdom",
+   "name": "Farming Wisdom",
+   "aliases": [
+    "fwis",
+    "farming_xp"
+   ],
+   "symbol": "☯",
+   "colour": "3",
+   "about": "Each 1 is +1% Farming XP.",
+   "steps": [
+    {
+     "id": "xp_boost_potion",
+     "name": "Farming XP Boost III potion",
+     "kind": "consumable",
+     "phase": "Early",
+     "items": [
+      "POTION_FARMING_XP_BOOST;3"
+     ],
+     "gain": 20,
+     "gain_text": "+20 while active (I: +5, II: +10)",
+     "have": {
+      "manual": "Farming XP Boost III active"
+     },
+     "source": "craft",
+     "ironman": "Brew it yourself (Enchanted Wheat base + Alchemy).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Farming_XP_Boost_Potion"
+    },
+    {
+     "id": "tool_wisdom",
+     "name": "Specialized farming tool",
+     "kind": "item",
+     "phase": "Early",
+     "items": [
+      "THEORETICAL_HOE_WHEAT_1"
+     ],
+     "gain": 3,
+     "gain_text": "+1 to +3 by tier",
+     "have": {
+      "item": [
+       "THEORETICAL_HOE_WHEAT_3",
+       "THEORETICAL_HOE_CARROT_3",
+       "THEORETICAL_HOE_POTATO_3",
+       "PUMPKIN_DICER_3",
+       "THEORETICAL_HOE_CANE_3",
+       "MELON_DICER_3",
+       "CACTUS_KNIFE_3",
+       "COCO_CHOPPER_3",
+       "FUNGI_CUTTER_3",
+       "THEORETICAL_HOE_WARTS_3",
+       "THEORETICAL_HOE_SUNFLOWER_3",
+       "THEORETICAL_HOE_SUNFLOWER_3",
+       "THEORETICAL_HOE_WILD_ROSE_3"
+      ]
+     },
+     "cost": {
+      "copper": 250
+     },
+     "source": "shop",
+     "ironman": "SkyMart for 250 Brass (Copper); +1 at Mk. I, +2 Mk. II, +3 Mk. III.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Specialized_Farming_Tool"
+    },
+    {
+     "id": "cultivating",
+     "name": "Cultivating X",
+     "kind": "enchant",
+     "phase": "Early",
+     "icon": "ENCHANTED_BOOK",
+     "items": [],
+     "gain": 10,
+     "gain_text": "+1 per level",
+     "levels": {
+      "max": 10,
+      "now": {
+       "enchant": "cultivating",
+       "on": [
+        "CACTUS_KNIFE",
+        "CACTUS_KNIFE_2",
+        "CACTUS_KNIFE_3",
+        "COCO_CHOPPER",
+        "COCO_CHOPPER_2",
+        "COCO_CHOPPER_3",
+        "FUNGI_CUTTER",
+        "FUNGI_CUTTER_2",
+        "FUNGI_CUTTER_3",
+        "MELON_DICER",
+        "MELON_DICER_2",
+        "MELON_DICER_3",
+        "PUMPKIN_DICER",
+        "PUMPKIN_DICER_2",
+        "PUMPKIN_DICER_3",
+        "THEORETICAL_HOE_CANE_1",
+        "THEORETICAL_HOE_CANE_2",
+        "THEORETICAL_HOE_CANE_3",
+        "THEORETICAL_HOE_CARROT_1",
+        "THEORETICAL_HOE_CARROT_2",
+        "THEORETICAL_HOE_CARROT_3",
+        "THEORETICAL_HOE_POTATO_1",
+        "THEORETICAL_HOE_POTATO_2",
+        "THEORETICAL_HOE_POTATO_3",
+        "THEORETICAL_HOE_SUNFLOWER_1",
+        "THEORETICAL_HOE_SUNFLOWER_2",
+        "THEORETICAL_HOE_SUNFLOWER_3",
+        "THEORETICAL_HOE_WARTS_1",
+        "THEORETICAL_HOE_WARTS_2",
+        "THEORETICAL_HOE_WARTS_3",
+        "THEORETICAL_HOE_WHEAT_1",
+        "THEORETICAL_HOE_WHEAT_2",
+        "THEORETICAL_HOE_WHEAT_3",
+        "THEORETICAL_HOE_WILD_ROSE_1",
+        "THEORETICAL_HOE_WILD_ROSE_2",
+        "THEORETICAL_HOE_WILD_ROSE_3",
+        "ROOKIE_HOE",
+        "ROOKIE_FARMING_AXE",
+        "BASIC_GARDENING_HOE",
+        "BASIC_GARDENING_AXE",
+        "ADVANCED_GARDENING_HOE",
+        "ADVANCED_GARDENING_AXE"
+       ]
+      },
+      "gain": 1
+     },
+     "cost": {
+      "bits": 4000
+     },
+     "source": "shop",
+     "ironman": "Cultivating I from Elizabeth for 4,000 Bits; levels itself as you farm.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Cultivating"
+    },
+    {
+     "id": "rabbit_pet",
+     "name": "Rabbit pet (Epic+ level 100)",
+     "kind": "pet",
+     "phase": "Early",
+     "icon": "PET_RABBIT",
+     "items": [
+      "PET_RABBIT"
+     ],
+     "gain": 30,
+     "gain_text": "+0.3 per level (Epic+), +25 at Rare",
+     "req": [
+      {
+       "coll": "RABBIT",
+       "min": 3
+      }
+     ],
+     "have": {
+      "pet": "RABBIT",
+      "rarity": "EPIC",
+      "min": 100
+     },
+     "source": "craft",
+     "ironman": "Craft a Common one (Raw Rabbit III), upgrade at Kat.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Rabbit_Pet"
+    },
+    {
+     "id": "agarimoo",
+     "name": "Agarimoo Artifact",
+     "kind": "accessory",
+     "phase": "Early",
+     "items": [
+      "AGARIMOO_ARTIFACT"
+     ],
+     "gain": 1,
+     "have": {
+      "item": [
+       "AGARIMOO_ARTIFACT"
+      ]
+     },
+     "source": "other",
+     "ironman": "See the wiki (Agarimoo).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Agarimoo_Artifact"
+    },
+    {
+     "id": "booster_cookie",
+     "name": "Booster Cookie",
+     "kind": "consumable",
+     "phase": "Mid",
+     "items": [
+      "BOOSTER_COOKIE"
+     ],
+     "gain": 25,
+     "have": {
+      "path": "member.profile.cookie_buff_active"
+     },
+     "source": "other",
+     "ironman": "On Ironman: from the Community Shop with gems, or as a reward; see the wiki.",
+     "note": "Booster Cookie status isn't in the profile API; tick it if active.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Booster_Cookie"
+    },
+    {
+     "id": "blessed_reforge",
+     "name": "Blessed reforge on your tool",
+     "kind": "reforge",
+     "phase": "Mid",
+     "items": [
+      "BLESSED_FRUIT"
+     ],
+     "gain": 5,
+     "gain_text": "+4 on Epic, +5 Legendary (also +13/+16 Farming Fortune)",
+     "have": {
+      "reforge": "blessed",
+      "on": [
+       "CACTUS_KNIFE",
+       "CACTUS_KNIFE_2",
+       "CACTUS_KNIFE_3",
+       "COCO_CHOPPER",
+       "COCO_CHOPPER_2",
+       "COCO_CHOPPER_3",
+       "FUNGI_CUTTER",
+       "FUNGI_CUTTER_2",
+       "FUNGI_CUTTER_3",
+       "MELON_DICER",
+       "MELON_DICER_2",
+       "MELON_DICER_3",
+       "PUMPKIN_DICER",
+       "PUMPKIN_DICER_2",
+       "PUMPKIN_DICER_3",
+       "THEORETICAL_HOE_CANE_1",
+       "THEORETICAL_HOE_CANE_2",
+       "THEORETICAL_HOE_CANE_3",
+       "THEORETICAL_HOE_CARROT_1",
+       "THEORETICAL_HOE_CARROT_2",
+       "THEORETICAL_HOE_CARROT_3",
+       "THEORETICAL_HOE_POTATO_1",
+       "THEORETICAL_HOE_POTATO_2",
+       "THEORETICAL_HOE_POTATO_3",
+       "THEORETICAL_HOE_SUNFLOWER_1",
+       "THEORETICAL_HOE_SUNFLOWER_2",
+       "THEORETICAL_HOE_SUNFLOWER_3",
+       "THEORETICAL_HOE_WARTS_1",
+       "THEORETICAL_HOE_WARTS_2",
+       "THEORETICAL_HOE_WARTS_3",
+       "THEORETICAL_HOE_WHEAT_1",
+       "THEORETICAL_HOE_WHEAT_2",
+       "THEORETICAL_HOE_WHEAT_3",
+       "THEORETICAL_HOE_WILD_ROSE_1",
+       "THEORETICAL_HOE_WILD_ROSE_2",
+       "THEORETICAL_HOE_WILD_ROSE_3"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Blessed Fruit from the Smithmonger (16 Trade Tokens), needs Mining 25 to apply.",
+     "note": "Earthy gives more Farming Fortune; Blessed is the wisdom pick.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blessed_Fruit"
+    },
+    {
+     "id": "sunny_reforge",
+     "name": "Sunny reforge on armor",
+     "kind": "reforge",
+     "phase": "Mid",
+     "items": [
+      "SUNSTONE"
+     ],
+     "gain": 24,
+     "gain_text": "+5 per Legendary piece, +6 Mythic",
+     "have": {
+      "reforge": "sunny",
+      "on": [
+       "FARM_SUIT_HELMET",
+       "FARM_SUIT_CHESTPLATE",
+       "FARM_SUIT_LEGGINGS",
+       "FARM_SUIT_BOOTS",
+       "FARM_ARMOR_HELMET",
+       "FARM_ARMOR_CHESTPLATE",
+       "FARM_ARMOR_LEGGINGS",
+       "FARM_ARMOR_BOOTS",
+       "PUMPKIN_HELMET",
+       "PUMPKIN_CHESTPLATE",
+       "PUMPKIN_LEGGINGS",
+       "PUMPKIN_BOOTS",
+       "MELON_HELMET",
+       "MELON_CHESTPLATE",
+       "MELON_LEGGINGS",
+       "MELON_BOOTS",
+       "CROPIE_HELMET",
+       "CROPIE_CHESTPLATE",
+       "CROPIE_LEGGINGS",
+       "CROPIE_BOOTS",
+       "SQUASH_HELMET",
+       "SQUASH_CHESTPLATE",
+       "SQUASH_LEGGINGS",
+       "SQUASH_BOOTS",
+       "FERMENTO_HELMET",
+       "FERMENTO_CHESTPLATE",
+       "FERMENTO_LEGGINGS",
+       "FERMENTO_BOOTS",
+       "HELIANTHUS_HELMET",
+       "HELIANTHUS_CHESTPLATE",
+       "HELIANTHUS_LEGGINGS",
+       "HELIANTHUS_BOOTS"
+      ]
+     },
+     "source": "other",
+     "ironman": "Sunstone (see the wiki), apply at the Reforge Anvil.",
+     "note": "Replaces Mossy (Farming Fortune). Only for a separate XP set.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sunstone"
+    },
+    {
+     "id": "shard_garden_wisdom",
+     "name": "Garden Wisdom X",
+     "kind": "other",
+     "phase": "Mid",
+     "items": [
+      "ATTRIBUTE_SHARD_GARDEN_WISDOM;1"
+     ],
+     "gain": 5,
+     "have": {
+      "path": "member.attributes.stacks.garden_wisdom",
+      "min": 32
+     },
+     "cost": {
+      "items": {
+       "ATTRIBUTE_SHARD_GARDEN_WISDOM;1": 32
+      }
+     },
+     "source": "other",
+     "ironman": "Hunt the shard yourself (Hunting skill: nets, traps and Fusion at the Fusion Machine), then fuse it into the attribute. Dragonfly shards.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Attributes"
+    },
+    {
+     "id": "sowledge_chip",
+     "name": "Sowledge Chip (level 20)",
+     "kind": "upgrade",
+     "phase": "Late",
+     "items": [
+      "SOWLEDGE_GARDEN_CHIP"
+     ],
+     "gain": 30,
+     "gain_text": "+1 / +1.25 / +1.5 per level by rarity",
+     "have": {
+      "manual": "Sowledge Chip at level 20"
+     },
+     "cost": {
+      "copper": 4200
+     },
+     "source": "shop",
+     "ironman": "SkyMart for 200 Brass (Copper); 21 for Legendary. Level with Sowdust.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sowledge_Chip"
+    },
+    {
+     "id": "atmospheric_filter",
+     "name": "Atmospheric Filter",
+     "kind": "accessory",
+     "phase": "Late",
+     "items": [
+      "ATMOSPHERIC_FILTER"
+     ],
+     "gain": 20,
+     "gain_text": "+20 in Summer",
+     "have": {
+      "item": [
+       "ATMOSPHERIC_FILTER"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Drops from Mites (Pests, 0.5%).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Atmospheric_Filter"
+    },
+    {
+     "id": "celestial_jar",
+     "name": "Celestial Mason Jar",
+     "kind": "consumable",
+     "phase": "Late",
+     "items": [
+      "CELESTIAL_MASON_JAR"
+     ],
+     "gain": 3,
+     "gain_text": "+3 Global Wisdom",
+     "have": {
+      "manual": "Celestial Mason Jar active"
+     },
+     "source": "other",
+     "ironman": "Mixin with a God Potion.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Celestial_Mason_Jar"
+    },
+    {
+     "id": "lunar_equipment",
+     "name": "Lunar reforge on belt and gloves",
+     "kind": "reforge",
+     "phase": "Late",
+     "items": [
+      "MOONSTONE",
+      "PELT_BELT"
+     ],
+     "gain": 8,
+     "gain_text": "+4 each on Legendary pieces",
+     "have": {
+      "reforge": "lunar",
+      "on": [
+       "PELT_BELT",
+       "GILLSPLASH_BELT",
+       "DOJO_BLACK_BELT",
+       "GILLSPLASH_GLOVES"
+      ]
+     },
+     "source": "other",
+     "ironman": "Moonstone, apply at the Reforge Anvil. Best on Pelt Belt / Gillsplash gear.",
+     "note": "Replaces Rooted on those pieces.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Moonstone"
+    },
+    {
+     "id": "zorros_cape",
+     "name": "Zorro's Cape (contests)",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "ZORROS_CAPE"
+     ],
+     "gain": 10,
+     "gain_text": "+1, doubled in contests; +10 with Lunar + recombobulator",
+     "have": {
+      "item": [
+       "ZORROS_CAPE"
+      ]
+     },
+     "source": "shop",
+     "ironman": "Chocolate Shop for 20b Chocolate.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Zorro%27s_Cape"
+    },
+    {
+     "id": "rift_necklace",
+     "name": "Rift Necklace (7+ Timecharms, Lunar, Quantum V)",
+     "kind": "equipment",
+     "phase": "Late",
+     "items": [
+      "RIFT_NECKLACE_OUTSIDE"
+     ],
+     "gain": 7,
+     "have": {
+      "item": [
+       "RIFT_NECKLACE_OUTSIDE"
+      ]
+     },
+     "source": "quest",
+     "ironman": "Secure 7 Rift Timecharms; Quantum V works on weekends with Farming Wisdom picked.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Rift_Necklace"
+    },
+    {
+     "id": "shard_echo_wisdom",
+     "name": "Echo of Wisdom X",
+     "kind": "other",
+     "phase": "End",
+     "items": [
+      "ATTRIBUTE_SHARD_ECHO_OF_WISDOM;1"
+     ],
+     "gain": 1,
+     "gain_text": "+20% to Garden Wisdom",
+     "have": {
+      "path": "member.attributes.stacks.echo_of_wisdom",
+      "min": 24
+     },
+     "cost": {
+      "items": {
+       "ATTRIBUTE_SHARD_ECHO_OF_WISDOM;1": 24
+      }
+     },
+     "source": "other",
+     "ironman": "Hunt the shard yourself (Hunting skill: nets, traps and Fusion at the Fusion Machine), then fuse it into the attribute. Wyvern shards.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Attributes"
+    },
+    {
+     "id": "shard_echo_echoes",
+     "name": "Echo of Echoes X",
+     "kind": "other",
+     "phase": "End",
+     "items": [
+      "ATTRIBUTE_SHARD_ECHO_OF_ECHOES;1"
+     ],
+     "gain": 0.5,
+     "gain_text": "+50% to Echo of Wisdom",
+     "have": {
+      "path": "member.attributes.stacks.echo_of_echoes",
+      "min": 24
+     },
+     "cost": {
+      "items": {
+       "ATTRIBUTE_SHARD_ECHO_OF_ECHOES;1": 24
+      }
+     },
+     "source": "other",
+     "ironman": "Hunt the shard yourself (Hunting skill: nets, traps and Fusion at the Fusion Machine), then fuse it into the attribute. Tiamat shards.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Attributes"
+    },
+    {
+     "id": "abicase",
+     "name": "Blue™ but Yellow Abicase",
+     "kind": "accessory",
+     "phase": "End",
+     "items": [
+      "ABICASE_BLUE_YELLOW"
+     ],
+     "gain": 1.5,
+     "have": {
+      "item": [
+       "ABICASE_BLUE_YELLOW"
+      ]
+     },
+     "source": "other",
+     "ironman": "Abiphone case; see the wiki.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blue%E2%84%A2_but_Yellow_Abicase"
+    },
+    {
+     "id": "fruit_bowl",
+     "name": "Fruit Bowl (complete)",
+     "kind": "item",
+     "phase": "End",
+     "items": [
+      "FRUIT_BOWL"
+     ],
+     "gain": 1,
+     "have": {
+      "manual": "Fruit Bowl completed"
+     },
+     "source": "other",
+     "ironman": "Garden visitor reward (0.2%); collect every fruit profile name.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fruit_Bowl"
+    },
+    {
+     "id": "magic_8_ball",
+     "name": "Magic 8 Ball (\"It is certain.\")",
+     "kind": "accessory",
+     "phase": "End",
+     "items": [
+      "MAGIC_8_BALL"
+     ],
+     "gain": 1,
+     "have": {
+      "item": [
+       "MAGIC_8_BALL"
+      ]
+     },
+     "source": "other",
+     "ironman": "See the wiki.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Magic_8_Ball"
+    },
+    {
+     "id": "moldy_bread",
+     "name": "Very Moldy Bread x5 (+ active)",
+     "kind": "consumable",
+     "phase": "End",
+     "items": [
+      "VERY_MOLDY_BREAD"
+     ],
+     "gain": 35,
+     "gain_text": "+5 forever, +30 for 60 min",
+     "have": {
+      "manual": "Ate 5 Very Moldy Bread"
+     },
+     "source": "other",
+     "ironman": "Not Very Moldy Bread evolves into Very Moldy Bread at +30; eat 5 for +1 each permanently.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Very_Moldy_Bread"
+    }
+   ]
+  },
+  {
+   "id": "bonus_pest_chance",
+   "name": "Bonus Pest Chance",
+   "aliases": [
+    "bpc",
+    "pest_chance"
+   ],
+   "symbol": "ൠ",
+   "colour": "2",
+   "about": "Each 100 spawns one more Pest at once, and lets one more Pest sit before your fortune drops.",
+   "steps": [
+    {
+     "id": "pesthunter_badge",
+     "name": "Pesthunter Badge",
+     "kind": "accessory",
+     "phase": "Early",
+     "items": [
+      "PESTHUNTER_BADGE"
+     ],
+     "slot": "acc:pesthunter",
+     "gain": 20,
+     "have": {
+      "item": [
+       "PESTHUNTER_BADGE",
+       "PESTHUNTER_RING",
+       "PESTHUNTER_ARTIFACT",
+       "PESTHUNTER_RELIC"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Pesthunter Phillip for 25 Pests.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pesthunter_Badge"
+    },
+    {
+     "id": "pesthunter_equipment",
+     "name": "Pesthunter's Necklace, Belt, Gloves",
+     "kind": "equipment",
+     "phase": "Early",
+     "items": [
+      "PESTHUNTERS_NECKLACE",
+      "PESTHUNTERS_BELT",
+      "PESTHUNTERS_GLOVES"
+     ],
+     "gain": 15,
+     "gain_text": "+5 each",
+     "have": {
+      "item": [
+       "PESTHUNTERS_NECKLACE",
+       "PESTHUNTERS_BELT",
+       "PESTHUNTERS_GLOVES"
+      ],
+      "min": 3
+     },
+     "source": "npc",
+     "ironman": "Pesthunter Phillip: 40 / 40 / 100 Pests.",
+     "note": "Swap them in for pest hunting; the Blossom set is better for crops.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pesthunter%27s_Necklace"
+    },
+    {
+     "id": "tater_armor",
+     "name": "Tater Armor",
+     "kind": "armor",
+     "phase": "Early",
+     "items": [
+      "MELON_HELMET",
+      "MELON_CHESTPLATE",
+      "MELON_LEGGINGS",
+      "MELON_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 40,
+     "have": {
+      "item": [
+       "MELON_HELMET",
+       "MELON_CHESTPLATE",
+       "MELON_LEGGINGS",
+       "MELON_BOOTS",
+       "CROPIE_HELMET",
+       "CROPIE_CHESTPLATE",
+       "CROPIE_LEGGINGS",
+       "CROPIE_BOOTS",
+       "SQUASH_HELMET",
+       "SQUASH_CHESTPLATE",
+       "SQUASH_LEGGINGS",
+       "SQUASH_BOOTS",
+       "FERMENTO_HELMET",
+       "FERMENTO_CHESTPLATE",
+       "FERMENTO_LEGGINGS",
+       "FERMENTO_BOOTS",
+       "HELIANTHUS_HELMET",
+       "HELIANTHUS_CHESTPLATE",
+       "HELIANTHUS_LEGGINGS",
+       "HELIANTHUS_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "craft",
+     "ironman": "Farming armor line (see Farming Fortune).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tater_Armor"
+    },
+    {
+     "id": "pesthunter_ring",
+     "name": "Pesthunter Ring",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "PESTHUNTER_RING"
+     ],
+     "slot": "acc:pesthunter",
+     "gain": 20,
+     "have": {
+      "item": [
+       "PESTHUNTER_RING",
+       "PESTHUNTER_ARTIFACT",
+       "PESTHUNTER_RELIC"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Phillip: Badge + 50 Pests.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pesthunter_Badge"
+    },
+    {
+     "id": "cropie_armor",
+     "name": "Cropie Armor",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "CROPIE_HELMET",
+      "CROPIE_CHESTPLATE",
+      "CROPIE_LEGGINGS",
+      "CROPIE_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 10,
+     "have": {
+      "item": [
+       "CROPIE_HELMET",
+       "CROPIE_CHESTPLATE",
+       "CROPIE_LEGGINGS",
+       "CROPIE_BOOTS",
+       "SQUASH_HELMET",
+       "SQUASH_CHESTPLATE",
+       "SQUASH_LEGGINGS",
+       "SQUASH_BOOTS",
+       "FERMENTO_HELMET",
+       "FERMENTO_CHESTPLATE",
+       "FERMENTO_LEGGINGS",
+       "FERMENTO_BOOTS",
+       "HELIANTHUS_HELMET",
+       "HELIANTHUS_CHESTPLATE",
+       "HELIANTHUS_LEGGINGS",
+       "HELIANTHUS_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "craft",
+     "ironman": "See Farming Fortune.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Cropie_Armor"
+    },
+    {
+     "id": "pest_vest",
+     "name": "Pest Vest",
+     "kind": "equipment",
+     "phase": "Mid",
+     "items": [
+      "PEST_VEST"
+     ],
+     "gain": 10,
+     "have": {
+      "item": [
+       "PEST_VEST"
+      ]
+     },
+     "cost": {
+      "pelts": 250
+     },
+     "source": "npc",
+     "ironman": "Talbot (Hunting) for 250 Pelts.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pest_Vest"
+    },
+    {
+     "id": "larva",
+     "name": "Wriggling Larva x5",
+     "kind": "consumable",
+     "phase": "Mid",
+     "items": [
+      "WRIGGLING_LARVA"
+     ],
+     "gain": 10,
+     "gain_text": "+2 each",
+     "levels": {
+      "max": 5,
+      "now": {
+       "path": "member.garden_player_data.larva_consumed"
+      },
+      "gain": 2
+     },
+     "source": "drop",
+     "ironman": "Drops from Moths (Pests, 1%). Eat 5.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wriggling_Larva"
+    },
+    {
+     "id": "pesterminator",
+     "name": "Pesterminator VI on all armor",
+     "kind": "enchant",
+     "phase": "Mid",
+     "icon": "ENCHANTED_BOOK",
+     "items": [
+      "PESTHUNTING_GUIDE"
+     ],
+     "gain": 24,
+     "gain_text": "+1 per level per piece",
+     "have": {
+      "enchant": "pesterminator",
+      "on": [
+       "FARM_SUIT_HELMET",
+       "FARM_SUIT_CHESTPLATE",
+       "FARM_SUIT_LEGGINGS",
+       "FARM_SUIT_BOOTS",
+       "FARM_ARMOR_HELMET",
+       "FARM_ARMOR_CHESTPLATE",
+       "FARM_ARMOR_LEGGINGS",
+       "FARM_ARMOR_BOOTS",
+       "PUMPKIN_HELMET",
+       "PUMPKIN_CHESTPLATE",
+       "PUMPKIN_LEGGINGS",
+       "PUMPKIN_BOOTS",
+       "MELON_HELMET",
+       "MELON_CHESTPLATE",
+       "MELON_LEGGINGS",
+       "MELON_BOOTS",
+       "CROPIE_HELMET",
+       "CROPIE_CHESTPLATE",
+       "CROPIE_LEGGINGS",
+       "CROPIE_BOOTS",
+       "SQUASH_HELMET",
+       "SQUASH_CHESTPLATE",
+       "SQUASH_LEGGINGS",
+       "SQUASH_BOOTS",
+       "FERMENTO_HELMET",
+       "FERMENTO_CHESTPLATE",
+       "FERMENTO_LEGGINGS",
+       "FERMENTO_BOOTS",
+       "HELIANTHUS_HELMET",
+       "HELIANTHUS_CHESTPLATE",
+       "HELIANTHUS_LEGGINGS",
+       "HELIANTHUS_BOOTS"
+      ],
+      "min": 6
+     },
+     "source": "drop",
+     "ironman": "See Farming Fortune.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pesterminator"
+    },
+    {
+     "id": "squash_armor",
+     "name": "Squash Armor",
+     "kind": "armor",
+     "phase": "Mid",
+     "items": [
+      "SQUASH_HELMET",
+      "SQUASH_CHESTPLATE",
+      "SQUASH_LEGGINGS",
+      "SQUASH_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 10,
+     "have": {
+      "item": [
+       "SQUASH_HELMET",
+       "SQUASH_CHESTPLATE",
+       "SQUASH_LEGGINGS",
+       "SQUASH_BOOTS",
+       "FERMENTO_HELMET",
+       "FERMENTO_CHESTPLATE",
+       "FERMENTO_LEGGINGS",
+       "FERMENTO_BOOTS",
+       "HELIANTHUS_HELMET",
+       "HELIANTHUS_CHESTPLATE",
+       "HELIANTHUS_LEGGINGS",
+       "HELIANTHUS_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "craft",
+     "ironman": "See Farming Fortune.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Squash_Armor"
+    },
+    {
+     "id": "pesthunter_artifact",
+     "name": "Pesthunter Artifact",
+     "kind": "accessory",
+     "phase": "Mid",
+     "items": [
+      "PESTHUNTER_ARTIFACT"
+     ],
+     "slot": "acc:pesthunter",
+     "gain": 20,
+     "have": {
+      "item": [
+       "PESTHUNTER_ARTIFACT",
+       "PESTHUNTER_RELIC"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Phillip: Ring + 100 Pests.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pesthunter_Badge"
+    },
+    {
+     "id": "mosquito_pet",
+     "name": "Mosquito pet (level 100)",
+     "kind": "pet",
+     "phase": "Late",
+     "icon": "PET_MOSQUITO",
+     "items": [
+      "PET_MOSQUITO"
+     ],
+     "gain": 50,
+     "gain_text": "+0.5 per level",
+     "have": {
+      "pet": "MOSQUITO",
+      "rarity": "EPIC",
+      "min": 100
+     },
+     "source": "craft",
+     "ironman": "Craft a Common one (Spider Slayer VII), upgrade at Kat.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Mosquito_Pet"
+    },
+    {
+     "id": "brown_bandana",
+     "name": "Brown Bandana (pet item)",
+     "kind": "item",
+     "phase": "Late",
+     "items": [
+      "BROWN_BANDANA"
+     ],
+     "gain": 45,
+     "gain_text": "+0.2 per Pest bestiary tier (+45 maxed)",
+     "have": {
+      "item": [
+       "BROWN_BANDANA"
+      ]
+     },
+     "cost": {
+      "pelts": 200
+     },
+     "source": "npc",
+     "ironman": "Talbot for 200 Pelts.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Brown_Bandana"
+    },
+    {
+     "id": "fermento_armor",
+     "name": "Fermento Armor",
+     "kind": "armor",
+     "phase": "Late",
+     "items": [
+      "FERMENTO_HELMET",
+      "FERMENTO_CHESTPLATE",
+      "FERMENTO_LEGGINGS",
+      "FERMENTO_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 10,
+     "have": {
+      "item": [
+       "FERMENTO_HELMET",
+       "FERMENTO_CHESTPLATE",
+       "FERMENTO_LEGGINGS",
+       "FERMENTO_BOOTS",
+       "HELIANTHUS_HELMET",
+       "HELIANTHUS_CHESTPLATE",
+       "HELIANTHUS_LEGGINGS",
+       "HELIANTHUS_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "craft",
+     "ironman": "See Farming Fortune.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fermento_Armor"
+    },
+    {
+     "id": "pesthunter_relic",
+     "name": "Pesthunter Relic",
+     "kind": "accessory",
+     "phase": "Late",
+     "items": [
+      "PESTHUNTER_RELIC"
+     ],
+     "slot": "acc:pesthunter",
+     "gain": 20,
+     "have": {
+      "item": [
+       "PESTHUNTER_RELIC"
+      ]
+     },
+     "source": "npc",
+     "ironman": "Phillip: Artifact + 200 Pests.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Pesthunter_Badge"
+    },
+    {
+     "id": "helianthus_armor",
+     "name": "Helianthus Armor",
+     "kind": "armor",
+     "phase": "Late",
+     "items": [
+      "HELIANTHUS_HELMET",
+      "HELIANTHUS_CHESTPLATE",
+      "HELIANTHUS_LEGGINGS",
+      "HELIANTHUS_BOOTS"
+     ],
+     "slot": "armor",
+     "gain": 10,
+     "have": {
+      "item": [
+       "HELIANTHUS_HELMET",
+       "HELIANTHUS_CHESTPLATE",
+       "HELIANTHUS_LEGGINGS",
+       "HELIANTHUS_BOOTS"
+      ],
+      "min": 4
+     },
+     "source": "craft",
+     "ironman": "See Farming Fortune.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Helianthus_Armor"
+    },
+    {
+     "id": "vermin_chip",
+     "name": "Vermin Vaporizer Chip (level 20)",
+     "kind": "upgrade",
+     "phase": "Late",
+     "items": [
+      "VERMIN_VAPORIZER_GARDEN_CHIP"
+     ],
+     "gain": 100,
+     "gain_text": "+5 per level",
+     "have": {
+      "manual": "Vermin Vaporizer Chip at level 20"
+     },
+     "source": "drop",
+     "ironman": "Drops from Dragonflies (Pests, 2%). Level with Sowdust.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Vermin_Vaporizer_Chip"
+    },
+    {
+     "id": "shard_bpc",
+     "name": "Bonus Pest Chance X",
+     "kind": "other",
+     "phase": "End",
+     "items": [
+      "ATTRIBUTE_SHARD_BONUS_PEST_CHANCE;1"
+     ],
+     "gain": 10,
+     "have": {
+      "path": "member.attributes.stacks.bonus_pest_chance",
+      "min": 64
+     },
+     "cost": {
+      "items": {
+       "ATTRIBUTE_SHARD_BONUS_PEST_CHANCE;1": 64
+      }
+     },
+     "source": "other",
+     "ironman": "Hunt the shard yourself (Hunting skill: nets, traps and Fusion at the Fusion Machine), then fuse it into the attribute. Keeled Slug shards.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Attributes"
+    },
+    {
+     "id": "mantid_reforge",
+     "name": "Mantid reforge on armor",
+     "kind": "reforge",
+     "phase": "End",
+     "items": [
+      "MANTID_CLAW"
+     ],
+     "gain": 10,
+     "gain_text": "+2.5 per Mythic piece (+0.25 per Pest killed for 10 min, up to +5)",
+     "have": {
+      "reforge": "mantid",
+      "on": [
+       "FARM_SUIT_HELMET",
+       "FARM_SUIT_CHESTPLATE",
+       "FARM_SUIT_LEGGINGS",
+       "FARM_SUIT_BOOTS",
+       "FARM_ARMOR_HELMET",
+       "FARM_ARMOR_CHESTPLATE",
+       "FARM_ARMOR_LEGGINGS",
+       "FARM_ARMOR_BOOTS",
+       "PUMPKIN_HELMET",
+       "PUMPKIN_CHESTPLATE",
+       "PUMPKIN_LEGGINGS",
+       "PUMPKIN_BOOTS",
+       "MELON_HELMET",
+       "MELON_CHESTPLATE",
+       "MELON_LEGGINGS",
+       "MELON_BOOTS",
+       "CROPIE_HELMET",
+       "CROPIE_CHESTPLATE",
+       "CROPIE_LEGGINGS",
+       "CROPIE_BOOTS",
+       "SQUASH_HELMET",
+       "SQUASH_CHESTPLATE",
+       "SQUASH_LEGGINGS",
+       "SQUASH_BOOTS",
+       "FERMENTO_HELMET",
+       "FERMENTO_CHESTPLATE",
+       "FERMENTO_LEGGINGS",
+       "FERMENTO_BOOTS",
+       "HELIANTHUS_HELMET",
+       "HELIANTHUS_CHESTPLATE",
+       "HELIANTHUS_LEGGINGS",
+       "HELIANTHUS_BOOTS"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Mantid Claw drops from Praying Mantis (2%).",
+     "note": "Replaces Mossy, so only for a pest set.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Mantid_Claw"
+    },
+    {
+     "id": "squeaky_reforge",
+     "name": "Squeaky reforge on pest equipment",
+     "kind": "reforge",
+     "phase": "End",
+     "items": [
+      "SQUEAKY_TOY"
+     ],
+     "gain": 6.5,
+     "gain_text": "+1.5 each on 3 Pesthunter pieces, +2 on a Legendary Pest Vest",
+     "have": {
+      "reforge": "squeaky",
+      "on": [
+       "PESTHUNTERS_NECKLACE",
+       "PESTHUNTERS_BELT",
+       "PESTHUNTERS_GLOVES",
+       "PEST_VEST"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Squeaky Toy drops from Field Mice (5%).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Squeaky_Toy"
+    },
+    {
+     "id": "sprayonator",
+     "name": "Sprayonator spray",
+     "kind": "consumable",
+     "phase": "End",
+     "items": [
+      "SPRAYONATOR"
+     ],
+     "gain": 75,
+     "gain_text": "+25 / +50 / +75 in the sprayed plot",
+     "have": {
+      "item": [
+       "SPRAYONATOR"
+      ]
+     },
+     "source": "shop",
+     "ironman": "Sprayonator from SkyMart / Phillip; Juicy and Salty sprays are stronger.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sprayonator"
+    },
+    {
+     "id": "stinky_cheese",
+     "name": "Douce Pluie de Stinky Cheese potion",
+     "kind": "consumable",
+     "phase": "End",
+     "icon": "POTION",
+     "items": [],
+     "gain": 20,
+     "gain_text": "+20 while active",
+     "have": {
+      "manual": "Stinky Cheese potion active"
+     },
+     "source": "craft",
+     "ironman": "Brew it yourself.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Douce_Pluie_de_Stinky_Cheese_Potion"
+    }
+   ]
+  }
+ ]
+}
