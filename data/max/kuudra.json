@@ -1,0 +1,4865 @@
+{
+ "v": 1,
+ "skill": "kuudra",
+ "name": "Kuudra",
+ "kind": "activity",
+ "icon": "KUUDRA_INFERNAL_TIER_KEY",
+ "aliases": [
+  "kuu",
+  "crimson"
+ ],
+ "updated": "2026-12-12",
+ "sources": [
+  [
+   "Wiki: Kuudra",
+   "https://hypixelskyblock.minecraft.wiki/w/Kuudra"
+  ],
+  [
+   "Wiki: Kuudra loot",
+   "https://hypixelskyblock.minecraft.wiki/w/Kuudra/Loot"
+  ],
+  [
+   "Wiki: Crimson Armor (star + prestige costs)",
+   "https://hypixelskyblock.minecraft.wiki/w/Crimson_Armor"
+  ],
+  [
+   "Wiki: Attributes",
+   "https://hypixelskyblock.minecraft.wiki/w/Attributes"
+  ]
+ ],
+ "options": [
+  {
+   "id": "tier",
+   "name": "Tier",
+   "choices": [
+    {
+     "id": "basic",
+     "name": "Basic"
+    },
+    {
+     "id": "hot",
+     "name": "Hot"
+    },
+    {
+     "id": "burning",
+     "name": "Burning"
+    },
+    {
+     "id": "fiery",
+     "name": "Fiery"
+    },
+    {
+     "id": "infernal",
+     "name": "Infernal"
+    }
+   ]
+  },
+  {
+   "id": "role",
+   "name": "Role",
+   "choices": [
+    {
+     "id": "archer",
+     "name": "Archer (Terror)"
+    },
+    {
+     "id": "mage",
+     "name": "Mage (Aurora)"
+    },
+    {
+     "id": "melee",
+     "name": "Melee (Crimson)"
+    },
+    {
+     "id": "tank",
+     "name": "Tank (Fervor)"
+    },
+    {
+     "id": "support",
+     "name": "Support (Hollow)"
+    }
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "kuudra_setup",
+   "name": "Kuudra setup",
+   "aliases": [
+    "kuudra gear",
+    "kuudra"
+   ],
+   "symbol": "♨",
+   "colour": "6",
+   "about": "Everything to go from Basic to Infernal Kuudra: unlocks, keys, armor prestiges and stars, weapons, pets, accessories, enchants and attributes, in order.",
+   "phases": [
+    "Basic",
+    "Hot",
+    "Burning",
+    "Fiery",
+    "Infernal"
+   ],
+   "steps": [
+    {
+     "id": "main_quest",
+     "name": "Crimson Isle main quest up to Kuudra",
+     "kind": "other",
+     "gain_text": "Unlocks Kuudra (Basic tier)",
+     "have": {
+      "any": [
+       {
+        "path": "member.nether_island_player_data.kuudra_completed_tiers.none",
+        "min": 1
+       },
+       {
+        "manual": "Finished the faction storyline that sends you to fight Kuudra"
+       }
+      ]
+     },
+     "source": "quest",
+     "ironman": "Join the Mage or Barbarian faction and follow the main questline; the last quest sends you to the Forgotten Skull to fight Kuudra.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Crimson_Isle_Main_Questline",
+     "gain": 0,
+     "phase": "Basic",
+     "only": {
+      "tier": [
+       "basic",
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "combat_22",
+     "name": "Combat 22",
+     "kind": "level",
+     "gain_text": "Needed to wear any Kuudra gear",
+     "have": {
+      "skill": "COMBAT",
+      "min": 22
+     },
+     "source": "level",
+     "ironman": "Level Combat anywhere; Crimson Isle mobs and faction quests are good on the way.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Combat",
+     "gain": 0,
+     "phase": "Basic",
+     "only": {
+      "tier": [
+       "basic",
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "key_basic",
+     "name": "Kuudra Key",
+     "kind": "consumable",
+     "items": [
+      "KUUDRA_TIER_KEY"
+     ],
+     "gain_text": "Opens the paid chest: armor, Teeth and books only come from it",
+     "have": {
+      "item": [
+       "KUUDRA_TIER_KEY"
+      ]
+     },
+     "cost": {
+      "coins": 200000,
+      "items": {
+       "ENCHANTED_MYCELIUM": 2,
+       "NETHER_STAR": 2
+      }
+     },
+     "source": "shop",
+     "ironman": "Mage Emissary sells it for 200,000 coins, 2 Enchanted Mycelium and 2 Nether Stars (Barbarian Emissary: Enchanted Red Sand instead). Up to 20% cheaper with reputation. Also crafted from 4 keys of the tier below, Crimson Isle miniboss drops (Basic/Hot) and lava treasure fishing.",
+     "note": "One key per run you want loot from. Coins are the Ironman bottleneck here.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Kuudra_Key",
+     "gain": 0,
+     "phase": "Basic",
+     "only": {
+      "tier": [
+       "basic",
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "lava_rod",
+     "name": "Lava fishing rod (Magma Rod)",
+     "kind": "item",
+     "items": [
+      "MAGMA_ROD",
+      "INFERNO_ROD",
+      "HELLFIRE_ROD"
+     ],
+     "icon": "MAGMA_ROD",
+     "gain_text": "Fishes up supply crates and fuel cells faster than Elle's rod",
+     "have": {
+      "item": [
+       "MAGMA_ROD",
+       "INFERNO_ROD",
+       "HELLFIRE_ROD"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft at Magmafish IV collection from sticks and 10 Silver Magmafish (Crimson Isle lava fishing).",
+     "note": "Elle sells a basic lava rod in the run's Perk Shop if you have none.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Magma_Rod",
+     "gain": 0,
+     "phase": "Basic",
+     "only": {
+      "tier": [
+       "basic",
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "terror_basic",
+     "name": "Terror Armor (Basic)",
+     "kind": "armor",
+     "items": [
+      "TERROR_HELMET",
+      "TERROR_CHESTPLATE",
+      "TERROR_LEGGINGS",
+      "TERROR_BOOTS"
+     ],
+     "slot": "armor:terror",
+     "adds": {
+      "crit_damage": 200,
+      "defense": 210,
+      "intelligence": 30,
+      "health": 725,
+      "speed": 48
+     },
+     "gain_text": "4 pieces: Hydra Strike: arrow hits stack up to +6% damage each (4 pieces)",
+     "have": {
+      "item": [
+       "TERROR_HELMET",
+       "TERROR_CHESTPLATE",
+       "TERROR_LEGGINGS",
+       "TERROR_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 22
+      },
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.none",
+       "min": 1
+      }
+     ],
+     "source": "drop",
+     "ironman": "Paid chest drop from any Kuudra tier, about 4% per piece per chest. Wear needs Combat 22 and one Basic clear.",
+     "note": "Any tier drops Basic pieces; you prestige them up yourself. Mixed sets work (2+ pieces give the tiered bonus).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Terror_Armor",
+     "gain": 0,
+     "phase": "Basic",
+     "only": {
+      "tier": [
+       "basic",
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "archer"
+      ]
+     }
+    },
+    {
+     "id": "terror_basic_stars",
+     "name": "Terror Armor: 10 stars",
+     "kind": "upgrade",
+     "items": [
+      "TERROR_HELMET",
+      "TERROR_CHESTPLATE",
+      "TERROR_LEGGINGS",
+      "TERROR_BOOTS"
+     ],
+     "slot": "armor:terror",
+     "gain_text": "+2% stats per star; 10 stars unlocks the next prestige",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "HOT_TERROR_HELMET",
+         "HOT_TERROR_CHESTPLATE",
+         "HOT_TERROR_LEGGINGS",
+         "HOT_TERROR_BOOTS",
+         "BURNING_TERROR_HELMET",
+         "BURNING_TERROR_CHESTPLATE",
+         "BURNING_TERROR_LEGGINGS",
+         "BURNING_TERROR_BOOTS",
+         "FIERY_TERROR_HELMET",
+         "FIERY_TERROR_CHESTPLATE",
+         "FIERY_TERROR_LEGGINGS",
+         "FIERY_TERROR_BOOTS",
+         "INFERNAL_TERROR_HELMET",
+         "INFERNAL_TERROR_CHESTPLATE",
+         "INFERNAL_TERROR_LEGGINGS",
+         "INFERNAL_TERROR_BOOTS"
+        ],
+        "min": 4
+       },
+       {
+        "attr": "upgrade_level",
+        "on": [
+         "TERROR_HELMET",
+         "TERROR_CHESTPLATE",
+         "TERROR_LEGGINGS",
+         "TERROR_BOOTS"
+        ],
+        "min": 10
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_CRIMSON": 2220,
+       "HEAVY_PEARL": 36
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Essence Crafting at a blacksmith: 555 Crimson Essence and 9 Heavy Pearls per piece for stars 1-10. Heavy Pearls: The Matriarch (up to 15 a day with Matriarch's Perfume) or Crimson Isle lava treasure fishing.",
+     "note": "Ticked when one piece reaches 10 stars or you own the next tier; star all four before prestiging.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Star_Upgrades",
+     "gain": 0,
+     "phase": "Basic",
+     "only": {
+      "tier": [
+       "basic",
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "archer"
+      ]
+     }
+    },
+    {
+     "id": "aurora_basic",
+     "name": "Aurora Armor (Basic)",
+     "kind": "armor",
+     "items": [
+      "AURORA_HELMET",
+      "AURORA_CHESTPLATE",
+      "AURORA_LEGGINGS",
+      "AURORA_BOOTS"
+     ],
+     "slot": "armor:aurora",
+     "adds": {
+      "intelligence": 800,
+      "health": 725,
+      "defense": 210,
+      "ability_damage": 16
+     },
+     "gain_text": "4 pieces: Arcane Energy: magic hits build stacks for homing missiles",
+     "have": {
+      "item": [
+       "AURORA_HELMET",
+       "AURORA_CHESTPLATE",
+       "AURORA_LEGGINGS",
+       "AURORA_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 22
+      },
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.none",
+       "min": 1
+      }
+     ],
+     "source": "drop",
+     "ironman": "Paid chest drop from any Kuudra tier, about 4% per piece per chest. Wear needs Combat 22 and one Basic clear.",
+     "note": "Any tier drops Basic pieces; you prestige them up yourself. Mixed sets work (2+ pieces give the tiered bonus).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Aurora_Armor",
+     "gain": 0,
+     "phase": "Basic",
+     "only": {
+      "tier": [
+       "basic",
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "mage"
+      ]
+     }
+    },
+    {
+     "id": "aurora_basic_stars",
+     "name": "Aurora Armor: 10 stars",
+     "kind": "upgrade",
+     "items": [
+      "AURORA_HELMET",
+      "AURORA_CHESTPLATE",
+      "AURORA_LEGGINGS",
+      "AURORA_BOOTS"
+     ],
+     "slot": "armor:aurora",
+     "gain_text": "+2% stats per star; 10 stars unlocks the next prestige",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "HOT_AURORA_HELMET",
+         "HOT_AURORA_CHESTPLATE",
+         "HOT_AURORA_LEGGINGS",
+         "HOT_AURORA_BOOTS",
+         "BURNING_AURORA_HELMET",
+         "BURNING_AURORA_CHESTPLATE",
+         "BURNING_AURORA_LEGGINGS",
+         "BURNING_AURORA_BOOTS",
+         "FIERY_AURORA_HELMET",
+         "FIERY_AURORA_CHESTPLATE",
+         "FIERY_AURORA_LEGGINGS",
+         "FIERY_AURORA_BOOTS",
+         "INFERNAL_AURORA_HELMET",
+         "INFERNAL_AURORA_CHESTPLATE",
+         "INFERNAL_AURORA_LEGGINGS",
+         "INFERNAL_AURORA_BOOTS"
+        ],
+        "min": 4
+       },
+       {
+        "attr": "upgrade_level",
+        "on": [
+         "AURORA_HELMET",
+         "AURORA_CHESTPLATE",
+         "AURORA_LEGGINGS",
+         "AURORA_BOOTS"
+        ],
+        "min": 10
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_CRIMSON": 2220,
+       "HEAVY_PEARL": 36
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Essence Crafting at a blacksmith: 555 Crimson Essence and 9 Heavy Pearls per piece for stars 1-10. Heavy Pearls: The Matriarch (up to 15 a day with Matriarch's Perfume) or Crimson Isle lava treasure fishing.",
+     "note": "Ticked when one piece reaches 10 stars or you own the next tier; star all four before prestiging.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Star_Upgrades",
+     "gain": 0,
+     "phase": "Basic",
+     "only": {
+      "tier": [
+       "basic",
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "mage"
+      ]
+     }
+    },
+    {
+     "id": "crimson_basic",
+     "name": "Crimson Armor (Basic)",
+     "kind": "armor",
+     "items": [
+      "CRIMSON_HELMET",
+      "CRIMSON_CHESTPLATE",
+      "CRIMSON_LEGGINGS",
+      "CRIMSON_BOOTS"
+     ],
+     "slot": "armor:crimson",
+     "adds": {
+      "strength": 120,
+      "crit_damage": 80,
+      "defense": 210,
+      "health": 725,
+      "intelligence": 30
+     },
+     "gain_text": "4 pieces: Dominus: melee hits stack swing range, swipe at 10 stacks",
+     "have": {
+      "item": [
+       "CRIMSON_HELMET",
+       "CRIMSON_CHESTPLATE",
+       "CRIMSON_LEGGINGS",
+       "CRIMSON_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 22
+      },
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.none",
+       "min": 1
+      }
+     ],
+     "source": "drop",
+     "ironman": "Paid chest drop from any Kuudra tier, about 4% per piece per chest. Wear needs Combat 22 and one Basic clear.",
+     "note": "Any tier drops Basic pieces; you prestige them up yourself. Mixed sets work (2+ pieces give the tiered bonus).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Crimson_Armor",
+     "gain": 0,
+     "phase": "Basic",
+     "only": {
+      "tier": [
+       "basic",
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "melee"
+      ]
+     }
+    },
+    {
+     "id": "crimson_basic_stars",
+     "name": "Crimson Armor: 10 stars",
+     "kind": "upgrade",
+     "items": [
+      "CRIMSON_HELMET",
+      "CRIMSON_CHESTPLATE",
+      "CRIMSON_LEGGINGS",
+      "CRIMSON_BOOTS"
+     ],
+     "slot": "armor:crimson",
+     "gain_text": "+2% stats per star; 10 stars unlocks the next prestige",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "HOT_CRIMSON_HELMET",
+         "HOT_CRIMSON_CHESTPLATE",
+         "HOT_CRIMSON_LEGGINGS",
+         "HOT_CRIMSON_BOOTS",
+         "BURNING_CRIMSON_HELMET",
+         "BURNING_CRIMSON_CHESTPLATE",
+         "BURNING_CRIMSON_LEGGINGS",
+         "BURNING_CRIMSON_BOOTS",
+         "FIERY_CRIMSON_HELMET",
+         "FIERY_CRIMSON_CHESTPLATE",
+         "FIERY_CRIMSON_LEGGINGS",
+         "FIERY_CRIMSON_BOOTS",
+         "INFERNAL_CRIMSON_HELMET",
+         "INFERNAL_CRIMSON_CHESTPLATE",
+         "INFERNAL_CRIMSON_LEGGINGS",
+         "INFERNAL_CRIMSON_BOOTS"
+        ],
+        "min": 4
+       },
+       {
+        "attr": "upgrade_level",
+        "on": [
+         "CRIMSON_HELMET",
+         "CRIMSON_CHESTPLATE",
+         "CRIMSON_LEGGINGS",
+         "CRIMSON_BOOTS"
+        ],
+        "min": 10
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_CRIMSON": 2220,
+       "HEAVY_PEARL": 36
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Essence Crafting at a blacksmith: 555 Crimson Essence and 9 Heavy Pearls per piece for stars 1-10. Heavy Pearls: The Matriarch (up to 15 a day with Matriarch's Perfume) or Crimson Isle lava treasure fishing.",
+     "note": "Ticked when one piece reaches 10 stars or you own the next tier; star all four before prestiging.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Star_Upgrades",
+     "gain": 0,
+     "phase": "Basic",
+     "only": {
+      "tier": [
+       "basic",
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "melee"
+      ]
+     }
+    },
+    {
+     "id": "fervor_basic",
+     "name": "Fervor Armor (Basic)",
+     "kind": "armor",
+     "items": [
+      "FERVOR_HELMET",
+      "FERVOR_CHESTPLATE",
+      "FERVOR_LEGGINGS",
+      "FERVOR_BOOTS"
+     ],
+     "slot": "armor:fervor",
+     "adds": {
+      "true_defense": 20,
+      "intelligence": 30,
+      "health": 815,
+      "defense": 440
+     },
+     "gain_text": "4 pieces: Fervor + Intimidate: pulls aggro, Ground Pound scales with EHP",
+     "have": {
+      "item": [
+       "FERVOR_HELMET",
+       "FERVOR_CHESTPLATE",
+       "FERVOR_LEGGINGS",
+       "FERVOR_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 22
+      },
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.none",
+       "min": 1
+      }
+     ],
+     "source": "drop",
+     "ironman": "Paid chest drop from any Kuudra tier, about 4% per piece per chest. Wear needs Combat 22 and one Basic clear.",
+     "note": "Any tier drops Basic pieces; you prestige them up yourself. Mixed sets work (2+ pieces give the tiered bonus).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fervor_Armor",
+     "gain": 0,
+     "phase": "Basic",
+     "only": {
+      "tier": [
+       "basic",
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "tank"
+      ]
+     }
+    },
+    {
+     "id": "fervor_basic_stars",
+     "name": "Fervor Armor: 10 stars",
+     "kind": "upgrade",
+     "items": [
+      "FERVOR_HELMET",
+      "FERVOR_CHESTPLATE",
+      "FERVOR_LEGGINGS",
+      "FERVOR_BOOTS"
+     ],
+     "slot": "armor:fervor",
+     "gain_text": "+2% stats per star; 10 stars unlocks the next prestige",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "HOT_FERVOR_HELMET",
+         "HOT_FERVOR_CHESTPLATE",
+         "HOT_FERVOR_LEGGINGS",
+         "HOT_FERVOR_BOOTS",
+         "BURNING_FERVOR_HELMET",
+         "BURNING_FERVOR_CHESTPLATE",
+         "BURNING_FERVOR_LEGGINGS",
+         "BURNING_FERVOR_BOOTS",
+         "FIERY_FERVOR_HELMET",
+         "FIERY_FERVOR_CHESTPLATE",
+         "FIERY_FERVOR_LEGGINGS",
+         "FIERY_FERVOR_BOOTS",
+         "INFERNAL_FERVOR_HELMET",
+         "INFERNAL_FERVOR_CHESTPLATE",
+         "INFERNAL_FERVOR_LEGGINGS",
+         "INFERNAL_FERVOR_BOOTS"
+        ],
+        "min": 4
+       },
+       {
+        "attr": "upgrade_level",
+        "on": [
+         "FERVOR_HELMET",
+         "FERVOR_CHESTPLATE",
+         "FERVOR_LEGGINGS",
+         "FERVOR_BOOTS"
+        ],
+        "min": 10
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_CRIMSON": 2220,
+       "HEAVY_PEARL": 36
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Essence Crafting at a blacksmith: 555 Crimson Essence and 9 Heavy Pearls per piece for stars 1-10. Heavy Pearls: The Matriarch (up to 15 a day with Matriarch's Perfume) or Crimson Isle lava treasure fishing.",
+     "note": "Ticked when one piece reaches 10 stars or you own the next tier; star all four before prestiging.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Star_Upgrades",
+     "gain": 0,
+     "phase": "Basic",
+     "only": {
+      "tier": [
+       "basic",
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "tank"
+      ]
+     }
+    },
+    {
+     "id": "hollow_basic",
+     "name": "Hollow Armor (Basic)",
+     "kind": "armor",
+     "items": [
+      "HOLLOW_HELMET",
+      "HOLLOW_CHESTPLATE",
+      "HOLLOW_LEGGINGS",
+      "HOLLOW_BOOTS"
+     ],
+     "slot": "armor:hollow",
+     "adds": {
+      "mending": 20,
+      "speed": 20,
+      "defense": 230,
+      "health": 800,
+      "intelligence": 385
+     },
+     "gain_text": "4 pieces: Spirit: team hits charge the Hollow Wand",
+     "have": {
+      "item": [
+       "HOLLOW_HELMET",
+       "HOLLOW_CHESTPLATE",
+       "HOLLOW_LEGGINGS",
+       "HOLLOW_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 22
+      },
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.none",
+       "min": 1
+      }
+     ],
+     "source": "drop",
+     "ironman": "Paid chest drop from any Kuudra tier, about 4% per piece per chest. Wear needs Combat 22 and one Basic clear.",
+     "note": "Any tier drops Basic pieces; you prestige them up yourself. Mixed sets work (2+ pieces give the tiered bonus).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hollow_Armor",
+     "gain": 0,
+     "phase": "Basic",
+     "only": {
+      "tier": [
+       "basic",
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "support"
+      ]
+     }
+    },
+    {
+     "id": "hollow_basic_stars",
+     "name": "Hollow Armor: 10 stars",
+     "kind": "upgrade",
+     "items": [
+      "HOLLOW_HELMET",
+      "HOLLOW_CHESTPLATE",
+      "HOLLOW_LEGGINGS",
+      "HOLLOW_BOOTS"
+     ],
+     "slot": "armor:hollow",
+     "gain_text": "+2% stats per star; 10 stars unlocks the next prestige",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "HOT_HOLLOW_HELMET",
+         "HOT_HOLLOW_CHESTPLATE",
+         "HOT_HOLLOW_LEGGINGS",
+         "HOT_HOLLOW_BOOTS",
+         "BURNING_HOLLOW_HELMET",
+         "BURNING_HOLLOW_CHESTPLATE",
+         "BURNING_HOLLOW_LEGGINGS",
+         "BURNING_HOLLOW_BOOTS",
+         "FIERY_HOLLOW_HELMET",
+         "FIERY_HOLLOW_CHESTPLATE",
+         "FIERY_HOLLOW_LEGGINGS",
+         "FIERY_HOLLOW_BOOTS",
+         "INFERNAL_HOLLOW_HELMET",
+         "INFERNAL_HOLLOW_CHESTPLATE",
+         "INFERNAL_HOLLOW_LEGGINGS",
+         "INFERNAL_HOLLOW_BOOTS"
+        ],
+        "min": 4
+       },
+       {
+        "attr": "upgrade_level",
+        "on": [
+         "HOLLOW_HELMET",
+         "HOLLOW_CHESTPLATE",
+         "HOLLOW_LEGGINGS",
+         "HOLLOW_BOOTS"
+        ],
+        "min": 10
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_CRIMSON": 2220,
+       "HEAVY_PEARL": 36
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Essence Crafting at a blacksmith: 555 Crimson Essence and 9 Heavy Pearls per piece for stars 1-10. Heavy Pearls: The Matriarch (up to 15 a day with Matriarch's Perfume) or Crimson Isle lava treasure fishing.",
+     "note": "Ticked when one piece reaches 10 stars or you own the next tier; star all four before prestiging.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Star_Upgrades",
+     "gain": 0,
+     "phase": "Basic",
+     "only": {
+      "tier": [
+       "basic",
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "support"
+      ]
+     }
+    },
+    {
+     "id": "sulphur_bow",
+     "name": "Sulphur Bow",
+     "kind": "item",
+     "items": [
+      "SULPHUR_BOW"
+     ],
+     "slot": "weapon:archer",
+     "adds": {
+      "strength": 100
+     },
+     "gain_text": "Cheap starter bow: double damage while it eats Sulphur",
+     "have": {
+      "item": [
+       "SULPHUR_BOW",
+       "JUJU_SHORTBOW",
+       "TERMINATOR",
+       "STARRED_TERMINATOR"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft at Sulphur VII collection: Enchanted String, Enchanted Sulphur and Bezos.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sulphur_Bow",
+     "gain": 0,
+     "phase": "Basic",
+     "only": {
+      "tier": [
+       "basic",
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "archer"
+      ]
+     }
+    },
+    {
+     "id": "fire_veil",
+     "name": "Fire Veil Wand",
+     "kind": "item",
+     "items": [
+      "FIRE_VEIL_WAND"
+     ],
+     "adds": {
+      "intelligence": 200
+     },
+     "gain_text": "15k damage/0.5s cone around you: clears Kuudra minions",
+     "have": {
+      "item": [
+       "FIRE_VEIL_WAND"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from 10 Lumino Fiber + 10 Spell Powder + a stick. Lumino Fiber: Crimson Isle mobs, faction quests, lava fishing.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fire_Veil_Wand",
+     "gain": 0,
+     "phase": "Basic",
+     "only": {
+      "tier": [
+       "basic",
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "mage",
+       "support"
+      ]
+     }
+    },
+    {
+     "id": "ragnarock",
+     "name": "Ragnarock",
+     "kind": "item",
+     "items": [
+      "RAGNAROCK_AXE"
+     ],
+     "adds": {
+      "strength": 100
+     },
+     "gain_text": "Swap weapon: channel for +1.5x its Strength for 10s",
+     "have": {
+      "item": [
+       "RAGNAROCK_AXE"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from 20 Hallowed Skulls (Crimson Isle mob drop, also lava fishing Great Catch) and a stick.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ragnarock_Axe",
+     "gain": 0,
+     "phase": "Basic",
+     "only": {
+      "tier": [
+       "basic",
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "archer",
+       "melee"
+      ]
+     }
+    },
+    {
+     "id": "blaze_pet",
+     "name": "Blaze pet",
+     "kind": "pet",
+     "items": [
+      "BLAZE;4"
+     ],
+     "icon": "PET_BLAZE",
+     "slot": "pet",
+     "gain_text": "Cheap early combat pet that works on the Crimson Isle",
+     "have": {
+      "pet": "BLAZE",
+      "rarity": "EPIC",
+      "min": 1
+     },
+     "source": "craft",
+     "ironman": "Craft the Common at Blaze Rod VI (Enchanted Blaze Powder + Super Enchanted Egg), then upgrade rarity at Kat.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blaze_Pet",
+     "gain": 0,
+     "phase": "Basic",
+     "only": {
+      "tier": [
+       "basic",
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "kuudra_kidney",
+     "name": "Kuudra's Kidney",
+     "kind": "accessory",
+     "items": [
+      "KUUDRAS_KIDNEY"
+     ],
+     "slot": "acc:kuudra_organ",
+     "gain_text": "Crates picked up 10% faster, ballista built 5% faster",
+     "have": {
+      "item": [
+       "KUUDRAS_KIDNEY",
+       "KUUDRAS_LUNG",
+       "KUUDRAS_HEART"
+      ]
+     },
+     "cost": {
+      "items": {
+       "KUUDRA_TENTACLE": 9
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft from 9 Kuudra Tentacles (Kuudra paid chests).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Kuudra%27s_Kidney",
+     "gain": 0,
+     "phase": "Basic",
+     "only": {
+      "tier": [
+       "basic",
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "attr_blazing_resistance",
+     "name": "Blazing Resistance attribute (level 10)",
+     "kind": "upgrade",
+     "items": [
+      "ATTRIBUTE_SHARD_BLAZING_RESISTANCE;1"
+     ],
+     "gain_text": "Defense against Infernal mobs: Kuudra and its minions are Infernal",
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.blazing_resistance",
+        "min": 96
+       },
+       {
+        "manual": "Blazing Resistance attribute at level 10 in /huntingbox"
+       }
+      ]
+     },
+     "source": "drop",
+     "ironman": "Syphon 96 Bezal Shards (Common) in the Hunting Box. See the Shards page on this site for where to hunt or fuse them.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bezal_Shard",
+     "gain": 0,
+     "phase": "Basic",
+     "only": {
+      "tier": [
+       "basic",
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "kuudra_pet",
+     "name": "Kuudra pet",
+     "kind": "pet",
+     "items": [
+      "KUUDRA;0"
+     ],
+     "icon": "PET_KUUDRA",
+     "slot": "pet:kuudra",
+     "gain_text": "Common at Kuudra collection I; more Crimson Essence from Rare up",
+     "have": {
+      "pet": "KUUDRA",
+      "min": 1
+     },
+     "source": "other",
+     "ironman": "Free from the Kuudra boss collection (tier I). Kuudra Chunks from later collection tiers raise its rarity.",
+     "note": "An economy pet (more essence): wear your damage pet in the fight, this one is for farming runs.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Kuudra_Pet",
+     "gain": 0,
+     "phase": "Basic",
+     "only": {
+      "tier": [
+       "basic",
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "unlock_hot",
+     "name": "Unlock Hot tier",
+     "kind": "other",
+     "gain_text": "1,000 reputation in a faction + one Basic clear",
+     "have": {
+      "all": [
+       {
+        "any": [
+         {
+          "path": "member.nether_island_player_data.mages_reputation",
+          "min": 1000
+         },
+         {
+          "path": "member.nether_island_player_data.barbarians_reputation",
+          "min": 1000
+         }
+        ]
+       },
+       {
+        "path": "member.nether_island_player_data.kuudra_completed_tiers.none",
+        "min": 1
+       }
+      ]
+     },
+     "req": [
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.none",
+       "min": 1
+      }
+     ],
+     "source": "quest",
+     "ironman": "Faction quests (daily from the Town Board), Crimson Isle minibosses, Dojo and Kuudra itself give reputation. Then beat Basic once.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Kuudra",
+     "gain": 0,
+     "phase": "Hot",
+     "only": {
+      "tier": [
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "combat_27",
+     "name": "Combat 27",
+     "kind": "level",
+     "gain_text": "Needed to wear Hot armor",
+     "have": {
+      "skill": "COMBAT",
+      "min": 27
+     },
+     "source": "level",
+     "ironman": "Kuudra runs, slayers and Crimson Isle mobs all give Combat XP.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Combat",
+     "gain": 0,
+     "phase": "Hot",
+     "only": {
+      "tier": [
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "key_hot",
+     "name": "Hot Kuudra Key",
+     "kind": "consumable",
+     "items": [
+      "KUUDRA_HOT_TIER_KEY"
+     ],
+     "gain_text": "Opens the paid chest: armor, Teeth and books only come from it",
+     "have": {
+      "item": [
+       "KUUDRA_HOT_TIER_KEY"
+      ]
+     },
+     "cost": {
+      "coins": 400000,
+      "items": {
+       "ENCHANTED_MYCELIUM": 4,
+       "NETHER_STAR": 2
+      }
+     },
+     "source": "shop",
+     "ironman": "Mage Emissary sells it for 400,000 coins, 4 Enchanted Mycelium and 2 Nether Stars (Barbarian Emissary: Enchanted Red Sand instead). Up to 20% cheaper with reputation. Also crafted from 4 keys of the tier below, Crimson Isle miniboss drops (Basic/Hot) and lava treasure fishing.",
+     "note": "One key per run you want loot from. Coins are the Ironman bottleneck here.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Kuudra_Key",
+     "gain": 0,
+     "phase": "Hot",
+     "only": {
+      "tier": [
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "terror_hot",
+     "name": "Hot Terror Armor",
+     "kind": "upgrade",
+     "items": [
+      "HOT_TERROR_HELMET",
+      "HOT_TERROR_CHESTPLATE",
+      "HOT_TERROR_LEGGINGS",
+      "HOT_TERROR_BOOTS"
+     ],
+     "slot": "armor:terror",
+     "adds": {
+      "crit_damage": 252,
+      "defense": 264,
+      "intelligence": 37,
+      "health": 914,
+      "speed": 60
+     },
+     "gain_text": "Prestige all 4 pieces. Hydra Strike: arrow hits stack up to +6% damage each (4 pieces)",
+     "have": {
+      "item": [
+       "HOT_TERROR_HELMET",
+       "HOT_TERROR_CHESTPLATE",
+       "HOT_TERROR_LEGGINGS",
+       "HOT_TERROR_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 27
+      },
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.hot",
+       "min": 1
+      }
+     ],
+     "cost": {
+      "coins": 8000000,
+      "items": {
+       "ESSENCE_CRIMSON": 600,
+       "KUUDRA_TEETH": 40
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Prestige each 10-star piece at a blacksmith (Malik, Igor, Alwin or The Hex): 150 Crimson Essence, 10 Kuudra Teeth and 2M coins per piece. Essence and Teeth come from Kuudra chests. Wear needs Combat 27 and one Hot clear.",
+     "note": "Prestiging clears the stars, so the next tier starts at 0 stars again.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Terror_Armor",
+     "gain": 0,
+     "phase": "Hot",
+     "only": {
+      "tier": [
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "archer"
+      ]
+     }
+    },
+    {
+     "id": "terror_hot_stars",
+     "name": "Hot Terror Armor: 10 stars",
+     "kind": "upgrade",
+     "items": [
+      "HOT_TERROR_HELMET",
+      "HOT_TERROR_CHESTPLATE",
+      "HOT_TERROR_LEGGINGS",
+      "HOT_TERROR_BOOTS"
+     ],
+     "slot": "armor:terror",
+     "gain_text": "+2% stats per star; 10 stars unlocks the next prestige",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "BURNING_TERROR_HELMET",
+         "BURNING_TERROR_CHESTPLATE",
+         "BURNING_TERROR_LEGGINGS",
+         "BURNING_TERROR_BOOTS",
+         "FIERY_TERROR_HELMET",
+         "FIERY_TERROR_CHESTPLATE",
+         "FIERY_TERROR_LEGGINGS",
+         "FIERY_TERROR_BOOTS",
+         "INFERNAL_TERROR_HELMET",
+         "INFERNAL_TERROR_CHESTPLATE",
+         "INFERNAL_TERROR_LEGGINGS",
+         "INFERNAL_TERROR_BOOTS"
+        ],
+        "min": 4
+       },
+       {
+        "attr": "upgrade_level",
+        "on": [
+         "HOT_TERROR_HELMET",
+         "HOT_TERROR_CHESTPLATE",
+         "HOT_TERROR_LEGGINGS",
+         "HOT_TERROR_BOOTS"
+        ],
+        "min": 10
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_CRIMSON": 12220,
+       "HEAVY_PEARL": 48
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Essence Crafting at a blacksmith: 3,055 Crimson Essence and 12 Heavy Pearls per piece for stars 1-10. Heavy Pearls: The Matriarch (up to 15 a day with Matriarch's Perfume) or Crimson Isle lava treasure fishing.",
+     "note": "Ticked when one piece reaches 10 stars or you own the next tier; star all four before prestiging.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Star_Upgrades",
+     "gain": 0,
+     "phase": "Hot",
+     "only": {
+      "tier": [
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "archer"
+      ]
+     }
+    },
+    {
+     "id": "aurora_hot",
+     "name": "Hot Aurora Armor",
+     "kind": "upgrade",
+     "items": [
+      "HOT_AURORA_HELMET",
+      "HOT_AURORA_CHESTPLATE",
+      "HOT_AURORA_LEGGINGS",
+      "HOT_AURORA_BOOTS"
+     ],
+     "slot": "armor:aurora",
+     "adds": {
+      "intelligence": 1010,
+      "health": 914,
+      "defense": 264,
+      "ability_damage": 20
+     },
+     "gain_text": "Prestige all 4 pieces. Arcane Energy: magic hits build stacks for homing missiles",
+     "have": {
+      "item": [
+       "HOT_AURORA_HELMET",
+       "HOT_AURORA_CHESTPLATE",
+       "HOT_AURORA_LEGGINGS",
+       "HOT_AURORA_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 27
+      },
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.hot",
+       "min": 1
+      }
+     ],
+     "cost": {
+      "coins": 8000000,
+      "items": {
+       "ESSENCE_CRIMSON": 600,
+       "KUUDRA_TEETH": 40
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Prestige each 10-star piece at a blacksmith (Malik, Igor, Alwin or The Hex): 150 Crimson Essence, 10 Kuudra Teeth and 2M coins per piece. Essence and Teeth come from Kuudra chests. Wear needs Combat 27 and one Hot clear.",
+     "note": "Prestiging clears the stars, so the next tier starts at 0 stars again.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Aurora_Armor",
+     "gain": 0,
+     "phase": "Hot",
+     "only": {
+      "tier": [
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "mage"
+      ]
+     }
+    },
+    {
+     "id": "aurora_hot_stars",
+     "name": "Hot Aurora Armor: 10 stars",
+     "kind": "upgrade",
+     "items": [
+      "HOT_AURORA_HELMET",
+      "HOT_AURORA_CHESTPLATE",
+      "HOT_AURORA_LEGGINGS",
+      "HOT_AURORA_BOOTS"
+     ],
+     "slot": "armor:aurora",
+     "gain_text": "+2% stats per star; 10 stars unlocks the next prestige",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "BURNING_AURORA_HELMET",
+         "BURNING_AURORA_CHESTPLATE",
+         "BURNING_AURORA_LEGGINGS",
+         "BURNING_AURORA_BOOTS",
+         "FIERY_AURORA_HELMET",
+         "FIERY_AURORA_CHESTPLATE",
+         "FIERY_AURORA_LEGGINGS",
+         "FIERY_AURORA_BOOTS",
+         "INFERNAL_AURORA_HELMET",
+         "INFERNAL_AURORA_CHESTPLATE",
+         "INFERNAL_AURORA_LEGGINGS",
+         "INFERNAL_AURORA_BOOTS"
+        ],
+        "min": 4
+       },
+       {
+        "attr": "upgrade_level",
+        "on": [
+         "HOT_AURORA_HELMET",
+         "HOT_AURORA_CHESTPLATE",
+         "HOT_AURORA_LEGGINGS",
+         "HOT_AURORA_BOOTS"
+        ],
+        "min": 10
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_CRIMSON": 12220,
+       "HEAVY_PEARL": 48
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Essence Crafting at a blacksmith: 3,055 Crimson Essence and 12 Heavy Pearls per piece for stars 1-10. Heavy Pearls: The Matriarch (up to 15 a day with Matriarch's Perfume) or Crimson Isle lava treasure fishing.",
+     "note": "Ticked when one piece reaches 10 stars or you own the next tier; star all four before prestiging.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Star_Upgrades",
+     "gain": 0,
+     "phase": "Hot",
+     "only": {
+      "tier": [
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "mage"
+      ]
+     }
+    },
+    {
+     "id": "crimson_hot",
+     "name": "Hot Crimson Armor",
+     "kind": "upgrade",
+     "items": [
+      "HOT_CRIMSON_HELMET",
+      "HOT_CRIMSON_CHESTPLATE",
+      "HOT_CRIMSON_LEGGINGS",
+      "HOT_CRIMSON_BOOTS"
+     ],
+     "slot": "armor:crimson",
+     "adds": {
+      "strength": 152,
+      "crit_damage": 100,
+      "defense": 264,
+      "health": 914,
+      "intelligence": 37
+     },
+     "gain_text": "Prestige all 4 pieces. Dominus: melee hits stack swing range, swipe at 10 stacks",
+     "have": {
+      "item": [
+       "HOT_CRIMSON_HELMET",
+       "HOT_CRIMSON_CHESTPLATE",
+       "HOT_CRIMSON_LEGGINGS",
+       "HOT_CRIMSON_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 27
+      },
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.hot",
+       "min": 1
+      }
+     ],
+     "cost": {
+      "coins": 8000000,
+      "items": {
+       "ESSENCE_CRIMSON": 600,
+       "KUUDRA_TEETH": 40
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Prestige each 10-star piece at a blacksmith (Malik, Igor, Alwin or The Hex): 150 Crimson Essence, 10 Kuudra Teeth and 2M coins per piece. Essence and Teeth come from Kuudra chests. Wear needs Combat 27 and one Hot clear.",
+     "note": "Prestiging clears the stars, so the next tier starts at 0 stars again.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Crimson_Armor",
+     "gain": 0,
+     "phase": "Hot",
+     "only": {
+      "tier": [
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "melee"
+      ]
+     }
+    },
+    {
+     "id": "crimson_hot_stars",
+     "name": "Hot Crimson Armor: 10 stars",
+     "kind": "upgrade",
+     "items": [
+      "HOT_CRIMSON_HELMET",
+      "HOT_CRIMSON_CHESTPLATE",
+      "HOT_CRIMSON_LEGGINGS",
+      "HOT_CRIMSON_BOOTS"
+     ],
+     "slot": "armor:crimson",
+     "gain_text": "+2% stats per star; 10 stars unlocks the next prestige",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "BURNING_CRIMSON_HELMET",
+         "BURNING_CRIMSON_CHESTPLATE",
+         "BURNING_CRIMSON_LEGGINGS",
+         "BURNING_CRIMSON_BOOTS",
+         "FIERY_CRIMSON_HELMET",
+         "FIERY_CRIMSON_CHESTPLATE",
+         "FIERY_CRIMSON_LEGGINGS",
+         "FIERY_CRIMSON_BOOTS",
+         "INFERNAL_CRIMSON_HELMET",
+         "INFERNAL_CRIMSON_CHESTPLATE",
+         "INFERNAL_CRIMSON_LEGGINGS",
+         "INFERNAL_CRIMSON_BOOTS"
+        ],
+        "min": 4
+       },
+       {
+        "attr": "upgrade_level",
+        "on": [
+         "HOT_CRIMSON_HELMET",
+         "HOT_CRIMSON_CHESTPLATE",
+         "HOT_CRIMSON_LEGGINGS",
+         "HOT_CRIMSON_BOOTS"
+        ],
+        "min": 10
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_CRIMSON": 12220,
+       "HEAVY_PEARL": 48
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Essence Crafting at a blacksmith: 3,055 Crimson Essence and 12 Heavy Pearls per piece for stars 1-10. Heavy Pearls: The Matriarch (up to 15 a day with Matriarch's Perfume) or Crimson Isle lava treasure fishing.",
+     "note": "Ticked when one piece reaches 10 stars or you own the next tier; star all four before prestiging.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Star_Upgrades",
+     "gain": 0,
+     "phase": "Hot",
+     "only": {
+      "tier": [
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "melee"
+      ]
+     }
+    },
+    {
+     "id": "fervor_hot",
+     "name": "Hot Fervor Armor",
+     "kind": "upgrade",
+     "items": [
+      "HOT_FERVOR_HELMET",
+      "HOT_FERVOR_CHESTPLATE",
+      "HOT_FERVOR_LEGGINGS",
+      "HOT_FERVOR_BOOTS"
+     ],
+     "slot": "armor:fervor",
+     "adds": {
+      "true_defense": 24,
+      "intelligence": 37,
+      "health": 1028,
+      "defense": 554
+     },
+     "gain_text": "Prestige all 4 pieces. Fervor + Intimidate: pulls aggro, Ground Pound scales with EHP",
+     "have": {
+      "item": [
+       "HOT_FERVOR_HELMET",
+       "HOT_FERVOR_CHESTPLATE",
+       "HOT_FERVOR_LEGGINGS",
+       "HOT_FERVOR_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 27
+      },
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.hot",
+       "min": 1
+      }
+     ],
+     "cost": {
+      "coins": 8000000,
+      "items": {
+       "ESSENCE_CRIMSON": 600,
+       "KUUDRA_TEETH": 40
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Prestige each 10-star piece at a blacksmith (Malik, Igor, Alwin or The Hex): 150 Crimson Essence, 10 Kuudra Teeth and 2M coins per piece. Essence and Teeth come from Kuudra chests. Wear needs Combat 27 and one Hot clear.",
+     "note": "Prestiging clears the stars, so the next tier starts at 0 stars again.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fervor_Armor",
+     "gain": 0,
+     "phase": "Hot",
+     "only": {
+      "tier": [
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "tank"
+      ]
+     }
+    },
+    {
+     "id": "fervor_hot_stars",
+     "name": "Hot Fervor Armor: 10 stars",
+     "kind": "upgrade",
+     "items": [
+      "HOT_FERVOR_HELMET",
+      "HOT_FERVOR_CHESTPLATE",
+      "HOT_FERVOR_LEGGINGS",
+      "HOT_FERVOR_BOOTS"
+     ],
+     "slot": "armor:fervor",
+     "gain_text": "+2% stats per star; 10 stars unlocks the next prestige",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "BURNING_FERVOR_HELMET",
+         "BURNING_FERVOR_CHESTPLATE",
+         "BURNING_FERVOR_LEGGINGS",
+         "BURNING_FERVOR_BOOTS",
+         "FIERY_FERVOR_HELMET",
+         "FIERY_FERVOR_CHESTPLATE",
+         "FIERY_FERVOR_LEGGINGS",
+         "FIERY_FERVOR_BOOTS",
+         "INFERNAL_FERVOR_HELMET",
+         "INFERNAL_FERVOR_CHESTPLATE",
+         "INFERNAL_FERVOR_LEGGINGS",
+         "INFERNAL_FERVOR_BOOTS"
+        ],
+        "min": 4
+       },
+       {
+        "attr": "upgrade_level",
+        "on": [
+         "HOT_FERVOR_HELMET",
+         "HOT_FERVOR_CHESTPLATE",
+         "HOT_FERVOR_LEGGINGS",
+         "HOT_FERVOR_BOOTS"
+        ],
+        "min": 10
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_CRIMSON": 12220,
+       "HEAVY_PEARL": 48
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Essence Crafting at a blacksmith: 3,055 Crimson Essence and 12 Heavy Pearls per piece for stars 1-10. Heavy Pearls: The Matriarch (up to 15 a day with Matriarch's Perfume) or Crimson Isle lava treasure fishing.",
+     "note": "Ticked when one piece reaches 10 stars or you own the next tier; star all four before prestiging.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Star_Upgrades",
+     "gain": 0,
+     "phase": "Hot",
+     "only": {
+      "tier": [
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "tank"
+      ]
+     }
+    },
+    {
+     "id": "hollow_hot",
+     "name": "Hot Hollow Armor",
+     "kind": "upgrade",
+     "items": [
+      "HOT_HOLLOW_HELMET",
+      "HOT_HOLLOW_CHESTPLATE",
+      "HOT_HOLLOW_LEGGINGS",
+      "HOT_HOLLOW_BOOTS"
+     ],
+     "slot": "armor:hollow",
+     "adds": {
+      "mending": 24,
+      "speed": 24,
+      "defense": 288,
+      "health": 1001,
+      "intelligence": 485
+     },
+     "gain_text": "Prestige all 4 pieces. Spirit: team hits charge the Hollow Wand",
+     "have": {
+      "item": [
+       "HOT_HOLLOW_HELMET",
+       "HOT_HOLLOW_CHESTPLATE",
+       "HOT_HOLLOW_LEGGINGS",
+       "HOT_HOLLOW_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 27
+      },
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.hot",
+       "min": 1
+      }
+     ],
+     "cost": {
+      "coins": 8000000,
+      "items": {
+       "ESSENCE_CRIMSON": 600,
+       "KUUDRA_TEETH": 40
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Prestige each 10-star piece at a blacksmith (Malik, Igor, Alwin or The Hex): 150 Crimson Essence, 10 Kuudra Teeth and 2M coins per piece. Essence and Teeth come from Kuudra chests. Wear needs Combat 27 and one Hot clear.",
+     "note": "Prestiging clears the stars, so the next tier starts at 0 stars again.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hollow_Armor",
+     "gain": 0,
+     "phase": "Hot",
+     "only": {
+      "tier": [
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "support"
+      ]
+     }
+    },
+    {
+     "id": "hollow_hot_stars",
+     "name": "Hot Hollow Armor: 10 stars",
+     "kind": "upgrade",
+     "items": [
+      "HOT_HOLLOW_HELMET",
+      "HOT_HOLLOW_CHESTPLATE",
+      "HOT_HOLLOW_LEGGINGS",
+      "HOT_HOLLOW_BOOTS"
+     ],
+     "slot": "armor:hollow",
+     "gain_text": "+2% stats per star; 10 stars unlocks the next prestige",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "BURNING_HOLLOW_HELMET",
+         "BURNING_HOLLOW_CHESTPLATE",
+         "BURNING_HOLLOW_LEGGINGS",
+         "BURNING_HOLLOW_BOOTS",
+         "FIERY_HOLLOW_HELMET",
+         "FIERY_HOLLOW_CHESTPLATE",
+         "FIERY_HOLLOW_LEGGINGS",
+         "FIERY_HOLLOW_BOOTS",
+         "INFERNAL_HOLLOW_HELMET",
+         "INFERNAL_HOLLOW_CHESTPLATE",
+         "INFERNAL_HOLLOW_LEGGINGS",
+         "INFERNAL_HOLLOW_BOOTS"
+        ],
+        "min": 4
+       },
+       {
+        "attr": "upgrade_level",
+        "on": [
+         "HOT_HOLLOW_HELMET",
+         "HOT_HOLLOW_CHESTPLATE",
+         "HOT_HOLLOW_LEGGINGS",
+         "HOT_HOLLOW_BOOTS"
+        ],
+        "min": 10
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_CRIMSON": 12220,
+       "HEAVY_PEARL": 48
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Essence Crafting at a blacksmith: 3,055 Crimson Essence and 12 Heavy Pearls per piece for stars 1-10. Heavy Pearls: The Matriarch (up to 15 a day with Matriarch's Perfume) or Crimson Isle lava treasure fishing.",
+     "note": "Ticked when one piece reaches 10 stars or you own the next tier; star all four before prestiging.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Star_Upgrades",
+     "gain": 0,
+     "phase": "Hot",
+     "only": {
+      "tier": [
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "support"
+      ]
+     }
+    },
+    {
+     "id": "juju",
+     "name": "Juju Shortbow",
+     "kind": "item",
+     "items": [
+      "JUJU_SHORTBOW"
+     ],
+     "slot": "weapon:archer",
+     "adds": {
+      "strength": 40,
+      "crit_damage": 110,
+      "crit_chance": 10
+     },
+     "gain_text": "Shortbow that hits 3 mobs per arrow",
+     "have": {
+      "item": [
+       "JUJU_SHORTBOW",
+       "TERMINATOR",
+       "STARRED_TERMINATOR"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft at Enderman Slayer 5: Enchanted Eye of Ender, Enchanted String, 32 Null Ovoid, Enchanted Quartz Blocks.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Juju_Shortbow",
+     "gain": 0,
+     "phase": "Hot",
+     "only": {
+      "tier": [
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "archer"
+      ]
+     }
+    },
+    {
+     "id": "aurora_staff",
+     "name": "Aurora Staff",
+     "kind": "item",
+     "items": [
+      "RUNIC_STAFF"
+     ],
+     "adds": {
+      "intelligence": 250
+     },
+     "gain_text": "Runic Zap beam, made for Aurora Armor",
+     "have": {
+      "item": [
+       "RUNIC_STAFF"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Kuudra paid chest drop (about 3.3% per chest at every tier).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Aurora_Staff",
+     "gain": 0,
+     "phase": "Hot",
+     "only": {
+      "tier": [
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "mage"
+      ]
+     }
+    },
+    {
+     "id": "hollow_wand",
+     "name": "Hollow Wand",
+     "kind": "item",
+     "items": [
+      "HOLLOW_WAND"
+     ],
+     "adds": {
+      "intelligence": 120,
+      "strength": 20
+     },
+     "gain_text": "Spends Hollow Spirit stacks on heals and buffs",
+     "have": {
+      "item": [
+       "HOLLOW_WAND"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Kuudra paid chest drop (about 3.3% per chest).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hollow_Wand",
+     "gain": 0,
+     "phase": "Hot",
+     "only": {
+      "tier": [
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "support"
+      ]
+     }
+    },
+    {
+     "id": "kuudra_lung",
+     "name": "Kuudra's Lung",
+     "kind": "upgrade",
+     "items": [
+      "KUUDRAS_LUNG"
+     ],
+     "slot": "acc:kuudra_organ",
+     "gain_text": "Crates 20% faster, ballista 10% faster",
+     "have": {
+      "item": [
+       "KUUDRAS_LUNG",
+       "KUUDRAS_HEART"
+      ]
+     },
+     "cost": {
+      "items": {
+       "KUUDRA_TENTACLE": 16
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft the Kidney with 16 more Kuudra Tentacles.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Kuudra%27s_Lung",
+     "gain": 0,
+     "phase": "Hot",
+     "only": {
+      "tier": [
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "molten_set",
+     "name": "Molten equipment (4 pieces)",
+     "kind": "equipment",
+     "items": [
+      "MOLTEN_NECKLACE",
+      "MOLTEN_CLOAK",
+      "MOLTEN_BELT",
+      "MOLTEN_BRACELET"
+     ],
+     "gain_text": "Molten Core: up to 15% damage resistance against Kuudra with all 4",
+     "have": {
+      "item": [
+       "MOLTEN_NECKLACE",
+       "MOLTEN_CLOAK",
+       "MOLTEN_BELT",
+       "MOLTEN_BRACELET"
+      ],
+      "min": 4
+     },
+     "source": "drop",
+     "ironman": "Kuudra paid chest drops (about 2-3% each per chest). Star them later with Crimson Essence and Heavy Pearls.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Kuudra_Equipment",
+     "gain": 0,
+     "phase": "Hot",
+     "only": {
+      "tier": [
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "attr_lifeline",
+     "name": "Lifeline attribute (level 10)",
+     "kind": "upgrade",
+     "items": [
+      "ATTRIBUTE_SHARD_LIFELINE;1"
+     ],
+     "gain_text": "More damage and defense under 20% HP",
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.lifeline",
+        "min": 48
+       },
+       {
+        "manual": "Lifeline attribute at level 10 in /huntingbox"
+       }
+      ]
+     },
+     "source": "drop",
+     "ironman": "Syphon 48 Kada Knight Shards (Rare) in the Hunting Box. See the Shards page on this site for where to hunt or fuse them.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Kada_Knight_Shard",
+     "gain": 0,
+     "phase": "Hot",
+     "only": {
+      "tier": [
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "ender_dragon",
+     "name": "Ender Dragon pet",
+     "kind": "pet",
+     "items": [
+      "ENDER_DRAGON;4"
+     ],
+     "icon": "PET_ENDER_DRAGON",
+     "slot": "pet",
+     "gain_text": "Strong all-round damage pet while you work towards Golden Dragon",
+     "have": {
+      "pet": "ENDER_DRAGON",
+      "rarity": "EPIC",
+      "min": 1
+     },
+     "source": "drop",
+     "ironman": "Rare drop from End dragons (needs 449+ quality; more Summoning Eyes placed = better odds).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ender_Dragon_Pet",
+     "gain": 0,
+     "phase": "Hot",
+     "only": {
+      "tier": [
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "archer",
+       "melee",
+       "mage"
+      ]
+     }
+    },
+    {
+     "id": "vitality_ench",
+     "name": "Kuudra Vitality enchant on armor",
+     "kind": "enchant",
+     "items": [
+      "STRONG_MANA;5",
+      "HARDENED_MANA;5",
+      "MANA_VAMPIRE;5"
+     ],
+     "icon": "ENCHANTED_BOOK",
+     "gain_text": "Strong (Strength) for damage, Hardened (Defense) for tank, Vampiric (heal) for support",
+     "levels": {
+      "max": 10,
+      "now": {
+       "any": [
+        {
+         "enchant": "strong_mana"
+        },
+        {
+         "enchant": "hardened_mana"
+        },
+        {
+         "enchant": "mana_vampire"
+        },
+        {
+         "enchant": "ferocious_mana"
+        }
+       ]
+      },
+      "gain": 0
+     },
+     "source": "drop",
+     "ironman": "Books come from Kuudra paid chests: level I from Basic up to V from Infernal. Combine two of the same level on an anvil up to X.",
+     "note": "One of the four per armor piece (they exclude each other). Vivacious (Attack Speed) is the fourth.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Strong_Vitality",
+     "gain": 0,
+     "phase": "Hot",
+     "only": {
+      "tier": [
+       "hot",
+       "burning",
+       "fiery",
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "unlock_burning",
+     "name": "Unlock Burning tier",
+     "kind": "other",
+     "gain_text": "3,000 reputation in a faction + one Hot clear",
+     "have": {
+      "all": [
+       {
+        "any": [
+         {
+          "path": "member.nether_island_player_data.mages_reputation",
+          "min": 3000
+         },
+         {
+          "path": "member.nether_island_player_data.barbarians_reputation",
+          "min": 3000
+         }
+        ]
+       },
+       {
+        "path": "member.nether_island_player_data.kuudra_completed_tiers.hot",
+        "min": 1
+       }
+      ]
+     },
+     "req": [
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.hot",
+       "min": 1
+      }
+     ],
+     "source": "quest",
+     "ironman": "Faction quests (daily from the Town Board), Crimson Isle minibosses, Dojo and Kuudra itself give reputation. Then beat Hot once.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Kuudra",
+     "gain": 0,
+     "phase": "Burning",
+     "only": {
+      "tier": [
+       "burning",
+       "fiery",
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "combat_32",
+     "name": "Combat 32",
+     "kind": "level",
+     "gain_text": "Needed to wear Burning armor",
+     "have": {
+      "skill": "COMBAT",
+      "min": 32
+     },
+     "source": "level",
+     "ironman": "Kuudra runs, slayers and Crimson Isle mobs all give Combat XP.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Combat",
+     "gain": 0,
+     "phase": "Burning",
+     "only": {
+      "tier": [
+       "burning",
+       "fiery",
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "key_burning",
+     "name": "Burning Kuudra Key",
+     "kind": "consumable",
+     "items": [
+      "KUUDRA_BURNING_TIER_KEY"
+     ],
+     "gain_text": "Opens the paid chest: armor, Teeth and books only come from it",
+     "have": {
+      "item": [
+       "KUUDRA_BURNING_TIER_KEY"
+      ]
+     },
+     "cost": {
+      "coins": 750000,
+      "items": {
+       "ENCHANTED_MYCELIUM": 16,
+       "NETHER_STAR": 2
+      }
+     },
+     "source": "shop",
+     "ironman": "Mage Emissary sells it for 750,000 coins, 16 Enchanted Mycelium and 2 Nether Stars (Barbarian Emissary: Enchanted Red Sand instead). Up to 20% cheaper with reputation. Also crafted from 4 keys of the tier below, Crimson Isle miniboss drops (Basic/Hot) and lava treasure fishing.",
+     "note": "One key per run you want loot from. Coins are the Ironman bottleneck here.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Kuudra_Key",
+     "gain": 0,
+     "phase": "Burning",
+     "only": {
+      "tier": [
+       "burning",
+       "fiery",
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "stun_pickaxe",
+     "name": "Pickaxe with Pickobulus (for the stun)",
+     "kind": "other",
+     "icon": "DIAMOND_PICKAXE",
+     "gain_text": "Burning+ needs someone in Kuudra's belly breaking orbs to stun it",
+     "have": {
+      "any": [
+       {
+        "path": "member.mining_core.nodes.pickobulus",
+        "min": 1
+       },
+       {
+        "manual": "Have a pickaxe/drill with Pickobulus selected for the belly"
+       }
+      ]
+     },
+     "source": "other",
+     "ironman": "Unlock Pickobulus in Heart of the Mountain; any pickaxe or drill works. Elle sells a basic pickaxe in the run's Perk Shop.",
+     "note": "Only one player per party needs this (the stunner).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Kuudra",
+     "gain": 0,
+     "phase": "Burning",
+     "only": {
+      "tier": [
+       "burning",
+       "fiery",
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "terror_burning",
+     "name": "Burning Terror Armor",
+     "kind": "upgrade",
+     "items": [
+      "BURNING_TERROR_HELMET",
+      "BURNING_TERROR_CHESTPLATE",
+      "BURNING_TERROR_LEGGINGS",
+      "BURNING_TERROR_BOOTS"
+     ],
+     "slot": "armor:terror",
+     "adds": {
+      "crit_damage": 316,
+      "defense": 333,
+      "intelligence": 48,
+      "health": 1150,
+      "speed": 76
+     },
+     "gain_text": "Prestige all 4 pieces. Hydra Strike: arrow hits stack up to +6% damage each (4 pieces)",
+     "have": {
+      "item": [
+       "BURNING_TERROR_HELMET",
+       "BURNING_TERROR_CHESTPLATE",
+       "BURNING_TERROR_LEGGINGS",
+       "BURNING_TERROR_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 32
+      },
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.burning",
+       "min": 1
+      }
+     ],
+     "cost": {
+      "coins": 20000000,
+      "items": {
+       "ESSENCE_CRIMSON": 3200,
+       "KUUDRA_TEETH": 80
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Prestige each 10-star piece at a blacksmith (Malik, Igor, Alwin or The Hex): 800 Crimson Essence, 20 Kuudra Teeth and 5M coins per piece. Essence and Teeth come from Kuudra chests. Wear needs Combat 32 and one Burning clear.",
+     "note": "Prestiging clears the stars, so the next tier starts at 0 stars again.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Terror_Armor",
+     "gain": 0,
+     "phase": "Burning",
+     "only": {
+      "tier": [
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "archer"
+      ]
+     }
+    },
+    {
+     "id": "terror_burning_stars",
+     "name": "Burning Terror Armor: 10 stars",
+     "kind": "upgrade",
+     "items": [
+      "BURNING_TERROR_HELMET",
+      "BURNING_TERROR_CHESTPLATE",
+      "BURNING_TERROR_LEGGINGS",
+      "BURNING_TERROR_BOOTS"
+     ],
+     "slot": "armor:terror",
+     "gain_text": "+2% stats per star; 10 stars unlocks the next prestige",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "FIERY_TERROR_HELMET",
+         "FIERY_TERROR_CHESTPLATE",
+         "FIERY_TERROR_LEGGINGS",
+         "FIERY_TERROR_BOOTS",
+         "INFERNAL_TERROR_HELMET",
+         "INFERNAL_TERROR_CHESTPLATE",
+         "INFERNAL_TERROR_LEGGINGS",
+         "INFERNAL_TERROR_BOOTS"
+        ],
+        "min": 4
+       },
+       {
+        "attr": "upgrade_level",
+        "on": [
+         "BURNING_TERROR_HELMET",
+         "BURNING_TERROR_CHESTPLATE",
+         "BURNING_TERROR_LEGGINGS",
+         "BURNING_TERROR_BOOTS"
+        ],
+        "min": 10
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_CRIMSON": 65380,
+       "HEAVY_PEARL": 48
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Essence Crafting at a blacksmith: 16,345 Crimson Essence and 12 Heavy Pearls per piece for stars 1-10. Heavy Pearls: The Matriarch (up to 15 a day with Matriarch's Perfume) or Crimson Isle lava treasure fishing.",
+     "note": "Ticked when one piece reaches 10 stars or you own the next tier; star all four before prestiging.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Star_Upgrades",
+     "gain": 0,
+     "phase": "Burning",
+     "only": {
+      "tier": [
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "archer"
+      ]
+     }
+    },
+    {
+     "id": "aurora_burning",
+     "name": "Burning Aurora Armor",
+     "kind": "upgrade",
+     "items": [
+      "BURNING_AURORA_HELMET",
+      "BURNING_AURORA_CHESTPLATE",
+      "BURNING_AURORA_LEGGINGS",
+      "BURNING_AURORA_BOOTS"
+     ],
+     "slot": "armor:aurora",
+     "adds": {
+      "intelligence": 1271,
+      "health": 1150,
+      "defense": 333,
+      "ability_damage": 25
+     },
+     "gain_text": "Prestige all 4 pieces. Arcane Energy: magic hits build stacks for homing missiles",
+     "have": {
+      "item": [
+       "BURNING_AURORA_HELMET",
+       "BURNING_AURORA_CHESTPLATE",
+       "BURNING_AURORA_LEGGINGS",
+       "BURNING_AURORA_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 32
+      },
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.burning",
+       "min": 1
+      }
+     ],
+     "cost": {
+      "coins": 20000000,
+      "items": {
+       "ESSENCE_CRIMSON": 3200,
+       "KUUDRA_TEETH": 80
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Prestige each 10-star piece at a blacksmith (Malik, Igor, Alwin or The Hex): 800 Crimson Essence, 20 Kuudra Teeth and 5M coins per piece. Essence and Teeth come from Kuudra chests. Wear needs Combat 32 and one Burning clear.",
+     "note": "Prestiging clears the stars, so the next tier starts at 0 stars again.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Aurora_Armor",
+     "gain": 0,
+     "phase": "Burning",
+     "only": {
+      "tier": [
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "mage"
+      ]
+     }
+    },
+    {
+     "id": "aurora_burning_stars",
+     "name": "Burning Aurora Armor: 10 stars",
+     "kind": "upgrade",
+     "items": [
+      "BURNING_AURORA_HELMET",
+      "BURNING_AURORA_CHESTPLATE",
+      "BURNING_AURORA_LEGGINGS",
+      "BURNING_AURORA_BOOTS"
+     ],
+     "slot": "armor:aurora",
+     "gain_text": "+2% stats per star; 10 stars unlocks the next prestige",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "FIERY_AURORA_HELMET",
+         "FIERY_AURORA_CHESTPLATE",
+         "FIERY_AURORA_LEGGINGS",
+         "FIERY_AURORA_BOOTS",
+         "INFERNAL_AURORA_HELMET",
+         "INFERNAL_AURORA_CHESTPLATE",
+         "INFERNAL_AURORA_LEGGINGS",
+         "INFERNAL_AURORA_BOOTS"
+        ],
+        "min": 4
+       },
+       {
+        "attr": "upgrade_level",
+        "on": [
+         "BURNING_AURORA_HELMET",
+         "BURNING_AURORA_CHESTPLATE",
+         "BURNING_AURORA_LEGGINGS",
+         "BURNING_AURORA_BOOTS"
+        ],
+        "min": 10
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_CRIMSON": 65380,
+       "HEAVY_PEARL": 48
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Essence Crafting at a blacksmith: 16,345 Crimson Essence and 12 Heavy Pearls per piece for stars 1-10. Heavy Pearls: The Matriarch (up to 15 a day with Matriarch's Perfume) or Crimson Isle lava treasure fishing.",
+     "note": "Ticked when one piece reaches 10 stars or you own the next tier; star all four before prestiging.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Star_Upgrades",
+     "gain": 0,
+     "phase": "Burning",
+     "only": {
+      "tier": [
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "mage"
+      ]
+     }
+    },
+    {
+     "id": "crimson_burning",
+     "name": "Burning Crimson Armor",
+     "kind": "upgrade",
+     "items": [
+      "BURNING_CRIMSON_HELMET",
+      "BURNING_CRIMSON_CHESTPLATE",
+      "BURNING_CRIMSON_LEGGINGS",
+      "BURNING_CRIMSON_BOOTS"
+     ],
+     "slot": "armor:crimson",
+     "adds": {
+      "strength": 192,
+      "crit_damage": 128,
+      "defense": 333,
+      "health": 1150,
+      "intelligence": 48
+     },
+     "gain_text": "Prestige all 4 pieces. Dominus: melee hits stack swing range, swipe at 10 stacks",
+     "have": {
+      "item": [
+       "BURNING_CRIMSON_HELMET",
+       "BURNING_CRIMSON_CHESTPLATE",
+       "BURNING_CRIMSON_LEGGINGS",
+       "BURNING_CRIMSON_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 32
+      },
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.burning",
+       "min": 1
+      }
+     ],
+     "cost": {
+      "coins": 20000000,
+      "items": {
+       "ESSENCE_CRIMSON": 3200,
+       "KUUDRA_TEETH": 80
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Prestige each 10-star piece at a blacksmith (Malik, Igor, Alwin or The Hex): 800 Crimson Essence, 20 Kuudra Teeth and 5M coins per piece. Essence and Teeth come from Kuudra chests. Wear needs Combat 32 and one Burning clear.",
+     "note": "Prestiging clears the stars, so the next tier starts at 0 stars again.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Crimson_Armor",
+     "gain": 0,
+     "phase": "Burning",
+     "only": {
+      "tier": [
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "melee"
+      ]
+     }
+    },
+    {
+     "id": "crimson_burning_stars",
+     "name": "Burning Crimson Armor: 10 stars",
+     "kind": "upgrade",
+     "items": [
+      "BURNING_CRIMSON_HELMET",
+      "BURNING_CRIMSON_CHESTPLATE",
+      "BURNING_CRIMSON_LEGGINGS",
+      "BURNING_CRIMSON_BOOTS"
+     ],
+     "slot": "armor:crimson",
+     "gain_text": "+2% stats per star; 10 stars unlocks the next prestige",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "FIERY_CRIMSON_HELMET",
+         "FIERY_CRIMSON_CHESTPLATE",
+         "FIERY_CRIMSON_LEGGINGS",
+         "FIERY_CRIMSON_BOOTS",
+         "INFERNAL_CRIMSON_HELMET",
+         "INFERNAL_CRIMSON_CHESTPLATE",
+         "INFERNAL_CRIMSON_LEGGINGS",
+         "INFERNAL_CRIMSON_BOOTS"
+        ],
+        "min": 4
+       },
+       {
+        "attr": "upgrade_level",
+        "on": [
+         "BURNING_CRIMSON_HELMET",
+         "BURNING_CRIMSON_CHESTPLATE",
+         "BURNING_CRIMSON_LEGGINGS",
+         "BURNING_CRIMSON_BOOTS"
+        ],
+        "min": 10
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_CRIMSON": 65380,
+       "HEAVY_PEARL": 48
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Essence Crafting at a blacksmith: 16,345 Crimson Essence and 12 Heavy Pearls per piece for stars 1-10. Heavy Pearls: The Matriarch (up to 15 a day with Matriarch's Perfume) or Crimson Isle lava treasure fishing.",
+     "note": "Ticked when one piece reaches 10 stars or you own the next tier; star all four before prestiging.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Star_Upgrades",
+     "gain": 0,
+     "phase": "Burning",
+     "only": {
+      "tier": [
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "melee"
+      ]
+     }
+    },
+    {
+     "id": "fervor_burning",
+     "name": "Burning Fervor Armor",
+     "kind": "upgrade",
+     "items": [
+      "BURNING_FERVOR_HELMET",
+      "BURNING_FERVOR_CHESTPLATE",
+      "BURNING_FERVOR_LEGGINGS",
+      "BURNING_FERVOR_BOOTS"
+     ],
+     "slot": "armor:fervor",
+     "adds": {
+      "true_defense": 32,
+      "intelligence": 48,
+      "health": 1294,
+      "defense": 699
+     },
+     "gain_text": "Prestige all 4 pieces. Fervor + Intimidate: pulls aggro, Ground Pound scales with EHP",
+     "have": {
+      "item": [
+       "BURNING_FERVOR_HELMET",
+       "BURNING_FERVOR_CHESTPLATE",
+       "BURNING_FERVOR_LEGGINGS",
+       "BURNING_FERVOR_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 32
+      },
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.burning",
+       "min": 1
+      }
+     ],
+     "cost": {
+      "coins": 20000000,
+      "items": {
+       "ESSENCE_CRIMSON": 3200,
+       "KUUDRA_TEETH": 80
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Prestige each 10-star piece at a blacksmith (Malik, Igor, Alwin or The Hex): 800 Crimson Essence, 20 Kuudra Teeth and 5M coins per piece. Essence and Teeth come from Kuudra chests. Wear needs Combat 32 and one Burning clear.",
+     "note": "Prestiging clears the stars, so the next tier starts at 0 stars again.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fervor_Armor",
+     "gain": 0,
+     "phase": "Burning",
+     "only": {
+      "tier": [
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "tank"
+      ]
+     }
+    },
+    {
+     "id": "fervor_burning_stars",
+     "name": "Burning Fervor Armor: 10 stars",
+     "kind": "upgrade",
+     "items": [
+      "BURNING_FERVOR_HELMET",
+      "BURNING_FERVOR_CHESTPLATE",
+      "BURNING_FERVOR_LEGGINGS",
+      "BURNING_FERVOR_BOOTS"
+     ],
+     "slot": "armor:fervor",
+     "gain_text": "+2% stats per star; 10 stars unlocks the next prestige",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "FIERY_FERVOR_HELMET",
+         "FIERY_FERVOR_CHESTPLATE",
+         "FIERY_FERVOR_LEGGINGS",
+         "FIERY_FERVOR_BOOTS",
+         "INFERNAL_FERVOR_HELMET",
+         "INFERNAL_FERVOR_CHESTPLATE",
+         "INFERNAL_FERVOR_LEGGINGS",
+         "INFERNAL_FERVOR_BOOTS"
+        ],
+        "min": 4
+       },
+       {
+        "attr": "upgrade_level",
+        "on": [
+         "BURNING_FERVOR_HELMET",
+         "BURNING_FERVOR_CHESTPLATE",
+         "BURNING_FERVOR_LEGGINGS",
+         "BURNING_FERVOR_BOOTS"
+        ],
+        "min": 10
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_CRIMSON": 65380,
+       "HEAVY_PEARL": 48
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Essence Crafting at a blacksmith: 16,345 Crimson Essence and 12 Heavy Pearls per piece for stars 1-10. Heavy Pearls: The Matriarch (up to 15 a day with Matriarch's Perfume) or Crimson Isle lava treasure fishing.",
+     "note": "Ticked when one piece reaches 10 stars or you own the next tier; star all four before prestiging.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Star_Upgrades",
+     "gain": 0,
+     "phase": "Burning",
+     "only": {
+      "tier": [
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "tank"
+      ]
+     }
+    },
+    {
+     "id": "hollow_burning",
+     "name": "Burning Hollow Armor",
+     "kind": "upgrade",
+     "items": [
+      "BURNING_HOLLOW_HELMET",
+      "BURNING_HOLLOW_CHESTPLATE",
+      "BURNING_HOLLOW_LEGGINGS",
+      "BURNING_HOLLOW_BOOTS"
+     ],
+     "slot": "armor:hollow",
+     "adds": {
+      "mending": 32,
+      "speed": 32,
+      "defense": 359,
+      "health": 1250,
+      "intelligence": 611
+     },
+     "gain_text": "Prestige all 4 pieces. Spirit: team hits charge the Hollow Wand",
+     "have": {
+      "item": [
+       "BURNING_HOLLOW_HELMET",
+       "BURNING_HOLLOW_CHESTPLATE",
+       "BURNING_HOLLOW_LEGGINGS",
+       "BURNING_HOLLOW_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 32
+      },
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.burning",
+       "min": 1
+      }
+     ],
+     "cost": {
+      "coins": 20000000,
+      "items": {
+       "ESSENCE_CRIMSON": 3200,
+       "KUUDRA_TEETH": 80
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Prestige each 10-star piece at a blacksmith (Malik, Igor, Alwin or The Hex): 800 Crimson Essence, 20 Kuudra Teeth and 5M coins per piece. Essence and Teeth come from Kuudra chests. Wear needs Combat 32 and one Burning clear.",
+     "note": "Prestiging clears the stars, so the next tier starts at 0 stars again.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hollow_Armor",
+     "gain": 0,
+     "phase": "Burning",
+     "only": {
+      "tier": [
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "support"
+      ]
+     }
+    },
+    {
+     "id": "hollow_burning_stars",
+     "name": "Burning Hollow Armor: 10 stars",
+     "kind": "upgrade",
+     "items": [
+      "BURNING_HOLLOW_HELMET",
+      "BURNING_HOLLOW_CHESTPLATE",
+      "BURNING_HOLLOW_LEGGINGS",
+      "BURNING_HOLLOW_BOOTS"
+     ],
+     "slot": "armor:hollow",
+     "gain_text": "+2% stats per star; 10 stars unlocks the next prestige",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "FIERY_HOLLOW_HELMET",
+         "FIERY_HOLLOW_CHESTPLATE",
+         "FIERY_HOLLOW_LEGGINGS",
+         "FIERY_HOLLOW_BOOTS",
+         "INFERNAL_HOLLOW_HELMET",
+         "INFERNAL_HOLLOW_CHESTPLATE",
+         "INFERNAL_HOLLOW_LEGGINGS",
+         "INFERNAL_HOLLOW_BOOTS"
+        ],
+        "min": 4
+       },
+       {
+        "attr": "upgrade_level",
+        "on": [
+         "BURNING_HOLLOW_HELMET",
+         "BURNING_HOLLOW_CHESTPLATE",
+         "BURNING_HOLLOW_LEGGINGS",
+         "BURNING_HOLLOW_BOOTS"
+        ],
+        "min": 10
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_CRIMSON": 65380,
+       "HEAVY_PEARL": 48
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Essence Crafting at a blacksmith: 16,345 Crimson Essence and 12 Heavy Pearls per piece for stars 1-10. Heavy Pearls: The Matriarch (up to 15 a day with Matriarch's Perfume) or Crimson Isle lava treasure fishing.",
+     "note": "Ticked when one piece reaches 10 stars or you own the next tier; star all four before prestiging.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Star_Upgrades",
+     "gain": 0,
+     "phase": "Burning",
+     "only": {
+      "tier": [
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "support"
+      ]
+     }
+    },
+    {
+     "id": "fire_fury",
+     "name": "Fire Fury Staff",
+     "kind": "item",
+     "items": [
+      "FIRE_FURY_STAFF"
+     ],
+     "adds": {
+      "intelligence": 300
+     },
+     "gain_text": "Firestorm: up to 42k over 10s in a 7 block radius",
+     "have": {
+      "item": [
+       "FIRE_FURY_STAFF"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from 20 Rekindled Ember Fragments + 20 Compact Ooze (both Magma Boss drops) and a stick, or a Magma Boss drop.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fire_Fury_Staff",
+     "gain": 0,
+     "phase": "Burning",
+     "only": {
+      "tier": [
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "mage"
+      ]
+     }
+    },
+    {
+     "id": "gyro",
+     "name": "Gyrokinetic Wand",
+     "kind": "item",
+     "items": [
+      "GYROKINETIC_WAND"
+     ],
+     "gain_text": "Pulls minions together; Cells Alignment shares out team damage",
+     "have": {
+      "item": [
+       "GYROKINETIC_WAND"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft at Enderman Slayer 6: Null Ovoids, Enchanted Eye of Ender, Enchanted Blaze Rods.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Gyrokinetic_Wand",
+     "gain": 0,
+     "phase": "Burning",
+     "only": {
+      "tier": [
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "mage",
+       "support",
+       "tank"
+      ]
+     }
+    },
+    {
+     "id": "kuudra_heart",
+     "name": "Kuudra's Heart",
+     "kind": "upgrade",
+     "items": [
+      "KUUDRAS_HEART"
+     ],
+     "slot": "acc:kuudra_organ",
+     "gain_text": "Crates 30% faster, ballista 15% faster",
+     "have": {
+      "item": [
+       "KUUDRAS_HEART"
+      ]
+     },
+     "cost": {
+      "items": {
+       "KUUDRA_TENTACLE": 32
+      }
+     },
+     "source": "craft",
+     "ironman": "Craft the Lung with 32 more Kuudra Tentacles (57 in total).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Kuudra%27s_Heart",
+     "gain": 0,
+     "phase": "Burning",
+     "only": {
+      "tier": [
+       "burning",
+       "fiery",
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "mandraa",
+     "name": "Strong power (Mandraa)",
+     "kind": "upgrade",
+     "items": [
+      "MANDRAA"
+     ],
+     "adds": {
+      "strength": 25,
+      "crit_damage": 25
+     },
+     "gain_text": "Strength + Crit Damage accessory power, +25/+25 unique bonus",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "MANDRAA"
+        ],
+        "min": 9
+       },
+       {
+        "manual": "Strong power learned at Maxwell"
+       }
+      ]
+     },
+     "source": "drop",
+     "ironman": "Mandraa drops from Burning+ paid chests (about 1-1.4%). Combine 9 at Maxwell to learn Strong for good.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Mandraa",
+     "gain": 0,
+     "phase": "Burning",
+     "only": {
+      "tier": [
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "archer",
+       "melee"
+      ]
+     }
+    },
+    {
+     "id": "attr_blazing",
+     "name": "Infernal Ruler attribute (level 10)",
+     "kind": "upgrade",
+     "items": [
+      "ATTRIBUTE_SHARD_BLAZING;1"
+     ],
+     "gain_text": "More damage against Infernal mobs (Kuudra)",
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.blazing",
+        "min": 32
+       },
+       {
+        "manual": "Infernal Ruler attribute at level 10 in /huntingbox"
+       }
+      ]
+     },
+     "source": "drop",
+     "ironman": "Syphon 32 Flare Shards (Epic) in the Hunting Box. See the Shards page on this site for where to hunt or fuse them.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Flare_Shard",
+     "gain": 0,
+     "phase": "Burning",
+     "only": {
+      "tier": [
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "archer",
+       "melee",
+       "mage"
+      ]
+     }
+    },
+    {
+     "id": "attr_dominance",
+     "name": "Dominance attribute (level 10)",
+     "kind": "upgrade",
+     "items": [
+      "ATTRIBUTE_SHARD_DOMINANCE;1"
+     ],
+     "gain_text": "More damage at full health",
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.dominance",
+        "min": 32
+       },
+       {
+        "manual": "Dominance attribute at level 10 in /huntingbox"
+       }
+      ]
+     },
+     "source": "drop",
+     "ironman": "Syphon 32 Thorn Shards (Epic) in the Hunting Box. See the Shards page on this site for where to hunt or fuse them.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Thorn_Shard",
+     "gain": 0,
+     "phase": "Burning",
+     "only": {
+      "tier": [
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "archer",
+       "melee"
+      ]
+     }
+    },
+    {
+     "id": "attr_mana_regeneration",
+     "name": "Mana Regeneration attribute (level 10)",
+     "kind": "upgrade",
+     "items": [
+      "ATTRIBUTE_SHARD_MANA_REGENERATION;1"
+     ],
+     "gain_text": "Faster mana for spam casting",
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.mana_regeneration",
+        "min": 32
+       },
+       {
+        "manual": "Mana Regeneration attribute at level 10 in /huntingbox"
+       }
+      ]
+     },
+     "source": "drop",
+     "ironman": "Syphon 32 XYZ Shards (Epic) in the Hunting Box. See the Shards page on this site for where to hunt or fuse them.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/XYZ_Shard",
+     "gain": 0,
+     "phase": "Burning",
+     "only": {
+      "tier": [
+       "burning",
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "mage",
+       "support"
+      ]
+     }
+    },
+    {
+     "id": "attr_crimson_essence",
+     "name": "Essence of Crimson attribute (level 10)",
+     "kind": "upgrade",
+     "items": [
+      "ATTRIBUTE_SHARD_CRIMSON_ESSENCE;1"
+     ],
+     "gain_text": "More Crimson Essence: every star costs it",
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.crimson_essence",
+        "min": 48
+       },
+       {
+        "manual": "Essence of Crimson attribute at level 10 in /huntingbox"
+       }
+      ]
+     },
+     "source": "drop",
+     "ironman": "Syphon 48 Lava Leech Shards (Rare) in the Hunting Box. See the Shards page on this site for where to hunt or fuse them.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Lava_Leech_Shard",
+     "gain": 0,
+     "phase": "Burning",
+     "only": {
+      "tier": [
+       "burning",
+       "fiery",
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "unlock_fiery",
+     "name": "Unlock Fiery tier",
+     "kind": "other",
+     "gain_text": "7,000 reputation in a faction + one Burning clear",
+     "have": {
+      "all": [
+       {
+        "any": [
+         {
+          "path": "member.nether_island_player_data.mages_reputation",
+          "min": 7000
+         },
+         {
+          "path": "member.nether_island_player_data.barbarians_reputation",
+          "min": 7000
+         }
+        ]
+       },
+       {
+        "path": "member.nether_island_player_data.kuudra_completed_tiers.burning",
+        "min": 1
+       }
+      ]
+     },
+     "req": [
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.burning",
+       "min": 1
+      }
+     ],
+     "source": "quest",
+     "ironman": "Faction quests (daily from the Town Board), Crimson Isle minibosses, Dojo and Kuudra itself give reputation. Then beat Burning once.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Kuudra",
+     "gain": 0,
+     "phase": "Fiery",
+     "only": {
+      "tier": [
+       "fiery",
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "combat_37",
+     "name": "Combat 37",
+     "kind": "level",
+     "gain_text": "Needed to wear Fiery armor",
+     "have": {
+      "skill": "COMBAT",
+      "min": 37
+     },
+     "source": "level",
+     "ironman": "Kuudra runs, slayers and Crimson Isle mobs all give Combat XP.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Combat",
+     "gain": 0,
+     "phase": "Fiery",
+     "only": {
+      "tier": [
+       "fiery",
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "key_fiery",
+     "name": "Fiery Kuudra Key",
+     "kind": "consumable",
+     "items": [
+      "KUUDRA_FIERY_TIER_KEY"
+     ],
+     "gain_text": "Opens the paid chest: armor, Teeth and books only come from it",
+     "have": {
+      "item": [
+       "KUUDRA_FIERY_TIER_KEY"
+      ]
+     },
+     "cost": {
+      "coins": 1500000,
+      "items": {
+       "ENCHANTED_MYCELIUM": 40,
+       "NETHER_STAR": 2
+      }
+     },
+     "source": "shop",
+     "ironman": "Mage Emissary sells it for 1,500,000 coins, 40 Enchanted Mycelium and 2 Nether Stars (Barbarian Emissary: Enchanted Red Sand instead). Up to 20% cheaper with reputation. Also crafted from 4 keys of the tier below, Crimson Isle miniboss drops (Basic/Hot) and lava treasure fishing.",
+     "note": "One key per run you want loot from. Coins are the Ironman bottleneck here.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Kuudra_Key",
+     "gain": 0,
+     "phase": "Fiery",
+     "only": {
+      "tier": [
+       "fiery",
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "terror_fiery",
+     "name": "Fiery Terror Armor",
+     "kind": "upgrade",
+     "items": [
+      "FIERY_TERROR_HELMET",
+      "FIERY_TERROR_CHESTPLATE",
+      "FIERY_TERROR_LEGGINGS",
+      "FIERY_TERROR_BOOTS"
+     ],
+     "slot": "armor:terror",
+     "adds": {
+      "crit_damage": 400,
+      "defense": 420,
+      "intelligence": 60,
+      "health": 1450,
+      "speed": 96
+     },
+     "gain_text": "Prestige all 4 pieces. Hydra Strike: arrow hits stack up to +6% damage each (4 pieces)",
+     "have": {
+      "item": [
+       "FIERY_TERROR_HELMET",
+       "FIERY_TERROR_CHESTPLATE",
+       "FIERY_TERROR_LEGGINGS",
+       "FIERY_TERROR_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 37
+      },
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.fiery",
+       "min": 1
+      }
+     ],
+     "cost": {
+      "coins": 40000000,
+      "items": {
+       "ESSENCE_CRIMSON": 18000,
+       "KUUDRA_TEETH": 200
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Prestige each 10-star piece at a blacksmith (Malik, Igor, Alwin or The Hex): 4,500 Crimson Essence, 50 Kuudra Teeth and 10M coins per piece. Essence and Teeth come from Kuudra chests. Wear needs Combat 37 and one Fiery clear.",
+     "note": "Prestiging clears the stars, so the next tier starts at 0 stars again.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Terror_Armor",
+     "gain": 0,
+     "phase": "Fiery",
+     "only": {
+      "tier": [
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "archer"
+      ]
+     }
+    },
+    {
+     "id": "terror_fiery_stars",
+     "name": "Fiery Terror Armor: 10 stars",
+     "kind": "upgrade",
+     "items": [
+      "FIERY_TERROR_HELMET",
+      "FIERY_TERROR_CHESTPLATE",
+      "FIERY_TERROR_LEGGINGS",
+      "FIERY_TERROR_BOOTS"
+     ],
+     "slot": "armor:terror",
+     "gain_text": "+2% stats per star; 10 stars unlocks the next prestige",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "INFERNAL_TERROR_HELMET",
+         "INFERNAL_TERROR_CHESTPLATE",
+         "INFERNAL_TERROR_LEGGINGS",
+         "INFERNAL_TERROR_BOOTS"
+        ],
+        "min": 4
+       },
+       {
+        "attr": "upgrade_level",
+        "on": [
+         "FIERY_TERROR_HELMET",
+         "FIERY_TERROR_CHESTPLATE",
+         "FIERY_TERROR_LEGGINGS",
+         "FIERY_TERROR_BOOTS"
+        ],
+        "min": 10
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_CRIMSON": 360400,
+       "HEAVY_PEARL": 48
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Essence Crafting at a blacksmith: 90,100 Crimson Essence and 12 Heavy Pearls per piece for stars 1-10. Heavy Pearls: The Matriarch (up to 15 a day with Matriarch's Perfume) or Crimson Isle lava treasure fishing.",
+     "note": "Ticked when one piece reaches 10 stars or you own the next tier; star all four before prestiging.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Star_Upgrades",
+     "gain": 0,
+     "phase": "Fiery",
+     "only": {
+      "tier": [
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "archer"
+      ]
+     }
+    },
+    {
+     "id": "aurora_fiery",
+     "name": "Fiery Aurora Armor",
+     "kind": "upgrade",
+     "items": [
+      "FIERY_AURORA_HELMET",
+      "FIERY_AURORA_CHESTPLATE",
+      "FIERY_AURORA_LEGGINGS",
+      "FIERY_AURORA_BOOTS"
+     ],
+     "slot": "armor:aurora",
+     "adds": {
+      "intelligence": 1600,
+      "health": 1450,
+      "defense": 420,
+      "ability_damage": 32
+     },
+     "gain_text": "Prestige all 4 pieces. Arcane Energy: magic hits build stacks for homing missiles",
+     "have": {
+      "item": [
+       "FIERY_AURORA_HELMET",
+       "FIERY_AURORA_CHESTPLATE",
+       "FIERY_AURORA_LEGGINGS",
+       "FIERY_AURORA_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 37
+      },
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.fiery",
+       "min": 1
+      }
+     ],
+     "cost": {
+      "coins": 40000000,
+      "items": {
+       "ESSENCE_CRIMSON": 18000,
+       "KUUDRA_TEETH": 200
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Prestige each 10-star piece at a blacksmith (Malik, Igor, Alwin or The Hex): 4,500 Crimson Essence, 50 Kuudra Teeth and 10M coins per piece. Essence and Teeth come from Kuudra chests. Wear needs Combat 37 and one Fiery clear.",
+     "note": "Prestiging clears the stars, so the next tier starts at 0 stars again.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Aurora_Armor",
+     "gain": 0,
+     "phase": "Fiery",
+     "only": {
+      "tier": [
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "mage"
+      ]
+     }
+    },
+    {
+     "id": "aurora_fiery_stars",
+     "name": "Fiery Aurora Armor: 10 stars",
+     "kind": "upgrade",
+     "items": [
+      "FIERY_AURORA_HELMET",
+      "FIERY_AURORA_CHESTPLATE",
+      "FIERY_AURORA_LEGGINGS",
+      "FIERY_AURORA_BOOTS"
+     ],
+     "slot": "armor:aurora",
+     "gain_text": "+2% stats per star; 10 stars unlocks the next prestige",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "INFERNAL_AURORA_HELMET",
+         "INFERNAL_AURORA_CHESTPLATE",
+         "INFERNAL_AURORA_LEGGINGS",
+         "INFERNAL_AURORA_BOOTS"
+        ],
+        "min": 4
+       },
+       {
+        "attr": "upgrade_level",
+        "on": [
+         "FIERY_AURORA_HELMET",
+         "FIERY_AURORA_CHESTPLATE",
+         "FIERY_AURORA_LEGGINGS",
+         "FIERY_AURORA_BOOTS"
+        ],
+        "min": 10
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_CRIMSON": 360400,
+       "HEAVY_PEARL": 48
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Essence Crafting at a blacksmith: 90,100 Crimson Essence and 12 Heavy Pearls per piece for stars 1-10. Heavy Pearls: The Matriarch (up to 15 a day with Matriarch's Perfume) or Crimson Isle lava treasure fishing.",
+     "note": "Ticked when one piece reaches 10 stars or you own the next tier; star all four before prestiging.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Star_Upgrades",
+     "gain": 0,
+     "phase": "Fiery",
+     "only": {
+      "tier": [
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "mage"
+      ]
+     }
+    },
+    {
+     "id": "crimson_fiery",
+     "name": "Fiery Crimson Armor",
+     "kind": "upgrade",
+     "items": [
+      "FIERY_CRIMSON_HELMET",
+      "FIERY_CRIMSON_CHESTPLATE",
+      "FIERY_CRIMSON_LEGGINGS",
+      "FIERY_CRIMSON_BOOTS"
+     ],
+     "slot": "armor:crimson",
+     "adds": {
+      "strength": 240,
+      "crit_damage": 160,
+      "defense": 420,
+      "health": 1450,
+      "intelligence": 60
+     },
+     "gain_text": "Prestige all 4 pieces. Dominus: melee hits stack swing range, swipe at 10 stacks",
+     "have": {
+      "item": [
+       "FIERY_CRIMSON_HELMET",
+       "FIERY_CRIMSON_CHESTPLATE",
+       "FIERY_CRIMSON_LEGGINGS",
+       "FIERY_CRIMSON_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 37
+      },
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.fiery",
+       "min": 1
+      }
+     ],
+     "cost": {
+      "coins": 40000000,
+      "items": {
+       "ESSENCE_CRIMSON": 18000,
+       "KUUDRA_TEETH": 200
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Prestige each 10-star piece at a blacksmith (Malik, Igor, Alwin or The Hex): 4,500 Crimson Essence, 50 Kuudra Teeth and 10M coins per piece. Essence and Teeth come from Kuudra chests. Wear needs Combat 37 and one Fiery clear.",
+     "note": "Prestiging clears the stars, so the next tier starts at 0 stars again.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Crimson_Armor",
+     "gain": 0,
+     "phase": "Fiery",
+     "only": {
+      "tier": [
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "melee"
+      ]
+     }
+    },
+    {
+     "id": "crimson_fiery_stars",
+     "name": "Fiery Crimson Armor: 10 stars",
+     "kind": "upgrade",
+     "items": [
+      "FIERY_CRIMSON_HELMET",
+      "FIERY_CRIMSON_CHESTPLATE",
+      "FIERY_CRIMSON_LEGGINGS",
+      "FIERY_CRIMSON_BOOTS"
+     ],
+     "slot": "armor:crimson",
+     "gain_text": "+2% stats per star; 10 stars unlocks the next prestige",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "INFERNAL_CRIMSON_HELMET",
+         "INFERNAL_CRIMSON_CHESTPLATE",
+         "INFERNAL_CRIMSON_LEGGINGS",
+         "INFERNAL_CRIMSON_BOOTS"
+        ],
+        "min": 4
+       },
+       {
+        "attr": "upgrade_level",
+        "on": [
+         "FIERY_CRIMSON_HELMET",
+         "FIERY_CRIMSON_CHESTPLATE",
+         "FIERY_CRIMSON_LEGGINGS",
+         "FIERY_CRIMSON_BOOTS"
+        ],
+        "min": 10
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_CRIMSON": 360400,
+       "HEAVY_PEARL": 48
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Essence Crafting at a blacksmith: 90,100 Crimson Essence and 12 Heavy Pearls per piece for stars 1-10. Heavy Pearls: The Matriarch (up to 15 a day with Matriarch's Perfume) or Crimson Isle lava treasure fishing.",
+     "note": "Ticked when one piece reaches 10 stars or you own the next tier; star all four before prestiging.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Star_Upgrades",
+     "gain": 0,
+     "phase": "Fiery",
+     "only": {
+      "tier": [
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "melee"
+      ]
+     }
+    },
+    {
+     "id": "fervor_fiery",
+     "name": "Fiery Fervor Armor",
+     "kind": "upgrade",
+     "items": [
+      "FIERY_FERVOR_HELMET",
+      "FIERY_FERVOR_CHESTPLATE",
+      "FIERY_FERVOR_LEGGINGS",
+      "FIERY_FERVOR_BOOTS"
+     ],
+     "slot": "armor:fervor",
+     "adds": {
+      "true_defense": 40,
+      "intelligence": 60,
+      "health": 1630,
+      "defense": 880
+     },
+     "gain_text": "Prestige all 4 pieces. Fervor + Intimidate: pulls aggro, Ground Pound scales with EHP",
+     "have": {
+      "item": [
+       "FIERY_FERVOR_HELMET",
+       "FIERY_FERVOR_CHESTPLATE",
+       "FIERY_FERVOR_LEGGINGS",
+       "FIERY_FERVOR_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 37
+      },
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.fiery",
+       "min": 1
+      }
+     ],
+     "cost": {
+      "coins": 40000000,
+      "items": {
+       "ESSENCE_CRIMSON": 18000,
+       "KUUDRA_TEETH": 200
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Prestige each 10-star piece at a blacksmith (Malik, Igor, Alwin or The Hex): 4,500 Crimson Essence, 50 Kuudra Teeth and 10M coins per piece. Essence and Teeth come from Kuudra chests. Wear needs Combat 37 and one Fiery clear.",
+     "note": "Prestiging clears the stars, so the next tier starts at 0 stars again.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fervor_Armor",
+     "gain": 0,
+     "phase": "Fiery",
+     "only": {
+      "tier": [
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "tank"
+      ]
+     }
+    },
+    {
+     "id": "fervor_fiery_stars",
+     "name": "Fiery Fervor Armor: 10 stars",
+     "kind": "upgrade",
+     "items": [
+      "FIERY_FERVOR_HELMET",
+      "FIERY_FERVOR_CHESTPLATE",
+      "FIERY_FERVOR_LEGGINGS",
+      "FIERY_FERVOR_BOOTS"
+     ],
+     "slot": "armor:fervor",
+     "gain_text": "+2% stats per star; 10 stars unlocks the next prestige",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "INFERNAL_FERVOR_HELMET",
+         "INFERNAL_FERVOR_CHESTPLATE",
+         "INFERNAL_FERVOR_LEGGINGS",
+         "INFERNAL_FERVOR_BOOTS"
+        ],
+        "min": 4
+       },
+       {
+        "attr": "upgrade_level",
+        "on": [
+         "FIERY_FERVOR_HELMET",
+         "FIERY_FERVOR_CHESTPLATE",
+         "FIERY_FERVOR_LEGGINGS",
+         "FIERY_FERVOR_BOOTS"
+        ],
+        "min": 10
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_CRIMSON": 360400,
+       "HEAVY_PEARL": 48
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Essence Crafting at a blacksmith: 90,100 Crimson Essence and 12 Heavy Pearls per piece for stars 1-10. Heavy Pearls: The Matriarch (up to 15 a day with Matriarch's Perfume) or Crimson Isle lava treasure fishing.",
+     "note": "Ticked when one piece reaches 10 stars or you own the next tier; star all four before prestiging.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Star_Upgrades",
+     "gain": 0,
+     "phase": "Fiery",
+     "only": {
+      "tier": [
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "tank"
+      ]
+     }
+    },
+    {
+     "id": "hollow_fiery",
+     "name": "Fiery Hollow Armor",
+     "kind": "upgrade",
+     "items": [
+      "FIERY_HOLLOW_HELMET",
+      "FIERY_HOLLOW_CHESTPLATE",
+      "FIERY_HOLLOW_LEGGINGS",
+      "FIERY_HOLLOW_BOOTS"
+     ],
+     "slot": "armor:hollow",
+     "adds": {
+      "mending": 40,
+      "speed": 40,
+      "defense": 449,
+      "health": 1562,
+      "intelligence": 770
+     },
+     "gain_text": "Prestige all 4 pieces. Spirit: team hits charge the Hollow Wand",
+     "have": {
+      "item": [
+       "FIERY_HOLLOW_HELMET",
+       "FIERY_HOLLOW_CHESTPLATE",
+       "FIERY_HOLLOW_LEGGINGS",
+       "FIERY_HOLLOW_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 37
+      },
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.fiery",
+       "min": 1
+      }
+     ],
+     "cost": {
+      "coins": 40000000,
+      "items": {
+       "ESSENCE_CRIMSON": 18000,
+       "KUUDRA_TEETH": 200
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Prestige each 10-star piece at a blacksmith (Malik, Igor, Alwin or The Hex): 4,500 Crimson Essence, 50 Kuudra Teeth and 10M coins per piece. Essence and Teeth come from Kuudra chests. Wear needs Combat 37 and one Fiery clear.",
+     "note": "Prestiging clears the stars, so the next tier starts at 0 stars again.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hollow_Armor",
+     "gain": 0,
+     "phase": "Fiery",
+     "only": {
+      "tier": [
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "support"
+      ]
+     }
+    },
+    {
+     "id": "hollow_fiery_stars",
+     "name": "Fiery Hollow Armor: 10 stars",
+     "kind": "upgrade",
+     "items": [
+      "FIERY_HOLLOW_HELMET",
+      "FIERY_HOLLOW_CHESTPLATE",
+      "FIERY_HOLLOW_LEGGINGS",
+      "FIERY_HOLLOW_BOOTS"
+     ],
+     "slot": "armor:hollow",
+     "gain_text": "+2% stats per star; 10 stars unlocks the next prestige",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "INFERNAL_HOLLOW_HELMET",
+         "INFERNAL_HOLLOW_CHESTPLATE",
+         "INFERNAL_HOLLOW_LEGGINGS",
+         "INFERNAL_HOLLOW_BOOTS"
+        ],
+        "min": 4
+       },
+       {
+        "attr": "upgrade_level",
+        "on": [
+         "FIERY_HOLLOW_HELMET",
+         "FIERY_HOLLOW_CHESTPLATE",
+         "FIERY_HOLLOW_LEGGINGS",
+         "FIERY_HOLLOW_BOOTS"
+        ],
+        "min": 10
+       }
+      ]
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_CRIMSON": 360400,
+       "HEAVY_PEARL": 48
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Essence Crafting at a blacksmith: 90,100 Crimson Essence and 12 Heavy Pearls per piece for stars 1-10. Heavy Pearls: The Matriarch (up to 15 a day with Matriarch's Perfume) or Crimson Isle lava treasure fishing.",
+     "note": "Ticked when one piece reaches 10 stars or you own the next tier; star all four before prestiging.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Star_Upgrades",
+     "gain": 0,
+     "phase": "Fiery",
+     "only": {
+      "tier": [
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "support"
+      ]
+     }
+    },
+    {
+     "id": "follower_armor",
+     "name": "Kuudra Follower Armor (quest set)",
+     "kind": "armor",
+     "items": [
+      "KUUDRA_FOLLOWER_HELMET",
+      "KUUDRA_FOLLOWER_CHESTPLATE",
+      "KUUDRA_FOLLOWER_LEGGINGS",
+      "KUUDRA_FOLLOWER_BOOTS"
+     ],
+     "gain_text": "Not worn in the fight: needed to unlock the Follower Artifact and Relic",
+     "have": {
+      "any": [
+       {
+        "item": [
+         "KUUDRA_FOLLOWER_HELMET",
+         "KUUDRA_FOLLOWER_CHESTPLATE",
+         "KUUDRA_FOLLOWER_LEGGINGS",
+         "KUUDRA_FOLLOWER_BOOTS"
+        ],
+        "min": 4
+       },
+       {
+        "item": [
+         "KUUDRA_FOLLOWER_ARTIFACT",
+         "KUUDRA_FOLLOWER_RELIC"
+        ]
+       }
+      ]
+     },
+     "source": "quest",
+     "ironman": "Four Crimson Isle secret quests (Kuudra Believer, Archaeologist, Loremaster, Weird Sailor). Follow the wiki page piece by piece.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Kuudra_Follower_Armor",
+     "gain": 0,
+     "phase": "Fiery",
+     "only": {
+      "tier": [
+       "fiery",
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "follower_artifact",
+     "name": "Kuudra Follower Artifact",
+     "kind": "accessory",
+     "items": [
+      "KUUDRA_FOLLOWER_ARTIFACT"
+     ],
+     "slot": "acc:follower",
+     "gain_text": "Halves damage from Kuudra Followers",
+     "have": {
+      "item": [
+       "KUUDRA_FOLLOWER_ARTIFACT",
+       "KUUDRA_FOLLOWER_RELIC"
+      ]
+     },
+     "cost": {
+      "coins": 100000000,
+      "items": {
+       "ENCHANTED_RED_SAND": 1024,
+       "ENCHANTED_MYCELIUM": 1024,
+       "KUUDRA_TEETH": 64
+      }
+     },
+     "source": "shop",
+     "ironman": "Buy from Drakuu in the Wasteland during a Cataclysmic eruption while wearing full Follower Armor: 100M coins, 1,024 Enchanted Red Sand, 1,024 Enchanted Mycelium, 64 Kuudra Teeth.",
+     "note": "Pricey on Ironman: save it for after your armor is Fiery.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Kuudra_Follower_Artifact",
+     "gain": 0,
+     "phase": "Fiery",
+     "only": {
+      "tier": [
+       "fiery",
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "attr_matriarch_cubs",
+     "name": "Matriarch Cubs attribute (level 10)",
+     "kind": "upgrade",
+     "items": [
+      "ATTRIBUTE_SHARD_MATRIARCH_CUBS;1"
+     ],
+     "gain_text": "Chance of an extra Heavy Pearl at The Matriarch",
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.matriarch_cubs",
+        "min": 24
+       },
+       {
+        "manual": "Matriarch Cubs attribute at level 10 in /huntingbox"
+       }
+      ]
+     },
+     "source": "drop",
+     "ironman": "Syphon 24 Hellwisp Shards (Legendary) in the Hunting Box. See the Shards page on this site for where to hunt or fuse them.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hellwisp_Shard",
+     "gain": 0,
+     "phase": "Fiery",
+     "only": {
+      "tier": [
+       "fiery",
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "melee_weapon",
+     "name": "Valkyrie or Hyperion",
+     "kind": "item",
+     "items": [
+      "VALKYRIE",
+      "HYPERION"
+     ],
+     "slot": "weapon:f7",
+     "gain_text": "Floor VII blade: Valkyrie for melee, Hyperion (Wither Impact) for mage",
+     "have": {
+      "item": [
+       "VALKYRIE",
+       "HYPERION",
+       "ASTRAEA",
+       "SCYLLA"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft after Floor VII: a Necron's Blade (Unrefined) plus 8 Diamante's Handles (Valkyrie) or 8 L.A.S.R.'s Eyes (Hyperion), all from F7/M7 chests.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hyperion",
+     "gain": 0,
+     "phase": "Fiery",
+     "only": {
+      "tier": [
+       "fiery",
+       "infernal"
+      ],
+      "role": [
+       "melee",
+       "mage"
+      ]
+     }
+    },
+    {
+     "id": "unlock_infernal",
+     "name": "Unlock Infernal tier",
+     "kind": "other",
+     "gain_text": "12,000 reputation in a faction + one Fiery clear",
+     "have": {
+      "all": [
+       {
+        "any": [
+         {
+          "path": "member.nether_island_player_data.mages_reputation",
+          "min": 12000
+         },
+         {
+          "path": "member.nether_island_player_data.barbarians_reputation",
+          "min": 12000
+         }
+        ]
+       },
+       {
+        "path": "member.nether_island_player_data.kuudra_completed_tiers.fiery",
+        "min": 1
+       }
+      ]
+     },
+     "req": [
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.fiery",
+       "min": 1
+      }
+     ],
+     "source": "quest",
+     "ironman": "Faction quests (daily from the Town Board), Crimson Isle minibosses, Dojo and Kuudra itself give reputation. Then beat Fiery once.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Kuudra",
+     "gain": 0,
+     "phase": "Infernal",
+     "only": {
+      "tier": [
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "combat_42",
+     "name": "Combat 42",
+     "kind": "level",
+     "gain_text": "Needed to wear Infernal armor",
+     "have": {
+      "skill": "COMBAT",
+      "min": 42
+     },
+     "source": "level",
+     "ironman": "Kuudra runs, slayers and Crimson Isle mobs all give Combat XP.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Combat",
+     "gain": 0,
+     "phase": "Infernal",
+     "only": {
+      "tier": [
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "key_infernal",
+     "name": "Infernal Kuudra Key",
+     "kind": "consumable",
+     "items": [
+      "KUUDRA_INFERNAL_TIER_KEY"
+     ],
+     "gain_text": "Opens the paid chest: armor, Teeth and books only come from it",
+     "have": {
+      "item": [
+       "KUUDRA_INFERNAL_TIER_KEY"
+      ]
+     },
+     "cost": {
+      "coins": 3000000,
+      "items": {
+       "ENCHANTED_MYCELIUM": 80,
+       "NETHER_STAR": 2
+      }
+     },
+     "source": "shop",
+     "ironman": "Mage Emissary sells it for 3,000,000 coins, 80 Enchanted Mycelium and 2 Nether Stars (Barbarian Emissary: Enchanted Red Sand instead). Up to 20% cheaper with reputation. Also crafted from 4 keys of the tier below, Crimson Isle miniboss drops (Basic/Hot) and lava treasure fishing.",
+     "note": "One key per run you want loot from. Coins are the Ironman bottleneck here.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Kuudra_Key",
+     "gain": 0,
+     "phase": "Infernal",
+     "only": {
+      "tier": [
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "terminator",
+     "name": "Terminator",
+     "kind": "item",
+     "items": [
+      "TERMINATOR"
+     ],
+     "slot": "weapon:archer",
+     "adds": {
+      "strength": 50,
+      "crit_damage": 250,
+      "attack_speed": 40
+     },
+     "gain_text": "3 arrows per shot; the Infernal archer weapon",
+     "have": {
+      "item": [
+       "TERMINATOR",
+       "STARRED_TERMINATOR"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft at Enderman Slayer 7: Judgement Core (Voidgloom T4 RNG drop), 3 Null Blades, Braided Griffin Feathers, Tessellated Ender Pearls, Tarantula Silk.",
+     "note": "Crit Chance is divided by 4 with it: build Crit Chance high.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Terminator",
+     "gain": 0,
+     "phase": "Infernal",
+     "only": {
+      "tier": [
+       "infernal"
+      ],
+      "role": [
+       "archer"
+      ]
+     }
+    },
+    {
+     "id": "duplex",
+     "name": "Duplex V on your bow",
+     "kind": "enchant",
+     "items": [
+      "ULTIMATE_REITERATE;5"
+     ],
+     "gain_text": "Second arrow + fire damage multiplier",
+     "levels": {
+      "max": 5,
+      "now": {
+       "enchant": "ultimate_reiterate"
+      },
+      "gain": 0
+     },
+     "source": "drop",
+     "ironman": "Duplex I books drop from Inferno Demonlord; combine on an anvil up to V.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Duplex",
+     "gain": 0,
+     "phase": "Infernal",
+     "only": {
+      "tier": [
+       "infernal"
+      ],
+      "role": [
+       "archer"
+      ]
+     }
+    },
+    {
+     "id": "fatal_tempo",
+     "name": "Fatal Tempo V on your sword",
+     "kind": "enchant",
+     "items": [
+      "ULTIMATE_FATAL_TEMPO;5"
+     ],
+     "gain_text": "Ferocity ramps up with every hit (up to +200%)",
+     "levels": {
+      "max": 5,
+      "now": {
+       "enchant": "ultimate_fatal_tempo"
+      },
+      "gain": 0
+     },
+     "source": "drop",
+     "ironman": "Fatal Tempo I from Kuudra paid chests (0.2% at Infernal); combine 16 books for V.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fatal_Tempo",
+     "gain": 0,
+     "phase": "Infernal",
+     "only": {
+      "tier": [
+       "infernal"
+      ],
+      "role": [
+       "melee"
+      ]
+     }
+    },
+    {
+     "id": "terror_infernal",
+     "name": "Infernal Terror Armor",
+     "kind": "upgrade",
+     "items": [
+      "INFERNAL_TERROR_HELMET",
+      "INFERNAL_TERROR_CHESTPLATE",
+      "INFERNAL_TERROR_LEGGINGS",
+      "INFERNAL_TERROR_BOOTS"
+     ],
+     "slot": "armor:terror",
+     "adds": {
+      "crit_damage": 504,
+      "defense": 530,
+      "intelligence": 77,
+      "health": 1828,
+      "speed": 120
+     },
+     "gain_text": "Prestige all 4 pieces. Hydra Strike: arrow hits stack up to +6% damage each (4 pieces)",
+     "have": {
+      "item": [
+       "INFERNAL_TERROR_HELMET",
+       "INFERNAL_TERROR_CHESTPLATE",
+       "INFERNAL_TERROR_LEGGINGS",
+       "INFERNAL_TERROR_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 42
+      },
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.infernal",
+       "min": 1
+      }
+     ],
+     "cost": {
+      "coins": 80000000,
+      "items": {
+       "ESSENCE_CRIMSON": 102000,
+       "KUUDRA_TEETH": 320
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Prestige each 10-star piece at a blacksmith (Malik, Igor, Alwin or The Hex): 25,500 Crimson Essence, 80 Kuudra Teeth and 20M coins per piece. Essence and Teeth come from Kuudra chests. Wear needs Combat 42 and one Infernal clear.",
+     "note": "Prestiging clears the stars, so the next tier starts at 0 stars again.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Terror_Armor",
+     "gain": 0,
+     "phase": "Infernal",
+     "only": {
+      "tier": [
+       "infernal"
+      ],
+      "role": [
+       "archer"
+      ]
+     }
+    },
+    {
+     "id": "terror_infernal_stars",
+     "name": "Infernal Terror Armor: 15 stars",
+     "kind": "upgrade",
+     "items": [
+      "INFERNAL_TERROR_HELMET",
+      "INFERNAL_TERROR_CHESTPLATE",
+      "INFERNAL_TERROR_LEGGINGS",
+      "INFERNAL_TERROR_BOOTS"
+     ],
+     "slot": "armor:terror",
+     "gain_text": "+2% stats per star, 15 stars is the cap (the last 5 also need Kuudra Teeth)",
+     "have": {
+      "attr": "upgrade_level",
+      "on": [
+       "INFERNAL_TERROR_HELMET",
+       "INFERNAL_TERROR_CHESTPLATE",
+       "INFERNAL_TERROR_LEGGINGS",
+       "INFERNAL_TERROR_BOOTS"
+      ],
+      "min": 15
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_CRIMSON": 6610000,
+       "HEAVY_PEARL": 208,
+       "KUUDRA_TEETH": 1200
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Essence Crafting: 1,652,500 Crimson Essence, 52 Heavy Pearls and 300 Kuudra Teeth per piece for stars 1-15. This is the end goal and takes many Infernal runs.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Star_Upgrades",
+     "gain": 0,
+     "phase": "Infernal",
+     "only": {
+      "tier": [
+       "infernal"
+      ],
+      "role": [
+       "archer"
+      ]
+     }
+    },
+    {
+     "id": "aurora_infernal",
+     "name": "Infernal Aurora Armor",
+     "kind": "upgrade",
+     "items": [
+      "INFERNAL_AURORA_HELMET",
+      "INFERNAL_AURORA_CHESTPLATE",
+      "INFERNAL_AURORA_LEGGINGS",
+      "INFERNAL_AURORA_BOOTS"
+     ],
+     "slot": "armor:aurora",
+     "adds": {
+      "intelligence": 2016,
+      "health": 1828,
+      "defense": 530,
+      "ability_damage": 40
+     },
+     "gain_text": "Prestige all 4 pieces. Arcane Energy: magic hits build stacks for homing missiles",
+     "have": {
+      "item": [
+       "INFERNAL_AURORA_HELMET",
+       "INFERNAL_AURORA_CHESTPLATE",
+       "INFERNAL_AURORA_LEGGINGS",
+       "INFERNAL_AURORA_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 42
+      },
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.infernal",
+       "min": 1
+      }
+     ],
+     "cost": {
+      "coins": 80000000,
+      "items": {
+       "ESSENCE_CRIMSON": 102000,
+       "KUUDRA_TEETH": 320
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Prestige each 10-star piece at a blacksmith (Malik, Igor, Alwin or The Hex): 25,500 Crimson Essence, 80 Kuudra Teeth and 20M coins per piece. Essence and Teeth come from Kuudra chests. Wear needs Combat 42 and one Infernal clear.",
+     "note": "Prestiging clears the stars, so the next tier starts at 0 stars again.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Aurora_Armor",
+     "gain": 0,
+     "phase": "Infernal",
+     "only": {
+      "tier": [
+       "infernal"
+      ],
+      "role": [
+       "mage"
+      ]
+     }
+    },
+    {
+     "id": "aurora_infernal_stars",
+     "name": "Infernal Aurora Armor: 15 stars",
+     "kind": "upgrade",
+     "items": [
+      "INFERNAL_AURORA_HELMET",
+      "INFERNAL_AURORA_CHESTPLATE",
+      "INFERNAL_AURORA_LEGGINGS",
+      "INFERNAL_AURORA_BOOTS"
+     ],
+     "slot": "armor:aurora",
+     "gain_text": "+2% stats per star, 15 stars is the cap (the last 5 also need Kuudra Teeth)",
+     "have": {
+      "attr": "upgrade_level",
+      "on": [
+       "INFERNAL_AURORA_HELMET",
+       "INFERNAL_AURORA_CHESTPLATE",
+       "INFERNAL_AURORA_LEGGINGS",
+       "INFERNAL_AURORA_BOOTS"
+      ],
+      "min": 15
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_CRIMSON": 6610000,
+       "HEAVY_PEARL": 208,
+       "KUUDRA_TEETH": 1200
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Essence Crafting: 1,652,500 Crimson Essence, 52 Heavy Pearls and 300 Kuudra Teeth per piece for stars 1-15. This is the end goal and takes many Infernal runs.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Star_Upgrades",
+     "gain": 0,
+     "phase": "Infernal",
+     "only": {
+      "tier": [
+       "infernal"
+      ],
+      "role": [
+       "mage"
+      ]
+     }
+    },
+    {
+     "id": "crimson_infernal",
+     "name": "Infernal Crimson Armor",
+     "kind": "upgrade",
+     "items": [
+      "INFERNAL_CRIMSON_HELMET",
+      "INFERNAL_CRIMSON_CHESTPLATE",
+      "INFERNAL_CRIMSON_LEGGINGS",
+      "INFERNAL_CRIMSON_BOOTS"
+     ],
+     "slot": "armor:crimson",
+     "adds": {
+      "strength": 304,
+      "crit_damage": 200,
+      "defense": 530,
+      "health": 1828,
+      "intelligence": 77
+     },
+     "gain_text": "Prestige all 4 pieces. Dominus: melee hits stack swing range, swipe at 10 stacks",
+     "have": {
+      "item": [
+       "INFERNAL_CRIMSON_HELMET",
+       "INFERNAL_CRIMSON_CHESTPLATE",
+       "INFERNAL_CRIMSON_LEGGINGS",
+       "INFERNAL_CRIMSON_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 42
+      },
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.infernal",
+       "min": 1
+      }
+     ],
+     "cost": {
+      "coins": 80000000,
+      "items": {
+       "ESSENCE_CRIMSON": 102000,
+       "KUUDRA_TEETH": 320
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Prestige each 10-star piece at a blacksmith (Malik, Igor, Alwin or The Hex): 25,500 Crimson Essence, 80 Kuudra Teeth and 20M coins per piece. Essence and Teeth come from Kuudra chests. Wear needs Combat 42 and one Infernal clear.",
+     "note": "Prestiging clears the stars, so the next tier starts at 0 stars again.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Crimson_Armor",
+     "gain": 0,
+     "phase": "Infernal",
+     "only": {
+      "tier": [
+       "infernal"
+      ],
+      "role": [
+       "melee"
+      ]
+     }
+    },
+    {
+     "id": "crimson_infernal_stars",
+     "name": "Infernal Crimson Armor: 15 stars",
+     "kind": "upgrade",
+     "items": [
+      "INFERNAL_CRIMSON_HELMET",
+      "INFERNAL_CRIMSON_CHESTPLATE",
+      "INFERNAL_CRIMSON_LEGGINGS",
+      "INFERNAL_CRIMSON_BOOTS"
+     ],
+     "slot": "armor:crimson",
+     "gain_text": "+2% stats per star, 15 stars is the cap (the last 5 also need Kuudra Teeth)",
+     "have": {
+      "attr": "upgrade_level",
+      "on": [
+       "INFERNAL_CRIMSON_HELMET",
+       "INFERNAL_CRIMSON_CHESTPLATE",
+       "INFERNAL_CRIMSON_LEGGINGS",
+       "INFERNAL_CRIMSON_BOOTS"
+      ],
+      "min": 15
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_CRIMSON": 6610000,
+       "HEAVY_PEARL": 208,
+       "KUUDRA_TEETH": 1200
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Essence Crafting: 1,652,500 Crimson Essence, 52 Heavy Pearls and 300 Kuudra Teeth per piece for stars 1-15. This is the end goal and takes many Infernal runs.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Star_Upgrades",
+     "gain": 0,
+     "phase": "Infernal",
+     "only": {
+      "tier": [
+       "infernal"
+      ],
+      "role": [
+       "melee"
+      ]
+     }
+    },
+    {
+     "id": "fervor_infernal",
+     "name": "Infernal Fervor Armor",
+     "kind": "upgrade",
+     "items": [
+      "INFERNAL_FERVOR_HELMET",
+      "INFERNAL_FERVOR_CHESTPLATE",
+      "INFERNAL_FERVOR_LEGGINGS",
+      "INFERNAL_FERVOR_BOOTS"
+     ],
+     "slot": "armor:fervor",
+     "adds": {
+      "true_defense": 48,
+      "intelligence": 77,
+      "health": 2054,
+      "defense": 1109
+     },
+     "gain_text": "Prestige all 4 pieces. Fervor + Intimidate: pulls aggro, Ground Pound scales with EHP",
+     "have": {
+      "item": [
+       "INFERNAL_FERVOR_HELMET",
+       "INFERNAL_FERVOR_CHESTPLATE",
+       "INFERNAL_FERVOR_LEGGINGS",
+       "INFERNAL_FERVOR_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 42
+      },
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.infernal",
+       "min": 1
+      }
+     ],
+     "cost": {
+      "coins": 80000000,
+      "items": {
+       "ESSENCE_CRIMSON": 102000,
+       "KUUDRA_TEETH": 320
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Prestige each 10-star piece at a blacksmith (Malik, Igor, Alwin or The Hex): 25,500 Crimson Essence, 80 Kuudra Teeth and 20M coins per piece. Essence and Teeth come from Kuudra chests. Wear needs Combat 42 and one Infernal clear.",
+     "note": "Prestiging clears the stars, so the next tier starts at 0 stars again.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fervor_Armor",
+     "gain": 0,
+     "phase": "Infernal",
+     "only": {
+      "tier": [
+       "infernal"
+      ],
+      "role": [
+       "tank"
+      ]
+     }
+    },
+    {
+     "id": "fervor_infernal_stars",
+     "name": "Infernal Fervor Armor: 15 stars",
+     "kind": "upgrade",
+     "items": [
+      "INFERNAL_FERVOR_HELMET",
+      "INFERNAL_FERVOR_CHESTPLATE",
+      "INFERNAL_FERVOR_LEGGINGS",
+      "INFERNAL_FERVOR_BOOTS"
+     ],
+     "slot": "armor:fervor",
+     "gain_text": "+2% stats per star, 15 stars is the cap (the last 5 also need Kuudra Teeth)",
+     "have": {
+      "attr": "upgrade_level",
+      "on": [
+       "INFERNAL_FERVOR_HELMET",
+       "INFERNAL_FERVOR_CHESTPLATE",
+       "INFERNAL_FERVOR_LEGGINGS",
+       "INFERNAL_FERVOR_BOOTS"
+      ],
+      "min": 15
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_CRIMSON": 6610000,
+       "HEAVY_PEARL": 208,
+       "KUUDRA_TEETH": 1200
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Essence Crafting: 1,652,500 Crimson Essence, 52 Heavy Pearls and 300 Kuudra Teeth per piece for stars 1-15. This is the end goal and takes many Infernal runs.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Star_Upgrades",
+     "gain": 0,
+     "phase": "Infernal",
+     "only": {
+      "tier": [
+       "infernal"
+      ],
+      "role": [
+       "tank"
+      ]
+     }
+    },
+    {
+     "id": "hollow_infernal",
+     "name": "Infernal Hollow Armor",
+     "kind": "upgrade",
+     "items": [
+      "INFERNAL_HOLLOW_HELMET",
+      "INFERNAL_HOLLOW_CHESTPLATE",
+      "INFERNAL_HOLLOW_LEGGINGS",
+      "INFERNAL_HOLLOW_BOOTS"
+     ],
+     "slot": "armor:hollow",
+     "adds": {
+      "mending": 48,
+      "speed": 52,
+      "defense": 561,
+      "health": 1952,
+      "intelligence": 970
+     },
+     "gain_text": "Prestige all 4 pieces. Spirit: team hits charge the Hollow Wand",
+     "have": {
+      "item": [
+       "INFERNAL_HOLLOW_HELMET",
+       "INFERNAL_HOLLOW_CHESTPLATE",
+       "INFERNAL_HOLLOW_LEGGINGS",
+       "INFERNAL_HOLLOW_BOOTS"
+      ],
+      "min": 4
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 42
+      },
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.infernal",
+       "min": 1
+      }
+     ],
+     "cost": {
+      "coins": 80000000,
+      "items": {
+       "ESSENCE_CRIMSON": 102000,
+       "KUUDRA_TEETH": 320
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Prestige each 10-star piece at a blacksmith (Malik, Igor, Alwin or The Hex): 25,500 Crimson Essence, 80 Kuudra Teeth and 20M coins per piece. Essence and Teeth come from Kuudra chests. Wear needs Combat 42 and one Infernal clear.",
+     "note": "Prestiging clears the stars, so the next tier starts at 0 stars again.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hollow_Armor",
+     "gain": 0,
+     "phase": "Infernal",
+     "only": {
+      "tier": [
+       "infernal"
+      ],
+      "role": [
+       "support"
+      ]
+     }
+    },
+    {
+     "id": "hollow_infernal_stars",
+     "name": "Infernal Hollow Armor: 15 stars",
+     "kind": "upgrade",
+     "items": [
+      "INFERNAL_HOLLOW_HELMET",
+      "INFERNAL_HOLLOW_CHESTPLATE",
+      "INFERNAL_HOLLOW_LEGGINGS",
+      "INFERNAL_HOLLOW_BOOTS"
+     ],
+     "slot": "armor:hollow",
+     "gain_text": "+2% stats per star, 15 stars is the cap (the last 5 also need Kuudra Teeth)",
+     "have": {
+      "attr": "upgrade_level",
+      "on": [
+       "INFERNAL_HOLLOW_HELMET",
+       "INFERNAL_HOLLOW_CHESTPLATE",
+       "INFERNAL_HOLLOW_LEGGINGS",
+       "INFERNAL_HOLLOW_BOOTS"
+      ],
+      "min": 15
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_CRIMSON": 6610000,
+       "HEAVY_PEARL": 208,
+       "KUUDRA_TEETH": 1200
+      }
+     },
+     "source": "upgrade",
+     "ironman": "Essence Crafting: 1,652,500 Crimson Essence, 52 Heavy Pearls and 300 Kuudra Teeth per piece for stars 1-15. This is the end goal and takes many Infernal runs.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Star_Upgrades",
+     "gain": 0,
+     "phase": "Infernal",
+     "only": {
+      "tier": [
+       "infernal"
+      ],
+      "role": [
+       "support"
+      ]
+     }
+    },
+    {
+     "id": "golden_dragon",
+     "name": "Golden Dragon pet",
+     "kind": "pet",
+     "items": [
+      "GOLDEN_DRAGON;4"
+     ],
+     "icon": "PET_GOLDEN_DRAGON",
+     "slot": "pet",
+     "gain_text": "Top damage pet; bonus grows with coins in the bank",
+     "have": {
+      "pet": "GOLDEN_DRAGON",
+      "min": 100
+     },
+     "source": "shop",
+     "ironman": "Buy the Golden Dragon Egg from the Golden Dragon in the Crystal Hollows (Mithril Deposits) and level it to 100 to hatch.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Golden_Dragon_Pet",
+     "gain": 0,
+     "phase": "Infernal",
+     "only": {
+      "tier": [
+       "infernal"
+      ],
+      "role": [
+       "archer",
+       "melee",
+       "mage"
+      ]
+     }
+    },
+    {
+     "id": "follower_relic",
+     "name": "Kuudra Follower Relic",
+     "kind": "upgrade",
+     "items": [
+      "KUUDRA_FOLLOWER_RELIC"
+     ],
+     "slot": "acc:follower",
+     "gain_text": "Kuudra Followers deal 65% less damage to you",
+     "have": {
+      "item": [
+       "KUUDRA_FOLLOWER_RELIC"
+      ]
+     },
+     "source": "quest",
+     "ironman": "Talk to Crag at the Forgotten Skull wearing full Follower Armor with the Artifact and a finished (Special) Kuudra Teeth Plaque in your inventory.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Kuudra_Follower_Relic",
+     "gain": 0,
+     "phase": "Infernal",
+     "only": {
+      "tier": [
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "attr_mending",
+     "name": "Vitality attribute (level 10)",
+     "kind": "upgrade",
+     "items": [
+      "ATTRIBUTE_SHARD_MENDING;1"
+     ],
+     "gain_text": "More Vitality: better healing (and feeds the Vitality enchants)",
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.mending",
+        "min": 24
+       },
+       {
+        "manual": "Vitality attribute at level 10 in /huntingbox"
+       }
+      ]
+     },
+     "source": "drop",
+     "ironman": "Syphon 24 Kraken Shards (Legendary) in the Hunting Box. See the Shards page on this site for where to hunt or fuse them.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Kraken_Shard",
+     "gain": 0,
+     "phase": "Infernal",
+     "only": {
+      "tier": [
+       "infernal"
+      ],
+      "role": [
+       "support",
+       "tank"
+      ]
+     }
+    },
+    {
+     "id": "attr_kuudra_box",
+     "name": "Kuudra's Box attribute (level 10)",
+     "kind": "upgrade",
+     "items": [
+      "ATTRIBUTE_SHARD_KUUDRA_BOX;1"
+     ],
+     "gain_text": "Chance of an extra Kuudra Teeth in the paid chest",
+     "have": {
+      "any": [
+       {
+        "path": "member.attributes.stacks.kuudra_box",
+        "min": 48
+       },
+       {
+        "manual": "Kuudra's Box attribute at level 10 in /huntingbox"
+       }
+      ]
+     },
+     "source": "drop",
+     "ironman": "Syphon 48 Hideondra Shards (Rare) in the Hunting Box. See the Shards page on this site for where to hunt or fuse them.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hideondra_Shard",
+     "gain": 0,
+     "phase": "Infernal",
+     "only": {
+      "tier": [
+       "infernal"
+      ]
+     }
+    },
+    {
+     "id": "tormentor",
+     "name": "Tormentor",
+     "kind": "item",
+     "items": [
+      "TORMENTOR"
+     ],
+     "slot": "weapon:f7",
+     "adds": {
+      "strength": 30,
+      "crit_damage": 100
+     },
+     "gain_text": "Infernal-only sword (you take +50% damage holding it)",
+     "have": {
+      "item": [
+       "TORMENTOR"
+      ]
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 42
+      },
+      {
+       "path": "member.nether_island_player_data.kuudra_completed_tiers.infernal",
+       "min": 1
+      }
+     ],
+     "source": "drop",
+     "ironman": "0.1% Infernal paid chest drop: a lucky bonus, not something to plan around.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Tormentor",
+     "gain": 0,
+     "phase": "Infernal",
+     "only": {
+      "tier": [
+       "infernal"
+      ],
+      "role": [
+       "melee"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
