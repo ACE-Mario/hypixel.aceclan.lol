@@ -1,6 +1,19 @@
 {
   "versions": [
     {
+      "version": "1.26.5",
+      "date": "2026-12-12",
+      "notes": [
+        "Shard fusion solver in /jerry shards: plans in hours or coins, Hunting Box first, Hunting Fortune, Ironman, and Add to plan",
+        "Magical Power optimizer: full recursive costs, recombs, Ironman mode, a budget plan and power picks",
+        "Heart of the Forest planner (/jerry hotf), plus costs and next-tier XP on Hypixel's HotM and HotF menus",
+        "Craft plan: tracks your Forge with a countdown and ready ding, a Next step line, recipe locks and where to get materials",
+        "Garden visitors: shopping list, next-visitor timer, glow by status, rare-reward warning and refuse guard",
+        "NPC guide: island maps, ladders, gap jumps, longer drops and named places with coords",
+        "Fixes: accessory bag saves no longer clash, and empty paint strokes don't add an undo step"
+      ]
+    },
+    {
       "version": "1.26.4",
       "date": "2026-12-10",
       "notes": [

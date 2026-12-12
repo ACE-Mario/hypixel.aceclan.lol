@@ -1,8 +1,14 @@
 {
-  "version": "1.26.4",
-  "file": "ace-clan-hypixel-1.26.4.jar",
-  "sha256": "940472d0eb3cf9d6626f688fdab42bc5dccd9eae78686012f321d1718c2beb10",
+  "version": "1.26.5",
+  "file": "ace-clan-hypixel-1.26.5.jar",
+  "sha256": "1cabdbba394e6f9fe041805153f0796ab84c5da04498f0ed6b3c1aec1303f220",
   "notes": [
-    "Shorter key names in Controls so they fit: Storage viewer, ACX: Recipe, ACX: Usages, ACX: Bookmark, Ace menu, Quick call"
+    "Shard fusion solver in /jerry shards: plans in hours or coins, Hunting Box first, Hunting Fortune, Ironman, and Add to plan",
+    "Magical Power optimizer: full recursive costs, recombs, Ironman mode, a budget plan and power picks",
+    "Heart of the Forest planner (/jerry hotf), plus costs and next-tier XP on Hypixel's HotM and HotF menus",
+    "Craft plan: tracks your Forge with a countdown and ready ding, a Next step line, recipe locks and where to get materials",
+    "Garden visitors: shopping list, next-visitor timer, glow by status, rare-reward warning and refuse guard",
+    "NPC guide: island maps, ladders, gap jumps, longer drops and named places with coords",
+    "Fixes: accessory bag saves no longer clash, and empty paint strokes don't add an undo step"
   ]
 }
