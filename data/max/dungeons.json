@@ -1,0 +1,5245 @@
+{
+ "v": 1,
+ "skill": "dungeons",
+ "name": "Dungeons",
+ "kind": "activity",
+ "icon": "DUNGEONBREAKER",
+ "updated": "2026-12-12",
+ "aliases": [
+  "dungeon",
+  "cata",
+  "catacombs"
+ ],
+ "sources": [
+  [
+   "Wiki: Catacombs Guide",
+   "https://hypixelskyblock.minecraft.wiki/w/Tutorial%3ACatacombs_Guide"
+  ],
+  [
+   "Wiki: Berserk Guide",
+   "https://hypixelskyblock.minecraft.wiki/w/Tutorial%3ABerserk_Guide"
+  ],
+  [
+   "Wiki: Archer Guide",
+   "https://hypixelskyblock.minecraft.wiki/w/Tutorial%3AArcher_Guide"
+  ],
+  [
+   "Wiki: Right-Click Mage Guide",
+   "https://hypixelskyblock.minecraft.wiki/w/Tutorial%3ARight-Click_Mage_Guide"
+  ],
+  [
+   "Wiki: Tank Guide",
+   "https://hypixelskyblock.minecraft.wiki/w/Tutorial%3ATank_Guide"
+  ],
+  [
+   "Wiki: Healer Guide",
+   "https://hypixelskyblock.minecraft.wiki/w/Tutorial%3AHealer_Guide"
+  ],
+  [
+   "Wiki: Catacombs floors",
+   "https://hypixelskyblock.minecraft.wiki/w/Catacombs"
+  ],
+  [
+   "Wiki: Dungeoneering XP",
+   "https://hypixelskyblock.minecraft.wiki/w/Dungeoneering"
+  ],
+  [
+   "ACE recipes.json (NEU + wiki sources)",
+   "https://hypixel.aceclan.lol/codex/"
+  ]
+ ],
+ "options": [
+  {
+   "id": "class",
+   "name": "Class",
+   "choices": [
+    {
+     "id": "berserk",
+     "name": "Berserk"
+    },
+    {
+     "id": "mage",
+     "name": "Mage"
+    },
+    {
+     "id": "archer",
+     "name": "Archer"
+    },
+    {
+     "id": "tank",
+     "name": "Tank"
+    },
+    {
+     "id": "healer",
+     "name": "Healer"
+    }
+   ]
+  },
+  {
+   "id": "floor",
+   "name": "Floor",
+   "choices": [
+    {
+     "id": "e",
+     "name": "Entrance"
+    },
+    {
+     "id": "f1",
+     "name": "F1"
+    },
+    {
+     "id": "f2",
+     "name": "F2"
+    },
+    {
+     "id": "f3",
+     "name": "F3"
+    },
+    {
+     "id": "f4",
+     "name": "F4"
+    },
+    {
+     "id": "f5",
+     "name": "F5"
+    },
+    {
+     "id": "f6",
+     "name": "F6"
+    },
+    {
+     "id": "f7",
+     "name": "F7"
+    },
+    {
+     "id": "m1",
+     "name": "M1"
+    },
+    {
+     "id": "m2",
+     "name": "M2"
+    },
+    {
+     "id": "m3",
+     "name": "M3"
+    },
+    {
+     "id": "m4",
+     "name": "M4"
+    },
+    {
+     "id": "m5",
+     "name": "M5"
+    },
+    {
+     "id": "m6",
+     "name": "M6"
+    },
+    {
+     "id": "m7",
+     "name": "M7"
+    }
+   ]
+  }
+ ],
+ "stats": [
+  {
+   "id": "dungeon_gear",
+   "name": "Dungeon gear",
+   "aliases": [
+    "dungeon_setup",
+    "cata_gear"
+   ],
+   "symbol": "☠",
+   "colour": "c",
+   "about": "Weapons, armor, equipment, pets, reforges, enchants and power for the Catacombs, per class and floor, in the order to get them.",
+   "phases": [
+    "Entrance-F3",
+    "F4-F6",
+    "F7",
+    "M1-M4",
+    "M5-M7"
+   ],
+   "steps": [
+    {
+     "id": "mp_300",
+     "name": "Accessory Power 300 before Floor I",
+     "kind": "other",
+     "phase": "Entrance-F3",
+     "gain": 0,
+     "gain_text": "~300 MP for Floors I-III",
+     "have": {
+      "path": "member.accessory_bag_storage.highest_magical_power",
+      "min": 300
+     },
+     "ironman": "Collect accessories you can craft or drop yourself; the Codex lists every accessory and the MP optimizer picks the cheapest next ones.",
+     "note": "Wiki class guides: 300 for F1-F3, 550 by F5-F6, 700 by F7, 950 by M3, 1200 by M5, 1500+ by M7. MP is the biggest single power source in dungeons.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Magical_Power"
+    },
+    {
+     "id": "aote",
+     "name": "Aspect of the End",
+     "kind": "item",
+     "phase": "Entrance-F3",
+     "items": [
+      "ASPECT_OF_THE_END"
+     ],
+     "slot": "teleport",
+     "gain": 0,
+     "have": {
+      "item": [
+       "ASPECT_OF_THE_END",
+       "ASPECT_OF_THE_VOID"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from 32 Enchanted Eye of Ender and 1 Enchanted Diamond (Ender Pearl collection). Upgrade to the Aspect of the Void with 32 Null Ovoid at Enderman Slayer 6.",
+     "note": "Teleport for clearing rooms; disabled in the F7/M7 boss.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Aspect_of_the_End"
+    },
+    {
+     "id": "healing_sword",
+     "name": "Ornate Zombie Sword (healing)",
+     "kind": "item",
+     "phase": "Entrance-F3",
+     "items": [
+      "ORNATE_ZOMBIE_SWORD"
+     ],
+     "slot": "heal_sword",
+     "gain": 0,
+     "req": [
+      {
+       "path": "member.dungeons.dungeon_types.catacombs.experience",
+       "min": 0
+      }
+     ],
+     "have": {
+      "item": [
+       "ORNATE_ZOMBIE_SWORD",
+       "FLORID_ZOMBIE_SWORD"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft a Zombie Sword (Zombie collection), then add 1 Enchanted Gold Block and 1 Golden Powder to make the Ornate Zombie Sword.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ornate_Zombie_Sword"
+    },
+    {
+     "id": "bonzo_mask",
+     "name": "Bonzo's Mask",
+     "kind": "item",
+     "phase": "Entrance-F3",
+     "items": [
+      "BONZO_MASK"
+     ],
+     "gain": 0,
+     "only": {
+      "floor": [
+       "f1",
+       "f2",
+       "f3",
+       "f4",
+       "f5",
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "floor": 1
+      }
+     ],
+     "have": {
+      "item": [
+       "BONZO_MASK"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Floor I reward chests (also a one-time Bonzo II collection reward at 50 Bonzo kills).",
+     "note": "Swap it on in hard boss phases: it saves you from one fatal hit. Pair with the Spirit Mask later.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bonzo's_Mask"
+    },
+    {
+     "id": "balloon_snake",
+     "name": "Balloon Snake (necklace)",
+     "kind": "equipment",
+     "phase": "Entrance-F3",
+     "items": [
+      "BALLOON_SNAKE"
+     ],
+     "slot": "necklace",
+     "gain": 0,
+     "adds": {
+      "health": 10,
+      "intelligence": 10
+     },
+     "req": [
+      {
+       "floor": 1
+      }
+     ],
+     "have": {
+      "item": [
+       "BALLOON_SNAKE",
+       "BONE_NECKLACE"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Floor I reward chests.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Balloon_Snake"
+    },
+    {
+     "id": "adaptive_belt",
+     "name": "Adaptive Belt",
+     "kind": "equipment",
+     "phase": "Entrance-F3",
+     "items": [
+      "ADAPTIVE_BELT"
+     ],
+     "gain": 0,
+     "adds": {
+      "strength": 10,
+      "health": 15,
+      "defense": 10
+     },
+     "req": [
+      {
+       "floor": 2
+      }
+     ],
+     "have": {
+      "item": [
+       "ADAPTIVE_BELT"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Floor II reward chests (Scarf).",
+     "note": "Best-in-slot belt for most classes once starred and reforged.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Adaptive_Belt"
+    },
+    {
+     "id": "super_cleaver",
+     "name": "Super Cleaver",
+     "kind": "item",
+     "phase": "Entrance-F3",
+     "items": [
+      "SUPER_CLEAVER"
+     ],
+     "slot": "weapon:melee",
+     "gain": 0,
+     "adds": {
+      "strength": 20,
+      "crit_damage": 20
+     },
+     "only": {
+      "class": [
+       "berserk",
+       "tank",
+       "healer"
+      ],
+      "floor": [
+       "e",
+       "f1",
+       "f2",
+       "f3",
+       "f4",
+       "f5"
+      ]
+     },
+     "have": {
+      "item": [
+       "SUPER_CLEAVER",
+       "HYPER_CLEAVER",
+       "GIANT_CLEAVER"
+      ]
+     },
+     "cost": {
+      "coins": 80000
+     },
+     "source": "npc",
+     "ironman": "Buy from Ophelia (Dungeon Hub) for 80,000 coins plus a Cleaver.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Super_Cleaver"
+    },
+    {
+     "id": "unstable_dragon",
+     "name": "Unstable Dragon Armor",
+     "kind": "armor",
+     "phase": "Entrance-F3",
+     "items": [
+      "UNSTABLE_DRAGON_HELMET",
+      "UNSTABLE_DRAGON_CHESTPLATE",
+      "UNSTABLE_DRAGON_LEGGINGS",
+      "UNSTABLE_DRAGON_BOOTS"
+     ],
+     "slot": "armor:dps",
+     "gain": 0,
+     "only": {
+      "class": [
+       "berserk",
+       "archer"
+      ],
+      "floor": [
+       "e",
+       "f1",
+       "f2",
+       "f3",
+       "f4",
+       "f5",
+       "f6"
+      ]
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 16
+      }
+     ],
+     "have": {
+      "all": [
+       {
+        "item": [
+         "UNSTABLE_DRAGON_HELMET"
+        ]
+       },
+       {
+        "item": [
+         "UNSTABLE_DRAGON_CHESTPLATE"
+        ]
+       },
+       {
+        "item": [
+         "UNSTABLE_DRAGON_LEGGINGS"
+        ]
+       },
+       {
+        "item": [
+         "UNSTABLE_DRAGON_BOOTS"
+        ]
+       }
+      ]
+     },
+     "source": "craft",
+     "ironman": "Fight Unstable Dragons in the End (place Summoning Eyes) for Unstable Dragon Fragments: 240 fragments craft the full set (50/80/70/40).",
+     "note": "Cheapest way to 100% Crit Chance early. Needs Catacombs 10 to use once dungeonised.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Unstable_Dragon_Armor"
+    },
+    {
+     "id": "strong_dragon",
+     "name": "Strong Dragon Armor",
+     "kind": "armor",
+     "phase": "Entrance-F3",
+     "items": [
+      "STRONG_DRAGON_HELMET",
+      "STRONG_DRAGON_CHESTPLATE",
+      "STRONG_DRAGON_LEGGINGS",
+      "STRONG_DRAGON_BOOTS"
+     ],
+     "slot": "armor:dps",
+     "gain": 0,
+     "only": {
+      "class": [
+       "healer"
+      ],
+      "floor": [
+       "e",
+       "f1",
+       "f2",
+       "f3",
+       "f4",
+       "f5",
+       "f6"
+      ]
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 16
+      }
+     ],
+     "have": {
+      "all": [
+       {
+        "item": [
+         "STRONG_DRAGON_HELMET"
+        ]
+       },
+       {
+        "item": [
+         "STRONG_DRAGON_CHESTPLATE"
+        ]
+       },
+       {
+        "item": [
+         "STRONG_DRAGON_LEGGINGS"
+        ]
+       },
+       {
+        "item": [
+         "STRONG_DRAGON_BOOTS"
+        ]
+       }
+      ]
+     },
+     "source": "craft",
+     "ironman": "Fight Strong Dragons in the End for Strong Dragon Fragments and craft each piece (240 fragments for the set).",
+     "note": "Healer guide pick: strength and EHP together.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Strong_Dragon_Armor"
+    },
+    {
+     "id": "wither_skeleton_pet",
+     "name": "Wither Skeleton Pet",
+     "kind": "pet",
+     "phase": "Entrance-F3",
+     "icon": "PET_WITHER_SKELETON",
+     "items": [
+      "WITHER_SKELETON;4"
+     ],
+     "slot": "pet:berserk",
+     "gain": 0,
+     "only": {
+      "class": [
+       "berserk"
+      ]
+     },
+     "req": [
+      {
+       "coll": "COAL",
+       "min": 3
+      }
+     ],
+     "have": {
+      "pet": "WITHER_SKELETON",
+      "min": 1,
+      "rarity": "EPIC"
+     },
+     "source": "craft",
+     "ironman": "Craft at Coal III with Enchanted Coal and a Super Enchanted Egg, then upgrade at Kat to Legendary (128 Enchanted Coal + 250k).",
+     "note": "Budget berserk pet: bonus damage to wither mobs (incl. the Wither Lords).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wither_Skeleton_Pet"
+    },
+    {
+     "id": "fierce_spicy",
+     "name": "Fierce armor + Spicy weapon reforges",
+     "kind": "reforge",
+     "phase": "Entrance-F3",
+     "gain": 0,
+     "only": {
+      "class": [
+       "berserk",
+       "archer",
+       "healer"
+      ],
+      "floor": [
+       "e",
+       "f1",
+       "f2",
+       "f3",
+       "f4",
+       "f5",
+       "f6"
+      ]
+     },
+     "have": {
+      "any": [
+       {
+        "reforge": "fierce",
+        "on": [
+         "UNSTABLE_DRAGON_HELMET",
+         "UNSTABLE_DRAGON_CHESTPLATE",
+         "UNSTABLE_DRAGON_LEGGINGS",
+         "UNSTABLE_DRAGON_BOOTS",
+         "STRONG_DRAGON_HELMET",
+         "STRONG_DRAGON_CHESTPLATE",
+         "STRONG_DRAGON_LEGGINGS",
+         "STRONG_DRAGON_BOOTS",
+         "WISE_DRAGON_HELMET",
+         "WISE_DRAGON_CHESTPLATE",
+         "WISE_DRAGON_LEGGINGS",
+         "WISE_DRAGON_BOOTS",
+         "OLD_DRAGON_HELMET",
+         "OLD_DRAGON_CHESTPLATE",
+         "OLD_DRAGON_LEGGINGS",
+         "OLD_DRAGON_BOOTS",
+         "SHADOW_ASSASSIN_HELMET",
+         "SHADOW_ASSASSIN_CHESTPLATE",
+         "SHADOW_ASSASSIN_LEGGINGS",
+         "SHADOW_ASSASSIN_BOOTS",
+         "NECROMANCER_LORD_HELMET",
+         "NECROMANCER_LORD_CHESTPLATE",
+         "NECROMANCER_LORD_LEGGINGS",
+         "NECROMANCER_LORD_BOOTS",
+         "POWER_WITHER_HELMET",
+         "POWER_WITHER_CHESTPLATE",
+         "POWER_WITHER_LEGGINGS",
+         "POWER_WITHER_BOOTS",
+         "WISE_WITHER_HELMET",
+         "WISE_WITHER_CHESTPLATE",
+         "WISE_WITHER_LEGGINGS",
+         "WISE_WITHER_BOOTS",
+         "TANK_WITHER_HELMET",
+         "TANK_WITHER_CHESTPLATE",
+         "TANK_WITHER_LEGGINGS",
+         "TANK_WITHER_BOOTS",
+         "SPEED_WITHER_HELMET",
+         "SPEED_WITHER_CHESTPLATE",
+         "SPEED_WITHER_LEGGINGS",
+         "SPEED_WITHER_BOOTS",
+         "SKELETON_SOLDIER_HELMET",
+         "SKELETON_SOLDIER_CHESTPLATE",
+         "SKELETON_SOLDIER_LEGGINGS",
+         "SKELETON_SOLDIER_BOOTS",
+         "ZOMBIE_SOLDIER_HELMET",
+         "ZOMBIE_SOLDIER_CHESTPLATE",
+         "ZOMBIE_SOLDIER_LEGGINGS",
+         "ZOMBIE_SOLDIER_BOOTS"
+        ]
+       },
+       {
+        "reforge": "ancient",
+        "on": [
+         "UNSTABLE_DRAGON_HELMET",
+         "UNSTABLE_DRAGON_CHESTPLATE",
+         "UNSTABLE_DRAGON_LEGGINGS",
+         "UNSTABLE_DRAGON_BOOTS",
+         "STRONG_DRAGON_HELMET",
+         "STRONG_DRAGON_CHESTPLATE",
+         "STRONG_DRAGON_LEGGINGS",
+         "STRONG_DRAGON_BOOTS",
+         "WISE_DRAGON_HELMET",
+         "WISE_DRAGON_CHESTPLATE",
+         "WISE_DRAGON_LEGGINGS",
+         "WISE_DRAGON_BOOTS",
+         "OLD_DRAGON_HELMET",
+         "OLD_DRAGON_CHESTPLATE",
+         "OLD_DRAGON_LEGGINGS",
+         "OLD_DRAGON_BOOTS",
+         "SHADOW_ASSASSIN_HELMET",
+         "SHADOW_ASSASSIN_CHESTPLATE",
+         "SHADOW_ASSASSIN_LEGGINGS",
+         "SHADOW_ASSASSIN_BOOTS",
+         "NECROMANCER_LORD_HELMET",
+         "NECROMANCER_LORD_CHESTPLATE",
+         "NECROMANCER_LORD_LEGGINGS",
+         "NECROMANCER_LORD_BOOTS",
+         "POWER_WITHER_HELMET",
+         "POWER_WITHER_CHESTPLATE",
+         "POWER_WITHER_LEGGINGS",
+         "POWER_WITHER_BOOTS",
+         "WISE_WITHER_HELMET",
+         "WISE_WITHER_CHESTPLATE",
+         "WISE_WITHER_LEGGINGS",
+         "WISE_WITHER_BOOTS",
+         "TANK_WITHER_HELMET",
+         "TANK_WITHER_CHESTPLATE",
+         "TANK_WITHER_LEGGINGS",
+         "TANK_WITHER_BOOTS",
+         "SPEED_WITHER_HELMET",
+         "SPEED_WITHER_CHESTPLATE",
+         "SPEED_WITHER_LEGGINGS",
+         "SPEED_WITHER_BOOTS",
+         "SKELETON_SOLDIER_HELMET",
+         "SKELETON_SOLDIER_CHESTPLATE",
+         "SKELETON_SOLDIER_LEGGINGS",
+         "SKELETON_SOLDIER_BOOTS",
+         "ZOMBIE_SOLDIER_HELMET",
+         "ZOMBIE_SOLDIER_CHESTPLATE",
+         "ZOMBIE_SOLDIER_LEGGINGS",
+         "ZOMBIE_SOLDIER_BOOTS"
+        ]
+       }
+      ]
+     },
+     "source": "npc",
+     "ironman": "Reforge at any Blacksmith (Hub) for coins: re-roll until you get Fierce on armor and Spicy on your weapon.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Reforging"
+    },
+    {
+     "id": "machine_gun_bow",
+     "name": "Machine Gun Shortbow",
+     "kind": "item",
+     "phase": "Entrance-F3",
+     "items": [
+      "MACHINE_GUN_BOW"
+     ],
+     "slot": "weapon:bow",
+     "gain": 0,
+     "only": {
+      "class": [
+       "archer"
+      ],
+      "floor": [
+       "e",
+       "f1",
+       "f2",
+       "f3",
+       "f4"
+      ]
+     },
+     "have": {
+      "item": [
+       "MACHINE_GUN_BOW",
+       "DRAGON_SHORTBOW",
+       "JUJU_SHORTBOW",
+       "TERMINATOR",
+       "MOSQUITO_BOW"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Drops from Skeleton Masters and Scared Skeletons inside the Catacombs (2.5%).",
+     "note": "Pick a good-quality drop; it beats the Dragon Shortbow until the Juju.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Machine_Gun_Shortbow"
+    },
+    {
+     "id": "skeleton_soldier",
+     "name": "Skeleton Soldier Armor",
+     "kind": "armor",
+     "phase": "Entrance-F3",
+     "items": [
+      "SKELETON_SOLDIER_HELMET",
+      "SKELETON_SOLDIER_CHESTPLATE",
+      "SKELETON_SOLDIER_LEGGINGS",
+      "SKELETON_SOLDIER_BOOTS"
+     ],
+     "gain": 0,
+     "only": {
+      "class": [
+       "archer"
+      ],
+      "floor": [
+       "e",
+       "f1",
+       "f2",
+       "f3",
+       "f4"
+      ]
+     },
+     "have": {
+      "all": [
+       {
+        "item": [
+         "SKELETON_SOLDIER_HELMET"
+        ]
+       },
+       {
+        "item": [
+         "SKELETON_SOLDIER_CHESTPLATE"
+        ]
+       },
+       {
+        "item": [
+         "SKELETON_SOLDIER_LEGGINGS"
+        ]
+       },
+       {
+        "item": [
+         "SKELETON_SOLDIER_BOOTS"
+        ]
+       }
+      ]
+     },
+     "source": "drop",
+     "ironman": "Drops from Skeleton Soldiers in the Catacombs (2.5% per piece); keep the best-quality pieces.",
+     "note": "Arrow damage set that scales with dungeon progress; Unstable Dragon is the alternative.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Skeleton_Soldier_Armor"
+    },
+    {
+     "id": "skeleton_pet",
+     "name": "Skeleton Pet",
+     "kind": "pet",
+     "phase": "Entrance-F3",
+     "icon": "PET_SKELETON",
+     "items": [
+      "SKELETON;4"
+     ],
+     "slot": "pet:archer",
+     "gain": 0,
+     "only": {
+      "class": [
+       "archer"
+      ]
+     },
+     "req": [
+      {
+       "coll": "BONE",
+       "min": 3
+      }
+     ],
+     "have": {
+      "pet": "SKELETON",
+      "min": 1,
+      "rarity": "LEGENDARY"
+     },
+     "source": "craft",
+     "ironman": "Craft at Bone III from Bone and an Enchanted Egg, then level and upgrade at Kat (Enchanted Bone + 50k per tier).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Skeleton_Pet"
+    },
+    {
+     "id": "dreadlord_sword",
+     "name": "Dreadlord Sword",
+     "kind": "item",
+     "phase": "Entrance-F3",
+     "items": [
+      "CRYPT_DREADLORD_SWORD"
+     ],
+     "slot": "weapon:mage",
+     "gain": 0,
+     "adds": {
+      "intelligence": 85
+     },
+     "only": {
+      "class": [
+       "mage"
+      ],
+      "floor": [
+       "e",
+       "f1",
+       "f2"
+      ]
+     },
+     "have": {
+      "item": [
+       "CRYPT_DREADLORD_SWORD",
+       "BONZO_STAFF",
+       "BAT_WAND",
+       "HYPERION",
+       "ASTRAEA",
+       "NECRON_BLADE",
+       "SCYLLA",
+       "VALKYRIE"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Drops from Crypt Dreadlords inside the Catacombs (2.5%).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dreadlord_Sword"
+    },
+    {
+     "id": "bonzo_staff",
+     "name": "Bonzo's Staff",
+     "kind": "item",
+     "phase": "Entrance-F3",
+     "items": [
+      "BONZO_STAFF"
+     ],
+     "slot": "weapon:mage",
+     "gain": 0,
+     "adds": {
+      "intelligence": 300
+     },
+     "only": {
+      "class": [
+       "mage"
+      ],
+      "floor": [
+       "f1",
+       "f2",
+       "f3",
+       "f4"
+      ]
+     },
+     "req": [
+      {
+       "floor": 1
+      }
+     ],
+     "have": {
+      "item": [
+       "BONZO_STAFF",
+       "BAT_WAND",
+       "HYPERION",
+       "ASTRAEA",
+       "SCYLLA",
+       "VALKYRIE",
+       "NECRON_BLADE"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Floor I reward chests (also a one-time Bonzo IV collection reward at 150 Bonzo kills).",
+     "note": "Keep it after you upgrade: the balloons are used for mobility in Floor VII.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bonzo's_Staff"
+    },
+    {
+     "id": "wise_dragon",
+     "name": "Wise Dragon Armor",
+     "kind": "armor",
+     "phase": "Entrance-F3",
+     "items": [
+      "WISE_DRAGON_HELMET",
+      "WISE_DRAGON_CHESTPLATE",
+      "WISE_DRAGON_LEGGINGS",
+      "WISE_DRAGON_BOOTS"
+     ],
+     "slot": "armor:mage",
+     "gain": 0,
+     "only": {
+      "class": [
+       "mage"
+      ],
+      "floor": [
+       "e",
+       "f1",
+       "f2",
+       "f3",
+       "f4",
+       "f5",
+       "f6"
+      ]
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 16
+      }
+     ],
+     "have": {
+      "all": [
+       {
+        "item": [
+         "WISE_DRAGON_CHESTPLATE"
+        ]
+       },
+       {
+        "item": [
+         "WISE_DRAGON_LEGGINGS"
+        ]
+       },
+       {
+        "item": [
+         "WISE_DRAGON_BOOTS"
+        ]
+       }
+      ]
+     },
+     "source": "craft",
+     "ironman": "Fight Wise Dragons in the End for Wise Dragon Fragments and craft each piece.",
+     "note": "Wear 3 pieces with goggles on your head. -33% ability mana cost with the full bonus.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wise_Dragon_Armor"
+    },
+    {
+     "id": "dark_goggles",
+     "name": "Dark Goggles",
+     "kind": "armor",
+     "phase": "Entrance-F3",
+     "items": [
+      "DARK_GOGGLES"
+     ],
+     "slot": "helmet:mage",
+     "gain": 0,
+     "adds": {
+      "intelligence": 150,
+      "ability_damage": 25
+     },
+     "only": {
+      "class": [
+       "mage"
+      ]
+     },
+     "have": {
+      "item": [
+       "DARK_GOGGLES",
+       "SHADOW_GOGGLES",
+       "WITHER_GOGGLES"
+      ]
+     },
+     "cost": {
+      "coins": 80000
+     },
+     "source": "npc",
+     "ironman": "Buy from Ophelia in the Dungeon Hub for 80,000 coins.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dark_Goggles"
+    },
+    {
+     "id": "sheep_pet",
+     "name": "Sheep Pet",
+     "kind": "pet",
+     "phase": "Entrance-F3",
+     "icon": "PET_SHEEP",
+     "items": [
+      "SHEEP;4"
+     ],
+     "slot": "pet:mage",
+     "gain": 0,
+     "only": {
+      "class": [
+       "mage"
+      ]
+     },
+     "req": [
+      {
+       "coll": "MUTTON",
+       "min": 3
+      }
+     ],
+     "have": {
+      "pet": "SHEEP",
+      "min": 1,
+      "rarity": "LEGENDARY"
+     },
+     "source": "craft",
+     "ironman": "Craft at Raw Mutton III, then upgrade at Kat (Enchanted Mutton + Enchanted Wool) to Legendary.",
+     "note": "Mana Saver: -20% mana cost. Put a Textbook on it.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Sheep_Pet"
+    },
+    {
+     "id": "textbook",
+     "name": "Textbook (pet item)",
+     "kind": "item",
+     "phase": "Entrance-F3",
+     "items": [
+      "PET_ITEM_TEXTBOOK"
+     ],
+     "gain": 0,
+     "only": {
+      "class": [
+       "mage"
+      ]
+     },
+     "have": {
+      "item": [
+       "PET_ITEM_TEXTBOOK"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from 8 Enchanted Lapis Lazuli Blocks and 64 Enchanted Paper (Lapis Lazuli X).",
+     "note": "+100% of your pet's Intelligence.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Textbook"
+    },
+    {
+     "id": "old_dragon",
+     "name": "Old Dragon Armor",
+     "kind": "armor",
+     "phase": "Entrance-F3",
+     "items": [
+      "OLD_DRAGON_HELMET",
+      "OLD_DRAGON_CHESTPLATE",
+      "OLD_DRAGON_LEGGINGS",
+      "OLD_DRAGON_BOOTS"
+     ],
+     "slot": "armor:tank",
+     "gain": 0,
+     "only": {
+      "class": [
+       "tank"
+      ],
+      "floor": [
+       "e",
+       "f1",
+       "f2",
+       "f3",
+       "f4",
+       "f5",
+       "f6"
+      ]
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 16
+      }
+     ],
+     "have": {
+      "all": [
+       {
+        "item": [
+         "OLD_DRAGON_HELMET"
+        ]
+       },
+       {
+        "item": [
+         "OLD_DRAGON_CHESTPLATE"
+        ]
+       },
+       {
+        "item": [
+         "OLD_DRAGON_LEGGINGS"
+        ]
+       },
+       {
+        "item": [
+         "OLD_DRAGON_BOOTS"
+        ]
+       }
+      ]
+     },
+     "source": "craft",
+     "ironman": "Fight Old Dragons in the End for Old Dragon Fragments and craft each piece.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Old_Dragon_Armor"
+    },
+    {
+     "id": "zombie_heart",
+     "name": "Zombie's Heart",
+     "kind": "armor",
+     "phase": "Entrance-F3",
+     "items": [
+      "ZOMBIE_HEART"
+     ],
+     "slot": "helmet:heal",
+     "gain": 0,
+     "adds": {
+      "health": 50,
+      "vitality": 30,
+      "mending": 30
+     },
+     "only": {
+      "class": [
+       "tank",
+       "healer"
+      ]
+     },
+     "have": {
+      "item": [
+       "ZOMBIE_HEART",
+       "CRYSTALLIZED_HEART",
+       "REVIVED_HEART",
+       "REAPER_MASK"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from 256 Enchanted Rotten Flesh (Rotten Flesh VI).",
+     "note": "Healers: this line, never the Mender Helmet.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Zombie's_Heart"
+    },
+    {
+     "id": "blue_whale_pet",
+     "name": "Blue Whale Pet",
+     "kind": "pet",
+     "phase": "Entrance-F3",
+     "icon": "PET_BLUE_WHALE",
+     "items": [
+      "BLUE_WHALE;4"
+     ],
+     "slot": "pet:tank",
+     "gain": 0,
+     "only": {
+      "class": [
+       "tank",
+       "mage"
+      ]
+     },
+     "have": {
+      "pet": "BLUE_WHALE",
+      "min": 1,
+      "rarity": "LEGENDARY"
+     },
+     "source": "npc",
+     "ironman": "Buy from Oringo during the Traveling Zoo event, then upgrade at Kat to Legendary.",
+     "note": "Huge EHP; mages swap to it for the F6/F7 bosses.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Blue_Whale_Pet"
+    },
+    {
+     "id": "saul",
+     "name": "Saul's Recommendation (solo runs)",
+     "kind": "other",
+     "phase": "Entrance-F3",
+     "items": [
+      "SAULS_RECOMMENDATION"
+     ],
+     "gain": 0,
+     "req": [
+      {
+       "floor": 3
+      }
+     ],
+     "have": {
+      "floor": 3
+     },
+     "source": "quest",
+     "ironman": "Talk to Adventurer Saul in the Dungeon Hub after beating Floor III; give it to Mort to enter alone.",
+     "note": "Lets an Ironman run floors solo (same difficulty).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Saul's_Recommendation"
+    },
+    {
+     "id": "dungeonbreaker",
+     "name": "Dungeonbreaker",
+     "kind": "item",
+     "phase": "Entrance-F3",
+     "items": [
+      "DUNGEONBREAKER"
+     ],
+     "gain": 0,
+     "req": [
+      {
+       "floor": 3
+      }
+     ],
+     "have": {
+      "item": [
+       "DUNGEONBREAKER"
+      ]
+     },
+     "cost": {
+      "items": {
+       "ESSENCE_WITHER": 500
+      }
+     },
+     "source": "npc",
+     "ironman": "Buy from Ophelia for 500 Wither Essence after completing Floor III.",
+     "note": "Break blocks in the Catacombs to reach secrets faster.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dungeonbreaker"
+    },
+    {
+     "id": "hyper_cleaver",
+     "name": "Hyper Cleaver",
+     "kind": "upgrade",
+     "phase": "Entrance-F3",
+     "items": [
+      "HYPER_CLEAVER"
+     ],
+     "slot": "weapon:melee",
+     "gain": 0,
+     "adds": {
+      "strength": 100,
+      "crit_damage": 100
+     },
+     "only": {
+      "class": [
+       "berserk",
+       "tank",
+       "healer"
+      ],
+      "floor": [
+       "f3",
+       "f4",
+       "f5",
+       "f6"
+      ]
+     },
+     "req": [
+      {
+       "floor": 3
+      }
+     ],
+     "have": {
+      "item": [
+       "HYPER_CLEAVER",
+       "GIANT_CLEAVER"
+      ]
+     },
+     "cost": {
+      "coins": 800000
+     },
+     "source": "npc",
+     "ironman": "Upgrade the Super Cleaver at Ophelia for 800,000 coins (needs Floor III).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hyper_Cleaver"
+    },
+    {
+     "id": "shadow_goggles",
+     "name": "Shadow Goggles",
+     "kind": "upgrade",
+     "phase": "Entrance-F3",
+     "items": [
+      "SHADOW_GOGGLES"
+     ],
+     "slot": "helmet:mage",
+     "gain": 0,
+     "adds": {
+      "intelligence": 200,
+      "ability_damage": 35
+     },
+     "only": {
+      "class": [
+       "mage"
+      ]
+     },
+     "req": [
+      {
+       "floor": 3
+      }
+     ],
+     "have": {
+      "item": [
+       "SHADOW_GOGGLES",
+       "WITHER_GOGGLES"
+      ]
+     },
+     "cost": {
+      "coins": 800000
+     },
+     "source": "npc",
+     "ironman": "Upgrade Dark Goggles at Ophelia for 800,000 coins (needs Floor III).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Shadow_Goggles"
+    },
+    {
+     "id": "last_stand",
+     "name": "Last Stand on armor",
+     "kind": "enchant",
+     "phase": "Entrance-F3",
+     "items": [
+      "ULTIMATE_LAST_STAND;1"
+     ],
+     "gain": 0,
+     "only": {
+      "class": [
+       "tank"
+      ],
+      "floor": [
+       "f3",
+       "f4",
+       "f5",
+       "f6"
+      ]
+     },
+     "have": {
+      "enchant": "ultimate_last_stand",
+      "min": 1,
+      "on": [
+       "UNSTABLE_DRAGON_HELMET",
+       "UNSTABLE_DRAGON_CHESTPLATE",
+       "UNSTABLE_DRAGON_LEGGINGS",
+       "UNSTABLE_DRAGON_BOOTS",
+       "STRONG_DRAGON_HELMET",
+       "STRONG_DRAGON_CHESTPLATE",
+       "STRONG_DRAGON_LEGGINGS",
+       "STRONG_DRAGON_BOOTS",
+       "WISE_DRAGON_HELMET",
+       "WISE_DRAGON_CHESTPLATE",
+       "WISE_DRAGON_LEGGINGS",
+       "WISE_DRAGON_BOOTS",
+       "OLD_DRAGON_HELMET",
+       "OLD_DRAGON_CHESTPLATE",
+       "OLD_DRAGON_LEGGINGS",
+       "OLD_DRAGON_BOOTS",
+       "SHADOW_ASSASSIN_HELMET",
+       "SHADOW_ASSASSIN_CHESTPLATE",
+       "SHADOW_ASSASSIN_LEGGINGS",
+       "SHADOW_ASSASSIN_BOOTS",
+       "NECROMANCER_LORD_HELMET",
+       "NECROMANCER_LORD_CHESTPLATE",
+       "NECROMANCER_LORD_LEGGINGS",
+       "NECROMANCER_LORD_BOOTS",
+       "POWER_WITHER_HELMET",
+       "POWER_WITHER_CHESTPLATE",
+       "POWER_WITHER_LEGGINGS",
+       "POWER_WITHER_BOOTS",
+       "WISE_WITHER_HELMET",
+       "WISE_WITHER_CHESTPLATE",
+       "WISE_WITHER_LEGGINGS",
+       "WISE_WITHER_BOOTS",
+       "TANK_WITHER_HELMET",
+       "TANK_WITHER_CHESTPLATE",
+       "TANK_WITHER_LEGGINGS",
+       "TANK_WITHER_BOOTS",
+       "SPEED_WITHER_HELMET",
+       "SPEED_WITHER_CHESTPLATE",
+       "SPEED_WITHER_LEGGINGS",
+       "SPEED_WITHER_BOOTS",
+       "SKELETON_SOLDIER_HELMET",
+       "SKELETON_SOLDIER_CHESTPLATE",
+       "SKELETON_SOLDIER_LEGGINGS",
+       "SKELETON_SOLDIER_BOOTS",
+       "ZOMBIE_SOLDIER_HELMET",
+       "ZOMBIE_SOLDIER_CHESTPLATE",
+       "ZOMBIE_SOLDIER_LEGGINGS",
+       "ZOMBIE_SOLDIER_BOOTS"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Floor III+ reward chests drop Last Stand books; combine at an anvil.",
+     "note": "Extra Defense at low HP; swap to Legion later.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Last_Stand"
+    },
+    {
+     "id": "silky",
+     "name": "Silky power (Luxurious Spool)",
+     "kind": "other",
+     "phase": "Entrance-F3",
+     "items": [
+      "LUXURIOUS_SPOOL"
+     ],
+     "gain": 0,
+     "only": {
+      "class": [
+       "berserk",
+       "archer",
+       "tank",
+       "healer"
+      ]
+     },
+     "have": {
+      "manual": "Silky power learned at Maxwell"
+     },
+     "source": "drop",
+     "ironman": "Luxurious Spool drops from Arachne (always) and Broodmother (10%). Learn it at Maxwell.",
+     "note": "Lots of Crit Damage; best early damage power if you have 100% crit chance.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Luxurious_Spool"
+    },
+    {
+     "id": "sighted",
+     "name": "Sighted power (Ender Monocle)",
+     "kind": "other",
+     "phase": "Entrance-F3",
+     "items": [
+      "ENDER_MONOCLE"
+     ],
+     "gain": 0,
+     "only": {
+      "class": [
+       "mage"
+      ]
+     },
+     "have": {
+      "manual": "Sighted power learned at Maxwell"
+     },
+     "source": "drop",
+     "ironman": "Ender Monocle drops from Seers in the End (1%). Learn it at Maxwell.",
+     "note": "Intelligence power for mages.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ender_Monocle"
+    },
+    {
+     "id": "mp_550",
+     "name": "Accessory Power 550 by Floor V",
+     "kind": "other",
+     "phase": "F4-F6",
+     "gain": 0,
+     "gain_text": "550 MP for F5-F6",
+     "have": {
+      "path": "member.accessory_bag_storage.highest_magical_power",
+      "min": 550
+     },
+     "ironman": "Keep adding accessories (Treasure Talisman line from F4+ secrets, Scarf line, slayer and collection accessories).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Magical_Power",
+     "only": {
+      "floor": [
+       "f4",
+       "f5",
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     }
+    },
+    {
+     "id": "bone_necklace",
+     "name": "Bone Necklace",
+     "kind": "equipment",
+     "phase": "F4-F6",
+     "items": [
+      "BONE_NECKLACE"
+     ],
+     "slot": "necklace",
+     "gain": 0,
+     "adds": {
+      "defense": 45,
+      "crit_chance": 5
+     },
+     "req": [
+      {
+       "floor": 4
+      }
+     ],
+     "have": {
+      "item": [
+       "BONE_NECKLACE"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from 96 Soul String (Arachne), 2 Spirit Bone and 1 Spirit Wing (both Floor IV chests).",
+     "note": "Best dungeon necklace for every class.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bone_Necklace",
+     "only": {
+      "floor": [
+       "f4",
+       "f5",
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     }
+    },
+    {
+     "id": "treasure_talisman",
+     "name": "Treasure Talisman line",
+     "kind": "accessory",
+     "phase": "F4-F6",
+     "items": [
+      "TREASURE_TALISMAN"
+     ],
+     "gain": 0,
+     "only": {
+      "floor": [
+       "f4",
+       "f5",
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "have": {
+      "item": [
+       "TREASURE_TALISMAN",
+       "TREASURE_RING",
+       "TREASURE_ARTIFACT"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Find Treasure Talismans in secret chests on Floor IV+; craft 8 into a Treasure Ring and 9 Rings into the Artifact.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Treasure_Talisman"
+    },
+    {
+     "id": "spirit_sceptre",
+     "name": "Spirit Sceptre",
+     "kind": "item",
+     "phase": "F4-F6",
+     "items": [
+      "BAT_WAND"
+     ],
+     "slot": "weapon:mage",
+     "gain": 0,
+     "adds": {
+      "intelligence": 330
+     },
+     "only": {
+      "class": [
+       "mage"
+      ],
+      "floor": [
+       "f4",
+       "f5",
+       "f6"
+      ]
+     },
+     "req": [
+      {
+       "floor": 4
+      }
+     ],
+     "have": {
+      "item": [
+       "BAT_WAND",
+       "HYPERION",
+       "ASTRAEA",
+       "SCYLLA",
+       "VALKYRIE",
+       "NECRON_BLADE"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from 3 Spirit Wings (Floor IV chests) and 6 Enchanted Lapis Lazuli Blocks.",
+     "note": "Best mage clearing weapon before the Hyperion.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spirit_Sceptre"
+    },
+    {
+     "id": "spirit_boots",
+     "name": "Spirit Boots",
+     "kind": "armor",
+     "phase": "F4-F6",
+     "items": [
+      "THORNS_BOOTS"
+     ],
+     "gain": 0,
+     "adds": {
+      "speed": 35,
+      "strength": 35
+     },
+     "only": {
+      "class": [
+       "archer"
+      ],
+      "floor": [
+       "f4",
+       "f5",
+       "f6"
+      ]
+     },
+     "req": [
+      {
+       "floor": 4
+      }
+     ],
+     "have": {
+      "item": [
+       "THORNS_BOOTS"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Floor IV reward chests (or Thorn V collection reward at 400 Thorn kills).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spirit_Boots"
+    },
+    {
+     "id": "juju",
+     "name": "Juju Shortbow",
+     "kind": "item",
+     "phase": "F4-F6",
+     "items": [
+      "JUJU_SHORTBOW"
+     ],
+     "slot": "weapon:bow",
+     "gain": 0,
+     "adds": {
+      "strength": 40,
+      "crit_chance": 10,
+      "crit_damage": 110
+     },
+     "only": {
+      "class": [
+       "archer",
+       "berserk"
+      ],
+      "floor": [
+       "f4",
+       "f5",
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "slayer": "enderman",
+       "min": 5
+      }
+     ],
+     "have": {
+      "item": [
+       "JUJU_SHORTBOW",
+       "TERMINATOR"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from 32 Enchanted Eye of Ender, 192 Enchanted String, 32 Null Ovoid and 32 Enchanted Quartz Blocks at Enderman Slayer 5.",
+     "note": "Needs Catacombs 15 once dungeonised and ~450 MP to shine.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Juju_Shortbow"
+    },
+    {
+     "id": "shadow_assassin",
+     "name": "Shadow Assassin Armor",
+     "kind": "armor",
+     "phase": "F4-F6",
+     "items": [
+      "SHADOW_ASSASSIN_HELMET",
+      "SHADOW_ASSASSIN_CHESTPLATE",
+      "SHADOW_ASSASSIN_LEGGINGS",
+      "SHADOW_ASSASSIN_BOOTS"
+     ],
+     "slot": "armor:dps",
+     "gain": 0,
+     "only": {
+      "class": [
+       "berserk",
+       "archer",
+       "healer",
+       "tank"
+      ],
+      "floor": [
+       "f5",
+       "f6",
+       "f7"
+      ]
+     },
+     "req": [
+      {
+       "floor": 5
+      }
+     ],
+     "have": {
+      "all": [
+       {
+        "item": [
+         "SHADOW_ASSASSIN_HELMET"
+        ]
+       },
+       {
+        "item": [
+         "SHADOW_ASSASSIN_CHESTPLATE"
+        ]
+       },
+       {
+        "item": [
+         "SHADOW_ASSASSIN_LEGGINGS"
+        ]
+       },
+       {
+        "item": [
+         "SHADOW_ASSASSIN_BOOTS"
+        ]
+       }
+      ]
+     },
+     "source": "drop",
+     "ironman": "Floor V reward chests (chestplate also from Livid VI at 750 kills). Upgrade with Livid Fragments and 5-star it.",
+     "note": "Tanks wear it to clear and swap to tank gear for the boss. Missing the chest? A Zombie Knight Chestplate works.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Shadow_Assassin_Armor"
+    },
+    {
+     "id": "sa_cloak",
+     "name": "Shadow Assassin Cloak",
+     "kind": "equipment",
+     "phase": "F4-F6",
+     "items": [
+      "SHADOW_ASSASSIN_CLOAK"
+     ],
+     "gain": 0,
+     "adds": {
+      "strength": 25,
+      "speed": 5
+     },
+     "req": [
+      {
+       "floor": 5
+      }
+     ],
+     "have": {
+      "item": [
+       "SHADOW_ASSASSIN_CLOAK"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Floor V reward chests.",
+     "note": "+10% damage for 5s after teleporting. Best dungeon cloak.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Shadow_Assassin_Cloak",
+     "only": {
+      "floor": [
+       "f4",
+       "f5",
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     }
+    },
+    {
+     "id": "legion",
+     "name": "Legion on armor",
+     "kind": "enchant",
+     "phase": "F4-F6",
+     "items": [
+      "ULTIMATE_LEGION;1"
+     ],
+     "levels": {
+      "max": 5,
+      "now": {
+       "enchant": "ultimate_legion",
+       "on": [
+        "UNSTABLE_DRAGON_HELMET",
+        "UNSTABLE_DRAGON_CHESTPLATE",
+        "UNSTABLE_DRAGON_LEGGINGS",
+        "UNSTABLE_DRAGON_BOOTS",
+        "STRONG_DRAGON_HELMET",
+        "STRONG_DRAGON_CHESTPLATE",
+        "STRONG_DRAGON_LEGGINGS",
+        "STRONG_DRAGON_BOOTS",
+        "WISE_DRAGON_HELMET",
+        "WISE_DRAGON_CHESTPLATE",
+        "WISE_DRAGON_LEGGINGS",
+        "WISE_DRAGON_BOOTS",
+        "OLD_DRAGON_HELMET",
+        "OLD_DRAGON_CHESTPLATE",
+        "OLD_DRAGON_LEGGINGS",
+        "OLD_DRAGON_BOOTS",
+        "SHADOW_ASSASSIN_HELMET",
+        "SHADOW_ASSASSIN_CHESTPLATE",
+        "SHADOW_ASSASSIN_LEGGINGS",
+        "SHADOW_ASSASSIN_BOOTS",
+        "NECROMANCER_LORD_HELMET",
+        "NECROMANCER_LORD_CHESTPLATE",
+        "NECROMANCER_LORD_LEGGINGS",
+        "NECROMANCER_LORD_BOOTS",
+        "POWER_WITHER_HELMET",
+        "POWER_WITHER_CHESTPLATE",
+        "POWER_WITHER_LEGGINGS",
+        "POWER_WITHER_BOOTS",
+        "WISE_WITHER_HELMET",
+        "WISE_WITHER_CHESTPLATE",
+        "WISE_WITHER_LEGGINGS",
+        "WISE_WITHER_BOOTS",
+        "TANK_WITHER_HELMET",
+        "TANK_WITHER_CHESTPLATE",
+        "TANK_WITHER_LEGGINGS",
+        "TANK_WITHER_BOOTS",
+        "SPEED_WITHER_HELMET",
+        "SPEED_WITHER_CHESTPLATE",
+        "SPEED_WITHER_LEGGINGS",
+        "SPEED_WITHER_BOOTS",
+        "SKELETON_SOLDIER_HELMET",
+        "SKELETON_SOLDIER_CHESTPLATE",
+        "SKELETON_SOLDIER_LEGGINGS",
+        "SKELETON_SOLDIER_BOOTS",
+        "ZOMBIE_SOLDIER_HELMET",
+        "ZOMBIE_SOLDIER_CHESTPLATE",
+        "ZOMBIE_SOLDIER_LEGGINGS",
+        "ZOMBIE_SOLDIER_BOOTS"
+       ]
+      },
+      "gain": 0
+     },
+     "gain": 0,
+     "req": [
+      {
+       "floor": 5
+      }
+     ],
+     "source": "drop",
+     "ironman": "Floor V+ reward chests drop Legion I; combine books at an anvil up to V.",
+     "note": "Best armor ultimate: more combat stats per teammate nearby.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Legion",
+     "only": {
+      "floor": [
+       "f4",
+       "f5",
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     }
+    },
+    {
+     "id": "overload",
+     "name": "Overload on your bow",
+     "kind": "enchant",
+     "phase": "F4-F6",
+     "items": [
+      "OVERLOAD;1"
+     ],
+     "levels": {
+      "max": 5,
+      "now": {
+       "enchant": "overload",
+       "on": [
+        "MACHINE_GUN_BOW",
+        "DRAGON_SHORTBOW",
+        "JUJU_SHORTBOW",
+        "TERMINATOR",
+        "MOSQUITO_BOW"
+       ]
+      },
+      "gain": 0
+     },
+     "gain": 0,
+     "only": {
+      "class": [
+       "archer",
+       "berserk"
+      ],
+      "floor": [
+       "f4",
+       "f5",
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "floor": 5
+      }
+     ],
+     "source": "drop",
+     "ironman": "Floor V reward chests drop Overload books; combine to V.",
+     "note": "Vital for every shortbow user.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Overload"
+    },
+    {
+     "id": "florid",
+     "name": "Florid Zombie Sword",
+     "kind": "upgrade",
+     "phase": "F4-F6",
+     "items": [
+      "FLORID_ZOMBIE_SWORD"
+     ],
+     "slot": "heal_sword",
+     "gain": 0,
+     "req": [
+      {
+       "floor": 5
+      }
+     ],
+     "have": {
+      "item": [
+       "FLORID_ZOMBIE_SWORD"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Upgrade the Ornate Zombie Sword with 24 Healing Tissue (drop from Healthy undead in the F5+ blood room).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Florid_Zombie_Sword",
+     "only": {
+      "floor": [
+       "f4",
+       "f5",
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     }
+    },
+    {
+     "id": "wither_goggles",
+     "name": "Wither Goggles",
+     "kind": "upgrade",
+     "phase": "F4-F6",
+     "items": [
+      "WITHER_GOGGLES"
+     ],
+     "slot": "helmet:mage",
+     "gain": 0,
+     "adds": {
+      "intelligence": 300,
+      "ability_damage": 45
+     },
+     "only": {
+      "class": [
+       "mage"
+      ],
+      "floor": [
+       "f4",
+       "f5",
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "floor": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "WITHER_GOGGLES"
+      ]
+     },
+     "cost": {
+      "coins": 5000000
+     },
+     "source": "npc",
+     "ironman": "Upgrade Shadow Goggles at Ophelia for 5,000,000 coins (needs Floor VI).",
+     "note": "The mage helmet until endgame.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wither_Goggles"
+    },
+    {
+     "id": "giant_cleaver",
+     "name": "Giant Cleaver",
+     "kind": "upgrade",
+     "phase": "F4-F6",
+     "items": [
+      "GIANT_CLEAVER"
+     ],
+     "slot": "weapon:melee",
+     "gain": 0,
+     "adds": {
+      "strength": 120,
+      "crit_damage": 120
+     },
+     "only": {
+      "class": [
+       "berserk",
+       "tank",
+       "healer"
+      ],
+      "floor": [
+       "f6",
+       "f7"
+      ]
+     },
+     "req": [
+      {
+       "floor": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "GIANT_CLEAVER"
+      ]
+     },
+     "cost": {
+      "coins": 5000000
+     },
+     "source": "npc",
+     "ironman": "Upgrade the Hyper Cleaver at Ophelia for 5,000,000 coins (needs Floor VI).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Giant_Cleaver"
+    },
+    {
+     "id": "flower_of_truth",
+     "name": "Flower of Truth",
+     "kind": "item",
+     "phase": "F4-F6",
+     "items": [
+      "FLOWER_OF_TRUTH"
+     ],
+     "slot": "weapon:clear",
+     "gain": 0,
+     "adds": {
+      "strength": 300
+     },
+     "only": {
+      "class": [
+       "berserk",
+       "healer"
+      ],
+      "floor": [
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "floor": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "FLOWER_OF_TRUTH",
+       "BOUQUET_OF_LIES"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from 9 Ancient Rose (drops from Sadan's Golems on Floor VI).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Flower_of_Truth"
+    },
+    {
+     "id": "bouquet_of_lies",
+     "name": "Bouquet of Lies",
+     "kind": "upgrade",
+     "phase": "F4-F6",
+     "items": [
+      "BOUQUET_OF_LIES"
+     ],
+     "slot": "weapon:clear",
+     "gain": 0,
+     "adds": {
+      "strength": 300,
+      "crit_damage": 50
+     },
+     "only": {
+      "class": [
+       "berserk",
+       "healer"
+      ],
+      "floor": [
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "floor": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "BOUQUET_OF_LIES"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from a Flower of Truth and 12 Fel Rose (each Fel Rose: 16 Fel Pearl + 3 Ancient Rose).",
+     "note": "Staple berserk clearing weapon up to F7.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Bouquet_of_Lies"
+    },
+    {
+     "id": "necromancer_lord",
+     "name": "Necromancer Lord Armor",
+     "kind": "armor",
+     "phase": "F4-F6",
+     "items": [
+      "NECROMANCER_LORD_HELMET",
+      "NECROMANCER_LORD_CHESTPLATE",
+      "NECROMANCER_LORD_LEGGINGS",
+      "NECROMANCER_LORD_BOOTS"
+     ],
+     "slot": "armor:tank",
+     "gain": 0,
+     "only": {
+      "class": [
+       "tank",
+       "mage",
+       "healer"
+      ],
+      "floor": [
+       "f6",
+       "f7"
+      ]
+     },
+     "req": [
+      {
+       "floor": 6
+      }
+     ],
+     "have": {
+      "all": [
+       {
+        "item": [
+         "NECROMANCER_LORD_CHESTPLATE"
+        ]
+       },
+       {
+        "item": [
+         "NECROMANCER_LORD_LEGGINGS"
+        ]
+       },
+       {
+        "item": [
+         "NECROMANCER_LORD_BOOTS"
+        ]
+       }
+      ]
+     },
+     "source": "drop",
+     "ironman": "Floor VI reward chests (pieces also from Sadan collection rewards).",
+     "note": "Mages short on EHP use 3 pieces with Wither Goggles; tanks use it until Goldor.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Necromancer_Lord_Armor"
+    },
+    {
+     "id": "soulweaver",
+     "name": "Soulweaver Gloves",
+     "kind": "equipment",
+     "phase": "F4-F6",
+     "items": [
+      "SOULWEAVER_GLOVES"
+     ],
+     "gain": 0,
+     "adds": {
+      "strength": 10,
+      "crit_damage": 10
+     },
+     "only": {
+      "class": [
+       "berserk",
+       "tank",
+       "healer",
+       "archer"
+      ],
+      "floor": [
+       "f4",
+       "f5",
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "floor": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "SOULWEAVER_GLOVES"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Floor VI reward chests.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soulweaver_Gloves"
+    },
+    {
+     "id": "contagion",
+     "name": "Gauntlet of Contagion",
+     "kind": "equipment",
+     "phase": "F4-F6",
+     "items": [
+      "GAUNTLET_OF_CONTAGION"
+     ],
+     "gain": 0,
+     "only": {
+      "class": [
+       "mage"
+      ],
+      "floor": [
+       "f4",
+       "f5",
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "skill": "COMBAT",
+       "min": 22
+      }
+     ],
+     "have": {
+      "item": [
+       "GAUNTLET_OF_CONTAGION"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft at Mycelium X (Combat 22).",
+     "note": "AoE gloves for clearing and the Storm phase.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Gauntlet_of_Contagion"
+    },
+    {
+     "id": "implosion_belt",
+     "name": "Implosion Belt (clearing)",
+     "kind": "equipment",
+     "phase": "F4-F6",
+     "items": [
+      "IMPLOSION_BELT"
+     ],
+     "gain": 0,
+     "only": {
+      "class": [
+       "mage"
+      ],
+      "floor": [
+       "f4",
+       "f5",
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "have": {
+      "item": [
+       "IMPLOSION_BELT"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft at Sulphur IX.",
+     "note": "Swap to the Adaptive Belt for the boss.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Implosion_Belt"
+    },
+    {
+     "id": "crow_pet",
+     "name": "Crow Pet",
+     "kind": "pet",
+     "phase": "F4-F6",
+     "icon": "PET_CROW",
+     "items": [
+      "CROW;4"
+     ],
+     "slot": "pet:mage",
+     "gain": 0,
+     "only": {
+      "class": [
+       "mage"
+      ],
+      "floor": [
+       "f4",
+       "f5",
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "coll": "MOONFLOWER",
+       "min": 3
+      }
+     ],
+     "have": {
+      "pet": "CROW",
+      "min": 1,
+      "rarity": "LEGENDARY"
+     },
+     "source": "craft",
+     "ironman": "Craft at Moonflower III, then upgrade at Kat to Legendary.",
+     "note": "Better Sheep: mana savings plus Defense after casting.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Crow_Pet"
+    },
+    {
+     "id": "lion_pet",
+     "name": "Lion Pet",
+     "kind": "pet",
+     "phase": "F4-F6",
+     "icon": "PET_LION",
+     "items": [
+      "LION;4"
+     ],
+     "slot": "pet:berserk",
+     "gain": 0,
+     "only": {
+      "class": [
+       "berserk"
+      ],
+      "floor": [
+       "f4",
+       "f5",
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "have": {
+      "pet": "LION",
+      "min": 1,
+      "rarity": "LEGENDARY"
+     },
+     "cost": {
+      "coins": 15000000,
+      "items": {
+       "ENCHANTED_RAW_BEEF": 1024
+      }
+     },
+     "source": "npc",
+     "ironman": "Buy from Oringo during the Traveling Zoo (Legendary: 1,024 Enchanted Raw Beef + 15M), or upgrade a lower one at Kat.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Lion_Pet"
+    },
+    {
+     "id": "revived_heart",
+     "name": "Revived Heart",
+     "kind": "upgrade",
+     "phase": "F4-F6",
+     "items": [
+      "REVIVED_HEART"
+     ],
+     "slot": "helmet:heal",
+     "gain": 0,
+     "adds": {
+      "health": 100,
+      "mending": 50,
+      "vitality": 50
+     },
+     "only": {
+      "class": [
+       "tank",
+       "healer"
+      ],
+      "floor": [
+       "f4",
+       "f5",
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "slayer": "zombie",
+       "min": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "REVIVED_HEART",
+       "REAPER_MASK"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from 8 Zombie's Hearts and 1 Crystallized Heart at Zombie Slayer 6.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Revived_Heart"
+    },
+    {
+     "id": "ice_spray",
+     "name": "Ice Spray Wand",
+     "kind": "item",
+     "phase": "F4-F6",
+     "items": [
+      "ICE_SPRAY_WAND"
+     ],
+     "gain": 0,
+     "only": {
+      "class": [
+       "healer",
+       "archer"
+      ],
+      "floor": [
+       "f4",
+       "f5",
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "have": {
+      "item": [
+       "ICE_SPRAY_WAND"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Drops from Frozen Adventurers (Floor IV+) at 0.5%.",
+     "note": "Freezes mobs; they take +10% damage. Needs Catacombs 20.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ice_Spray_Wand"
+    },
+    {
+     "id": "fabled",
+     "name": "Fabled weapon reforge (Dragon Claw)",
+     "kind": "reforge",
+     "phase": "F4-F6",
+     "items": [
+      "DRAGON_CLAW"
+     ],
+     "gain": 0,
+     "only": {
+      "class": [
+       "berserk",
+       "tank",
+       "healer"
+      ],
+      "floor": [
+       "f4",
+       "f5",
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "have": {
+      "any": [
+       {
+        "reforge": "fabled",
+        "on": [
+         "SUPER_CLEAVER",
+         "HYPER_CLEAVER",
+         "GIANT_CLEAVER",
+         "FLOWER_OF_TRUTH",
+         "BOUQUET_OF_LIES",
+         "GIANTS_SWORD",
+         "DARK_CLAYMORE",
+         "JUJU_SHORTBOW",
+         "TERMINATOR",
+         "MACHINE_GUN_BOW",
+         "DRAGON_SHORTBOW",
+         "MOSQUITO_BOW"
+        ]
+       },
+       {
+        "reforge": "withered",
+        "on": [
+         "SUPER_CLEAVER",
+         "HYPER_CLEAVER",
+         "GIANT_CLEAVER",
+         "FLOWER_OF_TRUTH",
+         "BOUQUET_OF_LIES",
+         "GIANTS_SWORD",
+         "DARK_CLAYMORE",
+         "JUJU_SHORTBOW",
+         "TERMINATOR",
+         "MACHINE_GUN_BOW",
+         "DRAGON_SHORTBOW",
+         "MOSQUITO_BOW"
+        ]
+       }
+      ]
+     },
+     "source": "drop",
+     "ironman": "Dragon Claws drop from Ender Dragons (2% per Summoning Eye placed, 446+ weight). Apply at the Reforge Anvil.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fabled"
+    },
+    {
+     "id": "swarm",
+     "name": "Swarm on your weapon",
+     "kind": "enchant",
+     "phase": "F4-F6",
+     "items": [
+      "ULTIMATE_SWARM;1"
+     ],
+     "gain": 0,
+     "only": {
+      "class": [
+       "mage"
+      ],
+      "floor": [
+       "f4",
+       "f5",
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "floor": 6
+      }
+     ],
+     "have": {
+      "enchant": "ultimate_swarm",
+      "min": 1,
+      "on": [
+       "CRYPT_DREADLORD_SWORD",
+       "BONZO_STAFF",
+       "BAT_WAND",
+       "HYPERION",
+       "ASTRAEA",
+       "NECRON_BLADE",
+       "SCYLLA",
+       "VALKYRIE"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Floor VI reward chests drop Swarm books.",
+     "note": "More damage per nearby enemy: great for clearing.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Swarm"
+    },
+    {
+     "id": "stars_main",
+     "name": "5 stars on your main gear",
+     "kind": "upgrade",
+     "phase": "F4-F6",
+     "gain": 0,
+     "have": {
+      "any": [
+       {
+        "attr": "upgrade_level",
+        "on": [
+         "SUPER_CLEAVER",
+         "HYPER_CLEAVER",
+         "GIANT_CLEAVER",
+         "FLOWER_OF_TRUTH",
+         "BOUQUET_OF_LIES",
+         "GIANTS_SWORD",
+         "DARK_CLAYMORE",
+         "JUJU_SHORTBOW",
+         "TERMINATOR",
+         "MACHINE_GUN_BOW",
+         "DRAGON_SHORTBOW",
+         "MOSQUITO_BOW",
+         "CRYPT_DREADLORD_SWORD",
+         "BONZO_STAFF",
+         "BAT_WAND",
+         "HYPERION",
+         "ASTRAEA",
+         "NECRON_BLADE",
+         "SCYLLA",
+         "VALKYRIE"
+        ]
+       },
+       {
+        "attr": "dungeon_item_level",
+        "on": [
+         "SUPER_CLEAVER",
+         "HYPER_CLEAVER",
+         "GIANT_CLEAVER",
+         "FLOWER_OF_TRUTH",
+         "BOUQUET_OF_LIES",
+         "GIANTS_SWORD",
+         "DARK_CLAYMORE",
+         "JUJU_SHORTBOW",
+         "TERMINATOR",
+         "MACHINE_GUN_BOW",
+         "DRAGON_SHORTBOW",
+         "MOSQUITO_BOW",
+         "CRYPT_DREADLORD_SWORD",
+         "BONZO_STAFF",
+         "BAT_WAND",
+         "HYPERION",
+         "ASTRAEA",
+         "NECRON_BLADE",
+         "SCYLLA",
+         "VALKYRIE"
+        ]
+       }
+      ],
+      "min": 5
+     },
+     "source": "upgrade",
+     "ironman": "Earn Wither/Undead/Dragon essence from chests, secrets and salvaging; star at the item's essence anvil (Malik/Ophelia menu).",
+     "note": "Each star is +10% item stats in the Catacombs. Do your weapon first, then armor.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Essence",
+     "only": {
+      "floor": [
+       "f4",
+       "f5",
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     }
+    },
+    {
+     "id": "hpb",
+     "name": "Hot Potato + Fuming Potato Books",
+     "kind": "upgrade",
+     "phase": "F4-F6",
+     "items": [
+      "HOT_POTATO_BOOK"
+     ],
+     "gain": 0,
+     "have": {
+      "attr": "hot_potato_count",
+      "on": [
+       "SUPER_CLEAVER",
+       "HYPER_CLEAVER",
+       "GIANT_CLEAVER",
+       "FLOWER_OF_TRUTH",
+       "BOUQUET_OF_LIES",
+       "GIANTS_SWORD",
+       "DARK_CLAYMORE",
+       "JUJU_SHORTBOW",
+       "TERMINATOR",
+       "MACHINE_GUN_BOW",
+       "DRAGON_SHORTBOW",
+       "MOSQUITO_BOW",
+       "CRYPT_DREADLORD_SWORD",
+       "BONZO_STAFF",
+       "BAT_WAND",
+       "HYPERION",
+       "ASTRAEA",
+       "NECRON_BLADE",
+       "SCYLLA",
+       "VALKYRIE",
+       "UNSTABLE_DRAGON_HELMET",
+       "UNSTABLE_DRAGON_CHESTPLATE",
+       "UNSTABLE_DRAGON_LEGGINGS",
+       "UNSTABLE_DRAGON_BOOTS",
+       "STRONG_DRAGON_HELMET",
+       "STRONG_DRAGON_CHESTPLATE",
+       "STRONG_DRAGON_LEGGINGS",
+       "STRONG_DRAGON_BOOTS",
+       "WISE_DRAGON_HELMET",
+       "WISE_DRAGON_CHESTPLATE",
+       "WISE_DRAGON_LEGGINGS",
+       "WISE_DRAGON_BOOTS",
+       "OLD_DRAGON_HELMET",
+       "OLD_DRAGON_CHESTPLATE",
+       "OLD_DRAGON_LEGGINGS",
+       "OLD_DRAGON_BOOTS",
+       "SHADOW_ASSASSIN_HELMET",
+       "SHADOW_ASSASSIN_CHESTPLATE",
+       "SHADOW_ASSASSIN_LEGGINGS",
+       "SHADOW_ASSASSIN_BOOTS",
+       "NECROMANCER_LORD_HELMET",
+       "NECROMANCER_LORD_CHESTPLATE",
+       "NECROMANCER_LORD_LEGGINGS",
+       "NECROMANCER_LORD_BOOTS",
+       "POWER_WITHER_HELMET",
+       "POWER_WITHER_CHESTPLATE",
+       "POWER_WITHER_LEGGINGS",
+       "POWER_WITHER_BOOTS",
+       "WISE_WITHER_HELMET",
+       "WISE_WITHER_CHESTPLATE",
+       "WISE_WITHER_LEGGINGS",
+       "WISE_WITHER_BOOTS",
+       "TANK_WITHER_HELMET",
+       "TANK_WITHER_CHESTPLATE",
+       "TANK_WITHER_LEGGINGS",
+       "TANK_WITHER_BOOTS",
+       "SPEED_WITHER_HELMET",
+       "SPEED_WITHER_CHESTPLATE",
+       "SPEED_WITHER_LEGGINGS",
+       "SPEED_WITHER_BOOTS",
+       "SKELETON_SOLDIER_HELMET",
+       "SKELETON_SOLDIER_CHESTPLATE",
+       "SKELETON_SOLDIER_LEGGINGS",
+       "SKELETON_SOLDIER_BOOTS",
+       "ZOMBIE_SOLDIER_HELMET",
+       "ZOMBIE_SOLDIER_CHESTPLATE",
+       "ZOMBIE_SOLDIER_LEGGINGS",
+       "ZOMBIE_SOLDIER_BOOTS"
+      ],
+      "min": 15
+     },
+     "source": "craft",
+     "ironman": "Hot Potato Books are crafted (Potato VIII) or from any reward chest; Fuming Potato Books only from reward chests.",
+     "note": "10 Hot + 5 Fuming on weapon and every armor piece.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hot_Potato_Book",
+     "only": {
+      "floor": [
+       "f4",
+       "f5",
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     }
+    },
+    {
+     "id": "recomb_gear",
+     "name": "Recombobulate weapon and armor",
+     "kind": "upgrade",
+     "phase": "F4-F6",
+     "items": [
+      "RECOMBOBULATOR_3000"
+     ],
+     "gain": 0,
+     "have": {
+      "attr": "rarity_upgrades",
+      "on": [
+       "SUPER_CLEAVER",
+       "HYPER_CLEAVER",
+       "GIANT_CLEAVER",
+       "FLOWER_OF_TRUTH",
+       "BOUQUET_OF_LIES",
+       "GIANTS_SWORD",
+       "DARK_CLAYMORE",
+       "JUJU_SHORTBOW",
+       "TERMINATOR",
+       "MACHINE_GUN_BOW",
+       "DRAGON_SHORTBOW",
+       "MOSQUITO_BOW",
+       "CRYPT_DREADLORD_SWORD",
+       "BONZO_STAFF",
+       "BAT_WAND",
+       "HYPERION",
+       "ASTRAEA",
+       "NECRON_BLADE",
+       "SCYLLA",
+       "VALKYRIE",
+       "UNSTABLE_DRAGON_HELMET",
+       "UNSTABLE_DRAGON_CHESTPLATE",
+       "UNSTABLE_DRAGON_LEGGINGS",
+       "UNSTABLE_DRAGON_BOOTS",
+       "STRONG_DRAGON_HELMET",
+       "STRONG_DRAGON_CHESTPLATE",
+       "STRONG_DRAGON_LEGGINGS",
+       "STRONG_DRAGON_BOOTS",
+       "WISE_DRAGON_HELMET",
+       "WISE_DRAGON_CHESTPLATE",
+       "WISE_DRAGON_LEGGINGS",
+       "WISE_DRAGON_BOOTS",
+       "OLD_DRAGON_HELMET",
+       "OLD_DRAGON_CHESTPLATE",
+       "OLD_DRAGON_LEGGINGS",
+       "OLD_DRAGON_BOOTS",
+       "SHADOW_ASSASSIN_HELMET",
+       "SHADOW_ASSASSIN_CHESTPLATE",
+       "SHADOW_ASSASSIN_LEGGINGS",
+       "SHADOW_ASSASSIN_BOOTS",
+       "NECROMANCER_LORD_HELMET",
+       "NECROMANCER_LORD_CHESTPLATE",
+       "NECROMANCER_LORD_LEGGINGS",
+       "NECROMANCER_LORD_BOOTS",
+       "POWER_WITHER_HELMET",
+       "POWER_WITHER_CHESTPLATE",
+       "POWER_WITHER_LEGGINGS",
+       "POWER_WITHER_BOOTS",
+       "WISE_WITHER_HELMET",
+       "WISE_WITHER_CHESTPLATE",
+       "WISE_WITHER_LEGGINGS",
+       "WISE_WITHER_BOOTS",
+       "TANK_WITHER_HELMET",
+       "TANK_WITHER_CHESTPLATE",
+       "TANK_WITHER_LEGGINGS",
+       "TANK_WITHER_BOOTS",
+       "SPEED_WITHER_HELMET",
+       "SPEED_WITHER_CHESTPLATE",
+       "SPEED_WITHER_LEGGINGS",
+       "SPEED_WITHER_BOOTS",
+       "SKELETON_SOLDIER_HELMET",
+       "SKELETON_SOLDIER_CHESTPLATE",
+       "SKELETON_SOLDIER_LEGGINGS",
+       "SKELETON_SOLDIER_BOOTS",
+       "ZOMBIE_SOLDIER_HELMET",
+       "ZOMBIE_SOLDIER_CHESTPLATE",
+       "ZOMBIE_SOLDIER_LEGGINGS",
+       "ZOMBIE_SOLDIER_BOOTS"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Recombobulator 3000s come from every floor's reward chests and the 250-kill boss collection rewards.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Recombobulator_3000",
+     "only": {
+      "floor": [
+       "f4",
+       "f5",
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     }
+    },
+    {
+     "id": "bloody",
+     "name": "Bloody power (Beating Heart)",
+     "kind": "other",
+     "phase": "F4-F6",
+     "items": [
+      "BEATING_HEART"
+     ],
+     "gain": 0,
+     "only": {
+      "class": [
+       "berserk",
+       "tank",
+       "healer"
+      ],
+      "floor": [
+       "f4",
+       "f5",
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "have": {
+      "manual": "Bloody power learned at Maxwell"
+     },
+     "source": "drop",
+     "ironman": "Beating Heart drops from Bats (1%), common in the Catacombs. Learn it at Maxwell.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Beating_Heart"
+    },
+    {
+     "id": "mp_700",
+     "name": "Accessory Power 700 by Floor VII",
+     "kind": "other",
+     "phase": "F7",
+     "gain": 0,
+     "gain_text": "700 MP for F7",
+     "have": {
+      "path": "member.accessory_bag_storage.highest_magical_power",
+      "min": 700
+     },
+     "ironman": "Keep growing the accessory bag.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Magical_Power",
+     "only": {
+      "floor": [
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     }
+    },
+    {
+     "id": "withered",
+     "name": "Withered weapon reforge (Wither Blood)",
+     "kind": "reforge",
+     "phase": "F7",
+     "items": [
+      "WITHER_BLOOD"
+     ],
+     "gain": 0,
+     "only": {
+      "class": [
+       "berserk",
+       "tank",
+       "healer",
+       "archer"
+      ],
+      "floor": [
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "floor": 7
+      }
+     ],
+     "have": {
+      "reforge": "withered",
+      "on": [
+       "SUPER_CLEAVER",
+       "HYPER_CLEAVER",
+       "GIANT_CLEAVER",
+       "FLOWER_OF_TRUTH",
+       "BOUQUET_OF_LIES",
+       "GIANTS_SWORD",
+       "DARK_CLAYMORE",
+       "JUJU_SHORTBOW",
+       "TERMINATOR",
+       "MACHINE_GUN_BOW",
+       "DRAGON_SHORTBOW",
+       "MOSQUITO_BOW",
+       "HYPERION",
+       "ASTRAEA",
+       "SCYLLA",
+       "VALKYRIE",
+       "NECRON_BLADE"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Wither Blood from Floor VII reward chests (or Necron I collection reward at 50 kills). Apply at the Reforge Anvil.",
+     "note": "Most strength in dungeons; best melee reforge.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Withered"
+    },
+    {
+     "id": "ancient",
+     "name": "Ancient armor reforge (Precursor Gear)",
+     "kind": "reforge",
+     "phase": "F7",
+     "items": [
+      "PRECURSOR_GEAR"
+     ],
+     "gain": 0,
+     "only": {
+      "class": [
+       "berserk",
+       "archer",
+       "healer",
+       "tank"
+      ],
+      "floor": [
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "floor": 7
+      }
+     ],
+     "have": {
+      "reforge": "ancient",
+      "on": [
+       "UNSTABLE_DRAGON_HELMET",
+       "UNSTABLE_DRAGON_CHESTPLATE",
+       "UNSTABLE_DRAGON_LEGGINGS",
+       "UNSTABLE_DRAGON_BOOTS",
+       "STRONG_DRAGON_HELMET",
+       "STRONG_DRAGON_CHESTPLATE",
+       "STRONG_DRAGON_LEGGINGS",
+       "STRONG_DRAGON_BOOTS",
+       "WISE_DRAGON_HELMET",
+       "WISE_DRAGON_CHESTPLATE",
+       "WISE_DRAGON_LEGGINGS",
+       "WISE_DRAGON_BOOTS",
+       "OLD_DRAGON_HELMET",
+       "OLD_DRAGON_CHESTPLATE",
+       "OLD_DRAGON_LEGGINGS",
+       "OLD_DRAGON_BOOTS",
+       "SHADOW_ASSASSIN_HELMET",
+       "SHADOW_ASSASSIN_CHESTPLATE",
+       "SHADOW_ASSASSIN_LEGGINGS",
+       "SHADOW_ASSASSIN_BOOTS",
+       "NECROMANCER_LORD_HELMET",
+       "NECROMANCER_LORD_CHESTPLATE",
+       "NECROMANCER_LORD_LEGGINGS",
+       "NECROMANCER_LORD_BOOTS",
+       "POWER_WITHER_HELMET",
+       "POWER_WITHER_CHESTPLATE",
+       "POWER_WITHER_LEGGINGS",
+       "POWER_WITHER_BOOTS",
+       "WISE_WITHER_HELMET",
+       "WISE_WITHER_CHESTPLATE",
+       "WISE_WITHER_LEGGINGS",
+       "WISE_WITHER_BOOTS",
+       "TANK_WITHER_HELMET",
+       "TANK_WITHER_CHESTPLATE",
+       "TANK_WITHER_LEGGINGS",
+       "TANK_WITHER_BOOTS",
+       "SPEED_WITHER_HELMET",
+       "SPEED_WITHER_CHESTPLATE",
+       "SPEED_WITHER_LEGGINGS",
+       "SPEED_WITHER_BOOTS",
+       "SKELETON_SOLDIER_HELMET",
+       "SKELETON_SOLDIER_CHESTPLATE",
+       "SKELETON_SOLDIER_LEGGINGS",
+       "SKELETON_SOLDIER_BOOTS",
+       "ZOMBIE_SOLDIER_HELMET",
+       "ZOMBIE_SOLDIER_CHESTPLATE",
+       "ZOMBIE_SOLDIER_LEGGINGS",
+       "ZOMBIE_SOLDIER_BOOTS"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Precursor Gear from Floor VII reward chests. Apply at the Reforge Anvil to each piece.",
+     "note": "+1 Crit Damage per Catacombs level on each piece.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ancient"
+    },
+    {
+     "id": "necron_armor",
+     "name": "Necron's Armor (3/4)",
+     "kind": "armor",
+     "phase": "F7",
+     "items": [
+      "POWER_WITHER_HELMET",
+      "POWER_WITHER_CHESTPLATE",
+      "POWER_WITHER_LEGGINGS",
+      "POWER_WITHER_BOOTS"
+     ],
+     "slot": "armor:dps",
+     "gain": 0,
+     "only": {
+      "class": [
+       "berserk",
+       "archer",
+       "healer"
+      ],
+      "floor": [
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "floor": 7
+      }
+     ],
+     "have": {
+      "all": [
+       {
+        "item": [
+         "POWER_WITHER_CHESTPLATE"
+        ]
+       },
+       {
+        "item": [
+         "POWER_WITHER_LEGGINGS"
+        ]
+       }
+      ]
+     },
+     "source": "craft",
+     "ironman": "Get Wither Chestplate/Leggings/Boots from Floor VII chests or Necron collection, then add 8 Diamante's Handles each (from Diamond Giants summoned by The Watcher in F7/M7).",
+     "note": "Most people wear chest + legs with a boss head and Maxor's Boots.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Necron's_Armor"
+    },
+    {
+     "id": "maxor_boots",
+     "name": "Maxor's Boots",
+     "kind": "armor",
+     "phase": "F7",
+     "items": [
+      "SPEED_WITHER_BOOTS"
+     ],
+     "gain": 0,
+     "adds": {
+      "speed": 30,
+      "crit_damage": 45
+     },
+     "only": {
+      "class": [
+       "berserk",
+       "archer"
+      ],
+      "floor": [
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "floor": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "SPEED_WITHER_BOOTS"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Wither Boots (F7 chests) + 8 Bigfoot's Bola (Watcher giants in F7/M7).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Maxor's_Boots"
+    },
+    {
+     "id": "storm_armor",
+     "name": "Storm's Armor",
+     "kind": "armor",
+     "phase": "F7",
+     "items": [
+      "WISE_WITHER_HELMET",
+      "WISE_WITHER_CHESTPLATE",
+      "WISE_WITHER_LEGGINGS",
+      "WISE_WITHER_BOOTS"
+     ],
+     "slot": "armor:mage",
+     "gain": 0,
+     "only": {
+      "class": [
+       "mage"
+      ],
+      "floor": [
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "floor": 7
+      }
+     ],
+     "have": {
+      "all": [
+       {
+        "item": [
+         "WISE_WITHER_CHESTPLATE"
+        ]
+       },
+       {
+        "item": [
+         "WISE_WITHER_LEGGINGS"
+        ]
+       },
+       {
+        "item": [
+         "WISE_WITHER_BOOTS"
+        ]
+       }
+      ]
+     },
+     "source": "craft",
+     "ironman": "Wither Chestplate/Leggings/Boots (F7 chests) + 8 L.A.S.R.'s Eyes each (Watcher giants in F7/M7).",
+     "note": "Wear with Wither Goggles. Not with Maxor's Boots.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Storm's_Armor"
+    },
+    {
+     "id": "goldor_armor",
+     "name": "Goldor's Armor",
+     "kind": "armor",
+     "phase": "F7",
+     "items": [
+      "TANK_WITHER_HELMET",
+      "TANK_WITHER_CHESTPLATE",
+      "TANK_WITHER_LEGGINGS",
+      "TANK_WITHER_BOOTS"
+     ],
+     "slot": "armor:tank",
+     "gain": 0,
+     "only": {
+      "class": [
+       "tank"
+      ],
+      "floor": [
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "floor": 7
+      }
+     ],
+     "have": {
+      "all": [
+       {
+        "item": [
+         "TANK_WITHER_CHESTPLATE"
+        ]
+       },
+       {
+        "item": [
+         "TANK_WITHER_LEGGINGS"
+        ]
+       },
+       {
+        "item": [
+         "TANK_WITHER_BOOTS"
+        ]
+       }
+      ]
+     },
+     "source": "craft",
+     "ironman": "Wither armor (F7 chests) + 8 Jolly Pink Rocks per piece (Watcher giants in F7/M7).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Goldor's_Armor"
+    },
+    {
+     "id": "hyperion",
+     "name": "Hyperion",
+     "kind": "item",
+     "phase": "F7",
+     "items": [
+      "HYPERION"
+     ],
+     "slot": "weapon:mage",
+     "gain": 0,
+     "adds": {
+      "intelligence": 350,
+      "strength": 150,
+      "ferocity": 30
+     },
+     "only": {
+      "class": [
+       "mage"
+      ],
+      "floor": [
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "floor": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "HYPERION"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Necron's Handle (rare F7 chest drop) + 24 Wither Catalyst = Necron's Blade; add 8 L.A.S.R.'s Eyes for the Hyperion.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hyperion"
+    },
+    {
+     "id": "wither_scrolls",
+     "name": "Wither Impact (3 scrolls)",
+     "kind": "upgrade",
+     "phase": "F7",
+     "items": [
+      "IMPLOSION_SCROLL",
+      "SHADOW_WARP_SCROLL",
+      "WITHER_SHIELD_SCROLL"
+     ],
+     "gain": 0,
+     "only": {
+      "class": [
+       "mage",
+       "tank"
+      ],
+      "floor": [
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "floor": 7
+      }
+     ],
+     "have": {
+      "attr": "ability_scroll",
+      "on": [
+       "HYPERION",
+       "ASTRAEA",
+       "SCYLLA",
+       "VALKYRIE",
+       "NECRON_BLADE"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Implosion, Shadow Warp and Wither Shield scrolls drop from Floor VII reward chests. Apply all three to the blade.",
+     "note": "All three together give Wither Impact.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Necron's_Blade_Scrolls"
+    },
+    {
+     "id": "astraea",
+     "name": "Astraea",
+     "kind": "item",
+     "phase": "F7",
+     "items": [
+      "ASTRAEA"
+     ],
+     "slot": "weapon:tank",
+     "gain": 0,
+     "adds": {
+      "defense": 250,
+      "true_defense": 20
+     },
+     "only": {
+      "class": [
+       "tank"
+      ],
+      "floor": [
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "floor": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "ASTRAEA"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Necron's Blade + 8 Jolly Pink Rocks.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Astraea"
+    },
+    {
+     "id": "wither_cloak",
+     "name": "Wither Cloak Sword",
+     "kind": "item",
+     "phase": "F7",
+     "items": [
+      "WITHER_CLOAK"
+     ],
+     "gain": 0,
+     "req": [
+      {
+       "floor": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "WITHER_CLOAK"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Floor VII reward chests.",
+     "note": "Blocks big hits like Storm's Giga Lightning (not in Master Mode).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Wither_Cloak_Sword",
+     "only": {
+      "floor": [
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     }
+    },
+    {
+     "id": "expert_ring",
+     "name": "Catacombs Expert Ring",
+     "kind": "accessory",
+     "phase": "F7",
+     "items": [
+      "CATACOMBS_EXPERT_RING"
+     ],
+     "gain": 0,
+     "req": [
+      {
+       "floor": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "CATACOMBS_EXPERT_RING"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from 24 Wither Catalyst (Floor VII chests).",
+     "note": "+10% Catacombs XP.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Catacombs_Expert_Ring",
+     "only": {
+      "floor": [
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     }
+    },
+    {
+     "id": "auto_recomb",
+     "name": "Auto Recombobulator",
+     "kind": "accessory",
+     "phase": "F7",
+     "items": [
+      "AUTO_RECOMBOBULATOR"
+     ],
+     "gain": 0,
+     "req": [
+      {
+       "floor": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "AUTO_RECOMBOBULATOR"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Rare Floor VII reward chest drop.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Auto_Recombobulator",
+     "only": {
+      "floor": [
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     }
+    },
+    {
+     "id": "soul_eater",
+     "name": "Soul Eater on your bow",
+     "kind": "enchant",
+     "phase": "F7",
+     "items": [
+      "ULTIMATE_SOUL_EATER;1"
+     ],
+     "gain": 0,
+     "only": {
+      "class": [
+       "archer"
+      ],
+      "floor": [
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "floor": 7
+      }
+     ],
+     "have": {
+      "enchant": "ultimate_soul_eater",
+      "min": 1,
+      "on": [
+       "MACHINE_GUN_BOW",
+       "DRAGON_SHORTBOW",
+       "JUJU_SHORTBOW",
+       "TERMINATOR",
+       "MOSQUITO_BOW"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Floor VII reward chests drop Soul Eater books.",
+     "note": "Great for clearing; Duplex (Inferno Demonlord) for raw boss damage.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Soul_Eater"
+    },
+    {
+     "id": "reaper_mask",
+     "name": "Reaper Mask",
+     "kind": "upgrade",
+     "phase": "F7",
+     "items": [
+      "REAPER_MASK"
+     ],
+     "slot": "helmet:heal",
+     "gain": 0,
+     "adds": {
+      "mending": 60,
+      "vitality": 60
+     },
+     "only": {
+      "class": [
+       "tank",
+       "healer"
+      ],
+      "floor": [
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "slayer": "zombie",
+       "min": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "REAPER_MASK"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from a Revived Heart, 128 Revenant Viscera, 1 Beheaded Horror and 32 Enchanted String at Zombie Slayer 7.",
+     "note": "Doubles your Mending.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Reaper_Mask"
+    },
+    {
+     "id": "power_orb",
+     "name": "Overflux Power Orb",
+     "kind": "item",
+     "phase": "F7",
+     "items": [
+      "OVERFLUX_POWER_ORB"
+     ],
+     "slot": "orb",
+     "gain": 0,
+     "only": {
+      "class": [
+       "healer"
+      ],
+      "floor": [
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "slayer": "wolf",
+       "min": 6
+      }
+     ],
+     "have": {
+      "item": [
+       "OVERFLUX_POWER_ORB",
+       "PLASMAFLUX_POWER_ORB"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from a Mana Flux Power Orb, Overflux Capacitor, 128 Golden Teeth and 24 Enchanted Redstone Blocks at Wolf Slayer 6.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Overflux_Power_Orb"
+    },
+    {
+     "id": "golden_necron_head",
+     "name": "Golden Necron Head",
+     "kind": "armor",
+     "phase": "F7",
+     "items": [
+      "GOLD_NECRON_HEAD"
+     ],
+     "slot": "helmet:dps",
+     "gain": 0,
+     "only": {
+      "class": [
+       "berserk",
+       "archer",
+       "healer"
+      ],
+      "floor": [
+       "f7",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "floor": 7,
+       "min": 100
+      }
+     ],
+     "have": {
+      "item": [
+       "GOLD_NECRON_HEAD",
+       "DIAMOND_NECRON_HEAD"
+      ]
+     },
+     "source": "quest",
+     "ironman": "Claim from the Necron collection at 100 kills (then buy more at Ophelia for Gold Essence).",
+     "note": "Doubled stats on its own floor. Use the matching floor's head elsewhere.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Golden_Necron_Head"
+    },
+    {
+     "id": "black_cat",
+     "name": "Black Cat Pet",
+     "kind": "pet",
+     "phase": "F7",
+     "icon": "PET_BLACK_CAT",
+     "items": [
+      "BLACK_CAT;4"
+     ],
+     "slot": "pet:healer",
+     "gain": 0,
+     "only": {
+      "class": [
+       "healer"
+      ],
+      "floor": [
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "have": {
+      "pet": "BLACK_CAT",
+      "min": 1,
+      "rarity": "LEGENDARY"
+     },
+     "source": "npc",
+     "ironman": "Buy from the Fear Mongerer during the Spooky Festival for 2,000 Purple Candy.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Black_Cat_Pet"
+    },
+    {
+     "id": "mp_950",
+     "name": "Accessory Power 950 by M3",
+     "kind": "other",
+     "phase": "M1-M4",
+     "gain": 0,
+     "gain_text": "950 MP for M3",
+     "only": {
+      "floor": [
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "have": {
+      "path": "member.accessory_bag_storage.highest_magical_power",
+      "min": 950
+     },
+     "ironman": "Keep growing the accessory bag.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Magical_Power"
+    },
+    {
+     "id": "master_star_1",
+     "name": "First Master Star",
+     "kind": "upgrade",
+     "phase": "M1-M4",
+     "items": [
+      "FIRST_MASTER_STAR"
+     ],
+     "gain": 0,
+     "only": {
+      "floor": [
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "master": 3
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "attr": "upgrade_level",
+        "on": [
+         "SUPER_CLEAVER",
+         "HYPER_CLEAVER",
+         "GIANT_CLEAVER",
+         "FLOWER_OF_TRUTH",
+         "BOUQUET_OF_LIES",
+         "GIANTS_SWORD",
+         "DARK_CLAYMORE",
+         "JUJU_SHORTBOW",
+         "TERMINATOR",
+         "MACHINE_GUN_BOW",
+         "DRAGON_SHORTBOW",
+         "MOSQUITO_BOW",
+         "CRYPT_DREADLORD_SWORD",
+         "BONZO_STAFF",
+         "BAT_WAND",
+         "HYPERION",
+         "ASTRAEA",
+         "NECRON_BLADE",
+         "SCYLLA",
+         "VALKYRIE"
+        ]
+       },
+       {
+        "attr": "dungeon_item_level",
+        "on": [
+         "SUPER_CLEAVER",
+         "HYPER_CLEAVER",
+         "GIANT_CLEAVER",
+         "FLOWER_OF_TRUTH",
+         "BOUQUET_OF_LIES",
+         "GIANTS_SWORD",
+         "DARK_CLAYMORE",
+         "JUJU_SHORTBOW",
+         "TERMINATOR",
+         "MACHINE_GUN_BOW",
+         "DRAGON_SHORTBOW",
+         "MOSQUITO_BOW",
+         "CRYPT_DREADLORD_SWORD",
+         "BONZO_STAFF",
+         "BAT_WAND",
+         "HYPERION",
+         "ASTRAEA",
+         "NECRON_BLADE",
+         "SCYLLA",
+         "VALKYRIE"
+        ]
+       }
+      ],
+      "min": 6
+     },
+     "source": "drop",
+     "ironman": "M3 reward chests.",
+     "note": "Master Stars go on top of 5 essence stars on your main weapon.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/First_Master_Star"
+    },
+    {
+     "id": "master_star_2",
+     "name": "Second Master Star",
+     "kind": "upgrade",
+     "phase": "M1-M4",
+     "items": [
+      "SECOND_MASTER_STAR"
+     ],
+     "gain": 0,
+     "only": {
+      "floor": [
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "master": 4
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "attr": "upgrade_level",
+        "on": [
+         "SUPER_CLEAVER",
+         "HYPER_CLEAVER",
+         "GIANT_CLEAVER",
+         "FLOWER_OF_TRUTH",
+         "BOUQUET_OF_LIES",
+         "GIANTS_SWORD",
+         "DARK_CLAYMORE",
+         "JUJU_SHORTBOW",
+         "TERMINATOR",
+         "MACHINE_GUN_BOW",
+         "DRAGON_SHORTBOW",
+         "MOSQUITO_BOW",
+         "CRYPT_DREADLORD_SWORD",
+         "BONZO_STAFF",
+         "BAT_WAND",
+         "HYPERION",
+         "ASTRAEA",
+         "NECRON_BLADE",
+         "SCYLLA",
+         "VALKYRIE"
+        ]
+       },
+       {
+        "attr": "dungeon_item_level",
+        "on": [
+         "SUPER_CLEAVER",
+         "HYPER_CLEAVER",
+         "GIANT_CLEAVER",
+         "FLOWER_OF_TRUTH",
+         "BOUQUET_OF_LIES",
+         "GIANTS_SWORD",
+         "DARK_CLAYMORE",
+         "JUJU_SHORTBOW",
+         "TERMINATOR",
+         "MACHINE_GUN_BOW",
+         "DRAGON_SHORTBOW",
+         "MOSQUITO_BOW",
+         "CRYPT_DREADLORD_SWORD",
+         "BONZO_STAFF",
+         "BAT_WAND",
+         "HYPERION",
+         "ASTRAEA",
+         "NECRON_BLADE",
+         "SCYLLA",
+         "VALKYRIE"
+        ]
+       }
+      ],
+      "min": 7
+     },
+     "source": "drop",
+     "ironman": "M4 reward chests.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Second_Master_Star"
+    },
+    {
+     "id": "spirit_mask",
+     "name": "Spirit Mask",
+     "kind": "item",
+     "phase": "M1-M4",
+     "items": [
+      "SPIRIT_MASK"
+     ],
+     "gain": 0,
+     "only": {
+      "floor": [
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "master": 4
+      }
+     ],
+     "have": {
+      "item": [
+       "SPIRIT_MASK"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Master Mode Floor IV reward chests.",
+     "note": "Second death-save; swap with the Bonzo's Mask.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Spirit_Mask"
+    },
+    {
+     "id": "ender_dragon_pet",
+     "name": "Ender Dragon Pet",
+     "kind": "pet",
+     "phase": "M1-M4",
+     "icon": "PET_ENDER_DRAGON",
+     "items": [
+      "ENDER_DRAGON;4"
+     ],
+     "slot": "pet:berserk",
+     "gain": 0,
+     "only": {
+      "class": [
+       "berserk",
+       "archer"
+      ],
+      "floor": [
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "have": {
+      "pet": "ENDER_DRAGON",
+      "min": 1,
+      "rarity": "EPIC"
+     },
+     "source": "drop",
+     "ironman": "Rare drop from Ender Dragons with 450+ weight (0.025% per Summoning Eye for Legendary), or upgrade an Epic at Kat (8 Summoning Eyes + 400M).",
+     "note": "+10% to all combat stats.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Ender_Dragon_Pet"
+    },
+    {
+     "id": "terminator",
+     "name": "Terminator",
+     "kind": "item",
+     "phase": "M1-M4",
+     "items": [
+      "TERMINATOR"
+     ],
+     "slot": "weapon:bow",
+     "gain": 0,
+     "adds": {
+      "strength": 50,
+      "crit_damage": 250,
+      "attack_speed": 40
+     },
+     "only": {
+      "class": [
+       "berserk",
+       "archer",
+       "healer",
+       "tank"
+      ],
+      "floor": [
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "slayer": "enderman",
+       "min": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "TERMINATOR"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from a Judgement Core, 3 Null Blades, 4 Braided Griffin Feathers, 8 Tessellated Ender Pearls and 128 Tarantula Silk at Enderman Slayer 7.",
+     "note": "Needs ~1,000 MP. Divides Crit Chance by 4: aim for 400% Crit Chance. Best Master Mode weapon.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Terminator"
+    },
+    {
+     "id": "fortuitous",
+     "name": "Fortuitous power with Terminator",
+     "kind": "other",
+     "phase": "M1-M4",
+     "gain": 0,
+     "only": {
+      "class": [
+       "berserk",
+       "archer",
+       "healer"
+      ],
+      "floor": [
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "have": {
+      "manual": "Fortuitous power selected at Maxwell"
+     },
+     "source": "other",
+     "ironman": "Default power at Maxwell (no stone needed).",
+     "note": "Most crit chance of any power; use Silky/Bloody/Itchy before Terminator.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Accessory_Powers"
+    },
+    {
+     "id": "mp_1200",
+     "name": "Accessory Power 1200 by M5",
+     "kind": "other",
+     "phase": "M5-M7",
+     "gain": 0,
+     "gain_text": "1,200 MP for M5",
+     "only": {
+      "floor": [
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "have": {
+      "path": "member.accessory_bag_storage.highest_magical_power",
+      "min": 1200
+     },
+     "ironman": "Keep growing the accessory bag.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Magical_Power"
+    },
+    {
+     "id": "master_star_3",
+     "name": "Third Master Star",
+     "kind": "upgrade",
+     "phase": "M5-M7",
+     "items": [
+      "THIRD_MASTER_STAR"
+     ],
+     "gain": 0,
+     "only": {
+      "floor": [
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "master": 5
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "attr": "upgrade_level",
+        "on": [
+         "SUPER_CLEAVER",
+         "HYPER_CLEAVER",
+         "GIANT_CLEAVER",
+         "FLOWER_OF_TRUTH",
+         "BOUQUET_OF_LIES",
+         "GIANTS_SWORD",
+         "DARK_CLAYMORE",
+         "JUJU_SHORTBOW",
+         "TERMINATOR",
+         "MACHINE_GUN_BOW",
+         "DRAGON_SHORTBOW",
+         "MOSQUITO_BOW",
+         "CRYPT_DREADLORD_SWORD",
+         "BONZO_STAFF",
+         "BAT_WAND",
+         "HYPERION",
+         "ASTRAEA",
+         "NECRON_BLADE",
+         "SCYLLA",
+         "VALKYRIE"
+        ]
+       },
+       {
+        "attr": "dungeon_item_level",
+        "on": [
+         "SUPER_CLEAVER",
+         "HYPER_CLEAVER",
+         "GIANT_CLEAVER",
+         "FLOWER_OF_TRUTH",
+         "BOUQUET_OF_LIES",
+         "GIANTS_SWORD",
+         "DARK_CLAYMORE",
+         "JUJU_SHORTBOW",
+         "TERMINATOR",
+         "MACHINE_GUN_BOW",
+         "DRAGON_SHORTBOW",
+         "MOSQUITO_BOW",
+         "CRYPT_DREADLORD_SWORD",
+         "BONZO_STAFF",
+         "BAT_WAND",
+         "HYPERION",
+         "ASTRAEA",
+         "NECRON_BLADE",
+         "SCYLLA",
+         "VALKYRIE"
+        ]
+       }
+      ],
+      "min": 8
+     },
+     "source": "drop",
+     "ironman": "M5 reward chests.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Third_Master_Star"
+    },
+    {
+     "id": "master_star_4",
+     "name": "Fourth Master Star",
+     "kind": "upgrade",
+     "phase": "M5-M7",
+     "items": [
+      "FOURTH_MASTER_STAR"
+     ],
+     "gain": 0,
+     "only": {
+      "floor": [
+       "m6",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "master": 6
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "attr": "upgrade_level",
+        "on": [
+         "SUPER_CLEAVER",
+         "HYPER_CLEAVER",
+         "GIANT_CLEAVER",
+         "FLOWER_OF_TRUTH",
+         "BOUQUET_OF_LIES",
+         "GIANTS_SWORD",
+         "DARK_CLAYMORE",
+         "JUJU_SHORTBOW",
+         "TERMINATOR",
+         "MACHINE_GUN_BOW",
+         "DRAGON_SHORTBOW",
+         "MOSQUITO_BOW",
+         "CRYPT_DREADLORD_SWORD",
+         "BONZO_STAFF",
+         "BAT_WAND",
+         "HYPERION",
+         "ASTRAEA",
+         "NECRON_BLADE",
+         "SCYLLA",
+         "VALKYRIE"
+        ]
+       },
+       {
+        "attr": "dungeon_item_level",
+        "on": [
+         "SUPER_CLEAVER",
+         "HYPER_CLEAVER",
+         "GIANT_CLEAVER",
+         "FLOWER_OF_TRUTH",
+         "BOUQUET_OF_LIES",
+         "GIANTS_SWORD",
+         "DARK_CLAYMORE",
+         "JUJU_SHORTBOW",
+         "TERMINATOR",
+         "MACHINE_GUN_BOW",
+         "DRAGON_SHORTBOW",
+         "MOSQUITO_BOW",
+         "CRYPT_DREADLORD_SWORD",
+         "BONZO_STAFF",
+         "BAT_WAND",
+         "HYPERION",
+         "ASTRAEA",
+         "NECRON_BLADE",
+         "SCYLLA",
+         "VALKYRIE"
+        ]
+       }
+      ],
+      "min": 9
+     },
+     "source": "drop",
+     "ironman": "M6 reward chests.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fourth_Master_Star"
+    },
+    {
+     "id": "master_star_5",
+     "name": "Fifth Master Star",
+     "kind": "upgrade",
+     "phase": "M5-M7",
+     "items": [
+      "FIFTH_MASTER_STAR"
+     ],
+     "gain": 0,
+     "only": {
+      "floor": [
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "master": 7
+      }
+     ],
+     "have": {
+      "any": [
+       {
+        "attr": "upgrade_level",
+        "on": [
+         "SUPER_CLEAVER",
+         "HYPER_CLEAVER",
+         "GIANT_CLEAVER",
+         "FLOWER_OF_TRUTH",
+         "BOUQUET_OF_LIES",
+         "GIANTS_SWORD",
+         "DARK_CLAYMORE",
+         "JUJU_SHORTBOW",
+         "TERMINATOR",
+         "MACHINE_GUN_BOW",
+         "DRAGON_SHORTBOW",
+         "MOSQUITO_BOW",
+         "CRYPT_DREADLORD_SWORD",
+         "BONZO_STAFF",
+         "BAT_WAND",
+         "HYPERION",
+         "ASTRAEA",
+         "NECRON_BLADE",
+         "SCYLLA",
+         "VALKYRIE"
+        ]
+       },
+       {
+        "attr": "dungeon_item_level",
+        "on": [
+         "SUPER_CLEAVER",
+         "HYPER_CLEAVER",
+         "GIANT_CLEAVER",
+         "FLOWER_OF_TRUTH",
+         "BOUQUET_OF_LIES",
+         "GIANTS_SWORD",
+         "DARK_CLAYMORE",
+         "JUJU_SHORTBOW",
+         "TERMINATOR",
+         "MACHINE_GUN_BOW",
+         "DRAGON_SHORTBOW",
+         "MOSQUITO_BOW",
+         "CRYPT_DREADLORD_SWORD",
+         "BONZO_STAFF",
+         "BAT_WAND",
+         "HYPERION",
+         "ASTRAEA",
+         "NECRON_BLADE",
+         "SCYLLA",
+         "VALKYRIE"
+        ]
+       }
+      ],
+      "min": 10
+     },
+     "source": "drop",
+     "ironman": "M7 reward chests.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Fifth_Master_Star"
+    },
+    {
+     "id": "mp_1500",
+     "name": "Accessory Power 1500+ for M7",
+     "kind": "other",
+     "phase": "M5-M7",
+     "gain": 0,
+     "gain_text": "1,500+ MP for M7",
+     "only": {
+      "floor": [
+       "m7"
+      ]
+     },
+     "have": {
+      "path": "member.accessory_bag_storage.highest_magical_power",
+      "min": 1500
+     },
+     "ironman": "Keep growing the accessory bag.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Magical_Power"
+    },
+    {
+     "id": "diamond_necron_head",
+     "name": "Diamond Necron Head",
+     "kind": "upgrade",
+     "phase": "M5-M7",
+     "items": [
+      "DIAMOND_NECRON_HEAD"
+     ],
+     "slot": "helmet:dps",
+     "gain": 0,
+     "only": {
+      "class": [
+       "berserk",
+       "archer",
+       "healer"
+      ],
+      "floor": [
+       "f7",
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "floor": 7,
+       "min": 1000
+      }
+     ],
+     "have": {
+      "item": [
+       "DIAMOND_NECRON_HEAD"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Recipe from the Necron collection at 1,000 kills: Golden Necron Head + 8 Enchanted Diamond Blocks.",
+     "note": "Best dungeon helmet on its floor.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Diamond_Necron_Head"
+    },
+    {
+     "id": "skeleton_master_chest",
+     "name": "Skeleton Master Chestplate (M7)",
+     "kind": "armor",
+     "phase": "M5-M7",
+     "items": [
+      "SKELETON_MASTER_CHESTPLATE"
+     ],
+     "gain": 0,
+     "only": {
+      "class": [
+       "archer",
+       "berserk"
+      ],
+      "floor": [
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "path": "member.dungeons.dungeon_types.catacombs.experience",
+       "min": 17559640
+      }
+     ],
+     "have": {
+      "item": [
+       "SKELETON_MASTER_CHESTPLATE"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Drops from Skeleton Masters; get a full-quality one from M7. Needs Catacombs 36.",
+     "note": "Arrow-saving perk for Terminator users.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Skeleton_Master_Chestplate"
+    },
+    {
+     "id": "jellyfish",
+     "name": "Jellyfish Pet",
+     "kind": "pet",
+     "phase": "M5-M7",
+     "icon": "PET_JELLYFISH",
+     "items": [
+      "JELLYFISH;4"
+     ],
+     "slot": "pet:healer",
+     "gain": 0,
+     "only": {
+      "class": [
+       "healer"
+      ],
+      "floor": [
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "have": {
+      "pet": "JELLYFISH",
+      "min": 1,
+      "rarity": "LEGENDARY"
+     },
+     "source": "other",
+     "ironman": "Dark Auction (rounds 1, 3, 4) for Epic/Legendary, then Kat (16 Enchanted Slime Balls + 15M) to Legendary.",
+     "note": "Cheaper power orbs and more healing.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Jellyfish_Pet"
+    },
+    {
+     "id": "dark_claymore",
+     "name": "Dark Claymore",
+     "kind": "item",
+     "phase": "M5-M7",
+     "items": [
+      "DARK_CLAYMORE"
+     ],
+     "gain": 0,
+     "only": {
+      "class": [
+       "berserk"
+      ],
+      "floor": [
+       "m7"
+      ]
+     },
+     "req": [
+      {
+       "master": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "DARK_CLAYMORE"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Very rare M7 reward chest drop.",
+     "note": "Optional: in Master Mode the Terminator is the better berserk weapon.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dark_Claymore"
+    },
+    {
+     "id": "golden_dragon",
+     "name": "Golden Dragon Pet",
+     "kind": "pet",
+     "phase": "M5-M7",
+     "icon": "PET_GOLDEN_DRAGON",
+     "items": [
+      "GOLDEN_DRAGON;4"
+     ],
+     "slot": "pet:berserk",
+     "gain": 0,
+     "only": {
+      "class": [
+       "berserk",
+       "archer",
+       "mage",
+       "healer"
+      ],
+      "floor": [
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "have": {
+      "pet": "GOLDEN_DRAGON",
+      "min": 100
+     },
+     "cost": {
+      "coins": 500000000
+     },
+     "source": "npc",
+     "ironman": "Buy the Golden Dragon Egg in the Crystal Hollows Dragon's Lair (500M, 50 Enchanted Gold Blocks, 5 Perfect gemstones) and level it to 100 to hatch.",
+     "note": "Best damage pet in the game (+250% damage with 1B in the bank).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Golden_Dragon_Pet"
+    }
+   ]
+  },
+  {
+   "id": "catacombs_level",
+   "name": "Catacombs level",
+   "aliases": [
+    "cata_level",
+    "cata_lvl"
+   ],
+   "symbol": "☠",
+   "colour": "c",
+   "about": "Catacombs (Dungeoneering) level: unlocks floors and scales every dungeon item. Max 50.",
+   "cap": 50,
+   "phases": [
+    "Entrance-F3",
+    "F4-F6",
+    "F7",
+    "M1-M4",
+    "M5-M7"
+   ],
+   "steps": [
+    {
+     "id": "combat_15",
+     "name": "Combat 15 (enter the Catacombs)",
+     "kind": "level",
+     "phase": "Entrance-F3",
+     "gain": 0,
+     "gain_text": "Unlocks Entrance",
+     "have": {
+      "skill": "COMBAT",
+      "min": 15
+     },
+     "source": "level",
+     "ironman": "Level Combat anywhere (Spider's Den, The End, slayers).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Catacombs"
+    },
+    {
+     "id": "cata_1",
+     "name": "Catacombs 1 (unlocks F1)",
+     "kind": "level",
+     "phase": "Entrance-F3",
+     "gain": 1,
+     "gain_text": "+1 levels",
+     "have": {
+      "path": "member.dungeons.dungeon_types.catacombs.experience",
+      "min": 50
+     },
+     "source": "level",
+     "ironman": "Run the Entrance until Catacombs 1.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dungeoneering"
+    },
+    {
+     "id": "cata_3",
+     "name": "Catacombs 3 (unlocks F2)",
+     "kind": "level",
+     "phase": "Entrance-F3",
+     "gain": 2,
+     "gain_text": "+2 levels",
+     "only": {
+      "floor": [
+       "f2",
+       "f3",
+       "f4",
+       "f5",
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "have": {
+      "path": "member.dungeons.dungeon_types.catacombs.experience",
+      "min": 235
+     },
+     "source": "level",
+     "ironman": "Run Floor I.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dungeoneering"
+    },
+    {
+     "id": "cata_5",
+     "name": "Catacombs 5 (unlocks F3)",
+     "kind": "level",
+     "phase": "Entrance-F3",
+     "gain": 2,
+     "gain_text": "+2 levels",
+     "only": {
+      "floor": [
+       "f3",
+       "f4",
+       "f5",
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "have": {
+      "path": "member.dungeons.dungeon_types.catacombs.experience",
+      "min": 625
+     },
+     "source": "level",
+     "ironman": "Run Floor II.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dungeoneering"
+    },
+    {
+     "id": "cata_9",
+     "name": "Catacombs 9 (unlocks F4)",
+     "kind": "level",
+     "phase": "F4-F6",
+     "gain": 4,
+     "gain_text": "+4 levels",
+     "only": {
+      "floor": [
+       "f4",
+       "f5",
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "have": {
+      "path": "member.dungeons.dungeon_types.catacombs.experience",
+      "min": 3045
+     },
+     "source": "level",
+     "ironman": "Run Floor III, aim for S runs.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dungeoneering"
+    },
+    {
+     "id": "cata_14",
+     "name": "Catacombs 14 (unlocks F5)",
+     "kind": "level",
+     "phase": "F4-F6",
+     "gain": 5,
+     "gain_text": "+5 levels",
+     "only": {
+      "floor": [
+       "f5",
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "have": {
+      "path": "member.dungeons.dungeon_types.catacombs.experience",
+      "min": 17960
+     },
+     "source": "level",
+     "ironman": "Run Floor IV.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dungeoneering"
+    },
+    {
+     "id": "cata_19",
+     "name": "Catacombs 19 (unlocks F6)",
+     "kind": "level",
+     "phase": "F4-F6",
+     "gain": 5,
+     "gain_text": "+5 levels",
+     "only": {
+      "floor": [
+       "f6",
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "have": {
+      "path": "member.dungeons.dungeon_types.catacombs.experience",
+      "min": 97640
+     },
+     "source": "level",
+     "ironman": "Run Floor V (S+ unlocks the Bedrock chest).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dungeoneering"
+    },
+    {
+     "id": "cata_24",
+     "name": "Catacombs 24 (Floor VII and Master Mode I)",
+     "kind": "level",
+     "phase": "F7",
+     "gain": 5,
+     "gain_text": "+5 levels",
+     "only": {
+      "floor": [
+       "f7",
+       "m1",
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "have": {
+      "path": "member.dungeons.dungeon_types.catacombs.experience",
+      "min": 488640
+     },
+     "source": "level",
+     "ironman": "Run Floor VI.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dungeoneering"
+    },
+    {
+     "id": "expert_ring",
+     "name": "Catacombs Expert Ring",
+     "kind": "accessory",
+     "phase": "F7",
+     "items": [
+      "CATACOMBS_EXPERT_RING"
+     ],
+     "gain": 0,
+     "req": [
+      {
+       "floor": 7
+      }
+     ],
+     "have": {
+      "item": [
+       "CATACOMBS_EXPERT_RING"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from 24 Wither Catalyst (Floor VII chests).",
+     "note": "+10% Catacombs XP.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Catacombs_Expert_Ring"
+    },
+    {
+     "id": "hecatomb",
+     "name": "Hecatomb on your helmet",
+     "kind": "enchant",
+     "phase": "F7",
+     "items": [
+      "HECATOMB;1"
+     ],
+     "gain": 0,
+     "have": {
+      "enchant": "hecatomb",
+      "min": 1
+     },
+     "cost": {
+      "bits": 6000
+     },
+     "source": "npc",
+     "ironman": "Buy from Elizabeth for 6,000 Bits; levels up from S runs.",
+     "note": "Catacombs and class XP boost, doubled on S+ runs.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Hecatomb"
+    },
+    {
+     "id": "cata_26",
+     "name": "Catacombs 26 (unlocks M2)",
+     "kind": "level",
+     "phase": "M1-M4",
+     "gain": 2,
+     "gain_text": "+2 levels",
+     "only": {
+      "floor": [
+       "m2",
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "have": {
+      "path": "member.dungeons.dungeon_types.catacombs.experience",
+      "min": 911640
+     },
+     "source": "level",
+     "ironman": "Run F7 or M1 runs, aiming for S+ for the most XP.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dungeoneering"
+    },
+    {
+     "id": "cata_28",
+     "name": "Catacombs 28 (unlocks M3)",
+     "kind": "level",
+     "phase": "M1-M4",
+     "gain": 2,
+     "gain_text": "+2 levels",
+     "only": {
+      "floor": [
+       "m3",
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "have": {
+      "path": "member.dungeons.dungeon_types.catacombs.experience",
+      "min": 1684640
+     },
+     "source": "level",
+     "ironman": "Run M2 runs, aiming for S+ for the most XP.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dungeoneering"
+    },
+    {
+     "id": "cata_30",
+     "name": "Catacombs 30 (unlocks M4)",
+     "kind": "level",
+     "phase": "M1-M4",
+     "gain": 2,
+     "gain_text": "+2 levels",
+     "only": {
+      "floor": [
+       "m4",
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "have": {
+      "path": "member.dungeons.dungeon_types.catacombs.experience",
+      "min": 3084640
+     },
+     "source": "level",
+     "ironman": "Run M3 runs, aiming for S+ for the most XP.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dungeoneering"
+    },
+    {
+     "id": "cata_32",
+     "name": "Catacombs 32 (unlocks M5)",
+     "kind": "level",
+     "phase": "M5-M7",
+     "gain": 2,
+     "gain_text": "+2 levels",
+     "only": {
+      "floor": [
+       "m5",
+       "m6",
+       "m7"
+      ]
+     },
+     "have": {
+      "path": "member.dungeons.dungeon_types.catacombs.experience",
+      "min": 5559640
+     },
+     "source": "level",
+     "ironman": "Run M4 runs, aiming for S+ for the most XP.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dungeoneering"
+    },
+    {
+     "id": "cata_34",
+     "name": "Catacombs 34 (unlocks M6)",
+     "kind": "level",
+     "phase": "M5-M7",
+     "gain": 2,
+     "gain_text": "+2 levels",
+     "only": {
+      "floor": [
+       "m6",
+       "m7"
+      ]
+     },
+     "have": {
+      "path": "member.dungeons.dungeon_types.catacombs.experience",
+      "min": 9959640
+     },
+     "source": "level",
+     "ironman": "Run M5 runs, aiming for S+ for the most XP.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dungeoneering"
+    },
+    {
+     "id": "cata_36",
+     "name": "Catacombs 36 (unlocks M7)",
+     "kind": "level",
+     "phase": "M5-M7",
+     "gain": 2,
+     "gain_text": "+2 levels",
+     "only": {
+      "floor": [
+       "m7"
+      ]
+     },
+     "have": {
+      "path": "member.dungeons.dungeon_types.catacombs.experience",
+      "min": 17559640
+     },
+     "source": "level",
+     "ironman": "Run M6 runs, aiming for S+ for the most XP.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dungeoneering"
+    },
+    {
+     "id": "cata_50",
+     "name": "Catacombs 50 (max stat bonus)",
+     "kind": "level",
+     "phase": "M5-M7",
+     "gain": 14,
+     "gain_text": "+14 levels",
+     "have": {
+      "path": "member.dungeons.dungeon_types.catacombs.experience",
+      "min": 569809640
+     },
+     "source": "level",
+     "ironman": "Run the highest floor you can S+ (M5-M7). First 5 completions each day give +40% Catacombs XP.",
+     "note": "Each level raises dungeon item stats and your HP in the Catacombs.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dungeoneering"
+    }
+   ]
+  },
+  {
+   "id": "class_level",
+   "name": "Class level",
+   "aliases": [
+    "class_xp",
+    "dungeon_class"
+   ],
+   "symbol": "☠",
+   "colour": "c",
+   "about": "Berserk, Mage, Archer, Tank and Healer levels (max 50): stronger class abilities and passives.",
+   "cap": 50,
+   "phases": [
+    "Entrance-F3",
+    "F4-F6",
+    "F7",
+    "M1-M4",
+    "M5-M7"
+   ],
+   "steps": [
+    {
+     "id": "scarf_studies",
+     "name": "Scarf's Studies",
+     "kind": "accessory",
+     "phase": "Entrance-F3",
+     "items": [
+      "SCARF_STUDIES"
+     ],
+     "slot": "scarf",
+     "gain": 0,
+     "gain_text": "+2% class XP",
+     "req": [
+      {
+       "floor": 2
+      }
+     ],
+     "have": {
+      "item": [
+       "SCARF_STUDIES",
+       "SCARF_THESIS",
+       "SCARF_GRIMOIRE"
+      ]
+     },
+     "source": "drop",
+     "ironman": "Floor II reward chests.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Scarf's_Studies"
+    },
+    {
+     "id": "scarf_thesis",
+     "name": "Scarf's Thesis",
+     "kind": "accessory",
+     "phase": "Entrance-F3",
+     "items": [
+      "SCARF_THESIS"
+     ],
+     "slot": "scarf",
+     "gain": 0,
+     "gain_text": "+4% class XP",
+     "have": {
+      "item": [
+       "SCARF_THESIS",
+       "SCARF_GRIMOIRE"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from 4 Scarf's Studies (or Scarf II collection reward).",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Scarf's_Thesis"
+    },
+    {
+     "id": "scarf_grimoire",
+     "name": "Scarf's Grimoire",
+     "kind": "accessory",
+     "phase": "F4-F6",
+     "items": [
+      "SCARF_GRIMOIRE"
+     ],
+     "slot": "scarf",
+     "gain": 0,
+     "gain_text": "+6% class XP",
+     "have": {
+      "item": [
+       "SCARF_GRIMOIRE"
+      ]
+     },
+     "source": "craft",
+     "ironman": "Craft from 4 Scarf's Theses.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Scarf's_Grimoire"
+    },
+    {
+     "id": "catacombs_graduate",
+     "name": "Catacombs Graduate attribute (Scarf Shard)",
+     "kind": "perk",
+     "phase": "F4-F6",
+     "gain": 0,
+     "gain_text": "+2% to +20% class XP",
+     "have": {
+      "manual": "Catacombs Graduate attribute levelled up"
+     },
+     "source": "drop",
+     "ironman": "Scarf Shards come from Catacombs reward chests (M2 is a common spot); syphon them into the attribute.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Scarf_Shard"
+    },
+    {
+     "id": "class_berserk_25",
+     "name": "Berserk 25",
+     "kind": "level",
+     "phase": "F4-F6",
+     "gain": 25,
+     "gain_text": "Berserk level 25",
+     "only": {
+      "class": [
+       "berserk"
+      ]
+     },
+     "have": {
+      "path": "member.dungeons.player_classes.berserk.experience",
+      "min": 668640
+     },
+     "source": "level",
+     "ironman": "Play Berserk; you also get bonus XP for each different class in your party, so avoid duplicates.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dungeoneering"
+    },
+    {
+     "id": "class_mage_25",
+     "name": "Mage 25",
+     "kind": "level",
+     "phase": "F4-F6",
+     "gain": 25,
+     "gain_text": "Mage level 25",
+     "only": {
+      "class": [
+       "mage"
+      ]
+     },
+     "have": {
+      "path": "member.dungeons.player_classes.mage.experience",
+      "min": 668640
+     },
+     "source": "level",
+     "ironman": "Play Mage; you also get bonus XP for each different class in your party, so avoid duplicates.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dungeoneering"
+    },
+    {
+     "id": "class_archer_25",
+     "name": "Archer 25",
+     "kind": "level",
+     "phase": "F4-F6",
+     "gain": 25,
+     "gain_text": "Archer level 25",
+     "only": {
+      "class": [
+       "archer"
+      ]
+     },
+     "have": {
+      "path": "member.dungeons.player_classes.archer.experience",
+      "min": 668640
+     },
+     "source": "level",
+     "ironman": "Play Archer; you also get bonus XP for each different class in your party, so avoid duplicates.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dungeoneering"
+    },
+    {
+     "id": "class_tank_25",
+     "name": "Tank 25",
+     "kind": "level",
+     "phase": "F4-F6",
+     "gain": 25,
+     "gain_text": "Tank level 25",
+     "only": {
+      "class": [
+       "tank"
+      ]
+     },
+     "have": {
+      "path": "member.dungeons.player_classes.tank.experience",
+      "min": 668640
+     },
+     "source": "level",
+     "ironman": "Play Tank; you also get bonus XP for each different class in your party, so avoid duplicates.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dungeoneering"
+    },
+    {
+     "id": "class_healer_25",
+     "name": "Healer 25",
+     "kind": "level",
+     "phase": "F4-F6",
+     "gain": 25,
+     "gain_text": "Healer level 25",
+     "only": {
+      "class": [
+       "healer"
+      ]
+     },
+     "have": {
+      "path": "member.dungeons.player_classes.healer.experience",
+      "min": 668640
+     },
+     "source": "level",
+     "ironman": "Play Healer; you also get bonus XP for each different class in your party, so avoid duplicates.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dungeoneering"
+    },
+    {
+     "id": "class_berserk_50",
+     "name": "Berserk 50",
+     "kind": "level",
+     "phase": "M5-M7",
+     "gain": 25,
+     "gain_text": "Berserk level 50",
+     "only": {
+      "class": [
+       "berserk"
+      ]
+     },
+     "have": {
+      "path": "member.dungeons.player_classes.berserk.experience",
+      "min": 569809640
+     },
+     "source": "level",
+     "ironman": "Play Berserk; you also get bonus XP for each different class in your party, so avoid duplicates.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dungeoneering"
+    },
+    {
+     "id": "class_mage_50",
+     "name": "Mage 50",
+     "kind": "level",
+     "phase": "M5-M7",
+     "gain": 25,
+     "gain_text": "Mage level 50",
+     "only": {
+      "class": [
+       "mage"
+      ]
+     },
+     "have": {
+      "path": "member.dungeons.player_classes.mage.experience",
+      "min": 569809640
+     },
+     "source": "level",
+     "ironman": "Play Mage; you also get bonus XP for each different class in your party, so avoid duplicates.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dungeoneering"
+    },
+    {
+     "id": "class_archer_50",
+     "name": "Archer 50",
+     "kind": "level",
+     "phase": "M5-M7",
+     "gain": 25,
+     "gain_text": "Archer level 50",
+     "only": {
+      "class": [
+       "archer"
+      ]
+     },
+     "have": {
+      "path": "member.dungeons.player_classes.archer.experience",
+      "min": 569809640
+     },
+     "source": "level",
+     "ironman": "Play Archer; you also get bonus XP for each different class in your party, so avoid duplicates.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dungeoneering"
+    },
+    {
+     "id": "class_tank_50",
+     "name": "Tank 50",
+     "kind": "level",
+     "phase": "M5-M7",
+     "gain": 25,
+     "gain_text": "Tank level 50",
+     "only": {
+      "class": [
+       "tank"
+      ]
+     },
+     "have": {
+      "path": "member.dungeons.player_classes.tank.experience",
+      "min": 569809640
+     },
+     "source": "level",
+     "ironman": "Play Tank; you also get bonus XP for each different class in your party, so avoid duplicates.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dungeoneering"
+    },
+    {
+     "id": "class_healer_50",
+     "name": "Healer 50",
+     "kind": "level",
+     "phase": "M5-M7",
+     "gain": 25,
+     "gain_text": "Healer level 50",
+     "only": {
+      "class": [
+       "healer"
+      ]
+     },
+     "have": {
+      "path": "member.dungeons.player_classes.healer.experience",
+      "min": 569809640
+     },
+     "source": "level",
+     "ironman": "Play Healer; you also get bonus XP for each different class in your party, so avoid duplicates.",
+     "wiki": "https://hypixelskyblock.minecraft.wiki/w/Dungeoneering"
+    }
+   ]
+  }
+ ]
+}
