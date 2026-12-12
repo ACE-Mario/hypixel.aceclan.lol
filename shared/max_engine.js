@@ -66,7 +66,7 @@
     const pets = (((m.pets_data || {}).pets) || []).map(p => {
       let tier = p.tier;
       if (p.heldItem === 'PET_ITEM_TIER_BOOST') tier = RARITIES[Math.min(5, RARITIES.indexOf(p.tier) + 1)];
-      return { type: p.type, tier, level: petLevel(p, raw.petData) };
+      return { type: p.type, tier, level: petLevel(p, raw.petData), held: p.heldItem || null };
     });
     let counts = null, eaList = null;
     if (raw.items) {
@@ -86,9 +86,26 @@
     };
   }
 
+  /* Path fixes, so data files can use the obvious spelling:
+     - member.skill_tree.nodes.mining.X / .foraging.X read the ACTIVE loadout slot (nodes.mining_2 when
+       selected_skill_tree_slot.mining = 2); member.mining_core.nodes.X (old HotM home) means the same.
+     - a missing key is retried in lower case (attribute shard ids are lower case: attributes.stacks.mossy_box)
+     - garden.crop_upgrades_levels is the README's old spelling of garden.crop_upgrade_levels */
+  function fixPath(parts, ctx) {
+    if (parts[0] === 'member' && parts[1] === 'mining_core' && parts[2] === 'nodes') parts = ['member', 'skill_tree', 'nodes', 'mining', ...parts.slice(3)];
+    if (parts[0] === 'member' && parts[1] === 'skill_tree' && parts[2] === 'nodes' && /^(mining|foraging)$/.test(parts[3] || '')) {
+      const st = ctx.roots.member.skill_tree || {};
+      const slot = +((st.selected_skill_tree_slot || {})[parts[3]] || 1);
+      const key = slot > 1 ? parts[3] + '_' + slot : parts[3];
+      if ((st.nodes || {})[key]) parts = [...parts.slice(0, 3), key, ...parts.slice(4)];
+    }
+    if (parts[0] === 'garden' && parts[1] === 'crop_upgrades_levels') parts = ['garden', 'crop_upgrade_levels', ...parts.slice(2)];
+    return parts;
+  }
+
   /** Number at a dotted path ("member.a.b", "*" sums every child); true = 1, missing = 0. */
   function readPath(path, ctx) {
-    const parts = path.split('.');
+    const parts = fixPath(path.split('.'), ctx);
     const rootObj = ctx.roots[parts[0]];
     if (rootObj === undefined) return null;
     const walk = (o, i) => {
@@ -100,8 +117,9 @@
         if (Array.isArray(o)) return o.length;
         return Object.keys(o).length ? 1 : 0;
       }
+      if (typeof o !== 'object') return 0;
       if (parts[i] === '*') return Object.values(o).reduce((s, v) => s + walk(v, i + 1), 0);
-      return walk(o[parts[i]], i + 1);
+      return walk(o[parts[i]] !== undefined ? o[parts[i]] : o[parts[i].toLowerCase()], i + 1);
     };
     return walk(rootObj, 1);
   }
@@ -135,7 +153,11 @@
       else if (!n) return null;
       return n;
     }
-    if (c.pet) {
+    if (c.held) {
+      // pet items held by pets (pets_data.pets[].heldItem); "pet" narrows it to one pet type
+      return ctx.pets.filter(p => p.held && c.held.includes(p.held) && (!c.pet || p.type === c.pet)).length;
+    }
+    if (c.pet && !c.held) {
       const r = c.rarity ? RARITIES.indexOf(c.rarity) : 0;
       let best = 0;
       for (const p of ctx.pets) if (p.type === c.pet && RARITIES.indexOf(p.tier) >= r) best = Math.max(best, p.level === null ? 1 : p.level);
@@ -176,11 +198,12 @@
 
   /** Short words for a condition: "Farming 50", "Legendary Elephant level 100". `names` maps item ids to names. */
   function describe(c, names = {}) {
-    const nm = id => names[id] || pretty(id);
+    const nm = id => names[id] || names[String(id).replace(':', '-')] || pretty(id);
     const min = c.min === undefined ? 1 : c.min;
     if (c.any) return c.any.map(x => describe(x, names)).join(' or ');
     if (c.all) return c.all.map(x => describe(x, names)).join(' and ');
     if (c.item) return (min > 1 ? min.toLocaleString() + 'x ' : '') + c.item.slice(0, 2).map(nm).join(' or ') + (c.item.length > 2 ? '…' : '');
+    if (c.held) return `${c.pet ? pretty(c.pet) + ' holding ' : ''}${c.held.slice(0, 2).map(nm).join(' or ')}${c.pet ? '' : ' on a pet'}`;
     if (c.pet) return `${c.rarity ? pretty(c.rarity) + ' ' : ''}${pretty(c.pet)} pet${min > 1 ? ' level ' + min : ''}`;
     if (c.enchant) return `${pretty(c.enchant.replace(/^ultimate_/, ''))} ${ROMAN[min] || min}${c.on ? ' on ' + nm(c.on[0]) : ''}`;
     if (c.reforge) return `${pretty(c.reforge)} reforge${c.on ? ' on ' + nm(c.on[0]) : ''}`;

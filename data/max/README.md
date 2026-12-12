@@ -101,7 +101,8 @@ stat ids from any file: shown in setup, not totalled). Breakpoint steps ("what y
 ```
 
 A stat the skill only touches lightly (e.g. Strength in Taming) still belongs to the skill that owns it most;
-other files may point at it with `"see": "strength"` instead of `steps` so it shows in their list.
+other files may point at it with a stat of their own (own unique id, e.g. `enchanting_intelligence`) that has
+`"see": "intelligence"` instead of `steps`, so it shows in their list and opens the owner's guide.
 
 ## 3. Step
 
@@ -147,7 +148,7 @@ perks, HotM nodes, Wisdom levels…) use one step with `levels` instead of one s
 ```jsonc
 "levels": {
   "max": 9,
-  "now": { "path": "garden.crop_upgrades_levels.WHEAT" },   // a Condition without "min": its value is the level
+  "now": { "path": "garden.crop_upgrade_levels.WHEAT" },   // a Condition without "min": its value is the level
   "gain": [5, 5, 5, 5, 5, 5, 5, 5, 5],      // gain per level (length = max); or one number for "same every level"
   "cost": [ { "copper": 5 }, { "copper": 10 } ]   // optional, per level, same shape as cost
 }
@@ -174,6 +175,7 @@ as missing.
 | --- | --- | --- |
 | `{"item": ["ID", …]}` | how many of these the player has anywhere (inventory, armor, equipment, wardrobe, ender chest, backpacks, vault, bags incl. Accessory Bag, sacks, Museum) | `{"item": ["FARMING_TALISMAN"]}` |
 | `{"pet": "ELEPHANT", "rarity": "LEGENDARY"}` | best level of that pet at or above the rarity (0 if none). `rarity` optional | `{"pet": "ELEPHANT", "rarity": "LEGENDARY", "min": 100}` |
+| `{"held": ["PET_ITEM_…", …], "pet": "ELEPHANT"}` | how many pets hold one of these pet items (`pets_data.pets[].heldItem`). `pet` optional | `{"held": ["GREEN_BANDANA"]}` |
 | `{"enchant": "harvesting", "on": ["ID", …]}` | highest level of the enchant on any owned item in `on` (any item if `on` is left out). Enchant names are the API's lower case keys | `{"enchant": "harvesting", "min": 5}` |
 | `{"attr": "farmed_cultivating", "on": [...]}` | highest number in that ExtraAttributes key on an owned item in `on` (string/bool keys: 1 if set). `"eq": "value"` compares strings instead | `{"attr": "modifier", "eq": "blessed", "on": [...]}` |
 | `{"reforge": "blessed", "on": [...]}` | 1 if an owned item in `on` has that reforge (shorthand for attr modifier) | |
@@ -186,6 +188,12 @@ as missing.
 | `{"manual": "text"}` | can't be read from the API: the player ticks it themselves (saved per profile). `text` says what to check | `{"manual": "Bought the Carrot Candle from Anita"}` |
 | `{"any": [ … ]}` | largest value of the conditions in it | |
 | `{"all": [ … ]}` | smallest value (each inner condition must pass its own `min`; `all` passes when every one does) | |
+
+Checked against a real profile (Dec 12): attribute shards are `member.attributes.stacks.<lower_case_id>` (shards
+owned, only listed once you have one); HotM/HotF nodes are `member.skill_tree.nodes.mining.<node>` /
+`.foraging.<node>` (values are strings; the engine reads the player's **active** loadout slot for you); Garden crop
+upgrades are `garden.crop_upgrade_levels.<CROP>` (0 = left out); Booster Cookie is `member.profile.cookie_buff_active`;
+pet items held by pets use the `held` condition (`heldItem` is a string). There is no `member.player_stats.mining`.
 
 Prefer `path` over `manual` whenever the API has it. Check paths against a real profile: on the PC the relay is
 `https://jerry.aceclan.lol/mc/hypixel/v2/skyblock/profile?profile=<id>`; in the cloud there is a fixture at
@@ -206,7 +214,7 @@ to see what's taken):
 | fishing | `sea_creature_chance`, `fishing_speed`, `treasure_chance`, `double_hook_chance`, `trophy_fish_chance`, `fishing_wisdom` |
 | enchanting | `enchanting_wisdom` |
 | alchemy | `alchemy_wisdom` |
-| taming | `pet_luck`, `taming_wisdom` |
+| taming | `pet_growth` (was Pet Luck, renamed in 0.28), `exp_share_rate`, `taming_wisdom`, `taming_level` |
 | slayers | one per boss: `revenant`, `tarantula`, `sven`, `voidgloom`, `inferno`, `riftstalker` |
 | dungeons | e.g. `catacombs_level`, `class_level` stats, or just `setup` with options class + floor |
 | kuudra | e.g. per-tier setup with option `tier` |
@@ -219,6 +227,7 @@ XP": the fastest XP methods in order), using `kind: "level"` steps.
 
 ## 6. Rules of thumb for the skill threads
 
+- Attribute shard ids (`SHARD_…`, from `data/shards.json`) are fine too.
 - Use Codex item ids (`data/codex/index.json`). Pets: Codex id with rarity number (`ELEPHANT;4` = Legendary) in `items`, `"icon": "PET_ELEPHANT"`, and `{"pet": "ELEPHANT", ...}` in `have`.
 - A worked example of every feature: `data/max/_example.json` (files starting with `_` aren't loaded).
 - Numbers from the community wiki (hypixelskyblock.minecraft.wiki; the official wiki is closed). Put the page in `wiki`.
