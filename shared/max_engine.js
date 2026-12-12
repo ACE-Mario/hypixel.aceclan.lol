@@ -66,7 +66,7 @@
     const pets = (((m.pets_data || {}).pets) || []).map(p => {
       let tier = p.tier;
       if (p.heldItem === 'PET_ITEM_TIER_BOOST') tier = RARITIES[Math.min(5, RARITIES.indexOf(p.tier) + 1)];
-      return { type: p.type, tier, level: petLevel(p, raw.petData) };
+      return { type: p.type, tier, level: petLevel(p, raw.petData), held: p.heldItem || null };
     });
     let counts = null, eaList = null;
     if (raw.items) {
@@ -135,7 +135,11 @@
       else if (!n) return null;
       return n;
     }
-    if (c.pet) {
+    if (c.held) {
+      // pet items held by pets (pets_data.pets[].heldItem); "pet" narrows it to one pet type
+      return ctx.pets.filter(p => p.held && c.held.includes(p.held) && (!c.pet || p.type === c.pet)).length;
+    }
+    if (c.pet && !c.held) {
       const r = c.rarity ? RARITIES.indexOf(c.rarity) : 0;
       let best = 0;
       for (const p of ctx.pets) if (p.type === c.pet && RARITIES.indexOf(p.tier) >= r) best = Math.max(best, p.level === null ? 1 : p.level);
@@ -181,6 +185,7 @@
     if (c.any) return c.any.map(x => describe(x, names)).join(' or ');
     if (c.all) return c.all.map(x => describe(x, names)).join(' and ');
     if (c.item) return (min > 1 ? min.toLocaleString() + 'x ' : '') + c.item.slice(0, 2).map(nm).join(' or ') + (c.item.length > 2 ? '…' : '');
+    if (c.held) return `${c.pet ? pretty(c.pet) + ' holding ' : ''}${c.held.slice(0, 2).map(nm).join(' or ')}${c.pet ? '' : ' on a pet'}`;
     if (c.pet) return `${c.rarity ? pretty(c.rarity) + ' ' : ''}${pretty(c.pet)} pet${min > 1 ? ' level ' + min : ''}`;
     if (c.enchant) return `${pretty(c.enchant.replace(/^ultimate_/, ''))} ${ROMAN[min] || min}${c.on ? ' on ' + nm(c.on[0]) : ''}`;
     if (c.reforge) return `${pretty(c.reforge)} reforge${c.on ? ' on ' + nm(c.on[0]) : ''}`;
