@@ -389,10 +389,11 @@ const PLANNABLE = MUTATIONS.filter(m => !m.special && !m.godseed).sort((a, b) =>
 
 /**
  * Lay out the requested mutations on the unlocked, unblocked slots. Each target is an empty space (1×1, 2×2 or 3×3)
- * with its ingredients in the ring around it. Targets are added one at a time, round-robin over the requests, each
+ * with its ingredients in the ring around it. Targets are added one at a time, slowest request first, each
  * at the spot that needs the fewest new plants, so neighbouring targets share ingredients. `reqs`: [{ id, n, max }].
  */
-function autoPlan(reqs, fill) {
+function greedyPlan(reqs, fill, rng) {
+  const jit = k => (rng ? rng() * k : 0);
   const open = new Set(st.open), blocked = new Set(st.blocked);
   const usable = (r, c) => inGrid(r, c) && open.has(key(r, c)) && !blocked.has(key(r, c));
   const cell = new Map();      // slot -> plant id
@@ -412,6 +413,16 @@ function autoPlan(reqs, fill) {
   // Free slots around a slot; ingredients go where few are free, which keeps open space together for more targets.
   const freeAround = (r, c) => ring(r, c, 1).filter(([a, b]) => canPlant(a, b)).length;
 
+  /** True if planting `adds` for target t lets no other mutation grow at t or at a target already placed
+      (apart from ones its own recipe can't avoid, like Witherbloom under Zombud's 4 Dead Plants). */
+  function clean(t, adds) {
+    if (!adds.length && !targets.length) return true;
+    const cells = new Map(cell);
+    for (const a of adds) for (const p of square(a.r, a.c, DEF[a.id].size)) cells.set(key(...p), a.id);
+    const touched = new Set(adds.flatMap(a => square(a.r, a.c, DEF[a.id].size)).map(p => key(...p)));
+    const near = x => ring(x.r, x.c, MUT_BY_ID[x.id].size).some(p => touched.has(key(...p)));
+    return [t, ...targets.filter(near)].every(x => !rivalsIn(x, cells).some(id => !inherentRival(x.id, id)));
+  }
   function tryTarget(m) {
     const s = m.size, [cr, cc] = centre();
     let best = null;
@@ -440,7 +451,7 @@ function autoPlan(reqs, fill) {
             while (need > 0) {
               if (k === 1) {
                 const pick = around.filter(([a, b]) => canPlant(a, b) && !taken.has(key(a, b)))
-                  .sort((x, y) => freeAround(...x) - freeAround(...y))[0];
+                  .map(p => [p, freeAround(...p) + jit(1.5)]).sort((x, y) => x[1] - y[1]).map(x => x[0])[0];
                 if (!pick) return null;
                 taken.add(key(...pick)); out.push({ id, r: pick[0], c: pick[1] }); need--;
                 continue;
@@ -464,8 +475,8 @@ function autoPlan(reqs, fill) {
         if (!done) continue;
         adds = done.out; cost = done.cost;
       }
-      const score = cost * 10 + Math.abs(r + (s - 1) / 2 - cr) + Math.abs(c + (s - 1) / 2 - cc);
-      if (!best || score < best.score) best = { r, c, adds, score, around };
+      const score = cost * 10 + Math.abs(r + (s - 1) / 2 - cr) + Math.abs(c + (s - 1) / 2 - cc) + jit(rng && rng.big || 6);
+      if ((!best || score < best.score) && clean({ id: m.id, r, c }, adds)) best = { r, c, adds, score, around };
     }
     if (!best) return false;
     for (const p of square(best.r, best.c, s)) reserved.add(key(...p));
@@ -479,12 +490,21 @@ function autoPlan(reqs, fill) {
   }
 
   const left = reqs.filter(q => MUT_BY_ID[q.id]).map(q => ({ m: MUT_BY_ID[q.id], n: q.max ? Infinity : Math.max(0, +q.n || 0) }));
-  for (let progress = true; progress;) {
-    progress = false;
-    for (const q of left) {
-      if (q.n <= 0) continue;
-      if (tryTarget(q.m)) { q.n--; placed[q.m.id] = (placed[q.m.id] || 0) + 1; progress = true; } else q.n = 0;
+  if (rng) for (let i = left.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [left[i], left[j]] = [left[j], left[i]]; }
+  // Next target goes to the slowest request: the one with the most expected cycles per spot it has so far
+  // (copies wanted × cycles each copy takes ÷ spots). A 6% Lonelily or a 20-copy order gets more spots than a
+  // 30% one-off. "As many as fit" requests share what is left after that, taking turns.
+  const slow = q => q.want * (100 / Math.max(1, q.m.chance) + (q.m.stages || 0)) / ((placed[q.m.id] || 0) + 1);
+  for (const q of left) q.want = q.n;
+  for (;;) {
+    const fin = left.filter(q => q.n > 0 && q.n !== Infinity);
+    let q = fin.length ? fin.reduce((a, b) => (slow(b) > slow(a) ? b : a)) : null;
+    if (!q) {
+      const inf = left.filter(x => x.n > 0);
+      if (!inf.length) break;
+      q = inf.reduce((a, b) => ((placed[b.m.id] || 0) < (placed[a.m.id] || 0) ? b : a));
     }
+    if (tryTarget(q.m)) { q.n--; placed[q.m.id] = (placed[q.m.id] || 0) + 1; } else q.n = 0;
   }
 
   // Spare slots: one of each crop type not used yet, for the unique-crop bonus (never next to a target, so
@@ -506,6 +526,43 @@ function autoPlan(reqs, fill) {
     }
   }
   return { plants, targets, placed };
+}
+
+/** Small seeded random numbers, so the same request always gives the same plan. */
+function seeded(seed) {
+  let a = seed >>> 0;
+  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+/**
+ * The greedy layout gets stuck easily (on the starting 12 slots it fits 6 Choconut where 8 fit), so try it many
+ * times with small random nudges and keep the best: most wanted targets placed, then fewest mutation ingredients (each one has to be grown first), then fewest plants.
+ */
+let planMs = 250;          // time for extra tries per garden; quick re-plans (typing a number, blocking a slot) use less
+const planCache = new Map();
+function autoPlan(reqs, fill) {
+  const ck = JSON.stringify([reqs, fill, st.open, st.blocked, +st.set.flora || 0, planMs]);
+  if (planCache.has(ck)) return planCache.get(ck);
+  if (planCache.size > 200) planCache.clear();
+  const res = bestPlan(reqs, fill);
+  planCache.set(ck, res);
+  return res;
+}
+function bestPlan(reqs, fill) {
+  const worth = res => reqs.reduce((n, q) => n + Math.min(res.placed[q.id] || 0, q.max ? Infinity : Math.max(0, +q.n || 0)), 0);
+  // Mutation ingredients cost whole earlier steps to grow, so fewer of those beats fewer plants overall.
+  const cost = res => [res.plants.filter(p => MUT_BY_ID[p.id]).length, res.plants.length];
+  let best = greedyPlan(reqs, fill, null), bw = worth(best), bc = cost(best);
+  const open = st.open.length - st.blocked.length;
+  const tries = open <= 30 ? 400 : open <= 60 ? 150 : 60;
+  const t0 = Date.now();
+  for (let i = 0; i < tries && Date.now() - t0 < planMs; i++) {
+    const rng = seeded(i * 7919 + 17);
+    rng.big = [3, 6, 12, 25][i % 4];
+    const res = greedyPlan(reqs, fill, rng), w = worth(res);
+    const c = cost(res);
+    if (w > bw || (w === bw && (c[0] < bc[0] || (c[0] === bc[0] && c[1] < bc[1])))) { best = res; bw = w; bc = c; }
+  }
+  return best;
 }
 
 /* ---------- step planner: earlier mutations first, as many gardens as it takes ---------- */
@@ -542,8 +599,30 @@ function cyclesFor(k, p, copies, grow) {
   const full = Math.floor(copies / k), rest = copies % k;
   return full * (orderStat(k, k, p) + grow) + (rest ? orderStat(rest, k, p) + grow : 0);
 }
-// How many successful mutations a plant helps with before it decays into a Dead Plant (wiki "mutation value").
-const decayAt = d => (d.kind === 'mut' ? (d.r === 'COMMON' ? 10 : 8) : 12);
+// Minimum mutation value (wiki "Greenhouse", Decay): how many successful mutations a plant helps with before it can
+// decay into a Dead Plant. Plants of the same kind in one greenhouse share one pool. Not listed = unknown, assume 6.
+const MUT_VALUE = {
+  DEAD_PLANT: 10, FERMENTO: Infinity, MAGIC_JELLYBEAN: Infinity,
+  COALROOT: 10, CHOCOBERRY: 10,
+  CREAMBLOOM: 8, DUSKBLOOM: 8, THORNSHADE: 8, CINDERSHADE: 8, CHLORONITE: 8, CHEESEBITE: 8, SOGGYBUD: 8,
+  BLASTBERRY: 8, NOCTILUME: 8, DO_NOT_EAT_SHROOM: 8, SNOOZLING: 8,
+};
+const decayAt = d => (d.id in MUT_VALUE ? MUT_VALUE[d.id] : d.kind === 'crop' ? 12 : d.kind === 'mut' && d.r === 'COMMON' ? 10 : 6);
+/** Other mutations whose recipe is also met at target t, so they can grow there instead (weights decide which).
+    `cells`: Map of slot -> plant id. */
+function rivalsIn(t, cells) {
+  const m = MUT_BY_ID[t.id], count = {};
+  for (const [r, c] of ring(t.r, t.c, m.size)) { const id = cells.get(key(r, c)); if (id) count[id] = (count[id] || 0) + 1; }
+  return MUTATIONS.filter(x => x.id !== m.id && x.size === m.size && !x.special && !x.godseed && !x.lonely && x.need.length
+    && x.need.every(([id, n]) => (count[id] || 0) >= n)).map(x => x.id);
+}
+function rivalsAt(t, plants) {
+  const cells = new Map();
+  for (const p of plants) { const s = DEF[p.id].size; for (let dr = 0; dr < s; dr++) for (let dc = 0; dc < s; dc++) cells.set(key(p.r + dr, p.c + dc), p.id); }
+  return rivalsIn(t, cells);
+}
+/** Rival x is met by target m's own recipe, so no layout can keep it out. */
+const inherentRival = (m, x) => MUT_BY_ID[x].need.every(([id, n]) => (MUT_BY_ID[m].need.find(q => q[0] === id) || [0, 0])[1] >= n);
 
 /** Everything about one garden: cycle time, setup, time per target, and plants that will decay. */
 function gardenInfo(res, want) {
@@ -569,7 +648,11 @@ function gardenInfo(res, want) {
       }
     });
   }
-  const decays = [...new Set([...touch].filter(([i, n]) => n > decayAt(DEF[res.plants[i].id])).map(([i]) => res.plants[i].id))];
+  // Same-kind plants share one pool: they can start decaying once their combined uses pass the sum of their values.
+  const pool = {};
+  for (const [i, n] of touch) { const id = res.plants[i].id; pool[id] = pool[id] || { used: 0, cap: 0 }; pool[id].used += n; pool[id].cap += decayAt(DEF[id]); }
+  const decays = Object.keys(pool).filter(id => pool[id].used > pool[id].cap);
+  for (const x of per) x.rivals = [...new Set(res.targets.filter(t => t.id === x.id).flatMap(t => rivalsAt(t, res.plants)))];
   const cycles = setup + Math.max(0, ...per.map(x => x.cycles));
   return { plants: res.plants, targets: res.targets, per, u, T, setup, cycles, time: cycles * T, decays };
 }
@@ -665,10 +748,10 @@ function renderAuto() {
         return `<div class="gh-garden${on ? ' on' : ''}">
           <div class="gh-garden-h"><b>Garden ${gi + 1}</b>${s.gardens.length > 1 ? ` of ${s.gardens.length}` : ''}
             <button class="btn small${on ? '' : ' ghost'}" data-view="${si},${gi}">${on ? 'On the grid' : 'Show on grid'}</button></div>
-          <ul class="fx-list">${g.per.map(x => `<li>${nameHTML(x.id)}: ${x.spots} spot${x.spots > 1 ? 's' : ''} for ${x.copies} · ${MUT_BY_ID[x.id].chance}% a cycle · ${cyc(x.cycles, g.T)}${MUT_BY_ID[x.id].stages ? `, counting ${MUT_BY_ID[x.id].stages} cycles to grow` : ''}</li>`).join('')}</ul>
+          <ul class="fx-list">${g.per.map(x => `<li>${nameHTML(x.id)}: ${x.spots} spot${x.spots > 1 ? 's' : ''} for ${x.copies} · ${MUT_BY_ID[x.id].chance}% a cycle · ${cyc(x.cycles, g.T)}${MUT_BY_ID[x.id].stages ? `, counting ${MUT_BY_ID[x.id].stages} cycles to grow` : ''}${x.rivals && x.rivals.length ? `<br><span class="ht-warn">${x.rivals.map(id => U.esc(MUT_BY_ID[id].name)).join(', ')} can grow in ${x.spots > 1 ? 'these spots' : 'this spot'} too (same plants around it), so expect it to take longer and harvest any ${x.rivals.length > 1 ? 'of those' : U.esc(MUT_BY_ID[x.rivals[0]].name)} that appears.</span>` : ''}</li>`).join('')}</ul>
           <div class="path">${list(count)}</div>
           <p class="hint">Cycle ${U.dur(g.T)} (${g.u}/10 unique crops)${g.setup ? ` · ${g.setup} cycles (${U.dur(g.setup * g.T)}) for the plants to grow before anything can mutate` : ''} · Soil for the spots: ${U.esc(soils.join(', '))}.
-            ${count.DEAD_PLANT ? '<br>Dead Plants come from plants that decayed (each plant lasts 8 to 12 mutations).' : ''}${g.decays.length ? `<br><b>Will decay:</b> ${g.decays.map(id => U.esc(nameOf(id))).join(', ')} help with more mutations than they last (8 to 12), so replant them when they turn into Dead Plants.` : ''}</p>
+            ${count.DEAD_PLANT ? '<br>Dead Plants come from plants that decayed (each plant lasts 6 to 12 mutations).' : ''}${g.decays.length ? `<br><b>Will decay:</b> ${g.decays.map(id => U.esc(nameOf(id))).join(', ')} help with more mutations than they last (6 to 12 each, shared by plants of the same kind), so replant them when they turn into Dead Plants.` : ''}</p>
         </div>`;
       }).join('')}
       ${s.failed.length ? `<p class="ht-warn">${s.failed.map(id => U.esc(MUT_BY_ID[id].name)).join(', ')} won't fit. Unlock more slots (🔓 on the Planner tab) or unblock some.</p>` : ''}
@@ -707,6 +790,7 @@ function showGarden(si, gi) {
 function runPlan(quiet) {
   if (!st.reqs.length) { st.auto = null; save(); renderAuto(); return; }
   if (!quiet && st.plants.length && !st.auto && !confirm('Replace the plants in your layout with the planned ones?')) return;
+  planMs = quiet ? 60 : 250;
   st.auto = planAll();
   // Stay on the same step and garden when re-planning, if it still exists.
   const [vs, vg] = st.view || [0, 0];

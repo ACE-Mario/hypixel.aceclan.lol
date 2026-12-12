@@ -23,7 +23,9 @@ ACE Clan's Hypixel SkyBlock tools. This is a separate site from the main clan si
 - `mayor/`: Mayor Tracker. Current mayor, minister and election votes from the public Hypixel API.
 - `greenhouse/`: Greenhouse Planner. 10x10 layout editor with crop effects, growth cycle time and
   mutation spots, plus an Auto-planner tab: pick mutations and how many (or Max), block slots, and it
-  packs the targets and their ingredients onto your unlocked slots (`autoPlan` in `greenhouse/app.js`).
+  packs the targets and their ingredients onto your unlocked slots (`autoPlan` in `greenhouse/app.js`: a greedy
+  layout retried with seeded random nudges, slowest request gets spots first, and no spot may also meet another
+  mutation's recipe unless the target's own recipe forces it, like Witherbloom under Zombud).
   The crop and mutation facts live in `greenhouse/data.js`, copied by hand from the wiki's Greenhouse
   and Mutations pages, so update that file when Hypixel changes mutations.
 - `shards/`: Attribute Shards. Level tracker and fusion planner (cheapest time to each shard).
