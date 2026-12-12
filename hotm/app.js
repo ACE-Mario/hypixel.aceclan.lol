@@ -22,10 +22,10 @@ const PRESETS = [
   },
   {
     id: 'powder', name: 'Powder grinding', src: MINING_GUIDE, srcName: 'SkyKings mining guide',
-    desc: 'Mining Hard Stone in the Crystal Hollows for treasure chests (Gemstone Powder). Great Explorer for chests, Mole and Efficient Miner for Mining Spread, Powder Buff. Sheer Force at HotM 10, Pickobulus before that.',
+    desc: 'Mining Hard Stone in the Crystal Hollows for treasure chests (Gemstone Powder). Great Explorer (max) for chests, Mole (about 70 is plenty) and Efficient Miner for Mining Spread, Powder Buff. Sheer Force at HotM 10, Pickobulus before that.',
     ability: 'sheer_force', fallback: 'pickobulus',
     levels: {
-      mining_speed: 'max', efficient_miner: 'max', great_explorer: 'max', mole: 'max', daily_powder: 1, front_loaded: 1,
+      mining_speed: 'max', efficient_miner: 'max', great_explorer: 'max', mole: 70, daily_powder: 1, front_loaded: 1,
       powder_buff: 'max', pickobulus: 1, mining_fortune: 'max', core_of_the_mountain: 10, sheer_force: 1,
     },
   },

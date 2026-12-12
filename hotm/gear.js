@@ -413,7 +413,7 @@ const Gear = (() => {
       </div>
       ${hasSpread(b) ? `<div class="controls">
         <label class="field">Other Mining Spread <input type="number" id="gSpread" min="0" value="${g.otherSpread || ''}" placeholder="0" style="width:120px"></label>
-        <label><input type="checkbox" id="gSheer" ${g.sheer ? 'checked' : ''}> Sheer Force active (+${SHEER_FORCE} spread for 25s)</label>
+        <label><input type="checkbox" id="gSheer" ${g.sheer ? 'checked' : ''}> Sheer Force active (+${SHEER_FORCE} spread for ${(a.state.plan.core_of_the_mountain || 0) >= 2 ? 25 : 20}s)</label>
         ${b.kind === 'block' && petNow && petNow.pet.ab.some(a => a.stat === 'snailbf' && a.v) ? `<label class="field">Your Speed (for the Snail pet) <input type="number" id="gSpeedStat" min="0" value="${g.speedStat || ''}" placeholder="100" style="width:120px"></label>` : ''}
       </div>` : ''}
       <div class="stats">

@@ -634,3 +634,9 @@ button.mc-slot { cursor: pointer; }
 .table tr.sub > td { background: var(--bg2); padding: 10px; }
 .chip.best { color: #f3c969; border-color: #5b4a1c; background: #2a2414; }
 code { background: var(--card2); border-radius: 4px; padding: 1px 5px; font-size: .9em; }
+
+/* HotM / HotF planner: saved plans + powder per hour row (Dec 12) */
+.ht-saved { display: contents; }
+.ht-saved-msg { align-self: center; }
+.ht-break { flex-basis: 100%; height: 0; }
+.ht-saved input[type=text] { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; color: var(--text); font-size: 14px; }
