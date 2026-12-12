@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Attribute Shards · ACE Hypixel</title>
-  <meta name="description" content="Track your Hypixel SkyBlock attribute shard levels and plan the fastest Ironman fusion path to any shard.">
+  <meta name="description" content="Track your Hypixel SkyBlock attribute shard levels and plan the fastest Ironman or cheapest Bazaar fusion path to any shard, use your Hunting Box, and find fusion flips.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
@@ -19,6 +19,10 @@
     .swap-list .muted { margin-left: auto; font-size: 12px; }
     .ingame-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; margin: 0 0 14px; font-size: 13px; }
     .ingame-bar .grow { flex: 1; min-width: 220px; }
+    .plan-opts { align-items: end; margin-bottom: 4px; }
+    .plan-opts .chk { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding-bottom: 8px; }
+    .chip.box { border-color: #3c8f5a; color: #7ddc9a; }
+    #planNote:empty { display: none; }
   </style>
 </head>
 <body>
@@ -33,7 +37,7 @@
     <div class="page-head">
       <div>
         <h2>Attribute Shards</h2>
-        <p>Track every shard's level, see how to get it, and plan the quickest way to fuse the ones you can't hunt.</p>
+        <p>Track every shard's level, see how to get it, plan the quickest (Ironman) or cheapest (Bazaar) way to fuse the ones you need using what's already in your Hunting Box, and find fusion flips.</p>
       </div>
       <div class="clock">
         <div class="k">Shards still needed</div>
@@ -102,6 +106,7 @@
     <nav class="tabs" role="tablist">
       <button role="tab" data-tab="list" class="tab">Shards</button>
       <button role="tab" data-tab="fuse" class="tab">Fusion planner</button>
+      <button role="tab" data-tab="flip" class="tab">Fusion flips</button>
     </nav>
 
     <section id="tab-list" class="panel">
@@ -137,8 +142,14 @@
           <input id="fuseQty" type="number" min="1" value="1" style="width:110px">
         </label>
       </div>
+      <div id="planOpts" class="controls plan-opts"></div>
+      <p class="hint" id="planNote"></p>
       <div id="fuseSync" class="ingame-bar"></div>
       <div id="fuseOut"><p class="empty-note">Pick a shard to see the fastest way to get it.</p></div>
+    </section>
+
+    <section id="tab-flip" class="panel" hidden>
+      <div id="flipOut"></div>
     </section>
   </main>
 
@@ -149,7 +160,8 @@
   </footer>
   <script src="../config.js"></script>
   <script src="../shared/sb.js?v=20261211a"></script>
-  <script src="app.js?v=20261116a"></script>
-<script src="../shared/nav.js?v=20261212a"></script>
+  <script src="solver.js?v=20261212a"></script>
+  <script src="app.js?v=20261212a"></script>
+<script src="../shared/nav.js?v=20261212v"></script>
 </body>
 </html>

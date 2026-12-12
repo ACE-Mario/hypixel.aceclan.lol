@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Minion Planner · ACE Hypixel</title>
-  <meta name="description" content="Plan your Hypixel SkyBlock minions: output per day, when storage fills, and what each upgrade costs.">
+  <meta name="description" content="Plan your Hypixel SkyBlock minions: what they make a day, profit with live prices, the best minions for coins or Ironman, when storage fills, and what each upgrade costs.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../shared/site.css?v=20261211a">
+  <link rel="stylesheet" href="../shared/site.css?v=20261212a">
 </head>
 <body>
   <div class="sitebar">
@@ -22,38 +22,80 @@
     <div class="page-head">
       <div>
         <h2>Minion Planner</h2>
-        <p>Add your minions to see output per day, when storage fills up, and what the next tiers cost.</p>
+        <p>What your minions make a day with live prices, the best minions to place, when they fill up, and what the next tiers cost.</p>
       </div>
     </div>
 
     <div class="controls">
-      <label class="field">Island-wide speed bonus %
-        <input id="bonus" type="number" min="0" max="500" step="1" value="0" style="width:120px">
-      </label>
-      <div class="grow hint" style="margin:0">
-        For boosts that apply to every minion on your island, e.g. Beacon (up to +11%) or crystals (+10%).
-        Fuel, storage and upgrades are set on each minion below. All speed bonuses add together.
+      <div class="seg" role="group" aria-label="Profile type">
+        <button type="button" class="btn small" id="modeCoins">Coins</button>
+        <button type="button" class="btn small" id="modeIron">♲ Ironman</button>
       </div>
+      <label class="field" id="sellWrap">Sell to
+        <select id="sell">
+          <option value="best">Best of NPC / Bazaar</option>
+          <option value="offer">Bazaar sell offer</option>
+          <option value="insta">Bazaar insta-sell</option>
+          <option value="npc">NPC only</option>
+        </select>
+      </label>
+      <div class="grow hint" style="margin:0" id="modeNote"></div>
     </div>
 
-    <h3 class="section-h">Add a minion</h3>
-    <div class="search-box">
-      <input id="search" type="search" autocomplete="off" placeholder="Search minions… e.g. Snow, Clay, Enderman">
+    <h3 class="section-h">Island boosts</h3>
+    <div class="island-box" id="islandBox">
+      <label class="field">Beacon
+        <select id="beacon"><option value="0">None</option><option value="1">I (+2%)</option><option value="2">II (+4%)</option>
+          <option value="3">III (+6%)</option><option value="4">IV (+8%)</option><option value="5">V (+10%)</option></select>
+      </label>
+      <label class="field chk"><input type="checkbox" id="scorched"> Scorched Power Crystal (+1%)</label>
+      <label class="field chk"><input type="checkbox" id="crystal"> Floating crystals (+10% farm, wood, ore)</label>
+      <label class="field chk"><input type="checkbox" id="postcard"> Postcard (+5%)</label>
+      <label class="field">Other speed % <input id="bonus" type="number" min="0" max="500" step="1" value="0" style="width:90px" title="Pets, events or anything else that boosts every minion"></label>
+      <label class="field chk" title="Melon and Pumpkin minions harvest on every action, and Enchanted Eggs lay twice, while you're on your island"><input type="checkbox" id="afk"> I stay on my island</label>
     </div>
-    <div id="results" class="pick-list" hidden></div>
 
-    <h3 class="section-h">Your minions</h3>
-    <div id="list"></div>
-    <div id="totals"></div>
+    <nav class="tabs" role="tablist" style="margin-top:18px">
+      <button role="tab" data-tab="mine" class="tab">My minions</button>
+      <button role="tab" data-tab="best" class="tab">Best minions</button>
+    </nav>
 
-    <h3 class="section-h">Upgrade cost</h3>
-    <div id="upgrades"></div>
+    <section id="mine">
+      <h3 class="section-h">Add a minion</h3>
+      <div class="search-box">
+        <input id="search" type="search" autocomplete="off" placeholder="Search minions… e.g. Snow, Clay, Enderman">
+      </div>
+      <div id="results" class="pick-list" hidden></div>
+
+      <h3 class="section-h">Your minions</h3>
+      <div id="list"></div>
+      <div id="totals"></div>
+
+      <h3 class="section-h">Upgrade cost</h3>
+      <div id="upgrades"></div>
+    </section>
+
+    <section id="best" hidden>
+      <div class="island-box" id="bestBox" style="margin:12px 0">
+        <label class="field">Rank by <select id="rSort"></select></label>
+        <label class="field">Tier <select id="rTier"></select></label>
+        <label class="field">Fuel <select id="rFuel"></select></label>
+        <label class="field chk"><input type="checkbox" id="rAuto"> Best upgrades for each</label>
+        <label class="field">Upgrade 1 <select id="rU0"></select></label>
+        <label class="field">Upgrade 2 <select id="rU1"></select></label>
+        <label class="field chk"><input type="checkbox" id="rInf"> Mithril Infusion</label>
+        <label class="field chk"><input type="checkbox" id="rFree"> Free Will</label>
+      </div>
+      <div id="bestList"></div>
+    </section>
   </main>
 
-  <footer class="wrap foot">Minion stats and recipes from the <a href="https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO" target="_blank" rel="noopener">NotEnoughUpdates item repo</a>. Not affiliated with Hypixel or Mojang.</footer>
+  <footer class="wrap foot">Drops, speeds and fuel/upgrade effects from the <a href="https://hypixelskyblock.minecraft.wiki/w/Minions" target="_blank" rel="noopener">SkyBlock wiki</a> (CC BY-NC-SA 3.0),
+    recipes from the <a href="https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO" target="_blank" rel="noopener">NotEnoughUpdates repo</a>, live prices from the Hypixel API. Not affiliated with Hypixel or Mojang.</footer>
   <script src="../config.js"></script>
   <script src="../shared/sb.js?v=20261211a"></script>
-  <script src="app.js?v=20261114w"></script>
-<script src="../shared/nav.js?v=20261212a"></script>
+  <script src="calc.js?v=20261212a"></script>
+  <script src="app.js?v=20261212a"></script>
+<script src="../shared/nav.js?v=20261212v"></script>
 </body>
 </html>
