@@ -37,19 +37,20 @@ HOTM_COST = {
     'subterranean_fisher': '(pow (+ level 2) 3.07)',
 }
 
-# Pickaxe ability numbers by ability level (SkyBlock wiki, Dec 2026). The page sets `abil` = 1, or 2 from Core of the
-# Mountain level 2 (level 3 needs a Blue Cheese Goblin Omelette in the drill).
-def by_abil(*v):
-    return f'(list.at (list.new 0 {" ".join(str(x) for x in v)}) abil)'
+# Pickaxe ability numbers by ability level (SkyBlock wiki, Dec 2026): level 2 from Core of the Mountain II (level 3
+# needs a Blue Cheese Goblin Omelette, not modelled). `potm` is the planned core level minus 1, in both the site and
+# the mod (the mod downloads this file), so (lt potm 1) means core level 1 = ability level 1.
+def by_abil(a, b):
+    return f'(if (lt potm 1) {a} {b})'
 
 
 HOTM_STATS = {
-    'mining_speed_boost': {'statBoost': by_abil(200, 250, 300), 'statDuration': by_abil(10, 15, 20)},
-    'pickobulus': {'stat': by_abil(60, 50, 40)},
-    'anomalous_desire': {'stat': by_abil(30, 40, 50), 'statCooldown': by_abil(120, 110, 110)},
-    'maniac_miner': {'stat': by_abil(5, 10, 15), 'statDuration': by_abil(25, 30, 35)},
-    'sheer_force': {'stat': by_abil(20, 25, 30)},
-    'gemstone_infusion': {'statDuration': by_abil(20, 25, 30)},
+    'mining_speed_boost': {'statBoost': by_abil(200, 250), 'statDuration': by_abil(10, 15)},
+    'pickobulus': {'stat': by_abil(60, 50)},
+    'anomalous_desire': {'stat': by_abil(30, 40), 'statCooldown': by_abil(120, 110)},
+    'maniac_miner': {'stat': by_abil(5, 10), 'statDuration': by_abil(25, 30)},
+    'sheer_force': {'stat': by_abil(20, 25)},
+    'gemstone_infusion': {'statDuration': by_abil(20, 25)},
 }
 # Lore lines NEU has wrong: (perk, old text, new text).
 HOTM_LORE = [

@@ -62,9 +62,8 @@ const Tree = (() => {
       return [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => at.get(`${p.x + dx},${p.tier + dy}`)).filter(Boolean);
     };
     const root = ids.find(id => perks[id].tier === 1);
-    // abil = pickaxe/axe ability level: 1, or 2 from level 2 of the core (Core of the Mountain / Center of the Forest).
-    const coreLv = s => (s.plan[coreId] || 0);
-    const env = (lv, s) => ({ level: lv, level0: lv, maxLevel: 0, potm: coreLv(s), abil: coreLv(s) >= 2 ? 2 : 1, hotm: s.tier });
+    // potm = planned core level - 1 (the old Peak of the Mountain numbering). The mod uses the same, so keep them in step.
+    const env = (lv, s) => ({ level: lv, level0: lv, maxLevel: 0, potm: (s.plan[coreId] || 0) - 1, hotm: s.tier });
 
     /** Powder type and amount to go from level `lv` to `lv + 1`. Level 1 only costs a token. */
     function step(id, lv, s) {
