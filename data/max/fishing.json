@@ -991,7 +991,7 @@
      "have": {
       "any": [
        {
-        "path": "member.pets_data.pets.*.heldItem.WASHED_UP_SOUVENIR"
+        "held": ["WASHED_UP_SOUVENIR"]
        },
        {
         "item": [
