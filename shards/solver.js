@@ -156,6 +156,18 @@
    * Tree nodes: { i, qty, box, spare, hunt|buy (leaf amounts), crafts, made, k, kids }.
    */
   function plan(M, best, target, qty, opt = {}) {
+    // Picking recipes around the box is greedy: one branch can use up box shards another branch was
+    // counting on and end up dearer. So also try the solver's own recipes (still taking box shards where
+    // they fit) and no box at all, and keep the cheapest.
+    let pick = null;
+    for (const way of ['aware', 'plain', 'none']) {
+      if (way !== 'aware' && !Object.keys(opt.box || {}).length) break;
+      const r = planOnce(M, best, target, qty, way === 'none' ? Object.assign({}, opt, { box: {} }) : opt, way === 'plain');
+      if (!pick || (pick.impossible && !r.impossible) || (r.impossible === pick.impossible && r.total < pick.total - 1e-9)) pick = r;
+    }
+    return pick;
+  }
+  function planOnce(M, best, target, qty, opt, plain) {
     const { a, b } = M, fuse = M.fuse, q = best.q;
     const box = new Map(), boxStart = new Map();
     for (const [code, n] of Object.entries(opt.box || {})) {
@@ -186,7 +198,7 @@
       const ov = (opt.ovr || {})[M.shards[i].code];
       const list = ov && ov.includes(',') ? [M.pairIdx.get(i + ':' + ov)].filter(k => k != null) : M.recOf[i];
       // Without anything in the box or spare pool, the solver's choice is already the cheapest.
-      const anyFree = box.size || spare.size;
+      const anyFree = !plain && (box.size || spare.size);
       if (!anyFree && !(ov && ov.includes(','))) {
         const k = best.how[i];
         if (k >= 0 && !path.has(a[k]) && !path.has(b[k])) return k;
