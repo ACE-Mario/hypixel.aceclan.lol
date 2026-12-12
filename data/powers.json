@@ -1,0 +1,487 @@
+{
+ "v": 1,
+ "source": "hypixelskyblock.minecraft.wiki",
+ "powers": [
+  {
+   "id": "fortuitous",
+   "name": "Fortuitous",
+   "stats": {
+    "hp": 3.35,
+    "def": 1.2,
+    "str": 4.8,
+    "cc": 4.35,
+    "cd": 4.8
+   },
+   "combat": 0
+  },
+  {
+   "id": "pretty",
+   "name": "Pretty",
+   "stats": {
+    "hp": 1.65,
+    "def": 1.2,
+    "spd": 0.65,
+    "str": 4.8,
+    "int": 10.8,
+    "cc": 0.475,
+    "cd": 1.2
+   },
+   "combat": 0
+  },
+  {
+   "id": "protected",
+   "name": "Protected",
+   "stats": {
+    "hp": 11.75,
+    "def": 10.8,
+    "str": 2.4,
+    "cc": 0.475,
+    "cd": 1.2
+   },
+   "combat": 0
+  },
+  {
+   "id": "simple",
+   "name": "Simple",
+   "stats": {
+    "hp": 5.02,
+    "def": 3.6,
+    "spd": 1.2,
+    "str": 3.6,
+    "int": 5.4,
+    "cc": 1.45,
+    "cd": 3.6
+   },
+   "combat": 0
+  },
+  {
+   "id": "warrior",
+   "name": "Warrior",
+   "stats": {
+    "hp": 3.35,
+    "def": 1.2,
+    "str": 8.4,
+    "cc": 2.4,
+    "cd": 6.0
+   },
+   "combat": 0
+  },
+  {
+   "id": "commando",
+   "name": "Commando",
+   "stats": {
+    "hp": 5.02,
+    "def": 2.4,
+    "str": 8.4,
+    "cc": 0.475,
+    "cd": 8.4
+   },
+   "combat": 15
+  },
+  {
+   "id": "disciplined",
+   "name": "Disciplined",
+   "stats": {
+    "hp": 5.02,
+    "def": 2.4,
+    "str": 7.2,
+    "cc": 1.45,
+    "cd": 7.2
+   },
+   "combat": 15
+  },
+  {
+   "id": "inspired",
+   "name": "Inspired",
+   "stats": {
+    "hp": 1.65,
+    "def": 1.2,
+    "str": 4.8,
+    "int": 16.2,
+    "cc": 0.95,
+    "cd": 3.6
+   },
+   "combat": 15
+  },
+  {
+   "id": "ominous",
+   "name": "Ominous",
+   "stats": {
+    "hp": 5.02,
+    "spd": 0.95,
+    "str": 3.6,
+    "int": 6.1,
+    "cc": 1.45,
+    "cd": 3.6,
+    "as": 0.9
+   },
+   "combat": 15
+  },
+  {
+   "id": "prepared",
+   "name": "Prepared",
+   "stats": {
+    "hp": 12.4,
+    "def": 11.3,
+    "str": 1.95,
+    "cc": 0.4,
+    "cd": 0.95
+   },
+   "combat": 15
+  },
+  {
+   "id": "forceful",
+   "name": "Forceful",
+   "stone": "Acacia Birdhouse",
+   "stats": {
+    "cd": 4.8,
+    "str": 18.0,
+    "hp": 1.68
+   },
+   "bonus": {
+    "fer": 4.0
+   },
+   "how": "64 64 64 64 64 64 Requires Acacia Log IX (9)",
+   "combat": 20
+  },
+  {
+   "id": "bloody",
+   "name": "Bloody",
+   "stone": "Beating Heart",
+   "stats": {
+    "cd": 10.8,
+    "str": 10.8,
+    "int": 3.6
+   },
+   "bonus": {
+    "as": 10.0
+   },
+   "how": "Drops from Blood Room Mobs and Bats in The Catacombs .",
+   "combat": 20
+  },
+  {
+   "id": "bubba",
+   "name": "Bubba",
+   "stone": "Bubba Blister",
+   "stats": {
+    "def": -9.6,
+    "hp": 5.04,
+    "cd": 10.8,
+    "td": 0.816,
+    "str": 4.8,
+    "as": 1.8,
+    "cc": 0.96
+   },
+   "bonus": {
+    "cw": 2.0
+   },
+   "how": "Dropped from the Riftstalker Bloodfiend .",
+   "combat": 25
+  },
+  {
+   "id": "shaded",
+   "name": "Shaded",
+   "stone": "Dark Orb",
+   "stats": {
+    "spd": 0.6,
+    "cd": 18.0,
+    "str": 4.8
+   },
+   "bonus": {
+    "as": 3.0,
+    "fer": 3.0
+   },
+   "how": "Dungeon Reward Chests in The Catacombs - Floor V .",
+   "combat": 20
+  },
+  {
+   "id": "labgrown",
+   "name": "Labgrown",
+   "stone": "Diamond Flesh",
+   "stats": {
+    "def": 24.0
+   },
+   "bonus": {
+    "td": 10.0
+   },
+   "how": "64 Requires Diamond VIII (8)",
+   "combat": 20
+  },
+  {
+   "id": "sanguisuge",
+   "name": "Sanguisuge",
+   "stone": "Displaced Leech",
+   "stats": {
+    "cc": 0.96,
+    "cd": 4.8,
+    "hp": 3.36,
+    "str": 14.401
+   },
+   "bonus": {
+    "int": 100.0
+   },
+   "how": "16 16 16 16 Requires Hemovibe V (5)",
+   "combat": 10
+  },
+  {
+   "id": "bizarre",
+   "name": "Bizarre",
+   "stone": "Eccentric Painting",
+   "stats": {
+    "cd": -2.4,
+    "int": 43.201,
+    "str": -2.4
+   },
+   "bonus": {
+    "ad": 5.0
+   },
+   "how": "Sold by Sirius in the Dark Auction .",
+   "combat": 25
+  },
+  {
+   "id": "adept",
+   "name": "Adept",
+   "stone": "End Stone Shulker",
+   "stats": {
+    "def": 9.6,
+    "int": 3.6,
+    "hp": 16.8
+   },
+   "bonus": {
+    "hp": 100.0,
+    "def": 50.0
+   },
+   "how": "Rarely drops from Ender Nodes in The End .",
+   "combat": 20
+  },
+  {
+   "id": "sighted",
+   "name": "Sighted",
+   "stone": "Ender Monocle",
+   "stats": {
+    "int": 36.0
+   },
+   "bonus": {
+    "ad": 3.0
+   },
+   "how": "Drops from Seers in The End .",
+   "combat": 15
+  },
+  {
+   "id": "crumbly",
+   "name": "Crumbly",
+   "stone": "Fang-tastic Chocolate Chip",
+   "stats": {
+    "hp": 10.08,
+    "cc": 0.48,
+    "as": 0.72,
+    "int": 5.4,
+    "td": 1.632
+   },
+   "bonus": {
+    "spd": 25.0
+   },
+   "how": "Dropped from the Riftstalker Bloodfiend .",
+   "combat": 20
+  },
+  {
+   "id": "itchy",
+   "name": "Itchy",
+   "stone": "Furball",
+   "stats": {
+    "as": 2.16,
+    "def": 4.8,
+    "str": 2.4,
+    "cd": 9.6
+   },
+   "bonus": {
+    "str": 15.0,
+    "cd": 15.0
+   },
+   "how": "7 Extraordinary drop from Tier III + Sven Packmaster .",
+   "combat": 20
+  },
+  {
+   "id": "frozen",
+   "name": "Frozen",
+   "stone": "Glacite Chunk",
+   "stats": {
+    "td": 1.836,
+    "def": 13.2
+   },
+   "bonus": {
+    "td": 10.0,
+    "cd": 25.0,
+    "str": 25.0
+   },
+   "how": "Drops from Mobs in  Glacite Mineshafts .",
+   "combat": 20
+  },
+  {
+   "id": "slender",
+   "name": "Slender",
+   "stone": "Hazmat Enderman",
+   "stats": {
+    "cd": 6.0,
+    "hp": 8.4,
+    "as": 1.08,
+    "spd": 0.6,
+    "int": 9.0,
+    "str": 6.0,
+    "def": 6.0
+   },
+   "bonus": {
+    "str": 50.0,
+    "def": 100.0
+   },
+   "how": "7 Extraordinary drop from the Tier III + Voidgloom Seraph .",
+   "combat": 30
+  },
+  {
+   "id": "demonic",
+   "name": "Demonic",
+   "stone": "Horns of Torment",
+   "stats": {
+    "str": 5.52,
+    "int": 27.72
+   },
+   "bonus": {
+    "cd": 50.0
+   },
+   "how": "24 24 24 24 32 24 24 24 24 Requires Raw Mutton IX (9)",
+   "combat": 25
+  },
+  {
+   "id": "silky",
+   "name": "Silky",
+   "stone": "Luxurious Spool",
+   "stats": {
+    "spd": 0.6,
+    "cd": 22.8
+   },
+   "bonus": {
+    "as": 5.0
+   },
+   "how": "",
+   "combat": 0
+  },
+  {
+   "id": "hurtful",
+   "name": "Hurtful",
+   "stone": "Magma Urchin",
+   "stats": {
+    "str": 4.8,
+    "cd": 19.2
+   },
+   "bonus": {
+    "as": 15.0
+   },
+   "how": "Drops from minibosses in the Crimson Isle .",
+   "combat": 25
+  },
+  {
+   "id": "strong",
+   "name": "Strong",
+   "stone": "Mandraa",
+   "stats": {
+    "str": 12.0,
+    "cd": 12.0
+   },
+   "bonus": {
+    "str": 25.0,
+    "cd": 25.0
+   },
+   "how": "Obtained from defeating Kuudra at the Burning tier or above.",
+   "combat": 30
+  },
+  {
+   "id": "mythical",
+   "name": "Mythical",
+   "stone": "Obsidian Tablet",
+   "stats": {
+    "def": 4.08,
+    "hp": 5.712,
+    "cd": 4.08,
+    "spd": 0.96,
+    "str": 4.08,
+    "int": 6.12,
+    "cc": 1.632
+   },
+   "bonus": {
+    "str": 40.0,
+    "hp": 150.0
+   },
+   "how": "24 24 24 24 24 24 24 24 Requires Obsidian IX (9)",
+   "combat": 20
+  },
+  {
+   "id": "pleasant",
+   "name": "Pleasant",
+   "stone": "Precious Pearl",
+   "stats": {
+    "hp": 13.44,
+    "def": 14.401
+   },
+   "bonus": {},
+   "how": "Very rare reward from opening a Nucleus Bundle .",
+   "combat": 25
+  },
+  {
+   "id": "sweet",
+   "name": "Sweet",
+   "stone": "Rock Candy",
+   "stats": {
+    "spd": 1.2,
+    "def": 10.8,
+    "hp": 15.12
+   },
+   "bonus": {
+    "spd": 5.0
+   },
+   "how": "Dropped from Spooky Mobs and Trick or Treat Chests .",
+   "combat": 15
+  },
+  {
+   "id": "scorching",
+   "name": "Scorching",
+   "stone": "Scorched Books",
+   "stats": {
+    "cd": 9.6,
+    "str": 8.4,
+    "as": 1.8
+   },
+   "bonus": {
+    "fer": 7.0
+   },
+   "how": "5 Rare drop from the Tier II + Inferno Demonlord .",
+   "combat": 35
+  },
+  {
+   "id": "buttery",
+   "name": "Buttery",
+   "stone": "Sunflower Butter",
+   "stats": {
+    "spd": 2.4,
+    "as": 2.16
+   },
+   "bonus": {
+    "as": 5.0
+   },
+   "how": "4 4 4 4 4 4",
+   "combat": 20
+  },
+  {
+   "id": "healthy",
+   "name": "Healthy",
+   "stone": "Vitamin Death",
+   "stats": {
+    "hp": 33.6
+   },
+   "bonus": {
+    "hp": 200.0
+   },
+   "how": "Drops from Healthy mobs in The Catacombs .",
+   "combat": 30
+  }
+ ]
+}
