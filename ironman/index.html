@@ -16,6 +16,15 @@
     .ingame b { color: var(--text); }
     .ingame code { background: var(--card2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; font-size: 13px; overflow-wrap: anywhere; }
     .ingame .on { color: #3fbf7f; font-weight: 600; }
+    .quick .grow { flex: 1; }
+    .chip.coin { color: #f3d36b; border-color: #5b4a1c; background: #221d0e; }
+    .chip.coin.warn { color: #ffb36b; border-color: #7a4a1c; }
+    .chip.lock { color: #e88; border-color: #6a2b2b; background: #2a1414; }
+    .req-card.ok { border-color: #255a3c; } .req-card.ok h3 { color: #3fbf7f; }
+    .req-card.no { border-color: #6a2b2b; }
+    .neg { color: #e06666; }
+    .stat-note { grid-column: span 2; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 12px; padding: 4px 2px; }
+    .ing.src { color: var(--muted, #9ca3af); font-size: 12px; margin-top: 2px; }
   </style>
 </head>
 <body>
@@ -62,6 +71,8 @@
         <span class="muted">Sets:</span>
         <span id="presetChips" class="chips"></span>
         <button id="openCustom" class="btn ghost small">＋ Custom item</button>
+        <span class="grow"></span>
+        <span id="modeSwitch" title="Ironman: make everything yourself. Coins: see prices and when buying beats making."></span>
       </div>
       <p id="status" class="status" aria-live="polite"></p>
     </section>
@@ -145,7 +156,8 @@
   <script src="../config.js"></script>
   <script src="../shared/sb.js?v=20261211a"></script>
   <script src="../shared/sync.js?v=20261210a"></script>
-  <script src="app.js?v=20261210a"></script>
+  <script src="../shared/craft.js?v=20261212a"></script>
+  <script src="app.js?v=20261212a"></script>
 <script src="../shared/nav.js?v=20261212a"></script>
 </body>
 </html>
