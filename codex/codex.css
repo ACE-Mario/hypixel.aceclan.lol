@@ -115,3 +115,10 @@ h1, h2, .tab { font-family: 'Rajdhani', 'Segoe UI', "Segoe UI Symbol", "Apple Sy
 .cx-rline.muted-ish { color: #b8bfcc; }
 .cx-rcost { color: var(--muted); font-size: .82rem; margin-left: 6px; }
 .cx-reforges { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 8px; }
+/* pet rarity switch + level slider */
+.cx-pet { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.cx-pet .cx-chips { margin-bottom: 0; }
+.cx-pet-tiers .chip { text-decoration: none; }
+.cx-pet-level { display: flex; align-items: center; gap: 10px; font-size: .9rem; }
+.cx-pet-level input[type=range] { flex: 1; accent-color: var(--accent); }
+.cx-pet-level input[type=number] { width: 4.5em; background: var(--card); color: inherit; border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; }
