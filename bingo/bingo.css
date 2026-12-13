@@ -1,0 +1,56 @@
+.bingo-who input { background: var(--bg); border: 1px solid var(--line); color: var(--text); border-radius: 8px; padding: 5px 9px; width: 170px; }
+.bingo-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 960px) { .bingo-layout { grid-template-columns: 1fr; } }
+
+/* the card: 5x5 goals with line bonuses down the right, along the top and in the corners */
+.bcard { display: grid; grid-template-columns: 34px repeat(5, minmax(0, 1fr)) 34px; gap: 6px; margin-top: 4px; }
+.btile { all: unset; box-sizing: border-box; cursor: pointer; min-height: 92px; padding: 7px 8px; border-radius: 9px; background: var(--card); border: 1px solid var(--line);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 4px; font-size: 12.5px; line-height: 1.2; }
+.btile:hover, .btile:focus-visible { border-color: var(--muted); }
+.btile.sel { outline: 2px solid var(--accent); outline-offset: 1px; }
+.btile .bname { font-weight: 700; overflow-wrap: anywhere; }
+.btile .bmeta { color: var(--muted); font-size: 11px; display: flex; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
+.btile .bar { height: 4px; min-width: 0; }
+.btile.done { background: #13261b; border-color: #255a3c; }
+.btile.done .bname { color: var(--accent2); }
+.btile.manual { border-style: dashed; }
+.btile.ready { border-color: #8a7a2a; background: #22200f; }
+.btile.comm { background: #191a2c; border-color: #33366a; }
+.btile.comm .bname { color: #f3c969; }
+.btile.comm.done { border-color: #4a7a5a; }
+.btile.empty { background: transparent; border-style: dashed; cursor: default; }
+.bline { display: grid; place-items: center; font: 700 13px/1 'Rajdhani', sans-serif; color: var(--muted); border-radius: 8px; border: 1px dashed var(--line); min-height: 26px; }
+.bline.ok { color: var(--accent2); border: 1px solid #255a3c; background: #13261b; }
+.bline.one { color: #f3c969; border-color: #5b4a1c; }
+.bdots { letter-spacing: 1px; color: #f3c969; font-size: 10px; white-space: nowrap; }
+.bdots.guess { color: #a3916a; }
+@media (max-width: 560px) {
+  .bcard { grid-template-columns: 22px repeat(5, minmax(0, 1fr)) 22px; gap: 3px; }
+  .btile { min-height: 74px; padding: 5px; font-size: 10.5px; }
+  .btile .bmeta span { display: none; }
+  .bline { font-size: 11px; }
+}
+
+.bdetail { margin-top: 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; }
+.bdetail .bd-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.bdetail h3 { margin: 0; }
+.bdetail p { margin: 8px 0; }
+.bd-tip { background: var(--card2); border-radius: 8px; padding: 8px 12px; margin: 8px 0; }
+.bd-tip p { margin: 4px 0 0; color: var(--muted); }
+.bd-tick { display: flex; gap: 8px; align-items: center; margin: 8px 0; cursor: pointer; }
+
+.bnote { background: var(--card2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 0 0 8px; font-size: .92rem; }
+.bnote.ok { border-color: #8a7a2a; background: #22200f; }
+.bplan { list-style: none; counter-reset: s; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.bplan li { counter-increment: s; position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 8px 64px 8px 40px; cursor: pointer; }
+.bplan li:hover { border-color: var(--muted); }
+.bplan li::before { content: counter(s); position: absolute; left: 10px; top: 8px; font: 700 16px/1.2 'Rajdhani', sans-serif; color: var(--accent); }
+.bplan li.ready { border-color: #8a7a2a; }
+.bp-top { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.bp-pts { color: var(--accent2); font-size: 12px; font-weight: 600; }
+.bp-lore { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.bp-prog { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+.bp-prog .bar { flex: 1; max-width: 200px; }
+.bp-prog small { color: var(--muted); }
+.bp-total { position: absolute; right: 10px; top: 8px; font-size: 12px; color: var(--muted); }
+.bhist td:last-child { width: 30%; }
