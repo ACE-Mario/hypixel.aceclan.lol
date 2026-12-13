@@ -36,6 +36,8 @@ const typeOrder = t => { const i = Object.keys(TYPES).indexOf(t); return i < 0 ?
 
 /* ---------------- data ---------------- */
 let IDX = [], byId = new Map(), R = null, usages = new Map(), wiki = {}, localIcons = null;
+// old id -> new id, from data/renames.json (scripts/data_watch.py), so links to a renamed item still open it
+let renamed = {};
 const loreCache = new Map();
 
 function bucket(id) {   // same as codex_bucket() in scripts/extract_codex.py
@@ -663,6 +665,12 @@ function route() {
   try { id = decodeURIComponent(location.hash.slice(1)).trim(); } catch { /* bad % escape: show the list */ }
   // typed links like #hyperion or #ender_pearl
   if (id && !known(id) && known(id.toUpperCase())) { history.replaceState(null, '', location.pathname + location.search + '#' + encodeURIComponent(id.toUpperCase())); id = id.toUpperCase(); }
+  const was = id && !known(id) && (renamed[id] || renamed[id.toUpperCase()]);
+  if (was && known(was)) {
+    history.replaceState(null, '', location.pathname + location.search + '#' + encodeURIComponent(was));
+    toast(id.toUpperCase() + ' was renamed: showing ' + ((byId.get(was) || [])[1] || was) + '.');
+    id = was;
+  }
   if (id && known(id)) { tab = null; usesFilter = 'all'; showItem(id); scrollTo(0, 0); return; }
   current = null;
   document.title = 'ACE Codex · every SkyBlock item · ACE Hypixel';
@@ -711,7 +719,9 @@ async function start() {
   bind();
   fetch('../icons/index.json').then(r => r.ok ? r.json() : []).catch(() => []).then(l => { localIcons = new Set(l); });
   try {
-    const [idx, rec] = await Promise.all([getJSON('../data/codex/index.json'), getJSON('../data/recipes.json')]);
+    const [idx, rec, ren] = await Promise.all([getJSON('../data/codex/index.json'), getJSON('../data/recipes.json'),
+      getJSON('../data/renames.json').catch(() => null)]);
+    for (const [o, v] of Object.entries((ren && ren.ids) || {})) renamed[o] = Array.isArray(v) ? v[0] : v;
     IDX = idx.items;
     for (const r of IDX) byId.set(r[0], r);
     R = rec;

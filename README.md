@@ -46,6 +46,17 @@ ACE Clan's Hypixel SkyBlock tools. This is a separate site from the main clan si
 - `progress/`: What to Get Next. Gear ladders per skill from `data/progress.json`, built by
   `scripts/extract_progress.py` (ladders are listed at the top of that script; equipment ladders are built
   from every item with that skill's stats). It reads inventory, storage, wardrobe, pets and Museum items.
+- `scripts/data_watch.py`: keeps the data up to date by itself. Runs on the clan PC every 6 hours, watches the
+  NEU repo, Hypixel's items list, the wiki pages the builders read, SkyHanni-REPO and SkyShards, and when one moves it
+  re-runs the matching `scripts/extract_*.py` builders in its own clone, catches renamed items (id renames go into
+  `data/renames.json`, which the Codex uses to send old links to the new page, and are replaced in `data/max/`,
+  `data/codex/wiki.json` and a few hand-written scripts), checks the result (valid JSON, nothing shrinks, check_max,
+  node tests) and pushes it as "ACE data watch". Hand-copied files whose wiki page changed are listed under `review` in
+  `data/auto_update.json`. Failures go to Jerry's Errors tab. Details and options at the top of the script; tests:
+  `python -I scripts/test_data_watch.py`.
+  PC setup: `pythonw scripts\data_watch.py --loop --work G:\AceClan\tools\data-watch` from the live checkout
+  (it restarts itself when auto deploy pulls a new version); settings in `<work>\data_watch.json`
+  (`publish`: `main` or `branch`, `interval_hours`), status in `<work>\status.json`, stop by creating `<work>\stop`.
 - `scripts/pet_icons.py`: makes `icons/PET_<TYPE>.png` pet head icons from the NEU pet skins.
 - `scripts/clear_icon_bg.py`: makes the solid square background on some 16px item icons transparent.
 - `drops/`: Drop Trackers. Reads `jerry.aceclan.lol/mc/drops-public` from the Hypixel tracker on the clan PC
