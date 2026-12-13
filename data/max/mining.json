@@ -7651,7 +7651,9 @@
      "gain": 85,
      "gain_text": "+60 on public islands, +25 more during a Fiesta",
      "have": {
-      "manual": "Cole is mayor"
+      "mayor": [
+       "Mining XP Buff"
+      ]
      },
      "source": "event",
      "ironman": "Vote for Cole in the election.",

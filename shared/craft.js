@@ -171,11 +171,13 @@ window.Craft = (() => {
   /** Is Cole's Molten Forge (-25% forge time) on right now? Mayor perk or minister perk. */
   function moltenForge() {
     if (electionP) return electionP;
-    electionP = U.hypixel('/v2/resources/skyblock/election').then(j => {
-      const m = j.mayor || {};
-      const perks = (m.perks || []).concat(m.minister && m.minister.perk ? [m.minister.perk] : []);
-      return perks.some(p => /molten forge/i.test(U.plain(p.name || '')));
-    }).catch(() => null);
+    // shared/mayor.js (when the page loads it) shares one cached election call with the other planners.
+    electionP = (window.Mayor ? window.Mayor.load().then(i => i ? i.has('Molten Forge') : null)
+      : U.hypixel('/v2/resources/skyblock/election').then(j => {
+        const m = j.mayor || {};
+        const perks = (m.perks || []).concat(m.minister && m.minister.perk ? [m.minister.perk] : []);
+        return perks.some(p => /molten forge/i.test(U.plain(p.name || '')));
+      })).catch(() => null);
     return electionP;
   }
   function forgeSetup(d) {

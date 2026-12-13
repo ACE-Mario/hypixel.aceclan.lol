@@ -41,7 +41,7 @@ const coins = n => {
 /* ---------- forge time ---------- */
 let profile = null;        // { tier, slots, qf } from the profile
 let unl = null;            // Craft.unlocks() for the profile
-let molten = null;         // Cole's Molten Forge on now? (null = couldn't tell)
+let molten = null, mayorInfo = null;         // Cole's Molten Forge on now? (null = couldn't tell)
 let running = [];          // in the forge now: { slot (0-based), id, start (unix s) }
 const coleOn = () => st.cole === 'on' || (st.cole === 'auto' && molten === true);
 const reduction = () => Math.min(100, Craft.quickForgePct(st.qf) + (coleOn() ? 25 : 0));
@@ -146,7 +146,9 @@ function renderSettings() {
   $('#qf').value = st.qf;
   $('#qfPct').textContent = `${Craft.quickForgePct(st.qf)}%`;
   $('#cole').value = st.cole;
-  const coleTxt = molten === true ? 'Cole is in office now' : molten === false ? 'Not on right now' : '';
+  const mf = mayorInfo && mayorInfo.perks.find(p => Mayor.norm(p.name) === 'moltenforge');
+  const coleTxt = molten === true ? `On now: ${mf ? `${mf.by} is ${mf.minister ? 'minister' : 'mayor'}` : 'Cole is in office'}`
+    : molten === false ? `Not on right now${mayorInfo ? ` (Mayor ${mayorInfo.mayor}${mayorInfo.minister ? `, Minister ${mayorInfo.minister}` : ''})` : ''}` : '';
   $('#coleNote').textContent = coleTxt;
   $('#startMode').value = st.startMode;
   $('#startAtWrap').hidden = st.startMode !== 'custom';
@@ -318,7 +320,7 @@ function renderBest() {
       <input id="bestQ" type="search" placeholder="Filter…" value="${U.esc(st.bestQ || '')}" style="max-width:200px">
       <label><input type="checkbox" id="onlyMine" ${st.onlyMine ? 'checked' : ''}> Only what I've unlocked</label>
       <span>${coinMode
-        ? 'Profit = what it sells for (Bazaar instant sell after tax, or lowest BIN after Auction fees) minus the inputs (bought, or forged when that's cheaper), per hour of one slot.'
+        ? 'Profit = what it sells for (Bazaar instant sell after tax, or lowest BIN after Auction fees) minus the inputs (bought, or forged when that is cheaper), per hour of one slot.'
         : 'Ironman: coins from selling the result to an NPC, per hour of one slot. Most forge items are worth far more used than sold.'}</span>
     </div>
     <div class="table-wrap best-wrap"><table class="table">
@@ -478,6 +480,7 @@ fetch('../data/forge.json').then(r => r.json()).then(d => {
   openLinked();
   bind(); render();
   Craft.moltenForge().then(m => { molten = m; render(); });
+  if (window.Mayor) Mayor.load().then(i => { mayorInfo = i; render(); });
   Craft.prices().then(render);
   U.profileBar($('#profileBar'), { what: 'your forge', apply: applyProfile });
   setInterval(() => { if (st.startMode === 'now' && (st.queue.length || running.length)) render(); }, 60000);
