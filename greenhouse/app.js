@@ -949,7 +949,7 @@ function applyProfile(d, fresh) {
     out.unshift(`${open.length} unlocked slots`);
   }
   const stacks = (d.member.attributes && d.member.attributes.stacks) || {};
-  const shard = { timestalk: shardLevel(stacks.greenhouse_speed || 0), flora: shardLevel(stacks.unique_bonus || 0) };
+  const shard = { timestalk: shardLevel(stacks.greenhouse_speed || 0), flora: shardLevel(stacks.flora || stacks.unique_bonus || 0) };
   if (fresh || U.changed('gh-shards', shard)) {
     for (const [k, v] of Object.entries(shard)) { st.set[k] = v; const el = document.getElementById('set-' + k); if (el) el.value = v; }
   }

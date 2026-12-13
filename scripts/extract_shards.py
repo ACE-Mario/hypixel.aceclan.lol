@@ -197,6 +197,9 @@ def main():
             'family': a.get('family') or [s['family'].replace(' Family', '')],
             'type': s.get('type', ''),
             'ability': a.get('abilityName') or d.get('title', ''),
+            # key in the profile API (member.attributes.stacks.<key>): NEU's ATTRIBUTE_SHARD_<KEY>;1, lower case.
+            # Not the ability name: Bogged's Creature Fisher is 'hunter'.
+            'key': re.sub(r'^ATTRIBUTE_SHARD_|;\d+$', '', a.get('internalName', '')).lower(),
             'desc': segs(d.get('description', [])),
             'hunt': [segs(line) for line in d.get('how_to_hunt', [])],
             'short': short([segs(line) for line in d.get('how_to_hunt', [])]),
