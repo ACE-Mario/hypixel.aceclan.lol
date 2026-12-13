@@ -1,0 +1,34 @@
+.tf-table td { vertical-align: top; }
+.tf-name { display: flex; gap: 10px; align-items: center; min-width: 170px; }
+.tf-name a { color: inherit; text-decoration: none; font-weight: 600; }
+.tf-name a:hover { text-decoration: underline; }
+.tf-ic { width: 32px; height: 32px; image-rendering: pixelated; flex: none; }
+.tf-ic.letter { display: inline-grid; place-items: center; background: var(--card2); border: 1px solid var(--line); border-radius: 6px; font-size: 18px; }
+.tiers { display: flex; gap: 4px; }
+.tier { min-width: 52px; padding: 3px 6px; border-radius: 6px; border: 1px dashed var(--line); background: transparent; color: var(--muted);
+  font: 600 .75rem/1.2 system-ui, sans-serif; text-align: center; text-decoration: none; display: inline-block; }
+.tier small { display: block; font-weight: 400; opacity: .8; }
+.tier.have { border-style: solid; color: #0d0f14; }
+.tier.have.bronze { background: #b0784a; border-color: #b0784a; }
+.tier.have.silver { background: #c9ced6; border-color: #c9ced6; }
+.tier.have.gold { background: #f2b632; border-color: #f2b632; }
+.tier.have.diamond { background: #5fd6e8; border-color: #5fd6e8; }
+.tier.miss.bronze { color: #c98b5c; } .tier.miss.silver { color: #c9ced6; } .tier.miss.gold { color: #f2b632; } .tier.miss.diamond { color: #5fd6e8; }
+button.tier { cursor: pointer; }
+button.tier:hover { border-color: var(--accent); }
+.tf-where a { white-space: nowrap; }
+.tf-when { color: #ffb36b; font-size: .85rem; }
+.tf-pity { font-size: .8rem; color: var(--muted); white-space: nowrap; }
+.tf-pity .bar { margin-top: 3px; height: 5px; }
+.ms { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.ms .card { padding: 10px 12px; }
+.ms .card.done { border-color: #255a3c; }
+.ms h4 { margin: 0 0 4px; font-size: 1rem; }
+.ms ul { margin: 6px 0 0; padding-left: 18px; font-size: .85rem; color: var(--muted); }
+.next-box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 14px; }
+.next-box h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.next-box ol { margin: 6px 0 0; padding-left: 20px; }
+.next-box li { margin: 3px 0; }
+h3.sub { margin: 22px 0 8px; font-size: 1rem; }
+.tf-row.complete { opacity: .6; }
+@media (max-width: 760px) { .tier { min-width: 40px; padding: 3px 4px; } .tf-hide-sm { display: none; } }

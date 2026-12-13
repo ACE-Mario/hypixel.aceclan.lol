@@ -41,6 +41,7 @@ Page addresses never move (the mod links to them). New tool: add it to `SECTIONS
 | | `talismans/` | Talisman Tracker: Magical Power, missing accessories, budget (`engine.js`; `data/accessories.json`, `accessory_sources.json`, `powers.json`) |
 | | `museum/` | Museum Tracker (`data/museum.json`) |
 | | `visitors/` | Garden Visitors: live requests from the garden API, logbook, milestones (`data/visitors.json`) |
+| | `trophy/` | Trophy Fish + Trophy Frogs: tiers had/missing from `member.trophy_fish`, where/how/when each bites, pity, Odger/Ribery ranks (`data/trophy.json`). Frogs aren't in the API: hand ticks in localStorage. Web twin of the mod's `/jerry trophy` |
 | Live | `events/` | Event Timers from the SkyBlock calendar |
 | | `mayor/` | Mayor, minister and election votes (public Hypixel API) |
 | | `drops/` | Drop Trackers: live sessions from the PC's tracker (`/mc/drops-public`) |
@@ -78,6 +79,7 @@ Most data is built from the NotEnoughUpdates item repo (NEU), the Hypixel items 
 | `hotm.json`, `hotf.json` | `extract_trees.py` | hotm, hotf |
 | `progress.json` | `extract_progress.py` | progress |
 | `visitors.json` | `extract_visitors.py` | visitors |
+| `trophy.json` | none: hand-copied from the wiki (Trophy Fish/List, Trophy Frogs/List, Odger, Researcher Ribery) | trophy |
 | `max/*.json` | `build_max_farming.py`, `max_mining.py`, `check_max.py` (format: `data/max/README.md`) | max |
 | `island_graphs.json`, `npcs.json` | `convert_island_graphs.py` (SkyHanni, MIT) | map, Codex NPC pages |
 
