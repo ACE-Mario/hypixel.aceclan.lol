@@ -4,6 +4,7 @@
 
 Writes:
   index.json        every item, NPC and mob: [id, name, colour, rarity, type, group]  (search + browse)
+  pets.json         pet XP per level (NEU constants/pets.json) for the pet level slider
   lore/NN.json      tooltip lines, wiki links and NEU's own "how to get" text, split into 64 small files
                     so an item page only downloads one of them (bucket = codex_bucket(id), same in codex/app.js)
 
@@ -22,7 +23,8 @@ import zipfile
 RARITIES = ['COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHIC', 'DIVINE', 'SPECIAL', 'VERY SPECIAL',
             'SUPREME', 'ULTIMATE', 'ADMIN']
 RARITY_RE = re.compile(r'^(?:a )?(' + '|'.join(sorted(RARITIES, key=len, reverse=True)) + r')\b\s*(.*)$')
-PET_TIERS = ['COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHIC']
+# NEU pet ids are TYPE;N with N = this index (Gold Golem / Phoenix also come as ;7 Special).
+PET_TIERS = ['COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHIC', 'DIVINE', 'SPECIAL', 'VERY SPECIAL']
 STRIP = re.compile('§.')
 BUCKETS = 64
 
@@ -65,6 +67,26 @@ class Repo:
             return json.load(f)
 
 
+def is_pet(item_id, d):
+    """Pet items are TYPE;N and their name starts with "[Lvl {LVL}]" (potions like Pet Growth I don't)."""
+    return bool(re.match(r'^[A-Z0-9_]+;\d$', item_id)) and '[Lvl {LVL}]' in (d.get('displayname') or '')
+
+
+def pet_extra(lore, item_id, petnums):
+    """What the Codex page needs to redraw a pet's tooltip at any level: the raw lore with {STAT}/{0}
+    placeholders and NEU's level 1 / level 100 numbers (the page interpolates between them, like NEU does)."""
+    name, tier = item_id.rsplit(';', 1)
+    rarity = PET_TIERS[int(tier)] if int(tier) < len(PET_TIERS) else ''
+    nums = (petnums.get(name) or {}).get(rarity.replace(' ', '_')) or {}
+    if not nums.get('1') or not nums.get('100'):
+        return None
+    out = {'tpl': lore,
+           'n': {lv: {'s': nums[lv].get('statNums', {}), 'o': nums[lv].get('otherNums', [])} for lv in ('1', '100')}}
+    if nums.get('stats_levelling_curve'):   # "101:200:1": stats go from the level 1 to the level 100 numbers over levels 101-200
+        out['curve'] = nums['stats_levelling_curve']
+    return out
+
+
 def group_for(item_id, d, rarity, kind):
     """The browse shelf an item goes on."""
     k = kind.upper()
@@ -76,7 +98,7 @@ def group_for(item_id, d, rarity, kind):
         return 'book'
     if re.search(r'_GENERATOR_\d+$', item_id):
         return 'minion'
-    if k in ('PET',) or (';' in item_id and re.match(r'.*;[0-5]$', item_id) and 'Pet' in ' '.join(d.get('lore', [])[:1])):
+    if is_pet(item_id, d):
         return 'pet'
     if 'COSMETIC' in k or 'SKIN' in item_id or k == 'DYE':
         return 'cosmetic'
@@ -104,7 +126,7 @@ def fill_pet(lore, item_id, petnums):
         rarity = PET_TIERS[int(tier)]
     except (ValueError, IndexError):
         return lore
-    nums = (petnums.get(name) or {}).get(rarity, {}).get('100')
+    nums = (petnums.get(name) or {}).get(rarity.replace(' ', '_'), {}).get('100')
     if not nums:
         return lore
     stats, other = nums.get('statNums', {}), nums.get('otherNums', [])
@@ -161,8 +183,12 @@ def main():
         rm = RARITY_RE.match(last)
         rarity, kind = (rm.group(1), rm.group(2).strip()) if rm else ('', '')
         group = group_for(iid, d, rarity, kind)
+        pet = None
         if group == 'pet':
+            pet = pet_extra(lore, iid, petnums)
             lore = fill_pet(lore, iid, petnums)
+            if not rarity:   # Bingo's tooltip doesn't end in a rarity line
+                rarity, kind = PET_TIERS[int(iid.rsplit(';', 1)[1])], 'Pet'
         # Enchanted books are all called "Enchanted Book": use the enchant line instead.
         if group == 'book':
             for line in lore:
@@ -179,6 +205,8 @@ def main():
                 row.append(h)
         index.append(row)
         entry = {'lore': lore}
+        if pet:
+            entry['pet'] = pet
         wiki = [u for u in d.get('info') or [] if isinstance(u, str) and u.startswith('http')]
         if wiki:
             entry['wiki'] = wiki
@@ -198,6 +226,14 @@ def main():
     for i, b in enumerate(buckets):
         with open(os.path.join(out, 'lore', '%02d.json' % i), 'w', encoding='utf-8') as f:
             json.dump(b, f, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
+    # Pet levelling (XP per level, rarity offsets, Golden/Jade/Rose Dragon to 200, Bingo's flat curve) for the level slider.
+    try:
+        pc = repo.constant('pets.json')
+        with open(os.path.join(out, 'pets.json'), 'w', encoding='utf-8') as f:
+            json.dump({'levels': pc['pet_levels'], 'offset': pc['pet_rarity_offset'], 'custom': pc.get('custom_pet_leveling', {})},
+                      f, separators=(',', ':'))
+    except Exception as e:
+        print('codex: no pet levelling (%s)' % e)
     print('codex: %d entries, %d lore files -> %s' % (len(index), BUCKETS, out))
 
 
