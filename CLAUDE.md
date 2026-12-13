@@ -1,0 +1,97 @@
+# hypixel.aceclan.lol: overview for Claude
+
+Read this first. It says what every page, data file and script does and how the site ties to the mod and the clan
+PC, so you can answer "what does X do" or find the code to change without reading the repo. `README.md` has the
+longer notes (how each data file is refreshed, mod release steps).
+
+**Keep it current:** any PR that adds, moves or removes a page, data file, script or shared file, or changes how the
+site talks to the mod or the PC, updates this file in the same PR.
+
+## What the site is
+
+ACE Clan's Hypixel SkyBlock tools + the download home of the Ace Clan Fabric mod. Static GitHub Pages, no build
+step. Each tool is a folder with `index.html` + `app.js` (most logic in `app.js`). The PC's auto deploy pulls `main`;
+GitHub Pages serves it, so merges go live by themselves. Run locally: `python -m http.server 8767`; tool pages
+redirect home unless logged in, so set `localStorage['ace-hypixel.skiplogin']='1'` when testing.
+
+Not in this repo: the **mod source** (Java, Fabric) is on the PC in `G:\hypixel skyblock\melody-harp-helper`
+(local git), and **Jerry** (`G:\Discord`) serves `jerry.aceclan.lol/mc/...`: the Hypixel key relay
+(`/mc/hypixel/...`, `hypixel_proxy.py`), mod/site settings sync (`/mc/sync`) and the drop tracker
+(`/mc/drops-public`, `mc_tracker.py`).
+
+Person's rule: mod features must also go on this site.
+
+## Five sections (`shared/nav.js` `SECTIONS`)
+
+Page addresses never move (the mod links to them). New tool: add it to `SECTIONS` and to the home page section.
+
+| Section | Folder | What it is |
+| --- | --- | --- |
+| Codex | `codex/` | ACE Codex: a page per item/NPC/mob (`#ITEM_ID` or `?item=`): tooltip, every way to get it, uses, reforges, live Bazaar/BIN/NPC prices, cheapest recipe, price history, Add to craft plan. Reads `data/recipes.json`, `data/codex/` |
+| Planners | `ironman/` | Craft Planner: any item down to raw materials (`?item=ID&qty=N`), syncs with the mod. Shared maths `shared/craft.js` |
+| | `minions/` | Minion Planner: output/day, storage fill, upgrade costs (`calc.js`, `data/minion_calc.json`) |
+| | `forge/` | Forge Queue Planner (`data/forge.json`, `shared/craft.js`) |
+| | `hotm/`, `hotf/` | Heart of the Mountain / Forest planners (`shared/tree.js`, `gear.js` stat panels, `data/hotm.json`/`hotf.json`); HotM syncs with the mod |
+| | `greenhouse/` | Greenhouse Planner + Auto-planner (`autoPlan` in `app.js`; crop/mutation facts hand-copied from the wiki in `data.js`) |
+| | `garden/` | Garden Layout Designer: edits the mod's `aceclan_garden.json` through sync |
+| | `shards/` | Attribute Shards: tracker + fusion solver (`solver.js`, also run by Node tests; mod's FusionHelper mirrors it). `data/shards.json`, `fusion.json` |
+| | `uniques/` | Unique Minions: crafts, slots, cheapest next tiers |
+| My profile | `progress/` | What to Get Next: gear ladders per skill (`data/progress.json`) |
+| | `max/` | Max a Stat: every upgrade for a stat or setup (`data/max/*.json`, `shared/max_engine.js`; mod has a Java copy) |
+| | `talismans/` | Talisman Tracker: Magical Power, missing accessories, budget (`engine.js`; `data/accessories.json`, `accessory_sources.json`, `powers.json`) |
+| | `museum/` | Museum Tracker (`data/museum.json`) |
+| | `visitors/` | Garden Visitors: live requests from the garden API, logbook, milestones (`data/visitors.json`) |
+| Live | `events/` | Event Timers from the SkyBlock calendar |
+| | `mayor/` | Mayor, minister and election votes (public Hypixel API) |
+| | `drops/` | Drop Trackers: live sessions from the PC's tracker (`/mc/drops-public`) |
+| | `map/` | Clan Map: island pictures (`img/`, SkyGuide), places (`islands.js`), Find the way routes (`route.js`, `?to=NPC`) using `data/island_graphs.json` + `data/npcs.json` (same as the mod's `/jerry path`) |
+| Mod | `mod/` | Mod download page + jars, `latest.json` (read by the mod's update check and aceclan.lol/download), `changelog.json` |
+
+`index.html` is the home page with the five sections.
+
+## Shared code (`shared/`)
+
+- `sb.js`: helpers for every page: SkyBlock calendar, formatting, login (Minecraft name), Hypixel API calls through
+  Jerry's key relay (`config.js` key is only a fallback), lore glyph -> symbol mapping. Pages load `sb.js?v=<date>`:
+  bump the date on every page when it changes.
+- `nav.js`: the five sections bar. `sync.js`: ModSync, link code login, pull/push synced mod files (`/mc/sync`).
+- `craft.js`: recipe breakdown for Craft + Forge planners. `tree.js`: HotM/HotF tree view. `max_engine.js`: Max a Stat evaluator.
+- `site.css`: shared look. `fonts/`: incl. `ace-symbols.woff2` for lore symbols.
+- `config.js` (root): site settings and the public fallback Hypixel key.
+
+## Data (`data/`) and scripts (`scripts/`)
+
+Most data is built from the NotEnoughUpdates item repo (NEU), the Hypixel items API or the community wiki
+(hypixelskyblock.minecraft.wiki; the official wiki closed). Rebuild with the matching script (`python -I scripts/<x>.py`):
+
+| Data | Script | Used by |
+| --- | --- | --- |
+| `recipes.json` | `extract_recipes.py` (shared with the mod; keep the schema additive) | Codex, mod item viewer |
+| `codex/index.json`, `codex/lore/*.json`, `codex/wiki.json` | `extract_codex.py`; wiki.json copied from project files | Codex |
+| `lore.json` | `extract_lore.py` | mod Codex tooltips |
+| `minions.json`, `forge.json` | `extract_neu.py` | minions, forge |
+| `minion_calc.json` | `extract_minion_calc.py` | minions, uniques |
+| `shards.json`, `fusion.json` | `extract_shards.py` (SkyShards, MIT) | shards |
+| `accessories.json`, `powers.json` | `extract_accessories.py`, `extract_powers.py` | talismans |
+| `museum.json` | `extract_museum.py` | museum |
+| `pets.json` | `extract_pets.py` | HotM gear panel |
+| `hotm.json`, `hotf.json` | `extract_trees.py` | hotm, hotf |
+| `progress.json` | `extract_progress.py` | progress |
+| `visitors.json` | `extract_visitors.py` | visitors |
+| `max/*.json` | `build_max_farming.py`, `max_mining.py`, `check_max.py` (format: `data/max/README.md`) | max |
+| `island_graphs.json`, `npcs.json` | `convert_island_graphs.py` (SkyHanni, MIT) | map, Codex NPC pages |
+
+Other scripts: `fetch_icons.py` (item icons into `icons/`, ~42 MB), `pet_icons.py`, `clear_icon_bg.py`,
+`build_changelog.py` (rebuilds `mod/changelog.json`). Node tests: `test_max_engine.js`, `test_mp_engine.js`,
+`test_shard_solver.js` (`node scripts/<file>`); fixtures in `scripts/fixtures/`.
+
+## New mod version
+
+Copy the jar into `mod/`, update `mod/latest.json` (version, file, sha256, notes), run
+`python scripts/build_changelog.py`. Publishing a mod version needs the person's OK unless they pre-approved it.
+
+## Rules to keep
+
+- Never move page URLs. Never commit a NEU repo zip (gitignored).
+- Prices: Bazaar (public Hypixel API), lowest BIN `lb.tricked.pro`, history `sky.coflnet.com`. The cloud can't
+  reach those or `jerry.aceclan.lol`; test live data through the PC's browser.
