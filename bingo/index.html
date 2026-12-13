@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-nologin>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bingo Helper · ACE Hypixel</title>
+  <meta name="description" content="Hypixel SkyBlock Bingo helper: this month's card, what you've done on your Bingo profile, how hard each goal is and the quickest order to finish the rest.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/site.css?v=20261211a">
+  <link rel="stylesheet" href="bingo.css?v=20261213a">
+</head>
+<body>
+  <div class="sitebar">
+    <div class="wrap sitebar-inner">
+      <a class="ace" href="../">ACE<span>.</span> <small>Hypixel</small></a>
+      <nav><a href="../">All tools</a></nav>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="page-head">
+      <div>
+        <h2>Bingo Helper <span id="mode" class="badge" hidden></span></h2>
+        <p id="eventName">This month's Bingo card, what you've done, and the quickest way to finish the rest.</p>
+      </div>
+      <div class="clock">
+        <div class="k" id="clockK">Bingo</div>
+        <div class="v" id="clockV">–</div>
+        <div class="hint" id="clockHint"></div>
+      </div>
+    </div>
+
+    <form id="who" class="profile-bar bingo-who" autocomplete="off">
+      <span id="whoMsg" class="pb-msg">Loading the card…</span>
+      <input id="whoName" type="search" placeholder="Any player's name" aria-label="Minecraft name" spellcheck="false">
+      <button class="btn ghost small" type="submit">Show card</button>
+      <button class="btn ghost small" type="button" id="whoRefresh" hidden>Refresh</button>
+    </form>
+
+    <div id="stats" class="stats"></div>
+
+    <div class="bingo-layout">
+      <section>
+        <div id="card" class="bcard" aria-label="Bingo card"></div>
+        <p class="hint">Tap a goal for how to do it. Dots = how hard Hypixel rates it (1 to 5, from the wiki). Each row and column pays 5 points, the ↗ diagonal 10, and the ↘ Community diagonal 5 once every Community Goal reaches Tier I.</p>
+        <div id="detail" class="bdetail" hidden></div>
+      </section>
+      <section>
+        <h3 class="section-h">Quickest way to finish</h3>
+        <div id="quick"></div>
+        <ol id="plan" class="bplan"></ol>
+      </section>
+    </div>
+
+    <h3 class="section-h" id="histH" hidden>Your past Bingo events</h3>
+    <div id="hist"></div>
+  </main>
+
+  <footer class="wrap foot">Card from the Hypixel API. Goal difficulty and groups from the <a href="https://hypixelskyblock.minecraft.wiki/w/Bingo/Tasks" target="_blank" rel="noopener">Hypixel SkyBlock Wiki</a> (CC BY-NC-SA 3.0), tips from the <a href="https://github.com/hannibal002/SkyHanni-REPO" target="_blank" rel="noopener">SkyHanni repo</a> (MIT). Your progress comes from your Bingo profile through the clan PC, a few minutes behind the game. Not affiliated with Hypixel or Mojang.</footer>
+  <script src="../config.js"></script>
+  <script src="../shared/sb.js?v=20261211a"></script>
+  <script src="engine.js?v=20261213a"></script>
+  <script src="app.js?v=20261213a"></script>
+<script src="../shared/nav.js?v=20261213c"></script>
+</body>
+</html>

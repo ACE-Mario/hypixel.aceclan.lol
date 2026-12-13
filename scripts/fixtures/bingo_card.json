@@ -1,0 +1,254 @@
+{
+ "_about": "Dec 2026 Bingo card rebuilt from the wiki (Bingo/Events/2026) in the shape of /v2/resources/skyblock/bingo; community progress is made up. For scripts/test_bingo_engine.js and local page tests.",
+ "card": {
+  "success": true,
+  "lastUpdated": 1765000000000,
+  "id": 61,
+  "name": "December 2026",
+  "start": 1764547200000,
+  "end": 1765152000000,
+  "modifier": "NORMAL",
+  "goals": [
+   {
+    "id": "goblin_slayer",
+    "name": "Goblin Slayer",
+    "lore": "\u00a77Kill \u00a7a400k Goblins\u00a77.",
+    "fullLore": [
+     "\u00a77Kill \u00a7a400k Goblins\u00a77."
+    ],
+    "tiers": [
+     400000,
+     800000,
+     1200000,
+     1600000,
+     2000000
+    ],
+    "progress": 520000
+   },
+   {
+    "id": "a_real_head_scratcher",
+    "name": "A Real Head Scratcher",
+    "lore": "\u00a77Complete \u00a76Puzzler\u00a77's quest",
+    "fullLore": [
+     "\u00a77Complete \u00a76Puzzler\u00a77's quest"
+    ]
+   },
+   {
+    "id": "bone_collector",
+    "name": "Bone Collector",
+    "lore": "\u00a77Reach \u00a7a60,000 \u00a77Bone Collection.",
+    "fullLore": [
+     "\u00a77Reach \u00a7a60,000 \u00a77Bone Collection."
+    ]
+   },
+   {
+    "id": "podium_position",
+    "name": "Podium Position",
+    "lore": "\u00a77Obtain a \u00a7cBronze\u00a77 or higher \u00a7cMedal\u00a77 in \u00a77Jacob's Farming Contest.",
+    "fullLore": [
+     "\u00a77Obtain a \u00a7cBronze\u00a77 or higher \u00a7cMedal\u00a77 in \u00a77Jacob's Farming Contest."
+    ]
+   },
+   {
+    "id": "fashionable",
+    "name": "Fashionable",
+    "lore": "\u00a77Wear \u00a7e18 \u00a77unique Armor Sets.",
+    "fullLore": [
+     "\u00a77Wear \u00a7e18 \u00a77unique Armor Sets."
+    ]
+   },
+   {
+    "id": "minion_machine",
+    "name": "Minion Machine",
+    "lore": "\u00a77Obtain \u00a7a25 \u00a77unique Minions.",
+    "fullLore": [
+     "\u00a77Obtain \u00a7a25 \u00a77unique Minions."
+    ]
+   },
+   {
+    "id": "lucky_looter",
+    "name": "Lucky Looter",
+    "lore": "\u00a77Loot \u00a7e50k \u00a77drops with a chance of \u00a7e1% \u00a77or lower.",
+    "fullLore": [
+     "\u00a77Loot \u00a7e50k \u00a77drops with a chance of \u00a7e1% \u00a77or lower."
+    ],
+    "tiers": [
+     50000,
+     100000,
+     150000,
+     200000,
+     250000
+    ],
+    "progress": 65000
+   },
+   {
+    "id": "i_am_speed",
+    "name": "I Am Speed",
+    "lore": "\u00a77Reach \u00a7f250 \u00a7f\ue022 Speed\u00a77.",
+    "fullLore": [
+     "\u00a77Reach \u00a7f250 \u00a7f\ue022 Speed\u00a77."
+    ]
+   },
+   {
+    "id": "friend_of_the_seas",
+    "name": "Friend Of The Seas",
+    "lore": "\u00a77Equip a \u00a7fCommon \u00a77or higher tiered \u00a7fDolphin Pet\u00a77.",
+    "fullLore": [
+     "\u00a77Equip a \u00a7fCommon \u00a77or higher tiered \u00a7fDolphin Pet\u00a77."
+    ]
+   },
+   {
+    "id": "diamond_collector",
+    "name": "Diamond Collector",
+    "lore": "\u00a77Reach \u00a7a40,000 \u00a77Diamond Collection.",
+    "fullLore": [
+     "\u00a77Reach \u00a7a40,000 \u00a77Diamond Collection."
+    ]
+   },
+   {
+    "id": "cheetah",
+    "name": "Cheetah",
+    "lore": "\u00a77Obtain a \u00a75Cheetah Talisman\u00a77.",
+    "fullLore": [
+     "\u00a77Obtain a \u00a75Cheetah Talisman\u00a77."
+    ]
+   },
+   {
+    "id": "petsitter",
+    "name": "Petsitter",
+    "lore": "\u00a77Upgrade a pet with \u00a7bKat\u00a77.",
+    "fullLore": [
+     "\u00a77Upgrade a pet with \u00a7bKat\u00a77."
+    ]
+   },
+   {
+    "id": "scarf_offensive",
+    "name": "Scarf Offensive",
+    "lore": "\u00a77Defeat \u00a7cScarf \u00a7a800 \u00a77times.",
+    "fullLore": [
+     "\u00a77Defeat \u00a7cScarf \u00a7a800 \u00a77times."
+    ],
+    "tiers": [
+     800,
+     1600,
+     2400,
+     3200,
+     4000
+    ],
+    "progress": 1040
+   },
+   {
+    "id": "amber_crystal",
+    "name": "Amber Crystal",
+    "lore": "\u00a77Obtain an \u00a76Amber Crystal \u00a77in the \u00a75Crystal Hollows\u00a77.",
+    "fullLore": [
+     "\u00a77Obtain an \u00a76Amber Crystal \u00a77in the \u00a75Crystal Hollows\u00a77."
+    ]
+   },
+   {
+    "id": "miner",
+    "name": "Miner",
+    "lore": "\u00a77Obtain level \u00a7e5\u00a77 in the \u00a76Mining \u00a77Skill.",
+    "fullLore": [
+     "\u00a77Obtain level \u00a7e5\u00a77 in the \u00a76Mining \u00a77Skill."
+    ]
+   },
+   {
+    "id": "healthy",
+    "name": "Healthy",
+    "lore": "\u00a77Reach \u00a7c500 \u00a7c\ue010 Health\u00a77.",
+    "fullLore": [
+     "\u00a77Reach \u00a7c500 \u00a7c\ue010 Health\u00a77."
+    ]
+   },
+   {
+    "id": "skill_average",
+    "name": "Skill Average",
+    "lore": "\u00a77Reach a non-cosmetic Skill Average \u00a77of \u00a7a14\u00a77.",
+    "fullLore": [
+     "\u00a77Reach a non-cosmetic Skill Average \u00a77of \u00a7a14\u00a77."
+    ]
+   },
+   {
+    "id": "commission_master",
+    "name": "Commission Master",
+    "lore": "\u00a77Complete \u00a7e8 Commissions\u00a77 in the \u00a72Dwarven Mines\u00a77, \u00a75Crystal Hollows\u00a77, or \u00a7bGlacite Tunnels\u00a77.",
+    "fullLore": [
+     "\u00a77Complete \u00a7e8 Commissions\u00a77 in the \u00a72Dwarven Mines\u00a77, \u00a75Crystal Hollows\u00a77, or \u00a7bGlacite Tunnels\u00a77."
+    ]
+   },
+   {
+    "id": "enderman_slayer",
+    "name": "Enderman Slayer",
+    "lore": "\u00a77Kill \u00a7a500k Endermen\u00a77.",
+    "fullLore": [
+     "\u00a77Kill \u00a7a500k Endermen\u00a77."
+    ],
+    "tiers": [
+     500000,
+     1000000,
+     1500000,
+     2000000,
+     2500000
+    ],
+    "progress": 650000
+   },
+   {
+    "id": "dirty_reforger",
+    "name": "Dirty Reforger",
+    "lore": "\u00a77Apply the \u00a79Dirty \u00a77reforge to an item.",
+    "fullLore": [
+     "\u00a77Apply the \u00a79Dirty \u00a77reforge to an item."
+    ]
+   },
+   {
+    "id": "bedazzled",
+    "name": "Bedazzled",
+    "lore": "\u00a77Equip \u00a7a17 \u00a77unique Accessories.",
+    "fullLore": [
+     "\u00a77Equip \u00a7a17 \u00a77unique Accessories."
+    ]
+   },
+   {
+    "id": "mushroom_collector",
+    "name": "Mushroom Collector",
+    "lore": "\u00a77Reach \u00a7a40,000 \u00a77Mushroom Collection.",
+    "fullLore": [
+     "\u00a77Reach \u00a7a40,000 \u00a77Mushroom Collection."
+    ]
+   },
+   {
+    "id": "fisherman",
+    "name": "Fisherman",
+    "lore": "\u00a77Wear \u00a7a4 pieces \u00a77of the \u00a7aAngler Armor \u00a7aSet\u00a77.",
+    "fullLore": [
+     "\u00a77Wear \u00a7a4 pieces \u00a77of the \u00a7aAngler Armor \u00a7aSet\u00a77."
+    ]
+   },
+   {
+    "id": "divan_s_chance",
+    "name": "Divan's Chance",
+    "lore": "\u00a77Place all 5 crystals in the Nucleus in \u00a77the \u00a7dCrystal Hollows\u00a77.",
+    "fullLore": [
+     "\u00a77Place all 5 crystals in the Nucleus in \u00a77the \u00a7dCrystal Hollows\u00a77."
+    ]
+   },
+   {
+    "id": "hunter",
+    "name": "Hunter",
+    "lore": "\u00a77Collect \u00a7620k Pelts\u00a77.",
+    "fullLore": [
+     "\u00a77Collect \u00a7620k Pelts\u00a77."
+    ],
+    "tiers": [
+     620000,
+     1240000,
+     1860000,
+     2480000,
+     3100000
+    ],
+    "progress": 806000
+   }
+  ]
+ }
+}
