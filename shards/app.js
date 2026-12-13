@@ -630,6 +630,9 @@ function levelFromStacks(rarity, n) {
 function applyProfile(d, fresh) {
   const m = d.member;
   const stacks = (m.attributes && m.attributes.stacks) || {};
+  // The API keys attributes by NEU's ATTRIBUTE_SHARD_<KEY> id in lower case (shards.json "key"), not by the
+  // ability name: Bogged's Creature Fisher is "hunter". The ability name stays as a fallback.
+  const byKey = new Map(data.shards.filter(s => s.key).map(s => [s.key, s]));
   const byAbility = new Map(data.shards.map(s => [norm(s.ability), s]));
   // Ironman and Stranded profiles can't use the Bazaar: plan with time only (unless you changed it by hand)
   const gm = d.profile && d.profile.game_mode;
@@ -644,7 +647,7 @@ function applyProfile(d, fresh) {
   let n = 0, bonus = 0;
   const levels = {};
   for (const [k, v] of Object.entries(stacks)) {
-    const s = byAbility.get(norm(k));
+    const s = byKey.get(String(k).toLowerCase()) || byAbility.get(norm(k));
     if (!s || !(v > 0)) continue;
     levels[s.code] = levelFromStacks(s.rarity, v);
   }
