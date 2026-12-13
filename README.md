@@ -66,7 +66,7 @@ ACE Clan's Hypixel SkyBlock tools. This is a separate site from the main clan si
   `mod/index.html` is only a fallback for when latest.json can't load.
 - `config.js`: site settings. It must never hold the Hypixel API key (this repo is public). To change the key,
   run `Launchers\Update Hypixel key.bat` on the clan PC, which writes G:\Discord\data\hypixel_key.txt only.
-- `shared/`: the shared stylesheet (`site.css`), helpers (`sb.js`: SkyBlock calendar, formatting, login, Hypixel
+- `shared/`: the shared ACE look (`ace.css` + `fonts/`: same "matte game night" tokens and fonts as games.aceclan.lol and aceclan.lol; load it before `site.css` and use its tokens, no gloss or neon glows), the shared stylesheet (`site.css`), helpers (`sb.js`: SkyBlock calendar, formatting, login, Hypixel
   API calls) and the skill-tree view used by HotM and HotF (`tree.js`). Every page loads `sb.js?v=<date>`: bump
   that date in all the pages when `sb.js` changes, so browsers don't keep the old copy.
 - `icons/`: item icons for the Ironman planner's picture tree, plus `index.json` listing them.

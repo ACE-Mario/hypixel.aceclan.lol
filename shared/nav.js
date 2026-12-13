@@ -39,17 +39,17 @@
   }
   const css = document.createElement('style');
   css.textContent = `
-    .sec-links { display: inline-flex; gap: 16px; flex-wrap: wrap; align-items: center; }
-    .sec-links a { color: #9ca3af; text-decoration: none; font-weight: 600; font-size: .85rem; letter-spacing: 1px; text-transform: uppercase; padding: 2px 0; border-bottom: 2px solid transparent; }
-    .sec-links a:hover { color: #e8e8e8; }
-    .sec-links a.on { color: #e8e8e8; border-bottom-color: #a78bfa; }
+    .sec-links { display: inline-flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+    .sec-links a { color: var(--muted); text-decoration: none; font: 700 .92rem/1 var(--display); letter-spacing: 1.5px; text-transform: uppercase; padding: 9px 12px; border-radius: var(--r-sm, 8px); }
+    .sec-links a:hover { color: var(--text); background: rgba(255, 255, 255, .04); }
+    .sec-links a.on { color: var(--text); background: rgba(255, 255, 255, .06); }
     .sitebar nav, .nav nav { flex-wrap: wrap; justify-content: flex-end; }
-    .sec-sub { background: #13161d; border-bottom: 1px solid #2b3040; font-size: .85rem; }
+    .sec-sub { background: var(--surface-1); border-bottom: 1px solid var(--line); font-size: .85rem; }
     .sec-sub .wrap { display: flex; gap: 6px 14px; flex-wrap: wrap; align-items: center; padding-top: 7px; padding-bottom: 7px; }
-    .sec-sub .sec-name { color: #6b7280; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; font-size: .75rem; }
-    .sec-sub a { color: #9ca3af; text-decoration: none; padding: 2px 8px; border-radius: 999px; }
-    .sec-sub a:hover { color: #e8e8e8; background: #20242f; }
-    .sec-sub a.on { color: #e8e8e8; background: #2a2440; }
+    .sec-sub .sec-name { color: var(--muted-2); font: 700 .78rem/1 var(--display); letter-spacing: 2.5px; text-transform: uppercase; }
+    .sec-sub a { color: var(--muted); text-decoration: none; padding: 2px 8px; border-radius: 999px; }
+    .sec-sub a:hover { color: var(--text); background: var(--surface-3); }
+    .sec-sub a.on { color: var(--text); background: var(--accent-soft); }
     @media (max-width: 640px) { .sitebar-inner, .nav { flex-wrap: wrap; } .sitebar nav, .nav nav { width: 100%; justify-content: flex-start; }
       .sec-links { gap: 12px; overflow-x: auto; flex-wrap: nowrap; } nav .sec-links a { font-size: .75rem; letter-spacing: .5px; white-space: nowrap; } }
   `;

@@ -5,26 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ironman Craft Planner · ACE Hypixel</title>
   <meta name="description" content="Plan any Hypixel SkyBlock item for an Ironman profile: full recipe breakdown, raw material checklist, forge times and collection requirements.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../shared/site.css?v=20261211a">
+  <link rel="stylesheet" href="../shared/ace.css?v=20261213a">
+  <link rel="stylesheet" href="../shared/site.css?v=20261213a">
   <style>
     .ingame { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 12px 0; padding: 10px 14px;
               background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
-    .ingame .grow { flex: 1; min-width: 200px; color: var(--muted, #9ca3af); font-size: 14px; }
+    .ingame .grow { flex: 1; min-width: 200px; color: var(--muted, var(--muted)); font-size: 14px; }
     .ingame b { color: var(--text); }
     .ingame code { background: var(--card2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; font-size: 13px; overflow-wrap: anywhere; }
-    .ingame .on { color: #3fbf7f; font-weight: 600; }
+    .ingame .on { color: var(--good); font-weight: 600; }
     .quick .grow { flex: 1; }
     .chip.coin { color: #f3d36b; border-color: #5b4a1c; background: #221d0e; }
     .chip.coin.warn { color: #ffb36b; border-color: #7a4a1c; }
     .chip.lock { color: #e88; border-color: #6a2b2b; background: #2a1414; }
-    .req-card.ok { border-color: #255a3c; } .req-card.ok h3 { color: #3fbf7f; }
+    .req-card.ok { border-color: #255a3c; } .req-card.ok h3 { color: var(--good); }
     .req-card.no { border-color: #6a2b2b; }
     .neg { color: #e06666; }
     .stat-note { grid-column: span 2; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 12px; padding: 4px 2px; }
-    .ing.src { color: var(--muted, #9ca3af); font-size: 12px; margin-top: 2px; }
+    .ing.src { color: var(--muted, var(--muted)); font-size: 12px; margin-top: 2px; }
   </style>
 </head>
 <body>
