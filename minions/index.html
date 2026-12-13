@@ -53,6 +53,15 @@
       <label class="field chk"><input type="checkbox" id="postcard"> Postcard (+5%)</label>
       <label class="field">Other speed % <input id="bonus" type="number" min="0" max="500" step="1" value="0" style="width:90px" title="Pets, events or anything else that boosts every minion"></label>
       <label class="field chk" title="Melon and Pumpkin minions harvest on every action, and Enchanted Eggs lay twice, while you're on your island"><input type="checkbox" id="afk"> I stay on my island</label>
+      <label class="field">Mayor perks
+        <select id="mayorMode" title="Cole's Prospection: Mining minions +25% speed. Derpy's TURBO MINIONS!!!: every minion makes twice as much.">
+          <option value="auto">Auto (who's in office now)</option>
+          <option value="none">None</option>
+          <option value="prospection">Cole: Prospection (+25% Mining minions)</option>
+          <option value="turbo">Derpy: TURBO MINIONS!!! (x2 output)</option>
+        </select>
+      </label>
+      <p class="hint" id="mayorNote" style="flex-basis:100%;margin:0"></p>
     </div>
 
     <nav class="tabs" role="tablist" style="margin-top:18px">
@@ -94,8 +103,9 @@
     recipes from the <a href="https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO" target="_blank" rel="noopener">NotEnoughUpdates repo</a>, live prices from the Hypixel API. Not affiliated with Hypixel or Mojang.</footer>
   <script src="../config.js"></script>
   <script src="../shared/sb.js?v=20261213a"></script>
-  <script src="calc.js?v=20261212a"></script>
-  <script src="app.js?v=20261212a"></script>
-<script src="../shared/nav.js?v=20261213t"></script>
+  <script src="../shared/mayor.js?v=20261213a"></script>
+  <script src="calc.js?v=20261213a"></script>
+  <script src="app.js?v=20261213a"></script>
+<script src="../shared/nav.js?v=20261213u"></script>
 </body>
 </html>
