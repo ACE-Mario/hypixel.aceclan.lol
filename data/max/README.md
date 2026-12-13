@@ -190,7 +190,11 @@ as missing.
 | `{"all": [ … ]}` | smallest value (each inner condition must pass its own `min`; `all` passes when every one does) | |
 
 Checked against a real profile (Dec 12): attribute shards are `member.attributes.stacks.<lower_case_id>` (shards
-owned, only listed once you have one); HotM/HotF nodes are `member.skill_tree.nodes.mining.<node>` /
+owned, only listed once you have one). The key is the Codex id `ATTRIBUTE_SHARD_<KEY>;1` in lower case, NOT the
+ability name: Creature Fisher (Bogged) is `hunter`, Sea Wisdom is `fishing_experience`, Hunter's Fang is
+`hunters_fangs`, Kat's Favorite is `kat_favorite` (check_max.py warns otherwise). Essence shop perks are
+`member.player_data.perks.<NEU essenceshops.json id>` (Eagle's Advantage is `eagle_advantage`); Kuudra runs are
+`member.nether_island_player_data.kuudra_completed_tiers.{none,hot,burning,fiery,infernal}`; HotM/HotF nodes are `member.skill_tree.nodes.mining.<node>` /
 `.foraging.<node>` (values are strings; the engine reads the player's **active** loadout slot for you); Garden crop
 upgrades are `garden.crop_upgrade_levels.<CROP>` (0 = left out); Booster Cookie is `member.profile.cookie_buff_active`;
 pet items held by pets use the `held` condition (`heldItem` is a string). There is no `member.player_stats.mining`.
@@ -236,3 +240,15 @@ XP": the fastest XP methods in order), using `kind: "level"` steps.
 - Don't add things that are removed from the game, or Rift-only stats unless the stat is a Rift stat.
 - Ironman wording: say where it comes from (craft from X, Y drop, Z shop for N copper), not "buy on AH".
 - Keep a file under ~300 KB. Don't touch other skills' files; ask in your thread if you need a new condition type.
+
+## Pictures and other names (Dec 13)
+
+`check_max.py --index` also writes `"icons"` into index.json: item id -> file in `icons/` for every id whose picture
+isn't simply `icons/<id>.png` (pets -> `PET_<TYPE>`, enchant books -> `ENCHANTED_BOOK`, attribute shards ->
+`SHARD_<NAME>`, `LOG-1` -> `LOG:1`). It warns about ids with no local picture; the page then tries
+sky.coflnet.com. Steps with no `icon` or `items` get a picture for their `kind` (level, perk, enchant...).
+
+Stat and skill `aliases` work everywhere: `/ace max crit dmg`, `/ace setup cata mage m7`,
+`/ace setup fishing sea creature chance`, and in URLs (`?stat=ff`, `?setup=rc`). Matching ignores case, spaces,
+dashes and underscores; after the skill, the longest run of words that names an option or a stat wins.
+
