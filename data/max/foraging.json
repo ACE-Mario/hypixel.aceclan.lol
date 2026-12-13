@@ -6242,7 +6242,7 @@
      "have": {
       "any": [
        {
-        "path": "member.attributes.stacks.helix_timber",
+        "path": "member.attributes.stacks.forest_felling",
         "min": 64
        },
        {

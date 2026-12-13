@@ -6,8 +6,8 @@ it with the normal scripts/extract_*.py builders, catches renamed items, checks 
   Sources                                    Rebuilds
   NotEnoughUpdates-REPO (git)                recipes, lore, Codex, minions, forge, pets, HotM/HotF, progress, shards
   Hypixel items list (api.hypixel.net)       museum, accessories, new item icons (+ official-name renames)
-  Community wiki (hypixelskyblock...wiki)    minion_calc (Module:Minion/Data), powers, visitors
-  SkyHanni-REPO (git)                        island_graphs, visitors (Garden.json)
+  Community wiki (hypixelskyblock...wiki)    minion_calc (Module:Minion/Data), powers, visitors, bingo
+  SkyHanni-REPO (git)                        island_graphs, visitors (Garden.json), bingo tips
   SkyShards (git)                            shards + fusion
 
 Renames: an item id that disappears while a near-identical one appears (MINE_MERCHANT_NPC -> MINING_MERCHANT_NPC,
@@ -17,7 +17,7 @@ ids in HAND_FILES below). A name change on the same id (Infinileap -> InfiniLeap
 fixed in Max a Stat step names and text.
 
 Hand-checked pages: Max a Stat files, greenhouse/data.js and data/codex/wiki.json were copied from wiki pages by
-hand. When one of those pages is edited the job can't rebuild them, so it lists them under "review" in
+hand (data/trophy.json too). When one of those pages is edited the job can't rebuild them, so it lists them under "review" in
 data/auto_update.json and the status file (nothing is changed).
 
 Checks before anything is published: every changed .json parses, no data file shrinks by more than SHRINK
@@ -80,6 +80,8 @@ GIT_SOURCES = {
                         'paths': ['constants/island_graphs'], 'clone': 'skyhanni'},
     'skyhanni_garden': {'url': 'https://github.com/hannibal002/SkyHanni-REPO.git', 'ref': 'main',
                         'paths': ['constants/Garden.json'], 'clone': 'skyhanni'},
+    'skyhanni_bingo': {'url': 'https://github.com/hannibal002/SkyHanni-REPO.git', 'ref': 'main',
+                       'paths': ['constants/Bingo.json'], 'clone': 'skyhanni'},
     'skyshards': {'url': 'https://github.com/Campionnn/SkyShards.git', 'ref': 'master',
                   'paths': ['public/fusion-data.json', 'public/rates.json', 'src/desc.json']},
 }
@@ -88,10 +90,12 @@ WIKI_SOURCES = {
     'wiki_minions': ['Module:Minion/Data'],
     'wiki_powers': ['Powers/List of Accessory Powers', 'Power Stones/List of Power Stones'],
     'wiki_visitors': ['Garden Visitors/List', 'The Garden/Visitor Milestones'],
+    'wiki_bingo': ['Bingo/Tasks'],
 }
 # wiki pages behind files copied by hand (review only): file -> pages. Max a Stat files add their own "sources".
 REVIEW_PAGES = {
     'greenhouse/data.js': ['Greenhouse', 'Mutations'],
+    'data/trophy.json': ['Trophy Fish/List', 'Trophy Frogs/List', 'Odger', 'Researcher Ribery'],
     'data/codex/wiki.json': ['Kuudra/Loot', 'Dungeon Reward Chest', 'Dark Auction', 'Mutations', 'Potions',
                              'Chocolate Factory'],
 }
@@ -106,7 +110,7 @@ STEPS = [
     {'id': 'recipes', 'srcs': ['neu'], 'script': 'extract_recipes.py', 'args': ['{neu}', '-', 'data/codex/wiki.json'],
      'out': ['data/recipes.json'], 'hand': ['data/codex/wiki.json']},
     {'id': 'lore', 'srcs': ['neu'], 'script': 'extract_lore.py', 'args': ['{neu}'], 'out': ['data/lore.json']},
-    {'id': 'codex', 'srcs': ['neu'], 'script': 'extract_codex.py', 'args': ['{neu}'], 'out': ['data/codex/index.json', 'data/codex/lore']},
+    {'id': 'codex', 'srcs': ['neu'], 'script': 'extract_codex.py', 'args': ['{neu}'], 'out': ['data/codex/index.json', 'data/codex/lore', 'data/codex/pets.json']},
     {'id': 'minions', 'srcs': ['neu'], 'script': 'extract_neu.py', 'args': ['{neu_zip}', 'data'],
      'out': ['data/minions.json', 'data/forge.json']},
     {'id': 'pets', 'srcs': ['neu'], 'script': 'extract_pets.py', 'args': ['{neu_zip}'], 'out': ['data/pets.json']},
@@ -117,6 +121,8 @@ STEPS = [
      'args': [], 'out': ['data/minion_calc.json']},
     {'id': 'visitors', 'srcs': ['wiki_visitors', 'skyhanni_garden'], 'after': ['recipes'], 'script': 'extract_visitors.py',
      'args': ['{skyhanni}'], 'out': ['data/visitors.json']},
+    {'id': 'bingo', 'srcs': ['wiki_bingo', 'skyhanni_bingo'], 'script': 'extract_bingo.py', 'args': [],
+     'out': ['data/bingo.json'], 'optional': True},
     {'id': 'powers', 'srcs': ['wiki_powers'], 'script': 'extract_powers.py', 'args': [], 'out': ['data/powers.json']},
     {'id': 'island_graphs', 'srcs': ['skyhanni_graphs'], 'script': 'convert_island_graphs.py',
      'args': ['{skyhanni}/constants/island_graphs', 'data/island_graphs.json', '{skyhanni_head}'], 'out': ['data/island_graphs.json']},
@@ -129,7 +135,8 @@ STEPS = [
     {'id': 'icons', 'srcs': ['neu', 'hypixel_items'], 'net': 'hypixel_items', 'script': 'fetch_icons.py',
      'args': ['{neu_zip}'], 'out': ['icons'], 'optional': True},
 ]
-NODE_TESTS = ['scripts/test_max_engine.js', 'scripts/test_mp_engine.js', 'scripts/test_shard_solver.js']
+NODE_TESTS = ['scripts/test_max_engine.js', 'scripts/test_mp_engine.js', 'scripts/test_shard_solver.js',
+              'scripts/test_bingo_engine.js']
 RENAMES_FILE = 'data/renames.json'
 STATUS_FILE = 'data/auto_update.json'
 

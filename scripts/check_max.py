@@ -49,6 +49,74 @@ def known_ids():
     return ids
 
 
+def icon_file(i):
+    """Must match iconFile() in codex/app.js (and fetch_icons.py)."""
+    return re.sub(r'[^A-Za-z0-9_]', lambda m: '-%d-' % ord(m.group(0)), i) + '.png'
+
+
+def icon_resolver():
+    """id -> file in icons/ (or None). Same idea as iconURL() in codex/app.js: pets use PET_<TYPE>, enchant books the
+    book, attribute shards their SHARD_<NAME> picture, variants (LOG-1, POTION_X;3) their base item."""
+    try:
+        with open(os.path.join(ROOT, 'icons', 'index.json'), encoding='utf-8') as f:
+            have = set(json.load(f))
+    except (OSError, ValueError):
+        have = {f for f in os.listdir(os.path.join(ROOT, 'icons')) if f.endswith('.png')}
+    rows = {}
+    try:
+        with open(os.path.join(ROOT, 'data', 'codex', 'index.json'), encoding='utf-8') as f:
+            rows = {r[0]: r for r in json.load(f)['items']}
+    except (OSError, ValueError, KeyError):
+        pass
+
+    def resolve(i):
+        r = rows.get(i)
+        group = r[5] if r and len(r) > 5 else ''
+        cands = []
+        if i.startswith('ATTRIBUTE_SHARD_') and r:
+            cands.append('SHARD_' + re.sub(r'\W+', '_', re.sub(r'\s*Shard$', '', r[1])).upper().strip('_'))
+        if group == 'pet' and not i.startswith('POTION_') or i.startswith('PET_'):
+            cands.append(i if i.startswith('PET_') else 'PET_' + i.split(';')[0])
+        if group == 'book':
+            cands.append('ENCHANTED_BOOK')
+        cands.append(i)
+        m = re.match(r'^(.+)-(\d+)$', i)
+        if m:
+            cands += [m[1] + ':' + m[2], m[1]]
+        if ';' in i:
+            cands.append(i.split(';')[0])
+        if i.startswith('POTION_'):
+            cands.append('POTION')
+        if i.startswith('ATTRIBUTE_SHARD_'):
+            cands.append('ATTRIBUTE_SHARD')
+        for c in cands:
+            if icon_file(c) in have:
+                return icon_file(c)
+        return None
+    return resolve
+
+
+def used_icons(d):
+    """Every item id the max/ page draws a picture for in one data file."""
+    out = set()
+
+    def walk(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k == 'icon' and isinstance(v, str) and v:
+                    out.add(v)
+                elif k == 'items' and isinstance(v, list):
+                    out.update(x for x in v if isinstance(x, str) and x)
+                elif k == 'items' and isinstance(v, dict):
+                    out.update(x for x in v if x)
+                walk(v)
+        elif isinstance(o, list):
+            for x in o:
+                walk(x)
+    walk(d)
+    return out
+
+
 class Checker:
     def __init__(self, ids):
         self.ids = ids
@@ -80,6 +148,13 @@ class Checker:
             for j, x in enumerate(c[k]):
                 self.cond(f'{where}.{k}[{j}]', x, numeric)
             return
+        p = c.get('path')
+        if isinstance(p, str) and p.startswith('member.attributes.stacks.') and self.ids is not None:
+            # The API keys attributes by the Codex id (ATTRIBUTE_SHARD_<KEY>;1), lower case: Bogged's Creature
+            # Fisher is "hunter", Viper's Hunter's Fang is "hunters_fangs". Ability names are often different.
+            key = p.split('.')[3]
+            if key != key.lower() or f'ATTRIBUTE_SHARD_{key.upper()};1' not in self.ids:
+                self.warn(where, f'{p}: attribute keys are the lower-case Codex id (ATTRIBUTE_SHARD_<KEY>;1), not the ability name')
         if 'held' in c:
             if not isinstance(c['held'], list) or not c['held']:
                 return self.err(where, 'held must be a non-empty list of pet item ids')
@@ -122,6 +197,12 @@ class Checker:
             p = c['path']
             if not isinstance(p, str) or p.split('.')[0] not in {'member', 'profile', 'garden', 'museum'}:
                 self.err(where, 'path must start with member., profile., garden. or museum.')
+        elif 'mayor' in c:
+            if numeric:
+                self.err(where, 'mayor can\'t give a level (levels.now)')
+            m = c['mayor']
+            if not isinstance(m, list) or not m or not all(isinstance(x, str) and x for x in m):
+                self.err(where, 'mayor needs a list of perk names, e.g. ["Luck of the Sea 2.0"]')
         elif 'manual' in c:
             if numeric:
                 self.err(where, 'manual can\'t give a level (levels.now): use a path, or any [path, manual]')
@@ -387,6 +468,17 @@ def main(argv):
                     'steps': len(s.get('steps') or []),
                     'total': sum(x.get('gain', 0) for x in s.get('steps') or []),
                 }.items() if v is not None})
+        # Pictures: only ids whose file isn't simply icons/<id>.png are listed (pets, books, shards, variants).
+        resolve, icons, no_icon = icon_resolver(), {}, []
+        for i in sorted(set().union(*(used_icons(d) for d in loaded.values()))):
+            f = resolve(i)
+            if f is None:
+                no_icon.append(i)
+            elif f != icon_file(i):
+                icons[i] = f
+        idx['icons'] = icons
+        for i in no_icon:
+            print(f'warning: no picture in icons/ for {i} (the page falls back to sky.coflnet.com)')
         with open(os.path.join(MAX, 'index.json'), 'w', encoding='utf-8') as f:
             json.dump(idx, f, ensure_ascii=False, separators=(',', ':'))
             f.write('\n')

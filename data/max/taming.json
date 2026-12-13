@@ -46,7 +46,7 @@
     "levels": {
      "max": 64,
      "now": {
-      "path": "member.attributes.stacks.kats_favorite"
+      "path": "member.attributes.stacks.kat_favorite"
      },
      "gain": 0
     },
@@ -1037,7 +1037,9 @@
      "gain": 25,
      "source": "other",
      "have": {
-      "manual": "Diana is Mayor or Minister with Frenzied Growth"
+      "mayor": [
+       "Frenzied Growth"
+      ]
      },
      "ironman": "Vote Diana in. Plan big pet levelling for her term.",
      "wiki": "https://hypixelskyblock.minecraft.wiki/w/Diana"
@@ -1455,7 +1457,9 @@
      "gain_text": "+10% and 3 Exp Share slots while she's in office",
      "source": "other",
      "have": {
-      "manual": "Diana is in office with Sharing is Caring"
+      "mayor": [
+       "Sharing is Caring"
+      ]
      },
      "ironman": "Vote Diana in.",
      "wiki": "https://hypixelskyblock.minecraft.wiki/w/Diana"

@@ -1070,7 +1070,7 @@
      "have": {
       "any": [
        {
-        "path": "member.attributes.stacks.creature_fisher",
+        "path": "member.attributes.stacks.hunter",
         "min": 96
        },
        {
@@ -1901,12 +1901,12 @@
      "gain_text": "+20% of boostable SCC with 5 bobbers nearby (about +20)"
     },
     {
-     "id": "marina",
-     "name": "Mayor Marina",
+     "id": "marina_luck_of_the_sea",
+     "name": "Marina's Luck of the Sea 2.0 perk",
      "kind": "other",
      "phase": "End",
      "have": {
-      "manual": "Marina is mayor (or a minister with the perk)"
+      "mayor": ["Luck of the Sea 2.0"]
      },
      "source": "event",
      "ironman": "Election: vote Marina (Luck of the Sea 2.0, Double Trouble, Fishing XP Buff).",
@@ -5689,7 +5689,7 @@
      "have": {
       "any": [
        {
-        "path": "member.attributes.stacks.bayou_hook",
+        "path": "member.attributes.stacks.bayou_biter",
         "min": 24
        },
        {
@@ -5791,7 +5791,7 @@
      "have": {
       "any": [
        {
-        "path": "member.attributes.stacks.crimson_hook",
+        "path": "member.attributes.stacks.double_hook",
         "min": 24
        },
        {
@@ -5910,12 +5910,12 @@
      "gain": 10
     },
     {
-     "id": "marina",
-     "name": "Mayor Marina",
+     "id": "marina_double_trouble",
+     "name": "Marina's Double Trouble perk",
      "kind": "other",
      "phase": "End",
      "have": {
-      "manual": "Marina is mayor (or a minister with the perk)"
+      "mayor": ["Double Trouble"]
      },
      "source": "event",
      "ironman": "Election: vote Marina (Luck of the Sea 2.0, Double Trouble, Fishing XP Buff).",
@@ -6099,7 +6099,7 @@
      "have": {
       "any": [
        {
-        "path": "member.attributes.stacks.sea_wisdom",
+        "path": "member.attributes.stacks.fishing_experience",
         "min": 32
        },
        {
@@ -6321,12 +6321,12 @@
      "gain": 1
     },
     {
-     "id": "marina",
-     "name": "Mayor Marina",
+     "id": "marina_fishing_xp",
+     "name": "Marina's Fishing XP Buff perk",
      "kind": "other",
      "phase": "End",
      "have": {
-      "manual": "Marina is mayor (or a minister with the perk)"
+      "mayor": ["Fishing XP Buff"]
      },
      "source": "event",
      "ironman": "Election: vote Marina (Luck of the Sea 2.0, Double Trouble, Fishing XP Buff).",
