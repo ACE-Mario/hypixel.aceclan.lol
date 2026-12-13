@@ -1,0 +1,51 @@
+{
+ "v": 1,
+ "about": "Item renames caught by scripts/data_watch.py. ids: old id -> [new id, date]; the Codex sends old links to the new page. names: [id, old name, new name, date, source].",
+ "ids": {
+  "GOLD_GOLEM;8": [
+   "GOLD_GOLEM;7",
+   "2026-12-13"
+  ],
+  "MINE_MERCHANT_NPC": [
+   "MINING_MERCHANT_NPC",
+   "2026-12-13"
+  ]
+ },
+ "names": [
+  [
+   "INFINITE_SPIRIT_LEAP",
+   "Infinileap",
+   "InfiniLeap™",
+   "2026-12-13",
+   "neu"
+  ],
+  [
+   "INFINITE_SUPERBOOM_TNT",
+   "Infinityboom TNT",
+   "InfiniBoom™ TNT",
+   "2026-12-13",
+   "neu"
+  ],
+  [
+   "LIBRARIAN_NPC",
+   "Librarian (NPC)",
+   "Master Librarian (NPC)",
+   "2026-12-13",
+   "neu"
+  ],
+  [
+   "PET_SKIN_IRON_GOLEM_CLAY",
+   "Clay Golem Skin",
+   "Clay Iron Golem Skin",
+   "2026-12-13",
+   "neu"
+  ],
+  [
+   "WEIRD_WIZARD_RIFT_NPC",
+   "Wizard but Weird (Rift NPC)",
+   "Wizard But Weird (Rift NPC)",
+   "2026-12-13",
+   "neu"
+  ]
+ ]
+}
