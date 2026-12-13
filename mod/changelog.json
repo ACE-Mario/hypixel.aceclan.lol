@@ -1,6 +1,14 @@
 {
   "versions": [
     {
+      "version": "1.26.7",
+      "date": "2026-12-13",
+      "notes": [
+        "Now on Minecraft 26.2, 26.3 and 26.4 (26.4.1 too): pick your version on the mod page, and the in-game updater gets the right one for your game",
+        "Fix: on 26.3+ keys like Enter, Escape and the arrows map correctly (Minecraft changed its key codes)"
+      ]
+    },
+    {
       "version": "1.26.6",
       "date": "2026-12-13",
       "notes": [
