@@ -42,6 +42,7 @@ Page addresses never move (the mod links to them). New tool: add it to `SECTIONS
 | | `talismans/` | Talisman Tracker: Magical Power, missing accessories, budget (`engine.js`; `data/accessories.json`, `accessory_sources.json`, `powers.json`) |
 | | `museum/` | Museum Tracker (`data/museum.json`) |
 | | `visitors/` | Garden Visitors: live requests from the garden API, logbook, milestones (`data/visitors.json`) |
+| | `bingo/` | Bingo Helper: this month's card (public API), goals done (relay), difficulty, quickest order to finish (`engine.js`, test `scripts/test_bingo_engine.js`; `data/bingo.json`) |
 | | `trophy/` | Trophy Fish + Trophy Frogs: tiers had/missing from `member.trophy_fish`, where/how/when each bites, pity, Odger/Ribery ranks (`data/trophy.json`). Frogs aren't in the API: hand ticks in localStorage. Web twin of the mod's `/jerry trophy` |
 | Live | `events/` | Event Timers from the SkyBlock calendar |
 | | `mayor/` | Mayor, minister and election votes (public Hypixel API) |
@@ -54,12 +55,12 @@ Page addresses never move (the mod links to them). New tool: add it to `SECTIONS
 ## Shared code (`shared/`)
 
 - `sb.js`: helpers for every page: SkyBlock calendar, formatting, login (Minecraft name), Hypixel API calls through
-  Jerry's key relay (`config.js` key is only a fallback), lore glyph -> symbol mapping. Pages load `sb.js?v=<date>`:
+  Jerry's key relay (no key in the browser at all), lore glyph -> symbol mapping. Pages load `sb.js?v=<date>`:
   bump the date on every page when it changes.
 - `nav.js`: the five sections bar. `sync.js`: ModSync, link code login, pull/push synced mod files (`/mc/sync`).
 - `craft.js`: recipe breakdown for Craft + Forge planners. `tree.js`: HotM/HotF tree view. `max_engine.js`: Max a Stat evaluator.
-- `site.css`: shared look. `fonts/`: incl. `ace-symbols.woff2` for lore symbols.
-- `config.js` (root): site settings and the public fallback Hypixel key.
+- `ace.css`: shared "matte game night" tokens and fonts (same as the other two sites; load before a page's own style). `site.css`: older shared styles. `fonts/`: incl. `ace-symbols.woff2` for lore symbols.
+- `config.js` (root): site settings. No Hypixel key here (public repo): the key lives only on the PC (`G:\Discord\data\hypixel_key.txt`, set with `Launchers\Update Hypixel key.bat`).
 
 ## Data (`data/`) and scripts (`scripts/`)
 
@@ -80,6 +81,7 @@ Most data is built from the NotEnoughUpdates item repo (NEU), the Hypixel items 
 | `hotm.json`, `hotf.json` | `extract_trees.py` | hotm, hotf |
 | `progress.json` | `extract_progress.py` | progress |
 | `visitors.json` | `extract_visitors.py` | visitors |
+| `bingo.json` | `extract_bingo.py` (wiki Bingo/Tasks difficulty + SkyHanni tips) | bingo |
 | `trophy.json` | none: hand-copied from the wiki (Trophy Fish/List, Trophy Frogs/List, Odger, Researcher Ribery) | trophy |
 | `max/*.json` | `build_max_farming.py`, `max_mining.py`, `check_max.py` (format: `data/max/README.md`) | max |
 | `island_graphs.json`, `npcs.json` | `convert_island_graphs.py` (SkyHanni, MIT) | map, Codex NPC pages |
