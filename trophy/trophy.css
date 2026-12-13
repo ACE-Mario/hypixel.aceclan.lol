@@ -8,7 +8,7 @@
 .tier { min-width: 52px; padding: 3px 6px; border-radius: 6px; border: 1px dashed var(--line); background: transparent; color: var(--muted);
   font: 600 .75rem/1.2 system-ui, sans-serif; text-align: center; text-decoration: none; display: inline-block; }
 .tier small { display: block; font-weight: 400; opacity: .8; }
-.tier.have { border-style: solid; color: #0d0f14; }
+.tier.have { border-style: solid; color: var(--bg); }
 .tier.have.bronze { background: #b0784a; border-color: #b0784a; }
 .tier.have.silver { background: #c9ced6; border-color: #c9ced6; }
 .tier.have.gold { background: #f2b632; border-color: #f2b632; }

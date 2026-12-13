@@ -105,8 +105,8 @@ const ModSync = (() => {
       st.id = 'modsync-css';
       st.textContent = `.modsync { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 9px 12px; margin: 0 0 14px;
         border-radius: 10px; background: var(--card2, #20242f); border: 1px solid var(--line, #2b3040); font-size: .9rem; }
-        .modsync .ms-msg { flex: 1; min-width: 220px; color: var(--muted, #9ca3af); }
-        .modsync .ms-msg b { color: var(--text, #e8e8e8); }
+        .modsync .ms-msg { flex: 1; min-width: 220px; color: var(--muted, #8f8da0); }
+        .modsync .ms-msg b { color: var(--text, #eceaf3); }
         .modsync .ms-on { color: #3fbf7f; font-weight: 600; }
         .modsync .ms-bad { color: #ff8a8a; }
         .modsync input { min-width: 220px; flex: 1; max-width: 340px; }
