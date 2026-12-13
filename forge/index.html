@@ -5,10 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Forge Queue Planner · ACE Hypixel</title>
   <meta name="description" content="Plan your Dwarven Forge slots: see when every forge will be ready and what materials the whole queue needs.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../shared/site.css?v=20261211a">
+  <link rel="stylesheet" href="../shared/ace.css?v=20261213a">
+  <link rel="stylesheet" href="../shared/site.css?v=20261213a">
   <style>
     .job.part, .job.part:nth-child(even) { background: #3a2616; border-color: #8a5a2b; }
     .key { display: inline-block; width: 12px; height: 10px; border-radius: 3px; background: #2d2250; vertical-align: middle; }
@@ -18,7 +16,7 @@
     .have-cell { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; padding: 8px 10px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
     .have-cell input { width: 80px; }
     .sortable { cursor: pointer; user-select: none; } .sortable.on { color: var(--text); }
-    td.pos { color: #3fbf7f; } td.neg { color: #e06666; }
+    td.pos { color: var(--good); } td.neg { color: #e06666; }
     tr.locked td { opacity: .6; } tr.total td { border-top: 2px solid var(--line); }
     .chip.lock { color: #e88; border-color: #6a2b2b; background: #2a1414; }
     .best-wrap { max-height: 70vh; overflow: auto; }
@@ -100,6 +98,6 @@
   <script src="../shared/mayor.js?v=20261213a"></script>
   <script src="../shared/craft.js?v=20261213a"></script>
   <script src="app.js?v=20261213a"></script>
-<script src="../shared/nav.js?v=20261213u"></script>
+<script src="../shared/nav.js?v=20261213v"></script>
 </body>
 </html>

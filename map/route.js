@@ -166,15 +166,15 @@
       routeLayer = L.layerGroup().addTo(M.map);
       lines.forEach(function (ll) {
         L.polyline(ll, { color: '#000', weight: 7, opacity: .45, interactive: false }).addTo(routeLayer);
-        L.polyline(ll, { color: '#a78bfa', weight: 4, opacity: 1, interactive: false }).addTo(routeLayer);
+        L.polyline(ll, { color: '#a99dff', weight: 4, opacity: 1, interactive: false }).addTo(routeLayer);
       });
       hops.forEach(function (h) {
         L.polyline([M.toMap(mapIsl, h[0][0], h[0][1]), M.toMap(mapIsl, h[1][0], h[1][1])],
-          { color: '#a78bfa', weight: 3, dashArray: '6 8', opacity: .9, interactive: false }).addTo(routeLayer);
+          { color: '#a99dff', weight: 3, dashArray: '6 8', opacity: .9, interactive: false }).addTo(routeLayer);
       });
       L.circleMarker(M.toMap(mapIsl, from.x, from.z), { radius: 6, color: '#fff', weight: 2, fillColor: '#3fbf7f', fillOpacity: 1 })
         .bindTooltip(esc(from.label)).addTo(routeLayer);
-      L.circleMarker(M.toMap(mapIsl, t.x, t.z), { radius: 8, color: '#fff', weight: 2, fillColor: '#a78bfa', fillOpacity: 1 })
+      L.circleMarker(M.toMap(mapIsl, t.x, t.z), { radius: 8, color: '#fff', weight: 2, fillColor: '#a99dff', fillOpacity: 1 })
         .bindTooltip(esc(t.name), { permanent: true, direction: 'top', offset: [0, -8] }).addTo(routeLayer);
       if (M.isUnder) M.setUnder(t.island === 'mining_3' && t.z > 313);
       var wide = window.innerWidth > 640 && !$('side').classList.contains('closed');
