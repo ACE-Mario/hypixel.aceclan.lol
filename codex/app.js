@@ -16,7 +16,7 @@ const PAGE = 120;
 const GROUPS = [['all', 'All'], ['weapon', 'Weapons'], ['armor', 'Armour'], ['accessory', 'Accessories'], ['tool', 'Tools'],
   ['pet', 'Pets'], ['minion', 'Minions'], ['book', 'Enchanted books'], ['item', 'Materials & other'], ['shard', 'Shards'],
   ['cosmetic', 'Cosmetics'], ['npc', 'NPCs'], ['mob', 'Mobs']];
-const PET_TIERS = ['COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHIC'];
+const PET_TIERS = ['COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHIC', 'DIVINE', 'SPECIAL', 'VERY_SPECIAL'];
 const RARITY_COL = { COMMON: 'f', UNCOMMON: 'a', RARE: '9', EPIC: '5', LEGENDARY: '6', MYTHIC: 'd', DIVINE: 'b', SPECIAL: 'c',
   'VERY SPECIAL': 'c', SUPREME: '4', ULTIMATE: '4', ADMIN: '4' };
 
@@ -244,7 +244,7 @@ function search() {
   const words = q.split(/\s+/);
   const scored = [];
   for (const r of list) {
-    const n = r.n || (r.n = norm(r[1] + ' ' + r[0]));
+    const n = r.n || (r.n = norm(r[1] + ' ' + r[0] + (r[5] === 'pet' ? ' ' + r[3] + ' pet' : '')));   // "yeti legendary" finds the pet tier
     if (!words.every(w => n.includes(w))) continue;
     const name = norm(r[1]);
     // shorter names first, but tiers of one thing (Sharpness I..VII, pet rarities) stay in order by their ID
@@ -325,9 +325,9 @@ async function showItem(id) {
 
   const lore = await loreFor(id);
   if (current !== id) return;
-  $('#tip').innerHTML = lore && lore.lore && lore.lore.length
-    ? `<div class="cx-tip-name">${U.mcText((e && e[2] ? '§' + e[2] : '') + nameOf(id))}</div>` + lore.lore.map(l => `<div>${U.mcText(l) || '&nbsp;'}</div>`).join('') +
-      (e && e[5] === 'pet' ? '<div class="cx-note">Numbers shown at level 100.</div>' : '')
+  if (e && e[5] === 'pet') renderPet(id, e, lore);
+  else $('#tip').innerHTML = lore && lore.lore && lore.lore.length
+    ? `<div class="cx-tip-name">${U.mcText((e && e[2] ? '§' + e[2] : '') + nameOf(id))}</div>` + lore.lore.map(l => `<div>${U.mcText(l) || '&nbsp;'}</div>`).join('')
     : '<span class="muted">No tooltip for this one.</span>';
   const links = [];
   const wurl = (lore && lore.wiki && lore.wiki[0]) || 'https://hypixelskyblock.minecraft.wiki/w/Special:Search?search=' + encodeURIComponent(nameOf(id));
@@ -337,6 +337,72 @@ async function showItem(id) {
   $('#links').innerHTML = links.join('');
   const noSource = !rec.length && !w.length && !isNpc && !isMob;
   if (noSource && want === 'get') renderTab(id, 'get', lore);
+}
+
+/* ---- pets: rarity switch + level slider (tooltip numbers and XP at any level, like the mod) ----
+   lore.pet = { tpl: tooltip with {STAT}/{0} placeholders, n: { 1: {s, o}, 100: {s, o} }, curve?: "101:200:1" }
+   from NEU petnums.json; ../data/codex/pets.json = NEU's XP per level + rarity offsets + custom curves. */
+let petXP = null, petLevel = null;
+const petXPData = () => petXP || (petXP = getJSON('../data/codex/pets.json').catch(() => null));
+function petMax(type, xp) { return (xp && xp.custom[type] && xp.custom[type].max_level) || 100; }
+function petXPTo(type, rarity, level, xp) {   // total pet XP from level 1 to `level`
+  const c = xp.custom[type] || {};
+  const off = ((c.rarity_offset || xp.offset)[rarity]) ?? 0;
+  const lv = xp.levels.slice(off, off + 99).concat(c.pet_levels || []);
+  let t = 0;
+  for (let i = 0; i < level - 1 && i < lv.length; i++) t += lv[i];
+  return t;
+}
+function petNums(pet, level) {
+  const [a, b] = pet.curve ? pet.curve.split(':').map(Number) : [1, 100];
+  const f = Math.min(1, Math.max(0, (level - a) / (b - a)));
+  const lo = pet.n['1'], hi = pet.n['100'];
+  const s = {}, o = [];
+  for (const k of Object.keys(hi.s)) s[k] = (lo.s[k] ?? 0) + ((hi.s[k] ?? 0) - (lo.s[k] ?? 0)) * f;
+  hi.o.forEach((v, i) => { o[i] = (lo.o[i] ?? 0) + (v - (lo.o[i] ?? 0)) * f; });
+  return { s, o };
+}
+const petFmt = v => { const d = Math.abs(v) >= 1 ? 10 : 100, r = Math.round(v * d) / d; return Number.isInteger(r) ? String(r) : r.toFixed(2).replace(/0+$/, '').replace(/\.$/, ''); };
+async function renderPet(id, e, lore) {
+  const [type, tier] = id.split(';');
+  const rarity = PET_TIERS[+tier] || e[3];
+  const xp = await petXPData();
+  if (current !== id) return;
+  const max = petMax(type, xp), c = (xp && xp.custom[type]) || {};
+  const pet = lore && lore.pet;
+  const lines = pet ? pet.tpl : (lore && lore.lore) || [];
+  const tiers = PET_TIERS.map((t, i) => [t, type + ';' + i]).filter(([, i]) => byId.has(i));
+  document.querySelectorAll('.cx-pet').forEach(x => x.remove());   // showItem can run twice for one page
+  const ctl = document.createElement('div');
+  ctl.className = 'cx-pet';
+  ctl.innerHTML = `
+    ${tiers.length > 1 ? `<div class="cx-chips small cx-pet-tiers">${tiers.map(([t, i]) =>
+      `<a class="chip ${i === id ? 'on' : ''}" href="#${encodeURIComponent(i)}" style="color:${U.MC[RARITY_COL[t] || 'f']}">${esc(U.pretty(t))}</a>`).join('')}</div>` : ''}
+    ${pet ? `<label class="cx-pet-level">Level <input type="range" id="petLvl" min="1" max="${max}">
+      <input type="number" id="petLvlN" min="1" max="${max}"></label>` : `<div class="cx-note">This pet's tooltip numbers don't change with level.</div>`}
+    <div class="cx-note" id="petXP"></div>`;
+  $('#tip').before(ctl);
+  const r = $('#petLvl'), n = $('#petLvlN');
+  const draw = () => {
+    const lvl = pet ? Math.min(petLevel ?? max, max) : max;
+    const nums = pet ? petNums(pet, lvl) : null;
+    const fill = l => nums ? l.replace(/\{([A-Z_0-9]+)\}/g, (m, k) => /^\d+$/.test(k)
+      ? (nums.o[+k] !== undefined ? petFmt(nums.o[+k]) : m) : (k in nums.s ? petFmt(nums.s[k]) : m)) : l;
+    $('#tip').innerHTML = lines.length
+      ? `<div class="cx-tip-name">${U.mcText(`§7[Lvl ${lvl}] §` + (e[2] || 'f') + nameOf(id))}</div>` + lines.map(l => `<div>${U.mcText(fill(l)) || '&nbsp;'}</div>`).join('')
+      : '<span class="muted">No tooltip for this one.</span>';
+    if (r) { r.value = lvl; if (document.activeElement !== n) n.value = lvl; }
+    if (xp) {
+      const to = petXPTo(type, rarity, lvl, xp), all = petXPTo(type, rarity, max, xp);
+      $('#petXP').innerHTML = (lvl > 1 ? `Level ${lvl} takes <b>${U.num(to)}</b> pet XP from level 1` : 'Level 1') +
+        (lvl < max ? ` · <b>${U.num(all - to)}</b> more to level ${max}.` : ' · max level.') +
+        (c.xp_multiplier ? ` This pet gains ${c.xp_multiplier}× pet XP.` : '') +
+        (pet && pet.curve ? ` Its stats only grow from level ${pet.curve.split(':')[0]} to ${pet.curve.split(':')[1]}.` : '');
+    }
+  };
+  const set = v => { petLevel = Math.max(1, Math.min(max, Math.round(+v) || 1)); draw(); };
+  if (r) { r.oninput = () => set(r.value); n.oninput = () => { if (n.value) set(n.value); }; n.onchange = () => set(n.value); }
+  draw();
 }
 
 function renderPrices(id) {
