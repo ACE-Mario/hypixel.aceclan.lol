@@ -1,6 +1,15 @@
 {
   "versions": [
     {
+      "version": "1.26.6",
+      "date": "2026-12-13",
+      "notes": [
+        "Pets in ACE Codex: every pet in every rarity, a Pets filter, search, and R/U on your own pets",
+        "/ace max <stat> and /ace setup <skill>: a max-a-stat guide in chat, counting the current mayor's and minister's perks and taking nicknames like \"cata healer\"",
+        "Fix: the 3D mob previews in ACE Codex no longer crash alongside some other mods"
+      ]
+    },
+    {
       "version": "1.26.5",
       "date": "2026-12-12",
       "notes": [
