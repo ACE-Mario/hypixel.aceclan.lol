@@ -1,10 +1,9 @@
 // Site settings shared by every page.
 //
-// Profile data now loads through the clan PC (jerry.aceclan.lol/mc/hypixel/...), which keeps the Hypixel
-// key in G:\Discord\data\hypixel_key.txt. Launchers\Update Hypixel key.bat updates that file and this one.
+// No Hypixel API key lives here. This file is public on GitHub, so a key in it is a key for anyone.
+// Profile data loads through the clan PC (jerry.aceclan.lol/mc/hypixel/...), which adds the key from
+// G:\Discord\data\hypixel_key.txt on the PC. To change the key, run Launchers\Update Hypixel key.bat on the PC:
+// it only writes that file and never touches this repo.
 //
-// hypixelApiKey: only a fallback, used when the clan PC can't be reached. This file is public, so anyone
-// can see the key. Leave it '' to never send a key from visitors' browsers.
-window.ACE_CONFIG = {
-  hypixelApiKey: 'c10e16cd-f516-459a-9c43-923e30a168ac',
-};
+// shared/sb.js no longer reads a key from here, so even if one is pasted in it is never sent.
+window.ACE_CONFIG = {};

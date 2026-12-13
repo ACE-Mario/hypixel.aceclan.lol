@@ -101,16 +101,16 @@ const U = (() => {
   const pretty = id => id.split(/[_;]/).map(w => w.charAt(0) + w.slice(1).toLowerCase()).join(' ');
   const roman = n => ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV'][n] || String(n);
 
-  /** The site-wide Hypixel API key from /config.js (edit that file to change it). */
-  const apiKey = () => (window.ACE_CONFIG && window.ACE_CONFIG.hypixelApiKey) || '';
+  /** Kept for old callers: the site never holds a Hypixel key (the clan PC adds it), so this is always ''. */
+  const apiKey = () => '';
 
   // Hypixel's public resources need no key. Leaving the key off those keeps them from using up the shared
   // key's rate limit (every visitor shares it) and skips the extra CORS preflight request a custom header causes.
   const PUBLIC = /^\/v2\/(resources\/|skyblock\/(bazaar|auctions|auctions_ended|firesales)(\?|$))/;
 
   // Paths that need a key go through the clan PC (jerry.aceclan.lol/mc/hypixel/...), which adds the key there,
-  // caches answers for a minute and shares one request between visitors. If the PC can't be reached, the
-  // page falls back to the key in config.js (if there is one).
+  // caches answers for a minute and shares one request between visitors. There is no fallback key: a key in a
+  // public file is public, so when the PC can't be reached the page says the PC is offline.
   const RELAY = 'https://jerry.aceclan.lol/mc/hypixel';
   const fail = (j, status) => Object.assign(new Error(j.cause || 'HTTP ' + status), { status });
 
@@ -133,10 +133,7 @@ const U = (() => {
       if (!r.ok || j.success === false) throw fail(j, r.status);
       return j;
     }
-    const offline = () => fail({ cause: "The clan PC that loads profile data is offline right now. Try again later." }, 503);
-    if (!apiKey()) throw offline();
-    // A network failure here (no connection, blocked) would only say "Failed to fetch": give the same clear message.
-    try { return await direct(path, apiKey()); } catch (e) { throw e.status ? e : offline(); }
+    throw fail({ cause: "The clan PC that loads profile data is offline right now. Try again later." }, 503);
   }
 
   /* ---------- login (Minecraft name + SkyBlock profile, saved in this browser) ---------- */

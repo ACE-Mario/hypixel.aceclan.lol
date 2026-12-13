@@ -1,0 +1,1642 @@
+{
+ "_about": "Built by scripts/extract_bingo.py from the Hypixel SkyBlock Wiki Bingo/Tasks (CC BY-NC-SA 3.0) and SkyHanni-REPO Bingo.json (MIT).",
+ "goals": {
+  "A Best Friend": {
+   "group": null,
+   "req": "Craft any pet.",
+   "level": 1
+  },
+  "A Lost Cause": {
+   "group": null,
+   "req": "Kill a Lost Adventurer.",
+   "level": 2
+  },
+  "A Real Head Scratcher": {
+   "group": "Dwarven Mines Quest",
+   "req": "Complete Puzzler's quest.",
+   "level": 1
+  },
+  "Amber Crystal": {
+   "group": null,
+   "req": "Obtain a Amber Crystal in the Crystal Hollows.",
+   "level": 3
+  },
+  "Amethyst Crystal": {
+   "group": null,
+   "req": "Obtain a Amethyst Crystal in the Crystal Hollows.",
+   "level": 3
+  },
+  "An Axe To Grind": {
+   "group": null,
+   "req": "Put 10 Enchantments on a Raider Sword.",
+   "level": 4
+  },
+  "Battle-Ready": {
+   "group": null,
+   "req": "Wear 4 pieces of Equipment.",
+   "level": 1
+  },
+  "Bedazzled": {
+   "group": null,
+   "req": "Obtain N unique Accessories.",
+   "levels": {
+    "1": [
+     7
+    ],
+    "2": [
+     12
+    ],
+    "3": [
+     17
+    ],
+    "4": [
+     22
+    ]
+   }
+  },
+  "Brewer": {
+   "group": "Skill",
+   "req": "Obtain level N in Alchemy.",
+   "levels": {
+    "1": [
+     5
+    ],
+    "2": [
+     9
+    ],
+    "3": [
+     14
+    ],
+    "4": [
+     16
+    ],
+    "5": [
+     18
+    ]
+   }
+  },
+  "Carry-On": {
+   "group": "Backpack",
+   "req": "Craft a N Backpack.",
+   "levels": {
+    "2": [
+     "Small"
+    ],
+    "3": [
+     "Medium"
+    ],
+    "5": [
+     "Large"
+    ]
+   }
+  },
+  "Cat": {
+   "group": "Dungeon Talisman",
+   "req": "Obtain a Cat Talisman.",
+   "level": 1
+  },
+  "Cheetah": {
+   "group": "Dungeon Talisman",
+   "req": "Obtain a Cheetah Talisman.",
+   "level": 4
+  },
+  "Collecting Data": {
+   "group": "Bestiary",
+   "req": "Reach Bestiary Milestone N.",
+   "levels": {
+    "1": [
+     3
+    ],
+    "2": [
+     5
+    ],
+    "3": [
+     6
+    ],
+    "4": [
+     7
+    ]
+   }
+  },
+  "Collector": {
+   "group": "Collection",
+   "req": "Get N Collections to at least tier 7.",
+   "levels": {
+    "3": [
+     5
+    ],
+    "4": [
+     7
+    ],
+    "5": [
+     10
+    ]
+   }
+  },
+  "Commission Master": {
+   "group": null,
+   "req": "Complete N commissions or more in Dwarven Mines, Crystal Hollows or Glacite Tunnels.",
+   "levels": {
+    "1": [
+     4
+    ],
+    "2": [
+     8
+    ],
+    "3": [
+     15
+    ]
+   }
+  },
+  "Compact Crafting": {
+   "group": null,
+   "req": "Craft a Super Compactor 3000.",
+   "level": 3
+  },
+  "Critical": {
+   "group": null,
+   "req": "Reach N cc.",
+   "levels": {
+    "2": [
+     100
+    ],
+    "3": [
+     150
+    ]
+   }
+  },
+  "Dirty Reforger": {
+   "group": "Reforge",
+   "req": "Apply the Dirty Reforge to an item.",
+   "level": 2
+  },
+  "Divan's Chance": {
+   "group": null,
+   "req": "Place all 5 crystals in the Nucleus in the Crystal Hollows.",
+   "level": 5
+  },
+  "Diversity": {
+   "group": null,
+   "req": "Unlock 40 unique Collections.",
+   "level": 2
+  },
+  "Dwarves Defender": {
+   "group": null,
+   "req": "Kill 25 Goblins in a Goblin Raid in the Dwarven Mines.",
+   "level": 3
+  },
+  "Eagle-Eyed": {
+   "group": null,
+   "req": "Complete a timed Target Practice.",
+   "level": 1
+  },
+  "Emerald Treasure": {
+   "group": "Dungeon Chest",
+   "req": "Unlock an Emerald Dungeon Chest.",
+   "level": 2
+  },
+  "Enchanter": {
+   "group": "Skill",
+   "req": "Obtain level N in Enchanting.",
+   "levels": {
+    "1": [
+     5
+    ],
+    "2": [
+     10
+    ],
+    "3": [
+     15
+    ],
+    "4": [
+     18
+    ],
+    "5": [
+     20
+    ]
+   }
+  },
+  "Ender Menace": {
+   "group": null,
+   "req": "Kill 10 Endermen in 8 seconds.",
+   "level": 3
+  },
+  "Esteemed Enchanter": {
+   "group": null,
+   "req": "Obtain a Level VI Enchanted Book.",
+   "level": 3
+  },
+  "Experienced": {
+   "group": null,
+   "req": "Obtain a N Experience Bottle.",
+   "levels": {
+    "2": [
+     "Grand"
+    ],
+    "5": [
+     "Titanic"
+    ]
+   }
+  },
+  "Exterminator": {
+   "group": null,
+   "req": "Kill N Mobs.",
+   "levels": {
+    "1": [
+     2500
+    ],
+    "2": [
+     5000
+    ],
+    "3": [
+     7500
+    ],
+    "4": [
+     10000
+    ],
+    "5": [
+     15000
+    ]
+   }
+  },
+  "Extra Storage": {
+   "group": null,
+   "req": "Craft an Large Storage.",
+   "level": 2
+  },
+  "Fairy Finder": {
+   "group": null,
+   "req": "Obtain N Fairy Souls.",
+   "levels": {
+    "1": [
+     10
+    ],
+    "2": [
+     25
+    ],
+    "3": [
+     50
+    ]
+   }
+  },
+  "Farmer": {
+   "group": "Skill",
+   "req": "Obtain level N in Farming.",
+   "levels": {
+    "1": [
+     5
+    ],
+    "2": [
+     10
+    ],
+    "3": [
+     15
+    ],
+    "4": [
+     18
+    ],
+    "5": [
+     20
+    ]
+   }
+  },
+  "Fashionable": {
+   "group": "Unique Armor",
+   "req": "Wear N unique Armor Sets.",
+   "levels": {
+    "1": [
+     4
+    ],
+    "2": [
+     7
+    ],
+    "3": [
+     12
+    ],
+    "4": [
+     15
+    ],
+    "5": [
+     18
+    ]
+   }
+  },
+  "Ferocious": {
+   "group": null,
+   "req": "Reach 3 Ferocity.",
+   "level": 1
+  },
+  "Fisherman": {
+   "group": null,
+   "req": "Wear a full set of Angler Armor.",
+   "level": 1
+  },
+  "Forgery": {
+   "group": null,
+   "req": "Forge an item in The Forge.",
+   "level": 3
+  },
+  "Friend Of The Seas": {
+   "group": "Pet",
+   "req": "Equip a N or higher tiered Dolphin Pet.",
+   "levels": {
+    "2": [
+     "Common"
+    ],
+    "3": [
+     "Uncommon"
+    ]
+   }
+  },
+  "Golem": {
+   "group": null,
+   "req": "Wear a full set of Golem Armor.",
+   "level": 3
+  },
+  "Hard Worker": {
+   "group": "Minion Level",
+   "req": "Obtain any Tier N Minion.",
+   "levels": {
+    "4": [
+     11
+    ],
+    "5": [
+     12
+    ]
+   }
+  },
+  "Hawk-eyed": {
+   "group": null,
+   "req": "Reach 100% Crit Chance.",
+   "level": 3
+  },
+  "Healthy": {
+   "group": null,
+   "req": "Reach N Health.",
+   "levels": {
+    "1": [
+     250
+    ],
+    "2": [
+     500
+    ],
+    "3": [
+     750
+    ],
+    "4": [
+     1000
+    ],
+    "5": [
+     1250
+    ]
+   }
+  },
+  "High Score!": {
+   "group": "Dungeon Score",
+   "req": "Obtain a score of N or higher on Floor 1 of Catacombs.",
+   "levels": {
+    "2": [
+     230
+    ],
+    "3": [
+     270,
+     250
+    ],
+    "4": [
+     300
+    ]
+   }
+  },
+  "Hot Trails": {
+   "group": null,
+   "req": "Obtain a Campfire Cultist Badge.",
+   "level": 4
+  },
+  "I Am Speed": {
+   "group": null,
+   "req": "Reach N spd.",
+   "levels": {
+    "1": [
+     200
+    ],
+    "3": [
+     250
+    ]
+   }
+  },
+  "I See Stars": {
+   "group": null,
+   "req": "Apply 5 Stars to a dungeon item.",
+   "level": 4
+  },
+  "I've Got Chills!": {
+   "group": null,
+   "req": "Wear a full set of Glacite Armor.",
+   "level": 4
+  },
+  "Jade Crystal": {
+   "group": null,
+   "req": "Obtain a Jade Crystal in the Crystal Hollows.",
+   "level": 3
+  },
+  "King Of The... Seas?": {
+   "group": null,
+   "req": "Fish up a Carrot King.",
+   "level": 5
+  },
+  "Lapis Warrior": {
+   "group": null,
+   "req": "Wear a full set of Lapis Armor.",
+   "level": 1
+  },
+  "Love Is All Around": {
+   "group": null,
+   "req": "Obtain a Mediocre Ring of Love.",
+   "level": 2
+  },
+  "Lumberjack": {
+   "group": "Skill",
+   "req": "Obtain level N in Foraging.",
+   "levels": {
+    "1": [
+     5
+    ],
+    "2": [
+     10
+    ],
+    "3": [
+     15
+    ],
+    "4": [
+     18
+    ],
+    "5": [
+     20
+    ]
+   }
+  },
+  "Lynx": {
+   "group": "Dungeon Talisman",
+   "req": "Obtain a Lynx Talisman.",
+   "level": 3
+  },
+  "Meiser": {
+   "group": null,
+   "req": "Store N Coins in your Bank.",
+   "levels": {
+    "1": [
+     50000
+    ],
+    "2": [
+     250000
+    ],
+    "3": [
+     500000
+    ],
+    "4": [
+     1000000
+    ],
+    "5": [
+     3500000
+    ]
+   }
+  },
+  "Miner": {
+   "group": "Skill",
+   "req": "Obtain level N in Mining.",
+   "levels": {
+    "1": [
+     5
+    ],
+    "2": [
+     10
+    ],
+    "3": [
+     15
+    ],
+    "4": [
+     18
+    ],
+    "5": [
+     20
+    ]
+   }
+  },
+  "Minion Machine": {
+   "group": null,
+   "req": "Obtain N unique minions.",
+   "levels": {
+    "1": [
+     15
+    ],
+    "2": [
+     25
+    ],
+    "3": [
+     40
+    ],
+    "4": [
+     60
+    ],
+    "5": [
+     100
+    ]
+   }
+  },
+  "Multitasking": {
+   "group": null,
+   "req": "Craft a Cleaver.",
+   "level": 1
+  },
+  "New Savings": {
+   "group": null,
+   "req": "Craft a Piggy Bank.",
+   "level": 2
+  },
+  "Now We're In Business": {
+   "group": null,
+   "req": "Craft a Diamond Spreading.",
+   "level": 2
+  },
+  "Obsidian Treasure": {
+   "group": "Dungeon Chest",
+   "req": "Unlock an Obsidian Dungeon Chest.",
+   "level": 5
+  },
+  "Pair Up!": {
+   "group": "Experimentation Table",
+   "req": "Find N pair in the Experimentation Table.",
+   "levels": {
+    "1": [
+     1
+    ],
+    "2": [
+     3
+    ],
+    "3": [
+     5
+    ]
+   }
+  },
+  "Pet Hoarder": {
+   "group": null,
+   "req": "Obtain N unique Pets.",
+   "levels": {
+    "2": [
+     3
+    ],
+    "3": [
+     6
+    ],
+    "4": [
+     9
+    ],
+    "5": [
+     12
+    ]
+   }
+  },
+  "Podium Position": {
+   "group": "Jacob Contests",
+   "req": "Obtain a N or higher Medal in Jacob's Farming Contest.",
+   "levels": {
+    "1": [
+     "Bronze"
+    ],
+    "3": [
+     "Silver"
+    ]
+   }
+  },
+  "Potatorific": {
+   "group": null,
+   "req": "Craft a Hot Potato Book.",
+   "level": 2
+  },
+  "Powder Collector": {
+   "group": "Powder",
+   "req": "Collect N Mithril Powder.",
+   "levels": {
+    "2": [
+     25000
+    ],
+    "4": [
+     50000
+    ],
+    "3": [
+     30000
+    ]
+   }
+  },
+  "Quick Reel": {
+   "group": null,
+   "req": "Summon 3 Sea Creatures within 75 seconds.",
+   "level": 3
+  },
+  "Reinforced Reforger": {
+   "group": "Reforge",
+   "req": "Apply the Reinforced Reforge to an item.",
+   "level": 1
+  },
+  "Relic Researcher": {
+   "group": null,
+   "req": "Find N Relics in the Spider's Den.",
+   "levels": {
+    "1": [
+     10
+    ],
+    "2": [
+     20
+    ],
+    "3": [
+     28
+    ]
+   }
+  },
+  "Rock Solid": {
+   "group": "Pet",
+   "req": "Equip a N or higher tiered Rock Pet.",
+   "levels": {
+    "1": [
+     "Common"
+    ],
+    "2": [
+     "Uncommon"
+    ],
+    "3": [
+     "Rare"
+    ]
+   }
+  },
+  "Sapphire Crystal": {
+   "group": null,
+   "req": "Obtain a Sapphire Crystal in the Crystal Hollows.",
+   "level": 3
+  },
+  "Sea Summoner": {
+   "group": null,
+   "req": "Reach 30% scc.",
+   "level": 2
+  },
+  "Search And Rescue": {
+   "group": "Dwarven Mines Quest",
+   "req": "Help Fetchur find his item.",
+   "level": 1
+  },
+  "Setting a Trap": {
+   "group": null,
+   "req": "Kill a Trapper Animal.",
+   "level": 1
+  },
+  "Sightseer": {
+   "group": null,
+   "req": "Visit 7 different public islands.",
+   "level": 2
+  },
+  "Skill Average": {
+   "group": null,
+   "req": "Reach a non-cosmetic Skill Average of N.",
+   "levels": {
+    "1": [
+     8
+    ],
+    "2": [
+     10
+    ],
+    "3": [
+     12
+    ],
+    "4": [
+     14
+    ],
+    "5": [
+     17
+    ]
+   }
+  },
+  "Slaughterer": {
+   "group": null,
+   "req": "Kill any tier II Slayer Boss within 80<sup>(community data: 120)</sup> seconds.",
+   "level": 2
+  },
+  "Slayer": {
+   "group": null,
+   "req": "Reach N for any Slayer boss.",
+   "levels": {
+    "1": [
+     "Level 2"
+    ],
+    "2": [
+     3
+    ],
+    "4": [
+     4
+    ],
+    "5": [
+     5
+    ]
+   }
+  },
+  "Spider Queen": {
+   "group": null,
+   "req": "Summon Arachne.",
+   "level": 3
+  },
+  "Stonks": {
+   "group": null,
+   "req": "Obtain a Stonk.",
+   "level": 3
+  },
+  "Strange Effects": {
+   "group": null,
+   "req": "Kill a Runic Mob.",
+   "level": 1
+  },
+  "Strange Eggs": {
+   "group": null,
+   "req": "Spawn a Golden Goblin from a Goblin Egg.",
+   "level": 2
+  },
+  "Strongman": {
+   "group": null,
+   "req": "Reach N Strength.",
+   "levels": {
+    "1": [
+     120
+    ],
+    "2": [
+     140
+    ],
+    "3": [
+     160
+    ],
+    "4": [
+     180
+    ],
+    "5": [
+     200
+    ]
+   }
+  },
+  "Taking Flight": {
+   "group": null,
+   "req": "Consume a N Mushroom Soup.",
+   "levels": {
+    "2": [
+     "Magical"
+    ],
+    "5": [
+     "Mystical"
+    ]
+   }
+  },
+  "The Green Gold": {
+   "group": null,
+   "req": "Craft a Emerald Ring.",
+   "level": 2
+  },
+  "Titanic Reforger": {
+   "group": "Reforge",
+   "req": "Apply the Titanic Reforge to an item.",
+   "level": 1
+  },
+  "Topaz Crystal": {
+   "group": null,
+   "req": "Obtain a Topaz Crystal in the Crystal Hollows.",
+   "level": 3
+  },
+  "Trouble is Brewing...": {
+   "group": null,
+   "req": "Brew any level N or higher potion.",
+   "levels": {
+    "2": [
+     "IV(4)"
+    ],
+    "3": [
+     "VI(6)"
+    ]
+   }
+  },
+  "Ultimate Enchanter": {
+   "group": null,
+   "req": "Obtain an Ultimate Enchanted Book.",
+   "level": 3
+  },
+  "Warped Reforger": {
+   "group": "Reforge",
+   "req": "Apply the Warped Reforge to any Armor Piece.",
+   "level": 3
+  },
+  "Warrior": {
+   "group": "Skill",
+   "req": "Obtain level N in Combat.",
+   "levels": {
+    "1": [
+     5
+    ],
+    "2": [
+     10
+    ],
+    "3": [
+     15
+    ],
+    "4": [
+     18
+    ],
+    "5": [
+     20
+    ]
+   }
+  },
+  "Weird Flex": {
+   "group": null,
+   "req": "Gain 5 Strength from a Training Weights.",
+   "level": 3
+  },
+  "Wooden Treasure": {
+   "group": "Dungeon Chest",
+   "req": "Unlock an Wood Dungeon Chest.",
+   "level": 1
+  },
+  "Zoop!": {
+   "group": null,
+   "req": "Craft an Aspect of the End.",
+   "level": 4
+  }
+ },
+ "collectors": {
+  "Acacia Wood": [
+   45000,
+   70000,
+   100000,
+   125000,
+   165000
+  ],
+  "Birch Wood": [
+   45000,
+   70000,
+   100000,
+   125000,
+   165000
+  ],
+  "Bone": [
+   7500,
+   15000,
+   50000,
+   100000,
+   250000
+  ],
+  "Cactus": [
+   5000,
+   10000,
+   25000,
+   50000,
+   100000
+  ],
+  "Carrot": [
+   10000,
+   25000,
+   100000,
+   250000,
+   400000
+  ],
+  "Clay Ball": [
+   5000,
+   10000,
+   25000,
+   50000,
+   100000
+  ],
+  "Coal": [
+   7500,
+   15000,
+   50000,
+   100000,
+   250000
+  ],
+  "Cobblestone": [
+   10000,
+   25000,
+   100000,
+   250000,
+   400000
+  ],
+  "Cocoa Beans": [
+   7500,
+   15000,
+   50000,
+   100000,
+   250000
+  ],
+  "Dark Oak Wood": [
+   45000,
+   70000,
+   100000,
+   125000,
+   165000
+  ],
+  "Diamond": [
+   5000,
+   10000,
+   25000,
+   50000,
+   100000
+  ],
+  "Emerald": [
+   5000,
+   10000,
+   25000,
+   50000,
+   100000
+  ],
+  "End Stone": [
+   5000,
+   10000,
+   25000,
+   50000,
+   100000
+  ],
+  "Ender Pearl": [
+   5000,
+   10000,
+   25000,
+   50000,
+   100000
+  ],
+  "Feather": [
+   4000,
+   8000,
+   20000,
+   40000,
+   80000
+  ],
+  "Gemstone": [
+   2500,
+   6000,
+   12000,
+   25000,
+   50000
+  ],
+  "Gold Ingot": [
+   5000,
+   10000,
+   25000,
+   50000,
+   100000
+  ],
+  "Gravel": [
+   5000,
+   10000,
+   25000,
+   50000,
+   100000
+  ],
+  "Gunpowder": [
+   4000,
+   8000,
+   20000,
+   40000,
+   80000
+  ],
+  "Hard Stone": [
+   7500,
+   15000,
+   50000,
+   100000,
+   250000
+  ],
+  "Ink Sac": [
+   100
+  ],
+  "Iron Ingot": [
+   5000,
+   10000,
+   25000,
+   50000,
+   100000
+  ],
+  "Jungle Wood": [
+   45000,
+   70000,
+   100000,
+   125000,
+   165000
+  ],
+  "Lapis Lazuli": [
+   5000,
+   10000,
+   25000,
+   50000,
+   100000
+  ],
+  "Leather": [
+   4000,
+   8000,
+   20000,
+   40000,
+   80000
+  ],
+  "Lily Pad": [
+   400,
+   800,
+   2000,
+   4000,
+   8000
+  ],
+  "Melon Slice": [
+   10000,
+   25000,
+   100000,
+   250000,
+   400000
+  ],
+  "Mithril": [
+   5000,
+   10000,
+   25000,
+   50000,
+   100000
+  ],
+  "Mushroom": [
+   5000,
+   10000,
+   25000,
+   50000,
+   100000
+  ],
+  "Oak Wood": [
+   45000,
+   70000,
+   100000,
+   125000,
+   165000
+  ],
+  "Obsidian": [
+   4000,
+   8000,
+   20000,
+   40000,
+   80000
+  ],
+  "Potato": [
+   10000,
+   25000,
+   100000,
+   250000,
+   400000
+  ],
+  "Prismarine Crystals": [
+   500,
+   1000,
+   2500,
+   5000,
+   10000
+  ],
+  "Prismarine Shard": [
+   500,
+   1000,
+   2500,
+   5000,
+   10000
+  ],
+  "Pufferfish": [
+   1500,
+   2500,
+   3500,
+   4500,
+   6000
+  ],
+  "Pumpkin": [
+   7500,
+   15000,
+   50000,
+   100000,
+   250000
+  ],
+  "Raw Chicken": [
+   4000,
+   8000,
+   20000,
+   40000,
+   80000
+  ],
+  "Raw Cod": [
+   750,
+   1500,
+   5000,
+   10000,
+   25000
+  ],
+  "Raw Mutton": [
+   5000,
+   10000,
+   25000,
+   50000,
+   100000
+  ],
+  "Raw Porkchop": [
+   5000,
+   10000,
+   25000,
+   50000,
+   100000
+  ],
+  "Raw Rabbit": [
+   2500,
+   6000,
+   12000,
+   25000,
+   50000
+  ],
+  "Raw Salmon": [
+   500,
+   1000,
+   1500,
+   2000,
+   2500
+  ],
+  "Redstone Dust": [
+   10000,
+   25000,
+   100000,
+   250000,
+   400000
+  ],
+  "Rotten Flesh": [
+   7500,
+   15000,
+   50000,
+   100000,
+   250000
+  ],
+  "Sand": [
+   7500,
+   15000,
+   50000,
+   100000,
+   250000
+  ],
+  "Slimeball": [
+   5000,
+   10000,
+   25000,
+   50000,
+   100000
+  ],
+  "Spider Eye": [
+   5000,
+   10000,
+   25000,
+   50000,
+   100000
+  ],
+  "Sponge": [
+   200,
+   400,
+   1000,
+   2000,
+   4000
+  ],
+  "Spruce Wood": [
+   45000,
+   70000,
+   100000,
+   125000,
+   165000
+  ],
+  "String": [
+   5000,
+   10000,
+   25000,
+   50000,
+   100000
+  ],
+  "Sugar Cane": [
+   10000,
+   25000,
+   100000,
+   250000,
+   400000
+  ],
+  "Tropical Fish": [
+   100,
+   200,
+   500,
+   750,
+   1000
+  ],
+  "Wheat": [
+   10000,
+   25000,
+   100000,
+   250000,
+   400000
+  ]
+ },
+ "community": {
+  "A Hard Day's Work": [
+   "Collect 20,000 Jacob's Tickets."
+  ],
+  "Agricultural Revolution": [
+   "Harvest 2M crops.",
+   "Harvest 30M Crop Blocks."
+  ],
+  "Cave Commodity": [
+   "Gain 1M Heart of the Mountain Experience."
+  ],
+  "Clown Collab": [
+   "Defeat Bonzo 1,000 times."
+  ],
+  "Enderman Slayer": [
+   "Kill 500k Endermen."
+  ],
+  "Goblin Slayer": [
+   "Kill 400k Goblins."
+  ],
+  "Goblin Treasure": [
+   "Kill 20k Golden Goblins."
+  ],
+  "Hunter": [
+   "Collect 20k."
+  ],
+  "KABOOM!": [
+   "Blow up 5k Crypts in The Catacombs."
+  ],
+  "Let the StarFall": [
+   "Kill 100k Team Treasurite members."
+  ],
+  "Lucky Looter": [
+   "Loot 20k drops with a chance of 1% or lower."
+  ],
+  "Make it Rain": [
+   "Buy 50k minutes of Rain."
+  ],
+  "Operation: Ore": [
+   "Break 2M Ore Blocks."
+  ],
+  "Pet": [
+   "Gain 500M Pet experience."
+  ],
+  "Poseidon": [
+   "Summon 20K Sea Creatures.",
+   "Kill 8K Sea Creatures."
+  ],
+  "Revenant Horror": [
+   "Kill 2K Revenant Horrors."
+  ],
+  "Scarf Offensive": [
+   "Defeat Scarf 800 times."
+  ],
+  "Scavenger": [
+   "Loot 50M through the Scavenger Enchantment."
+  ],
+  "Skilled": [
+   "Gain 150M Enchanting experience.",
+   "Gain 150M Farming experience.",
+   "Gain 150M Fishing experience.",
+   "Gain 150M Mining experience.",
+   "Gain 150M Combat experience.",
+   "Gain 50M Taming experience."
+  ],
+  "Tarantula Broodfather": [
+   "Kill 2K Tarantula Broodfathers of tier II or higher.",
+   "Kill 10K Tarantula Broodfathers."
+  ],
+  "Zealous": [
+   "Kill 100K Zealots."
+  ]
+ },
+ "tips": {
+  "Goblin Slayer": {
+   "difficulty": "Medium",
+   "note": [
+    "Kill Goblins"
+   ],
+   "guide": [
+    "For this you need access to the Dwarven Mines",
+    "and a combat set like Ender Armor and a Void Sword."
+   ]
+  },
+  "Scarf Offensive": {
+   "difficulty": "Medium",
+   "note": [
+    "Complete F2 Dungeon Runs"
+   ],
+   "guide": [
+    "This needs Combat 15 and a completion",
+    "of the 2 previous floors to enter.",
+    "To efficiently grind this, you should",
+    "get help from Party Finder/Friends."
+   ]
+  },
+  "Enderman Slayer": {
+   "difficulty": "Easy",
+   "note": [
+    "Kill Endermen"
+   ],
+   "guide": [
+    "You will need Combat 12 for this.",
+    "Getting a Void Sword and Ender Armor",
+    "will make progress in this easier."
+   ]
+  },
+  "Hunter": {
+   "difficulty": "Easy",
+   "note": [
+    "Collect pelts"
+   ],
+   "guide": [
+    "You should use SkyHanni's Trapper features",
+    "to make this easier. Use /warp trapper",
+    "to get back to Trevor whenever you want.",
+    "You will need a bow for this."
+   ]
+  },
+  "Lucky Looter": {
+   "difficulty": "Medium",
+   "note": [
+    "Collect rare drops"
+   ],
+   "guide": [
+    "Carrots and potatoes from killing",
+    "Zombies in graveyard do count.",
+    "You can also kill Endermen in the End",
+    "for this for more Combat XP.",
+    "You'll want to get the highest Looting",
+    "and Luck enchant as you can on your weapon",
+    "for this for more frequent drops."
+   ]
+  },
+  "A Real Head Scratcher": {
+   "difficulty": "Easy",
+   "note": [
+    "Solve the Puzzler's Quest"
+   ],
+   "guide": [
+    "For this you need access to the Dwarven Mines.",
+    "In case you struggle with this, consult the Wiki",
+    "or make use of Skyblockers Puzzler Solver."
+   ]
+  },
+  "Bone Collector": {
+   "difficulty": "Hard",
+   "note": [
+    "60k Bone Collection"
+   ],
+   "guide": [
+    "Kill Gravel Skeletons in the Spiders Den",
+    "for the first bones.",
+    "You might want to use as many minions",
+    "as you have access to for this.",
+    "Don't forget to fuel the minions,",
+    "give them storages and collect them in time.",
+    "Don't forget to buy the daily bones from",
+    "the Adventurer for easy early crafts."
+   ]
+  },
+  "Podium Position": {
+   "difficulty": "Easy",
+   "note": [
+    "Obtain a Bronze+ medal from Jacobs Contest"
+   ],
+   "guide": [
+    "Do contests like Wheat, Potato or Carrot.",
+    "You can also try to utilize pests to help here."
+   ]
+  },
+  "Fashionable": {
+   "difficulty": "Medium",
+   "note": [
+    "18 Armor Sets"
+   ],
+   "guide": [
+    "Craft Leather, Iron, Gold and Diamond Armor",
+    "Collect Ender Armor from The End (8 pieces)",
+    "Craft Leaflet, Farm Suit, Mushroom, Cactus",
+    "and Pumpkin Armor.",
+    "Buy Squire, Rosetta's, Celeste, Mercenary and",
+    "Starlight Armor from Rosetta aswell as Angler Armor",
+    "(8 pieces) from the Fishing Merchant,",
+    "Chainmail Armor from the Iron Forger and",
+    "Canopy Armor from Amaury. You should also",
+    "collect the armor from the Foraging Questline."
+   ]
+  },
+  "Minion Machine": {
+   "difficulty": "Easy",
+   "note": [
+    "25 unique Minions"
+   ],
+   "guide": [
+    "Craft some easy minions while also getting",
+    "those that will help with this Bingo.",
+    "Use NPC shops to buy materials for easy crafts."
+   ]
+  },
+  "I Am Speed": {
+   "difficulty": "Easy",
+   "note": [
+    "250 Speed"
+   ],
+   "guide": [
+    "Buy the Rogue Sword from",
+    "the Weaponsmith for 100 coins.",
+    "Right click it to gain +100 Speed,",
+    "or just wait for a splash.",
+    "Depending on your Bingo Rank, Alixers",
+    "Splash might also be enough for this."
+   ]
+  },
+  "Friend Of The Seas": {
+   "difficulty": "Medium",
+   "note": [
+    "Equip a Common Dolphin"
+   ],
+   "guide": [
+    "This unlocks after summoning",
+    "250 Sea Creatures yourself."
+   ]
+  },
+  "Diamond Collector": {
+   "difficulty": "Medium",
+   "note": [
+    "40k Diamond Collection"
+   ],
+   "guide": [
+    "Mine Pure Diamonds in the Dwarven Mines",
+    "with a Fortune 3+ pickaxe.",
+    "You might want to use as many minions",
+    "as you have access to for this.",
+    "Remember to put a compactor in the minions",
+    "when you plan on leaving for a while.",
+    "Don't forget to fuel the minions,",
+    "give them storages and collect them in time."
+   ]
+  },
+  "Cheetah": {
+   "difficulty": "Medium",
+   "note": [
+    "Obtain a Cheetah Talisman"
+   ],
+   "guide": [
+    "Talk to Guildford in the Dungeon Hub",
+    "and complete 4/4 objectives of any 3 races.",
+    "Don't forget to talk to Guildford",
+    "after each run you do."
+   ]
+  },
+  "Petsitter": {
+   "difficulty": "Easy",
+   "note": [
+    "Upgrade a pet with Kat"
+   ],
+   "guide": [
+    "Craft a common Jerry Pet (1 Egg which has 30%",
+    "chance to drop from killing Chickens, and 8",
+    "Move Jerry) and upgrade it at Kat. It costs",
+    "750 coins and 1 Move Jerry and takes 10 seconds",
+    "to upgrade."
+   ]
+  },
+  "Amber Crystal": {
+   "difficulty": "Medium",
+   "note": [
+    "Grab an Amber Crystal"
+   ],
+   "guide": [
+    "For this you'll need HotM 4 and a Goblin Egg.",
+    "Ideally you want help from others to find",
+    "The Queen and The Goblin King in the Crystal Hollows.",
+    "You then need to give the Egg to the King",
+    "and steal the Queen's Crystal."
+   ]
+  },
+  "Miner": {
+   "difficulty": "Easy",
+   "note": [
+    "Reach Mining 5"
+   ],
+   "guide": [
+    "This is a Side Product of unlocking",
+    "the Dwarven Mines. You can also",
+    "go for this by mining sand in the Desert",
+    "with an Efficiency 5 Gold Shovel."
+   ]
+  },
+  "Healthy": {
+   "difficulty": "Easy",
+   "note": [
+    "500 Health"
+   ],
+   "guide": [
+    "Wear armor enchanted with Growth 5 ",
+    "(Enchanting Level 5), preferably Ender Armor",
+    "while you're in The End.",
+    "Applying Growth 5 costs 50 Levels each.",
+    "If you still struggle, reforge your",
+    "armor to Titanic."
+   ]
+  },
+  "Skill Average": {
+   "difficulty": "Medium",
+   "note": [
+    "Skill Average of 14"
+   ],
+   "guide": [
+    "To help with this, try to make bigger crafts",
+    "by hand for Carpentry levels.",
+    "Also do your daily experiments and make sure",
+    "to have a pet active at all times",
+    "(any pet works, even level 100)."
+   ]
+  },
+  "Commission Master": {
+   "difficulty": "Easy",
+   "note": [
+    "Complete 8 Commissions"
+   ],
+   "guide": [
+    "Do your daily commissions in the Dwarven Mines",
+    "(4 per day). You will need Mining 12 for this.",
+    "Can also be completed in the Crystal Hollows,",
+    "though it might be harder to do so."
+   ]
+  },
+  "Dirty Reforger": {
+   "difficulty": "Easy",
+   "note": [
+    "Dirty Reforge"
+   ],
+   "guide": [
+    "Buy a Dirt Bottle (100k) from the Smithmonger in the Hub",
+    "and reforge a weapon with it.",
+    "Make sure to NOT shift-click it out",
+    "of the menu after applying!"
+   ]
+  },
+  "Bedazzled": {
+   "difficulty": "Medium",
+   "note": [
+    "17 unique Accessories"
+   ],
+   "guide": [
+    "List of more than 17 talismans:",
+    "  Buy all 6 Talismans from the Adventurer in The Hub (26k)",
+    "Collection Talismans:",
+    "  Farming Talisman, Vaccine Talisman,",
+    "  Gravity Talisman, Talisman of Coins, Magnetic Talisman,",
+    "  Wood Affinity Talisman, Speed Talisman, Potion Affinity Talisman",
+    "  and all the Compactor Talismans",
+    "Others:",
+    "  Archaeologists Compass, Mediocre Ring of Love, King Talisman,",
+    "  Campfire Initiate Badge, Cat Talisman, Spider Talisman,",
+    "Don't forget to take the 4 Bonus accessory bag slots from",
+    "the Redstone Miner, he needs 1920 Redstone in total."
+   ]
+  },
+  "Mushroom Collector": {
+   "difficulty": "Medium",
+   "note": [
+    "40k Mushroom Collection"
+   ],
+   "guide": [
+    "For this you can either go for Garden Level 9",
+    "(full plot needs 304 red and brown mushrooms),",
+    "or use an axe with Silk Touch and mine the mushroom blocks",
+    "on the Desert Island.",
+    "If you use the Garden, you might have to collect some",
+    "mushrooms outside of it after hitting the required amount."
+   ]
+  },
+  "Fisherman": {
+   "difficulty": "Easy",
+   "note": [
+    "Wear 4/8 Angler Armor"
+   ],
+   "guide": [
+    "You can buy this for 400 coins",
+    "from the Fish Merchant in the Hub"
+   ]
+  },
+  "Divan's Chance": {
+   "difficulty": "Hard",
+   "note": [
+    "Do a Nucleus Run"
+   ],
+   "guide": [
+    "For this you will need 1 of each of the following Crystals:",
+    "Amethyst: Jungle Key and Temple Run",
+    "     (the key can be obtained from Odawa as Garden Visitor,",
+    "      or be bought from her in the Crystal Hollows)",
+    "Jade: Divan Mines and find all the tools",
+    "Amber: Find King, give him 1 goblin egg and find the Queen",
+    "Sapphire Crystal: 6 Robot Parts , give them to Professor Robot",
+    "     (Electron Transmitter, FTX 3070, Robotron Reflector,",
+    "      Superlite Motor, Control Switch, Synthetic Heart)",
+    "Topaz: Kill the Bal and get the Crystal after it dies,",
+    "       you need to hit it at least once",
+    "§lFor all of this you will need HotM 4."
+   ]
+  }
+ }
+}

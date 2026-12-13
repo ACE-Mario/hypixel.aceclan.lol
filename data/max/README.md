@@ -185,6 +185,7 @@ as missing.
 | `{"slayer": "zombie"}` | slayer level | `{"slayer": "spider", "min": 7}` |
 | `{"floor": 7}` / `{"master": 7}` | completions of that Catacombs / Master Mode floor | `{"floor": 7}` |
 | `{"path": "member.x.y"}` | a number (true = 1, missing = 0) read from the API. Roots: `member.` (your profile member), `profile.` (the whole profile, e.g. `profile.community_upgrades`), `garden.` (Garden API), `museum.` (your Museum entry). `*` in a path sums every child | `{"path": "member.jacobs_contest.perks.farming_level_cap", "min": 10}` |
+| `{"mayor": ["Perk name", …]}` | 1 if the current mayor or minister has one of these perks (from the election API, same as the Mayor page; perk names as the game shows them, case and punctuation ignored). Unknown if the election can't load. Use this, not `manual`, for mayor perks | `{"mayor": ["Luck of the Sea 2.0"]}` |
 | `{"manual": "text"}` | can't be read from the API: the player ticks it themselves (saved per profile). `text` says what to check | `{"manual": "Bought the Carrot Candle from Anita"}` |
 | `{"any": [ … ]}` | largest value of the conditions in it | |
 | `{"all": [ … ]}` | smallest value (each inner condition must pass its own `min`; `all` passes when every one does) | |

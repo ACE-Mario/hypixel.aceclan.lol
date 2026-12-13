@@ -35,8 +35,12 @@
   /**
    * Everything the conditions read, from raw API data.
    * raw = { member, profile, garden, museum, items: [{ id, count, ea }] or null when the inventory API is off,
-   *         petData (data/pets.json), manual: ["statId/stepId", ...] }
+   *         petData (data/pets.json), manual: ["statId/stepId", ...],
+   *         perks: ["Luck of the Sea 2.0", ...] perks on now (mayor + minister), or null when the election couldn't load }
    */
+  /** Perk names compared without case, colour codes or punctuation ("Luck of the Sea 2.0" = "luckofthesea20"). */
+  const perkKey = s => String(s || '').replace(/\u00a7./g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
   function buildCtx(raw) {
     const m = raw.member || {};
     const pd = m.player_data || {};
@@ -83,6 +87,7 @@
       hotm: tierOf(tx.mining || 0, HOTM_XP), hotf: tierOf(tx.foraging || 0, HOTF_XP),
       roots: { member: m, profile: raw.profile || {}, garden: raw.garden || {}, museum: raw.museum || {} },
       manual: new Set(raw.manual || []),
+      perks: Array.isArray(raw.perks) ? new Set(raw.perks.map(perkKey)) : null,
     };
   }
 
@@ -187,6 +192,7 @@
     if (c.floor !== undefined) return +(ctx.floors[c.floor] || 0);
     if (c.master !== undefined) return +(ctx.master[c.master] || 0);
     if (c.path) return readPath(c.path, ctx);
+    if (c.mayor) return ctx.perks ? (c.mayor.some(p => ctx.perks.has(perkKey(p))) ? 1 : 0) : null;
     if (c.manual) return ctx.manual.has(key) ? 1 : 0;
     return null;
   }
@@ -216,6 +222,7 @@
     if (c.floor !== undefined) return `Catacombs Floor ${ROMAN[c.floor] || c.floor}`;
     if (c.master !== undefined) return `Master Mode Floor ${ROMAN[c.master] || c.master}`;
     if (c.path) return c.text || pretty(c.path.split('.').pop()) + (min > 1 ? ' ' + min : '');
+    if (c.mayor) return `${c.mayor.join(' or ')} (mayor perk) on now`;
     if (c.manual) return c.manual;
     return '?';
   }

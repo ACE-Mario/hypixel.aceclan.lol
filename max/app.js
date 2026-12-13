@@ -40,15 +40,30 @@ function setManual(key, on) {
 }
 const hasManual = c => !!c && (c.manual || (c.any || c.all || []).some(hasManual));
 function rebuildCtx() {
-  if (!raw) { ctx = U.login() ? null : null; return; }
-  ctx = E.buildCtx(Object.assign({}, raw, { petData, manual: [...manualSet()] }));
+  if (!raw) { ctx = null; return; }
+  ctx = E.buildCtx(Object.assign({}, raw, { petData, manual: [...manualSet()], perks: mayorPerks }));
 }
+
+/* ---------- mayor perks (shared/mayor.js): steps with a {"mayor": [...]} condition tick themselves ---------- */
+let mayorInfo = null, mayorPerks = null;
+const mayorOf = c => !c ? [] : c.mayor ? c.mayor : (c.any || c.all || []).flatMap(mayorOf);
+function mayorNote(s) {
+  const want = mayorOf(s.have);
+  if (!want.length || !mayorInfo) return '';
+  const on = mayorInfo.perks.find(p => want.some(w => Mayor.norm(w) === Mayor.norm(p.name)));
+  return on ? `<div class="sub" style="color:var(--accent2)">✓ On now: ${U.esc(on.by)} is ${on.minister ? 'minister' : 'mayor'}</div>`
+    : `<div class="sub">Not on now (Mayor ${U.esc(mayorInfo.mayor)}${mayorInfo.minister ? `, Minister ${U.esc(mayorInfo.minister)}` : ''})</div>`;
+}
+const mayorHint = rows => {
+  const want = [...new Set(rows.flatMap(r => mayorOf(r.step.have)))];
+  return want.length && window.Mayor ? `<p class="hint">${Mayor.line(mayorInfo, want)}</p>` : '';
+};
 // Not logged in: manual ticks still work (everything else unknown).
 function ctxOrManual() {
   if (ctx) return ctx;
   const m = manualSet();
   if (!m.size) return null;
-  return E.buildCtx({ member: {}, items: null, manual: [...m] });
+  return E.buildCtx({ member: {}, items: null, manual: [...m], perks: mayorPerks });
 }
 
 /* ---------- routing ---------- */
@@ -123,7 +138,7 @@ function stepCard(r, stat, isNext, gains) {
       <div class="sub">${U.esc(kind)}${gains && s.gain_text ? ' · ' + U.esc(s.gain_text) : ''}</div>
       ${gainHtml}${iron}${costHtml(r.max && s.levels && Array.isArray(s.levels.cost) && r.now !== null && r.now < r.max ? s.levels.cost[r.now] : s.cost)}
       ${r.max && s.levels && Array.isArray(s.levels.cost) && r.now !== null && r.now < r.max ? '<div class="sub">(cost of the next level)</div>' : ''}
-      ${reqs}${s.note ? `<div class="sub">${U.esc(s.note)}</div>` : ''}${tick}
+      ${reqs}${s.note ? `<div class="sub">${U.esc(s.note)}</div>` : ''}${mayorNote(s)}${tick}
       ${s.wiki ? `<div class="sub"><a href="${U.esc(s.wiki)}" target="_blank" rel="noopener">Wiki</a></div>` : ''}</div>
     <div><div class="gain">${right}</div><div class="st">${statusHtml(r)}</div></div></div>`;
 }
@@ -162,7 +177,7 @@ async function statView(id) {
       <div class="track"><div class="fill" style="width:${pct}%"></div></div></div></div>
     ${stat.about ? `<p class="hint">${U.esc(stat.about)}</p>` : ''}${vbar}
     <p class="hint">${U.esc(d.name)} · <a href="?setup=${encodeURIComponent(meta.skill)}" data-go-setup="${U.esc(meta.skill)}">whole ${U.esc(d.name)} setup</a>${d.updated ? ' · checked ' + U.esc(d.updated) : ''}</p>
-    ${phaseList(p.steps, stat.phases || E.PHASES, r => stepCard(r, stat, p.next === r, null))}`;
+    ${mayorHint(p.steps)}${phaseList(p.steps, stat.phases || E.PHASES, r => stepCard(r, stat, p.next === r, null))}`;
 }
 
 async function setupView(sk) {
@@ -190,7 +205,7 @@ async function setupView(sk) {
     <div class="mx-opts">${(d.options || []).map(o => opt(o, o.choices)).join('')}${statOpt}${vOpt.replace(/data-opt="v"/g, 'data-v-setup="1" data-opt="v"')}</div>
     <p class="hint">Everything from ${U.esc(d.name)}'s stats in one list, in the order to get it. ${d.stats.length ? 'Stat guides: ' + d.stats.map(s =>
       `<a href="?stat=${encodeURIComponent(s.id)}" data-go-stat="${U.esc(s.id)}">${U.esc(s.name)}</a>`).join(', ') : ''}</p>
-    ${phaseList(p.rows, (d.setup && d.setup.phases) || (d.stats[0] && d.stats[0].phases) || E.PHASES, r => stepCard(r, null, false, r.gains))}`;
+    ${mayorHint(p.rows)}${phaseList(p.rows, (d.setup && d.setup.phases) || (d.stats[0] && d.stats[0].phases) || E.PHASES, r => stepCard(r, null, false, r.gains))}`;
 }
 
 let renderSeq = 0;
@@ -283,6 +298,10 @@ Promise.all([loadJSON('../data/max/index.json'), loadJSON('../data/pets.json').c
   idx = i; petData = p;
   render();
   U.profileBar($('#profileBar'), { what: 'your gear and progress', apply: applyProfile });
+  if (window.Mayor) Mayor.load().then(info => {
+    mayorInfo = info; mayorPerks = info ? info.perks.map(x => x.name) : null;
+    rebuildCtx(); render();
+  });
   // Item names for costs and conditions (big file, so after the first draw).
   loadJSON('../data/codex/index.json').then(c => { for (const r of c.items) names[r[0]] = r[1]; render(); }).catch(() => {});
 }).catch(err => { console.error(err); $('#view').innerHTML = '<p class="empty-note">Could not load the stat lists. Try refreshing.</p>'; });
