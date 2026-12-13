@@ -1771,7 +1771,7 @@
      "have": {
       "any": [
        {
-        "path": "member.attributes.stacks.ROTTEN_PICKAXE",
+        "path": "member.attributes.stacks.rotten_pickaxe",
         "min": 1
        },
        {
@@ -1868,7 +1868,7 @@
      "have": {
       "any": [
        {
-        "path": "member.attributes.stacks.QUARTZ_SPEED",
+        "path": "member.attributes.stacks.quartz_speed",
         "min": 1
        },
        {
@@ -3923,7 +3923,7 @@
      "have": {
       "any": [
        {
-        "path": "member.attributes.stacks.FORTUNATE_MINER",
+        "path": "member.attributes.stacks.fortunate_miner",
         "min": 1
        },
        {
@@ -3947,7 +3947,7 @@
      "have": {
       "any": [
        {
-        "path": "member.attributes.stacks.ULTIMATE_DNA",
+        "path": "member.attributes.stacks.ultimate_dna",
         "min": 1
        },
        {
@@ -4245,7 +4245,7 @@
      "have": {
       "any": [
        {
-        "path": "member.attributes.stacks.GOLD_BOX",
+        "path": "member.attributes.stacks.gold_box",
         "min": 1
        },
        {
@@ -4270,7 +4270,7 @@
      "have": {
       "any": [
        {
-        "path": "member.attributes.stacks.ROYAL_RICHES",
+        "path": "member.attributes.stacks.royal_riches",
         "min": 1
        },
        {
@@ -4295,7 +4295,7 @@
      "have": {
       "any": [
        {
-        "path": "member.attributes.stacks.GREEDY_GOBLIN",
+        "path": "member.attributes.stacks.greedy_goblin",
         "min": 1
        },
        {
@@ -4323,7 +4323,7 @@
        {
         "any": [
          {
-          "path": "member.attributes.stacks.ECHO_OF_BOXES",
+          "path": "member.attributes.stacks.echo_of_boxes",
           "min": 1
          },
          {
@@ -4334,7 +4334,7 @@
        {
         "any": [
          {
-          "path": "member.attributes.stacks.ECHO_OF_ECHOES",
+          "path": "member.attributes.stacks.echo_of_echoes",
           "min": 1
          },
          {
@@ -4671,7 +4671,7 @@
      "have": {
       "any": [
        {
-        "path": "member.attributes.stacks.MOSSY_BOX",
+        "path": "member.attributes.stacks.mossy_box",
         "min": 1
        },
        {
@@ -4699,7 +4699,7 @@
        {
         "any": [
          {
-          "path": "member.attributes.stacks.ECHO_OF_BOXES",
+          "path": "member.attributes.stacks.echo_of_boxes",
           "min": 1
          },
          {
@@ -4710,7 +4710,7 @@
        {
         "any": [
          {
-          "path": "member.attributes.stacks.ECHO_OF_ECHOES",
+          "path": "member.attributes.stacks.echo_of_echoes",
           "min": 1
          },
          {
@@ -5742,7 +5742,7 @@
      "have": {
       "any": [
        {
-        "path": "member.attributes.stacks.DEEP_TECHNIQUE",
+        "path": "member.attributes.stacks.deep_technique",
         "min": 1
        },
        {
@@ -6381,7 +6381,7 @@
      "have": {
       "any": [
        {
-        "path": "member.attributes.stacks.SLEEPY_SPREAD",
+        "path": "member.attributes.stacks.sleepy_spread",
         "min": 1
        },
        {
@@ -6544,7 +6544,7 @@
      "have": {
       "any": [
        {
-        "path": "member.attributes.stacks.DEVOURING_SPREAD",
+        "path": "member.attributes.stacks.devouring_spread",
         "min": 1
        },
        {
@@ -6635,7 +6635,7 @@
      "have": {
       "any": [
        {
-        "path": "member.attributes.stacks.FREEZING_SPREAD",
+        "path": "member.attributes.stacks.freezing_spread",
         "min": 1
        },
        {
@@ -7382,7 +7382,7 @@
      "have": {
       "any": [
        {
-        "path": "member.attributes.stacks.CAVERN_WISDOM",
+        "path": "member.attributes.stacks.cavern_wisdom",
         "min": 1
        },
        {
@@ -7410,7 +7410,7 @@
        {
         "any": [
          {
-          "path": "member.attributes.stacks.ECHO_OF_WISDOM",
+          "path": "member.attributes.stacks.echo_of_wisdom",
           "min": 1
          },
          {
@@ -7421,7 +7421,7 @@
        {
         "any": [
          {
-          "path": "member.attributes.stacks.ECHO_OF_ECHOES",
+          "path": "member.attributes.stacks.echo_of_echoes",
           "min": 1
          },
          {
@@ -7813,7 +7813,7 @@
      "have": {
       "any": [
        {
-        "path": "member.attributes.stacks.YOG_MEMBRANE",
+        "path": "member.attributes.stacks.yog_membrane",
         "min": 1
        },
        {
@@ -8099,7 +8099,7 @@
      "have": {
       "any": [
        {
-        "path": "member.attributes.stacks.COLD_RESISTANCE",
+        "path": "member.attributes.stacks.cold_resistance",
         "min": 1
        },
        {

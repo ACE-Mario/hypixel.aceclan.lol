@@ -237,7 +237,7 @@
       {
        "all": [
         {
-         "path": "member.attributes.stacks.hunters_fang",
+         "path": "member.attributes.stacks.hunters_fangs",
          "min": 64
         }
        ]
@@ -1211,7 +1211,7 @@
        {
         "all": [
          {
-          "path": "member.attributes.stacks.hunters_karma",
+          "path": "member.attributes.stacks.hunter_karma",
           "min": 24
          }
         ]
@@ -1406,7 +1406,7 @@
       "now": {
        "any": [
         {
-         "path": "member.player_data.perks.eagles_advantage"
+         "path": "member.player_data.perks.eagle_advantage"
         }
        ]
       },

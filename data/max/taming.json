@@ -46,7 +46,7 @@
     "levels": {
      "max": 64,
      "now": {
-      "path": "member.attributes.stacks.kats_favorite"
+      "path": "member.attributes.stacks.kat_favorite"
      },
      "gain": 0
     },

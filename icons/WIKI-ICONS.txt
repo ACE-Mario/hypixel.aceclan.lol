@@ -1,0 +1,8 @@
+These pictures come from the Hypixel SkyBlock Wiki (hypixelskyblock.minecraft.wiki), resized to 64x64,
+because the usual icon source had none for them (Dec 13, Max a Stat fix). The wiki's own redirects decide
+the picture where an item reuses another texture (Silex -> Enchanted Flint, Exp Share -> Enchanted Dandelion).
+SKYBLOCK_DESERT_WHISPERS.png is a copy of INK_SACK:14 (orange dye), the item's in-game look.
+
+BINGO_COMBAT_TALISMAN  KUUDRA_*_TIER_KEY  KUUDRA_TIER_KEY  KUUDRA_FOLLOWER_*  OMEGA_EGG  PET_EAGLE
+PET_ITEM_EXP_SHARE  PET_ITEM_EXP_SHARE_DROP  RIFT_TROPHY_VAMPIRIC  SIL_EX  SKYBLOCK_BIT
+SKYBLOCK_FOREST_WHISPERS  ZOMBIE_HAT  ZOMBIE_TALISMAN
