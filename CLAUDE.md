@@ -84,6 +84,13 @@ Most data is built from the NotEnoughUpdates item repo (NEU), the Hypixel items 
 | `max/*.json` | `build_max_farming.py`, `max_mining.py`, `check_max.py` (format: `data/max/README.md`) | max |
 | `island_graphs.json`, `npcs.json` | `convert_island_graphs.py` (SkyHanni, MIT) | map, Codex NPC pages |
 
+**Updates itself:** `data_watch.py` (on the PC, every 6 h) watches NEU, the Hypixel items list, the wiki pages these
+scripts read, SkyHanni-REPO and SkyShards, re-runs the matching script above, catches renamed items
+(`data/renames.json`, used by the Codex for old links; ids replaced in `max/*.json`, `codex/wiki.json`), checks and
+pushes as "ACE data watch". Hand-copied files (`trophy.json`, `max/*.json`, `codex/wiki.json`, `greenhouse/data.js`)
+are only listed under `review` in `data/auto_update.json` when their wiki page changes. A new builder script must be
+added to `STEPS` in `data_watch.py`; a new hand-copied file to `REVIEW_PAGES`. Tests: `test_data_watch.py`.
+
 Other scripts: `fetch_icons.py` (item icons into `icons/`, ~42 MB), `pet_icons.py`, `clear_icon_bg.py`,
 `build_changelog.py` (rebuilds `mod/changelog.json`). Node tests: `test_max_engine.js`, `test_mp_engine.js`,
 `test_shard_solver.js` (`node scripts/<file>`); fixtures in `scripts/fixtures/`.
