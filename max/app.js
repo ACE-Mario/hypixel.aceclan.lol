@@ -11,8 +11,21 @@ const files = {};
 
 const loadJSON = p => fetch(p, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); });
 const file = sk => files[sk] || (files[sk] = loadJSON(`../data/max/${encodeURIComponent(sk)}.json`));
-const iconId = id => /;\d+$/.test(id) ? 'PET_' + id.split(';')[0] : id;
-const img = (id, cls = '') => `<img class="${cls}" src="../icons/${encodeURIComponent(iconId(id || 'BARRIER'))}.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='../icons/BARRIER.png'">`;
+/* Pictures: data/max/index.json "icons" maps ids whose picture isn't icons/<id>.png (pets -> PET_<TYPE>, enchant
+   books -> the book, attribute shards -> SHARD_<NAME>, LOG-1 -> LOG:1). Missing locally: sky.coflnet.com, then a barrier. */
+const iconFile = id => id.replace(/[^A-Za-z0-9_]/g, c => '-' + c.charCodeAt(0) + '-') + '.png';
+const cfId = id => /;\d+$/.test(id) && !/^(ATTRIBUTE_SHARD_|POTION_)/.test(id) ? (idx && idx.icons && /^PET_/.test(idx.icons[id] || '') ? idx.icons[id].slice(0, -4) : 'ENCHANTED_BOOK') : id;
+const img = (id, cls = '') => {
+  id = id || 'BARRIER';
+  const f = (idx && idx.icons && idx.icons[id]) || iconFile(id);
+  return `<img class="${cls}" src="../icons/${encodeURIComponent(f)}" alt="" loading="lazy" data-cf="${U.esc(cfId(id))}" onerror="maxIconFail(this)">`;
+};
+// steps that name no item (levels, perks, reforges...) get a picture for their kind instead of a barrier
+const KIND_ICON = { level: 'EXP_BOTTLE', perk: 'BEACON', enchant: 'ENCHANTED_BOOK', reforge: 'ANVIL', upgrade: 'NETHER_STAR', other: 'SKYBLOCK_MENU' };
+window.maxIconFail = el => {
+  if (!el.dataset.tried) { el.dataset.tried = '1'; el.src = 'https://sky.coflnet.com/static/icon/' + encodeURIComponent(el.dataset.cf); return; }
+  el.onerror = null; el.src = '../icons/BARRIER.png';
+};
 const nm = id => names[id] || U.pretty(String(id).replace(/;\d+$/, ''));
 const fmt = n => (Math.round(n * 100) / 100).toLocaleString();
 const statSpan = (g, s) => `<span style="color:${U.MC[s.colour] || U.MC.f}">${g >= 0 ? '+' : ''}${fmt(g)}${s.symbol ? ' ' + U.esc(s.symbol) : ''}</span>`;
@@ -104,7 +117,7 @@ function statusHtml(r) {
 /** One step card. gains: [{ gain, symbol, colour, name }] (setup view) or null (stat view: the stat's own gain). */
 function stepCard(r, stat, isNext, gains) {
   const s = r.step;
-  const icon = s.icon || (s.items || [])[0] || 'BARRIER';
+  const icon = s.icon || (s.items || [])[0] || KIND_ICON[s.kind] || 'SKYBLOCK_MENU';
   const link = (s.items || [])[0];
   const title = link ? `<a href="../codex/#${encodeURIComponent(link)}">${U.esc(s.name)}</a>` : U.esc(s.name);
   const kind = [U.pretty(s.kind || 'other'), s.source && s.source !== s.kind ? s.source : null].filter(Boolean).join(' · ');
@@ -199,6 +212,20 @@ let renderSeq = 0;
 async function render() {
   const seq = ++renderSeq;
   const u = q();
+  // ?stat=ff, ?setup=cata etc.: other names for a stat or skill go to its real page (the URL is fixed up too)
+  let fixed = false;
+  if (u.get('setup') && !idx.skills.some(s => s.skill === u.get('setup'))) {
+    const s = E.findSkill(idx, u.get('setup'));
+    if (s) { u.set('setup', s.skill); fixed = true; }
+  }
+  const sk = u.get('setup') && idx.skills.find(s => s.skill === u.get('setup'));
+  if (u.get('stat') && !idx.stats.some(s => s.id === u.get('stat'))) {
+    // inside a setup, look in that file first ("?setup=slayers&stat=rev")
+    const s = (sk && (sk.statList || []).find(t => E.parseSetup(idx, [sk.skill, u.get('stat')]).choices.stat === t.id))
+      || (!sk && E.findStat(idx, u.get('stat')));
+    if (s) { u.set('stat', s.id); fixed = true; }
+  }
+  if (fixed) history.replaceState(null, '', '?' + u.toString());
   let html;
   try {
     html = u.get('setup') ? await setupView(u.get('setup')) : u.get('stat') ? await statView(u.get('stat')) : home();
