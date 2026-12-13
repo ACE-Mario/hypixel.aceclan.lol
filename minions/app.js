@@ -55,7 +55,17 @@ const xpText = xp => Object.entries(xp).filter(([, v]) => v > 0).map(([k, v]) =>
 const WHERE = { npc: 'NPC', bazaar: 'Bazaar', hopper: 'hopper' };
 
 /* ---------- maths for a row ---------- */
-function island() { return { ...st.island, infernos: st.rows.filter(r => r.id === 'INFERNO').reduce((n, r) => n + r.count, 0) }; }
+let mayorInfo, mayorState = 'loading';   // shared/mayor.js: who's in office (null = couldn't load)
+const MAYOR_PERKS = ['Prospection', 'TURBO MINIONS!!!'];
+function mayorPerks() {
+  const mode = st.island.mayor || 'auto';
+  if (mode === 'none') return {};
+  if (mode === 'prospection') return { prospection: true };
+  if (mode === 'turbo') return { turbo: true };
+  if (!mayorInfo) return {};
+  return { prospection: mayorInfo.has('Prospection'), turbo: mayorInfo.has('TURBO MINIONS!!!') };
+}
+function island() { return { ...st.island, ...mayorPerks(), infernos: st.rows.filter(r => r.id === 'INFERNO').reduce((n, r) => n + r.count, 0) }; }
 function run(row) {
   const m = calc[row.id];
   if (!m) return null;
@@ -77,6 +87,9 @@ function renderTop() {
   $('#crystal').checked = !!i.crystal;
   $('#afk').checked = !!i.afk;
   $('#bonus').value = i.other || 0;
+  $('#mayorMode').value = i.mayor || 'auto';
+  $('#mayorNote').innerHTML = (i.mayor || 'auto') !== 'auto' ? 'Using the mayor perk you picked, not who is in office now.'
+    : mayorState === 'loading' ? 'Checking who the mayor is…' : Mayor.line(mayorInfo, MAYOR_PERKS);
   $('#modeNote').innerHTML = ironman()
     ? 'Ironman: everything is valued at what an NPC pays (no Bazaar), and fuel is counted at its NPC value. Skill XP and items per day matter most here.'
     : `Coins: each item is sold wherever pays more after the ${C.BAZAAR_TAX * 100}% Bazaar tax, unless you pick a place.`;
@@ -130,6 +143,7 @@ function renderList() {
       </div>
       <div class="minion-stats">
         <span><span class="muted">Speed</span> +${U.num(sim.speed)}%</span>
+        ${sim.mult !== 1 ? `<span title="Drop multiplier from fuel, a Soulflow Engine or Derpy's TURBO MINIONS!!!"><span class="muted">Drops</span> ×${U.num(sim.mult)}</span>` : ''}
         <span title="Seconds between actions; ${sim.aph === 1 ? 'every action harvests' : 'a harvest takes 2 actions'}"><span class="muted">Action</span> ${sim.tba.toFixed(1)}s</span>
         <span><span class="muted">${ironman() ? 'NPC value' : 'Coins'} / day${row.count > 1 ? ` (×${row.count})` : ''}</span> <b>${pricesState === 'ok' ? coins(val.net * row.count) : pricesState === 'loading' ? '…' : '?'}</b></span>
         ${val.fuelCost ? `<span title="Fuel that runs out, per minion per day"><span class="muted">Fuel</span> −${coins(val.fuelCost * row.count)}</span>` : ''}
@@ -304,6 +318,7 @@ function bind() {
     const t = e.target, i = st.island;
     if (t.id === 'beacon') i.beacon = +t.value;
     else if (t.id === 'bonus') i.other = Math.max(0, +t.value || 0);
+    else if (t.id === 'mayorMode') i.mayor = t.value;
     else if (['scorched', 'postcard', 'crystal', 'afk'].includes(t.id)) i[t.id] = t.checked;
     render();
   });
@@ -421,5 +436,6 @@ Promise.all([fetch('../data/minions.json').then(r => r.json()), fetch('../data/m
   bind(); render();
   if (planned) $('#upgrades').scrollIntoView({ behavior: 'smooth', block: 'start' });
   loadPrices();
+  Mayor.load().then(i => { mayorInfo = i; mayorState = 'done'; render(); });
   guessMode();
 }).catch(err => { console.error(err); $('#list').innerHTML = '<p class="empty-note">Couldn\'t load minion data.</p>'; });

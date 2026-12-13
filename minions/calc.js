@@ -81,7 +81,8 @@
 
   /** Everything one minion of this setup does in a day.
    *  m = data/minion_calc.json minion, row = { id, tier, fuel, upg:[a,b], storage, shipping, infusion, freewill }
-   *  isl = { beacon 0-5, scorched, postcard, crystal, other %, afk, infernos } */
+   *  isl = { beacon 0-5, scorched, postcard, crystal, other %, afk, infernos,
+   *          prospection (Cole: Mining minions +25% speed), turbo (Derpy: TURBO MINIONS!!! x2 drops) } */
   function simulate(mid, m, row, isl = {}) {
     const tier = Math.min(row.tier || 1, m.tba.length);
     const fuel = FUEL[row.fuel || ''] || FUEL[''];
@@ -102,6 +103,8 @@
     if (isl.postcard) speed += 5;
     if (isl.crystal && CRYSTAL.includes(mid)) speed += 10;
     if (mid === 'INFERNO') speed += Math.min(180, 18 * Math.max(1, isl.infernos || 1));
+    // Mayor perks (wiki: Minions, Mayors tab): Cole's Prospection adds speed like any other boost.
+    if (isl.prospection && m.type === 'Mining') speed += 25;
     speed += +isl.other || 0;
     speed += +row.other || 0;
 
@@ -111,6 +114,7 @@
     const harvests = 86400 / (tba * aph);
     let mult = (fuelOk && fuel.mult) || 1;
     if (ups.some(u => u.half)) mult *= 0.5;
+    if (isl.turbo) mult *= 2;            // Derpy's TURBO MINIONS!!!: a 2x drop multiplier on every minion
 
     // Base drops per harvest.
     let base = m.items.filter(i => !i.if).map(i => ({ ...i }));
