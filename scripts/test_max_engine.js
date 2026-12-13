@@ -69,5 +69,17 @@ for (const s of idx.skills) {
     for (const a of stat.aliases || []) if (E.findStat(idx, a).id !== stat.id) { fails++; console.log(`FAIL alias ${a}`); }
   }
 }
+// other names: skill aliases, and stat ids/aliases/names inside "/ace setup <skill> <stat>" (multi-word too)
+for (const s of idx.skills) for (const a of s.aliases || []) {
+  const r = E.findSkill(idx, a);
+  if (!r || r.skill !== s.skill) { fails++; console.log(`FAIL skill alias ${a}`); }
+}
+for (const s of idx.skills) for (const t of s.statList || []) for (const w of [t.id, t.name, ...(t.aliases || [])]) {
+  const r = E.parseSetup(idx, s.skill + ' ' + w);
+  if (!r || r.choices.stat !== t.id || r.unknown.length) { fails++; console.log(`FAIL setup ${s.skill} ${w}`); }
+}
+eq('setup alias + options', JSON.stringify(E.parseSetup(idx, 'cata mage m7').choices), JSON.stringify({ class: 'mage', floor: 'm7' }));
+eq('findStat spaced alias', E.findStat(idx, 'Crit Dmg').id, 'crit_damage');
+
 console.log(fails ? `${fails} failed` : 'all passed');
 process.exit(fails ? 1 : 0);

@@ -164,7 +164,7 @@ def essence(perk):
 
 def shard(sid, text):
     # Attribute levels: path not confirmed on a real profile yet, so a manual tick backs it up.
-    return {'any': [{'path': f'member.attributes.stacks.{sid}', 'min': 1}, manual(text)]}
+    return {'any': [{'path': f'member.attributes.stacks.{sid.lower()}', 'min': 1}, manual(text)]}
 
 # ---------- shared lists ----------
 
