@@ -58,6 +58,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 UA = {'User-Agent': 'ace-hypixel-data-watch/1.0'}
 WIKI_API = 'https://hypixelskyblock.minecraft.wiki/api.php'
 HYPIXEL_ITEMS = 'https://api.hypixel.net/v2/resources/skyblock/items'
+# Builders open data files with a plain open(): on Windows that means cp1252, which breaks on the UTF-8 data.
+# Children run with -X utf8 (UTF-8 mode; -I ignores PYTHONUTF8) so they read and write UTF-8 by default.
+
+
+def child_env():
+    return dict(os.environ, PYTHONIOENCODING='utf-8')
 
 DEFAULTS = {
     'repo_url': 'https://github.com/ACE-Mario/hypixel.aceclan.lol.git',
@@ -444,8 +450,8 @@ def count_names(path):
 
 
 def check_max(repo):
-    r = subprocess.run([sys.executable, '-I', 'scripts/check_max.py'], cwd=repo, capture_output=True, text=True,
-                       encoding='utf-8', errors='replace')
+    r = subprocess.run([sys.executable, '-I', '-X', 'utf8', 'scripts/check_max.py'], cwd=repo, capture_output=True, text=True,
+                       encoding='utf-8', errors='replace', env=child_env())
     warn = sum(1 for l in r.stdout.splitlines() if l.startswith('warning:'))
     errs = [l for l in r.stdout.splitlines() if l.startswith('ERROR:')]
     if r.returncode and not errs:
@@ -638,10 +644,10 @@ class Job:
             if '{neu_zip}' in a:
                 a = a.replace('{neu_zip}', self.neu_zip())
             args.append(a.format(**subs))
-        cmd = [sys.executable, '-I', os.path.join('scripts', st['script'])] + args
+        cmd = [sys.executable, '-I', '-X', 'utf8', os.path.join('scripts', st['script'])] + args
         t0 = time.time()
         r = subprocess.run(cmd, cwd=self.repo, capture_output=True, text=True, encoding='utf-8', errors='replace',
-                           timeout=self.cfg['step_timeout'])
+                           timeout=self.cfg['step_timeout'], env=child_env())
         tail = (r.stdout + r.stderr).strip().splitlines()[-3:]
         self.log('  %s: exit %d in %.0fs  %s' % (st['id'], r.returncode, time.time() - t0, ' | '.join(tail)[-300:]))
         return r.returncode == 0, '\n'.join(tail)
@@ -727,7 +733,8 @@ class Job:
             update_renames_file(self.repo, id_map, name_changes, official.get('renamed', []))
         files = changed_files(self.repo)
         if any(f.startswith('data/max/') for f in files):
-            subprocess.run([sys.executable, '-I', 'scripts/check_max.py', '--index'], cwd=self.repo, capture_output=True)
+            subprocess.run([sys.executable, '-I', '-X', 'utf8', 'scripts/check_max.py', '--index'], cwd=self.repo, capture_output=True,
+                           env=child_env())
             files = changed_files(self.repo)
         summary = {'ran': ran, 'changed_steps': sorted(outputs_changed), 'failed': failed, 'skipped': skipped,
                    'id_renames': id_map, 'name_changes': [[i, o, n] for i, o, n in name_changes][:50],
