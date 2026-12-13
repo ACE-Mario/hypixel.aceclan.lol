@@ -122,6 +122,12 @@ class Checker:
             p = c['path']
             if not isinstance(p, str) or p.split('.')[0] not in {'member', 'profile', 'garden', 'museum'}:
                 self.err(where, 'path must start with member., profile., garden. or museum.')
+        elif 'mayor' in c:
+            if numeric:
+                self.err(where, 'mayor can\'t give a level (levels.now)')
+            m = c['mayor']
+            if not isinstance(m, list) or not m or not all(isinstance(x, str) and x for x in m):
+                self.err(where, 'mayor needs a list of perk names, e.g. ["Luck of the Sea 2.0"]')
         elif 'manual' in c:
             if numeric:
                 self.err(where, 'manual can\'t give a level (levels.now): use a path, or any [path, manual]')
