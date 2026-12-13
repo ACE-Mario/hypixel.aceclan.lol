@@ -1,7 +1,7 @@
 {
  "v": 1,
  "about": "Written by scripts/data_watch.py each time it updates the data.",
- "updated": "2026-12-13T07:08:19+00:00",
+ "updated": "2026-12-13T13:18:56+00:00",
  "sources": {
   "neu": "a695891ba7ca8ba4d468e5a5f9ed1ac4d6eb7977",
   "skyhanni_graphs": "d3c1b6d610b0196b12c9d61fd391a45b2dafad2e",
@@ -10,52 +10,29 @@
   "skyshards": "4692eef65d0e7f7d5835eb0f4510f506af4fb4e9,466dbe81d6c1ee35fec10de5455edffc4a00fb71,517c280691e19fbaf164dcea5c234beb53532297",
   "hypixel_items": "1796910414503"
  },
- "review": [],
+ "review": [
+  {
+   "file": "data/max/taming.json",
+   "pages": [
+    "Pet Growth",
+    "Pets"
+   ],
+   "since": "2026-12-13T07:18:14+00:00"
+  },
+  {
+   "file": "data/max/slayers.json",
+   "pages": [
+    "Sven Packmaster"
+   ],
+   "since": "2026-12-13T13:18:45+00:00"
+  }
+ ],
  "last": {
   "changed_steps": [
-   "accessories",
-   "codex",
-   "icons",
-   "island_graphs",
-   "lore",
-   "minion_calc",
-   "minions",
-   "museum",
-   "pets",
-   "progress",
-   "recipes"
+   "visitors"
   ],
-  "id_renames": {
-   "GOLD_GOLEM;8": "GOLD_GOLEM;7",
-   "MINE_MERCHANT_NPC": "MINING_MERCHANT_NPC"
-  },
-  "name_changes": [
-   [
-    "INFINITE_SPIRIT_LEAP",
-    "Infinileap",
-    "InfiniLeap™"
-   ],
-   [
-    "INFINITE_SUPERBOOM_TNT",
-    "Infinityboom TNT",
-    "InfiniBoom™ TNT"
-   ],
-   [
-    "LIBRARIAN_NPC",
-    "Librarian (NPC)",
-    "Master Librarian (NPC)"
-   ],
-   [
-    "PET_SKIN_IRON_GOLEM_CLAY",
-    "Clay Golem Skin",
-    "Clay Iron Golem Skin"
-   ],
-   [
-    "WEIRD_WIZARD_RIFT_NPC",
-    "Wizard but Weird (Rift NPC)",
-    "Wizard But Weird (Rift NPC)"
-   ]
-  ],
+  "id_renames": {},
+  "name_changes": [],
   "old_name_mentions": [],
   "max_warnings": [],
   "hypixel_new": []
