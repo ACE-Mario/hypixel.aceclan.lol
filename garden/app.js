@@ -179,7 +179,7 @@
     ctx.fillRect(0, 0, W, W);
     const l = L();
     if (!l) {
-      ctx.fillStyle = '#9ca3af'; ctx.font = '15px system-ui'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#8f8da0'; ctx.font = '15px system-ui'; ctx.textAlign = 'center';
       const msg = 'Make a layout (New, or Start from a crop) to begin';
       if (ctx.measureText(msg).width <= W - 16) ctx.fillText(msg, W / 2, W / 2);
       else { ctx.fillText('Make a layout', W / 2, W / 2 - 11); ctx.fillText('(New, or Start from a crop) to begin', W / 2, W / 2 + 11); }
