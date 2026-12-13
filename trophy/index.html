@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trophy Fish · ACE Hypixel</title>
+  <meta name="description" content="Hypixel SkyBlock Trophy Fish and Trophy Frogs tracker: every fish and tier you're missing, where and when each one bites, pity progress and Odger / Ribery rewards.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/site.css?v=20261211a">
+  <link rel="stylesheet" href="trophy.css?v=20261213a">
+</head>
+<body>
+  <div class="sitebar">
+    <div class="wrap sitebar-inner">
+      <a class="ace" href="../">ACE<span>.</span> <small>Hypixel</small></a>
+      <nav><a href="../">All tools</a></nav>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="page-head">
+      <div>
+        <h2>Trophy Fish</h2>
+        <p>Every Trophy Fish and Trophy Frog tier you're missing, where and when each one bites, how close pity is, and what Odger and Ribery give you next. Same list as <code>/jerry trophy</code> in the mod.</p>
+      </div>
+      <div class="clock">
+        <div class="k">Tiers caught</div>
+        <div class="v" id="total">–</div>
+        <div class="hint" id="totalInfo"></div>
+      </div>
+    </div>
+
+    <div id="profileBar"></div>
+    <div id="stats" class="stats"></div>
+
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="fish" class="tab">Trophy Fish <span class="n" id="nFish">0</span></button>
+      <button role="tab" data-tab="frogs" class="tab">Trophy Frogs <span class="n" id="nFrogs">0</span></button>
+    </nav>
+
+    <section class="panel">
+      <div id="next"></div>
+      <div class="toolbar shard-filters">
+        <input id="q" type="search" placeholder="Search fish, places or how to catch…" autocomplete="off">
+        <select id="fShow">
+          <option value="">Every one</option>
+          <option value="missing">Missing any tier</option>
+          <option value="next">Missing the next reward's tier</option>
+          <option value="done">All four tiers</option>
+        </select>
+        <select id="fZone"><option value="">Anywhere</option></select>
+        <select id="sort">
+          <option value="rarity">Rarity (game order)</option>
+          <option value="easy">Easiest missing first</option>
+          <option value="name">A to Z</option>
+        </select>
+      </div>
+      <p class="hint" id="count"></p>
+      <div id="list"></div>
+      <div id="manualNote"></div>
+      <h3 class="sub">Rewards</h3>
+      <div id="rewards"></div>
+      <h3 class="sub">Tier odds</h3>
+      <div id="odds"></div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">Fish, frogs, conditions, chances and rewards from the <a href="https://hypixelskyblock.minecraft.wiki/w/Trophy_Fish" target="_blank" rel="noopener">Hypixel SkyBlock Wiki</a> (CC BY-NC-SA 3.0), your catches from the Hypixel API (a few minutes behind the game). Not affiliated with Hypixel or Mojang.</footer>
+  <script src="../config.js"></script>
+  <script src="../shared/sb.js?v=20261213a"></script>
+  <script src="app.js?v=20261213a"></script>
+<script src="../shared/nav.js?v=20261213v"></script>
+</body>
+</html>

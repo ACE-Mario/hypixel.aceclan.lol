@@ -1,0 +1,784 @@
+{
+ "source": "hypixelskyblock.minecraft.wiki: Trophy Fish, Trophy Fish/List, Trophy Frogs, Trophy Frogs/List, Odger, Researcher Ribery (CC BY-NC-SA 3.0), checked 2026-12-13",
+ "tiers": [
+  "bronze",
+  "silver",
+  "gold",
+  "diamond"
+ ],
+ "tierChance": {
+  "diamond": 0.2,
+  "gold": 1.996,
+  "silver": 24.451,
+  "bronze": 73.353
+ },
+ "tierChanceCharm6": {
+  "diamond": 0.224,
+  "gold": 2.2349824,
+  "silver": 27.311484928,
+  "bronze": 70.229532672
+ },
+ "fish": {
+  "island": "Crimson Isle",
+  "npc": "Odger",
+  "xp": [
+   4,
+   8,
+   16,
+   32
+  ],
+  "milestones": [
+   {
+    "name": "Novice",
+    "need": "Catch 15 Trophy Fish of any tier",
+    "rule": "count15",
+    "rewards": [
+     "Bronze Hunter Armor",
+     "Odger's Bronze Tooth",
+     "Bronze Trophy Fishing Sack",
+     "20 Magmafish",
+     "Thunder sea creature"
+    ]
+   },
+   {
+    "name": "Adept",
+    "need": "Silver or better of every Trophy Fish",
+    "rule": "silver",
+    "rewards": [
+     "Silver Hunter Armor upgrade",
+     "Odger's Silver Tooth upgrade",
+     "Silver Trophy Fishing Sack",
+     "20 Silver Magmafish",
+     "Lord Jawbus sea creature"
+    ]
+   },
+   {
+    "name": "Expert",
+    "need": "Gold or better of every Trophy Fish",
+    "rule": "gold",
+    "rewards": [
+     "Gold Hunter Armor upgrade",
+     "Odger's Gold Tooth upgrade",
+     "20 Gold Magmafish"
+    ]
+   },
+   {
+    "name": "Master",
+    "need": "Every tier of every Trophy Fish",
+    "rule": "diamond",
+    "rewards": [
+     "Diamond Hunter Armor upgrade",
+     "Odger's Diamond Tooth upgrade",
+     "Diamond the Fish",
+     "20 Diamond Magmafish"
+    ]
+   }
+  ],
+  "list": [
+   {
+    "id": "BLOBFISH",
+    "name": "Blobfish",
+    "rarity": "COMMON",
+    "chance": 25,
+    "where": "Anywhere on the Crimson Isle",
+    "zones": [
+     "Blazing Volcano",
+     "Dojo",
+     "Mystic Marsh",
+     "Burning Desert",
+     "Stronghold"
+    ],
+    "how": "Caught everywhere.",
+    "when": "",
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   },
+   {
+    "id": "GUSHER",
+    "name": "Gusher",
+    "rarity": "COMMON",
+    "chance": 20,
+    "where": "Blazing Volcano",
+    "zones": [
+     "Blazing Volcano"
+    ],
+    "map": "Blazing Volcano",
+    "how": "Fish in the Blazing Volcano after it erupts.",
+    "when": "10 to 15 minutes after a Blazing Volcano eruption",
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   },
+   {
+    "id": "OBFUSCATED_FISH_1",
+    "name": "Obfuscated-1",
+    "rarity": "COMMON",
+    "chance": 25,
+    "where": "Anywhere on the Crimson Isle",
+    "zones": [
+     "Blazing Volcano",
+     "Dojo",
+     "Mystic Marsh",
+     "Burning Desert",
+     "Stronghold"
+    ],
+    "how": "Fish with Corrupted Bait (halves your Fishing Speed). Corrupted sea creatures also drop one half the time.",
+    "when": "",
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   },
+   {
+    "id": "STEAMING_HOT_FLOUNDER",
+    "name": "Steaming-Hot Flounder",
+    "rarity": "COMMON",
+    "chance": 20,
+    "where": "Blazing Volcano",
+    "zones": [
+     "Blazing Volcano"
+    ],
+    "map": "Blazing Volcano",
+    "how": "Keep your bobber within 2 blocks of a geyser (white particles) in the Blazing Volcano.",
+    "when": "",
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   },
+   {
+    "id": "SULPHUR_SKITTER",
+    "name": "Sulphur Skitter",
+    "rarity": "COMMON",
+    "chance": 30,
+    "where": "Next to Sulphur Ore",
+    "zones": [
+     "Blazing Volcano",
+     "Dojo",
+     "Mystic Marsh",
+     "Burning Desert",
+     "Stronghold"
+    ],
+    "how": "Stand within 4 blocks of a Sulphur Ore block while you fish.",
+    "when": "",
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   },
+   {
+    "id": "FLYFISH",
+    "name": "Flyfish",
+    "rarity": "UNCOMMON",
+    "chance": 8,
+    "where": "Blazing Volcano",
+    "zones": [
+     "Blazing Volcano"
+    ],
+    "map": "Blazing Volcano",
+    "how": "Fish from high up: the bobber must be at least 8 blocks below you.",
+    "when": "",
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   },
+   {
+    "id": "OBFUSCATED_FISH_2",
+    "name": "Obfuscated-2",
+    "rarity": "UNCOMMON",
+    "chance": 20,
+    "where": "Anywhere on the Crimson Isle",
+    "zones": [
+     "Blazing Volcano",
+     "Dojo",
+     "Mystic Marsh",
+     "Burning Desert",
+     "Stronghold"
+    ],
+    "how": "Use an Obfuscated-1 as bait.",
+    "when": "",
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   },
+   {
+    "id": "SLUGFISH",
+    "name": "Slugfish",
+    "rarity": "UNCOMMON",
+    "chance": 15,
+    "where": "Anywhere on the Crimson Isle",
+    "zones": [
+     "Blazing Volcano",
+     "Dojo",
+     "Mystic Marsh",
+     "Burning Desert",
+     "Stronghold"
+    ],
+    "how": "Leave your bobber out for a long time. Lowering your Fishing Speed helps so nothing else bites first.",
+    "when": "Bobber out for 20 seconds or more (10 with a level 100 Slug pet)",
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   },
+   {
+    "id": "LAVA_HORSE",
+    "name": "Lavahorse",
+    "rarity": "RARE",
+    "chance": 4,
+    "where": "Anywhere on the Crimson Isle",
+    "zones": [
+     "Blazing Volcano",
+     "Dojo",
+     "Mystic Marsh",
+     "Burning Desert",
+     "Stronghold"
+    ],
+    "how": "Caught everywhere.",
+    "when": "",
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   },
+   {
+    "id": "MANA_RAY",
+    "name": "Mana Ray",
+    "rarity": "RARE",
+    "chance": null,
+    "chanceText": "Mana÷1000 %",
+    "where": "Anywhere on the Crimson Isle",
+    "zones": [
+     "Blazing Volcano",
+     "Dojo",
+     "Mystic Marsh",
+     "Burning Desert",
+     "Stronghold"
+    ],
+    "how": "Have at least 1,200 Mana. More Mana = better odds (Mana ÷ 1,000 %).",
+    "when": "",
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   },
+   {
+    "id": "OBFUSCATED_FISH_3",
+    "name": "Obfuscated-3",
+    "rarity": "RARE",
+    "chance": 10,
+    "where": "Anywhere on the Crimson Isle",
+    "zones": [
+     "Blazing Volcano",
+     "Dojo",
+     "Mystic Marsh",
+     "Burning Desert",
+     "Stronghold"
+    ],
+    "how": "Use an Obfuscated-2 as bait.",
+    "when": "",
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   },
+   {
+    "id": "VANILLE",
+    "name": "Vanille",
+    "rarity": "RARE",
+    "chance": 8,
+    "where": "Anywhere on the Crimson Isle",
+    "zones": [
+     "Blazing Volcano",
+     "Dojo",
+     "Mystic Marsh",
+     "Burning Desert",
+     "Stronghold"
+    ],
+    "how": "Use a Starter Lava Rod with no enchantments. Reforges, gemstones, rod parts and Wet Books are fine.",
+    "when": "",
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   },
+   {
+    "id": "VOLCANIC_STONEFISH",
+    "name": "Volcanic Stonefish",
+    "rarity": "RARE",
+    "chance": 4,
+    "where": "Blazing Volcano",
+    "zones": [
+     "Blazing Volcano",
+     "Mystic Marsh",
+     "Burning Desert"
+    ],
+    "map": "Blazing Volcano",
+    "how": "Fish in the Blazing Volcano (its zone spills a little into the Marsh and Desert edges).",
+    "when": "",
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   },
+   {
+    "id": "KARATE_FISH",
+    "name": "Karate Fish",
+    "rarity": "EPIC",
+    "chance": 2,
+    "where": "Dojo",
+    "zones": [
+     "Dojo",
+     "Mystic Marsh"
+    ],
+    "map": "Dojo",
+    "how": "Fish in the Dojo.",
+    "when": "",
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   },
+   {
+    "id": "MOLDFIN",
+    "name": "Moldfin",
+    "rarity": "EPIC",
+    "chance": 2,
+    "where": "Mystic Marsh and Scarleton",
+    "zones": [
+     "Dojo",
+     "Mystic Marsh"
+    ],
+    "map": "Mystic Marsh",
+    "how": "Fish in the Mystic Marsh or Scarleton.",
+    "when": "",
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   },
+   {
+    "id": "SKELETON_FISH",
+    "name": "Skeleton Fish",
+    "rarity": "EPIC",
+    "chance": 2,
+    "where": "Burning Desert and Dragontail",
+    "zones": [
+     "Burning Desert"
+    ],
+    "map": "Burning Desert",
+    "how": "Fish in the Burning Desert or Dragontail. Researcher Beryl's Chilled to the Bone perk adds 2 to 20% more chance.",
+    "when": "",
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   },
+   {
+    "id": "SOUL_FISH",
+    "name": "Soul Fish",
+    "rarity": "EPIC",
+    "chance": 2,
+    "where": "Stronghold",
+    "zones": [
+     "Stronghold"
+    ],
+    "map": "Stronghold",
+    "how": "Fish in the Stronghold.",
+    "when": "",
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   },
+   {
+    "id": "GOLDEN_FISH",
+    "name": "Golden Fish",
+    "rarity": "LEGENDARY",
+    "chance": null,
+    "chanceText": "Varies",
+    "where": "Any lava pool deeper than half a block",
+    "zones": [
+     "Blazing Volcano",
+     "Dojo",
+     "Mystic Marsh",
+     "Burning Desert",
+     "Stronghold"
+    ],
+    "how": "It surfaces after you've fished nonstop for a while (the tab list shows it). Hook it until chat says \"The Golden Fish is weak!\", then reel it in. Never ignore one you still need. The Gold Bait attribute (Goldfin Shard) cuts the wait by 30 to 300 s.",
+    "when": "After 8 minutes of nonstop fishing, rising to certain by 12 minutes",
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   }
+  ],
+  "zones": [
+   "Blazing Volcano",
+   "Dojo",
+   "Mystic Marsh",
+   "Burning Desert",
+   "Stronghold"
+  ],
+  "pity": [
+   100,
+   600
+  ]
+ },
+ "frogs": {
+  "island": "Lotus Atoll",
+  "npc": "Researcher Ribery",
+  "xp": [
+   3,
+   6,
+   12,
+   24
+  ],
+  "milestones": [
+   {
+    "name": "Novice",
+    "need": "Bronze or better of every Trophy Frog",
+    "rule": "bronze",
+    "rewards": [
+     "20 Lotus",
+     "Applicant's Statement",
+     "Bronze Trophy Frog Sack"
+    ]
+   },
+   {
+    "name": "Adept",
+    "need": "Silver or better of every Trophy Frog",
+    "rule": "silver",
+    "rewards": [
+     "10 Silver Lotus",
+     "Student's Studies upgrade",
+     "Travel Scroll to the Lotus Atoll",
+     "Silver Trophy Frog Sack"
+    ]
+   },
+   {
+    "name": "Expert",
+    "need": "Gold or better of every Trophy Frog",
+    "rule": "gold",
+    "rewards": [
+     "5 Gold Lotus",
+     "Master's Thesis upgrade"
+    ]
+   },
+   {
+    "name": "Master",
+    "need": "Every tier of every Trophy Frog",
+    "rule": "diamond",
+    "rewards": [
+     "Diamond Lotus",
+     "PhD's Grimoire upgrade",
+     "Ribbit the Fish"
+    ]
+   }
+  ],
+  "list": [
+   {
+    "id": "COMMON_FROG",
+    "name": "Common Frog",
+    "rarity": "COMMON",
+    "chance": 25,
+    "where": "Anywhere on the Lotus Atoll",
+    "zones": [
+     "Cave underwater",
+     "Cave leaf",
+     "Cave midair",
+     "Highlands underwater",
+     "Highlands leaf",
+     "Highlands midair"
+    ],
+    "how": "Caught everywhere.",
+    "when": "",
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   },
+   {
+    "id": "EXPLODING_FROG",
+    "name": "Exploding Frog",
+    "rarity": "UNCOMMON",
+    "chance": 100,
+    "where": "Lily pads",
+    "zones": [],
+    "how": "Merge Lily Pads together until they get so big they explode.",
+    "when": "",
+    "pity": [
+     50,
+     300
+    ],
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   },
+   {
+    "id": "LEAP_FROG",
+    "name": "Leap Frog",
+    "rarity": "UNCOMMON",
+    "chance": 20,
+    "where": "Anywhere, while in the air",
+    "zones": [
+     "Cave midair",
+     "Highlands midair"
+    ],
+    "how": "Catch it while you're midair.",
+    "when": "",
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   },
+   {
+    "id": "WETLANDS_FROG",
+    "name": "Wetlands Frog",
+    "rarity": "UNCOMMON",
+    "chance": 15,
+    "where": "Anywhere on the Lotus Atoll",
+    "zones": [
+     "Cave underwater",
+     "Cave leaf",
+     "Cave midair",
+     "Highlands underwater",
+     "Highlands leaf",
+     "Highlands midair"
+    ],
+    "how": "Fish while it's raining on the Lotus Atoll.",
+    "when": "During rain",
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   },
+   {
+    "id": "REALITY_HOPPER",
+    "name": "Reality Hopper",
+    "rarity": "UNCOMMON",
+    "chance": 10,
+    "where": "Wormholes",
+    "zones": [
+     "Cave underwater",
+     "Cave leaf",
+     "Cave midair"
+    ],
+    "how": "Fish in a Wormhole on the Lotus Atoll.",
+    "when": "While a Wormhole is open",
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   },
+   {
+    "id": "BLESSED_FROG",
+    "name": "Blessed Frog",
+    "rarity": "RARE",
+    "chance": 10,
+    "where": "Anywhere, with a Blessing",
+    "zones": [
+     "Cave underwater",
+     "Cave leaf",
+     "Cave midair",
+     "Highlands underwater"
+    ],
+    "map": "Lotus Eater's Cave",
+    "how": "Throw a Frogcoin into the water in the Lotus Eater's Cave, then fish while the Blessing lasts.",
+    "when": "While your Blessing is active",
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   },
+   {
+    "id": "BULLFROG",
+    "name": "Bullfrog",
+    "rarity": "RARE",
+    "chance": 5,
+    "where": "Anywhere on the Lotus Atoll",
+    "zones": [
+     "Cave underwater",
+     "Cave leaf",
+     "Cave midair",
+     "Highlands underwater",
+     "Highlands leaf",
+     "Highlands midair"
+    ],
+    "how": "Wear a Red Sweater.",
+    "when": "",
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   },
+   {
+    "id": "SEA_FROG",
+    "name": "Sea Frog",
+    "rarity": "RARE",
+    "chance": 5,
+    "where": "Underwater",
+    "zones": [
+     "Cave underwater",
+     "Highlands underwater"
+    ],
+    "how": "Fish while you're underwater.",
+    "when": "",
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   },
+   {
+    "id": "CAVE_FROG",
+    "name": "Cave Frog",
+    "rarity": "EPIC",
+    "chance": 2,
+    "where": "Lotus Eater's Cave",
+    "zones": [
+     "Cave underwater",
+     "Cave leaf",
+     "Cave midair"
+    ],
+    "map": "Lotus Eater's Cave",
+    "how": "Fish in the Lotus Eater's Cave.",
+    "when": "",
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   },
+   {
+    "id": "HIGHLANDS_FROG",
+    "name": "Highlands Frog",
+    "rarity": "EPIC",
+    "chance": 2,
+    "where": "Lotus Highlands",
+    "zones": [
+     "Highlands underwater",
+     "Highlands leaf",
+     "Highlands midair"
+    ],
+    "how": "Fish in the Lotus Highlands.",
+    "when": "",
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   },
+   {
+    "id": "TREE_FROG",
+    "name": "Tree Frog",
+    "rarity": "EPIC",
+    "chance": 2,
+    "where": "Standing on leaves",
+    "zones": [
+     "Cave leaf",
+     "Highlands leaf"
+    ],
+    "how": "Stand on leaves while you fish.",
+    "when": "",
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   },
+   {
+    "id": "PUDDLE_JUMPER",
+    "name": "Puddle Jumper",
+    "rarity": "LEGENDARY",
+    "chance": 100,
+    "where": "Flying around the Lotus Atoll",
+    "zones": [],
+    "how": "Dropped by the Puddle Jumper sea creature, found while flying around the Lotus Atoll.",
+    "when": "",
+    "pity": [
+     50,
+     300
+    ],
+    "icons": [
+     "BRONZE",
+     "SILVER",
+     "GOLD",
+     "DIAMOND"
+    ]
+   }
+  ],
+  "zones": [
+   "Cave underwater",
+   "Cave leaf",
+   "Cave midair",
+   "Highlands underwater",
+   "Highlands leaf",
+   "Highlands midair"
+  ],
+  "pity": [
+   100,
+   600
+  ]
+ }
+}

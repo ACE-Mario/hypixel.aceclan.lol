@@ -328,45 +328,68 @@
     };
   }
 
-  /** Find a skill for "/ace setup <skill>" in data/max/index.json ("fishing", "fish"). */
+  /** Lower case, spaces/dashes as "_": "Crit Dmg", "crit-dmg" and "crit_dmg" all compare equal. */
+  const norm = q => String(q == null ? '' : q).trim().toLowerCase().replace(/[\s-]+/g, '_');
+  const nameKey = n => norm(String(n || '').replace(/\(.*?\)/g, '').replace(/\s*\/\s*/g, ' '));
+  const named = (x, k) => !!x && (norm(x.id) === k || norm(x.name) === k || nameKey(x.name) === k
+    || (x.aliases || []).some(a => norm(a) === k));
+
+  /** Find a skill for "/ace setup <skill>" in data/max/index.json: id, name or one of the file's aliases ("cata", "rc"). */
   function findSkill(index, q) {
-    const k = String(q || '').trim().toLowerCase();
+    const k = norm(q);
     if (!k) return null;
     const all = index.skills || [];
-    return all.find(s => s.skill === k || s.name.toLowerCase() === k) || all.find(s => s.skill.startsWith(k)) || null;
+    return all.find(s => norm(s.skill) === k) || all.find(s => named({ id: s.skill, name: s.name, aliases: s.aliases }, k))
+      || all.find(s => s.skill.startsWith(k)) || null;
   }
 
   /**
    * "/ace setup dungeons mage m7" -> { skill, choices: { class: 'mage', floor: 'm7' }, unknown: [words not matched] }.
-   * Each extra word is matched against the file's option choices (id or name).
+   * After the skill, the longest run of words that names something wins, so "/ace setup fishing sea creature chance"
+   * and "/ace setup combat crit dmg" pick one stat. A run can name an option choice (id, name or alias) or one stat of
+   * the file (id, name or alias).
    */
   function parseSetup(index, words) {
     const w = (Array.isArray(words) ? words : String(words || '').split(/\s+/)).filter(Boolean);
     if (!w.length) return null;
-    const skill = findSkill(index, w[0]);
+    // the skill itself can be more than one word ("max a stat" files are single words today, but aliases may not be)
+    let skill = null, start = 1;
+    for (let j = w.length; j >= 1 && !skill; j--) { skill = findSkillExact(index, w.slice(0, j).join(' ')); if (skill) start = j; }
+    if (!skill) skill = findSkill(index, w[0]);
     if (!skill) return null;
     const choices = {}, unknown = [];
-    for (const x of w.slice(1)) {
-      const k = x.toLowerCase();
-      let hit = null;
-      for (const o of skill.options || []) {
-        const c = o.choices.find(c => c.id === k || c.name.toLowerCase() === k);
-        if (c && !choices[o.id]) { hit = [o.id, c.id]; break; }
+    for (let i = start; i < w.length;) {
+      let hit = null, len = 0;
+      for (let j = w.length; j > i && !hit; j--) {
+        const k = norm(w.slice(i, j).join(' '));
+        for (const o of skill.options || []) {
+          if (choices[o.id]) continue;
+          const c = (o.choices || []).find(c => named(c, k));
+          if (c) { hit = [o.id, c.id]; break; }
+        }
+        // a run can also name one stat of the file ("/ace setup slayers rev" = only the Revenant stat)
+        if (!hit && !choices.stat) {
+          const st = (skill.statList || []).find(t => named(t, k));
+          if (st) hit = ['stat', st.id];
+        }
+        if (hit) len = j - i;
       }
-      // a word can also name one stat of the file ("/ace setup slayers rev" = only the Revenant stat)
-      const st = !hit && (skill.statList || []).find(t => t.id === k || (t.aliases || []).includes(k) || t.name.toLowerCase() === k);
-      if (hit) choices[hit[0]] = hit[1]; else if (st && !choices.stat) choices.stat = st.id; else unknown.push(x);
+      if (hit) { choices[hit[0]] = hit[1]; i += len; } else { unknown.push(w[i]); i++; }
     }
     return { skill, choices, unknown };
   }
+  function findSkillExact(index, q) {
+    const k = norm(q);
+    return k ? (index.skills || []).find(s => named({ id: s.skill, name: s.name, aliases: s.aliases }, k)) || null : null;
+  }
 
-  /** Find a stat by id, alias or name ("ff", "farming fortune", "farming_fortune") in data/max/index.json. */
+  /** Find a stat by id, alias or name ("ff", "farming fortune", "farming_fortune", "Crit Dmg") in data/max/index.json. */
   function findStat(index, q) {
-    const k = String(q || '').trim().toLowerCase().replace(/[\s-]+/g, '_');
+    const k = norm(q);
     if (!k) return null;
     const all = index.stats || [];
-    return all.find(s => s.id === k) || all.find(s => (s.aliases || []).some(a => a.replace(/[\s-]+/g, '_') === k))
-      || all.find(s => s.name.toLowerCase().replace(/[\s-]+/g, '_') === k)
+    return all.find(s => s.id === k) || all.find(s => (s.aliases || []).some(a => norm(a) === k))
+      || all.find(s => norm(s.name) === k || nameKey(s.name) === k)
       || all.find(s => s.id.startsWith(k)) || null;
   }
 

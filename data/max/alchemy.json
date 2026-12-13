@@ -260,7 +260,7 @@
      "name": "Spider Slayer level 8",
      "kind": "level",
      "phase": "Late",
-     "icon": "COBWEB",
+     "icon": "WEB",
      "gain": 5,
      "have": {
       "slayer": "spider",

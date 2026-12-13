@@ -1070,7 +1070,7 @@
      "have": {
       "any": [
        {
-        "path": "member.attributes.stacks.creature_fisher",
+        "path": "member.attributes.stacks.hunter",
         "min": 96
        },
        {
@@ -5689,7 +5689,7 @@
      "have": {
       "any": [
        {
-        "path": "member.attributes.stacks.bayou_hook",
+        "path": "member.attributes.stacks.bayou_biter",
         "min": 24
        },
        {
@@ -5791,7 +5791,7 @@
      "have": {
       "any": [
        {
-        "path": "member.attributes.stacks.crimson_hook",
+        "path": "member.attributes.stacks.double_hook",
         "min": 24
        },
        {
@@ -6099,7 +6099,7 @@
      "have": {
       "any": [
        {
-        "path": "member.attributes.stacks.sea_wisdom",
+        "path": "member.attributes.stacks.fishing_experience",
         "min": 32
        },
        {
