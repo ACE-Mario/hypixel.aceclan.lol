@@ -1,0 +1,36 @@
+/* Croesus & Kuudra Chests (chests/) */
+.ch-pick { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.ch-settings { margin-bottom: 12px; }
+.ch-h { margin: 18px 0 8px; font-size: 1.05rem; }
+.ch-table td { vertical-align: middle; }
+.ch-table tbody tr[data-chest], .ch-table tbody tr[data-goto], .ch-table tbody tr[data-gotier] { cursor: pointer; }
+.ch-table tbody tr[data-chest]:hover td, .ch-table tbody tr[data-goto]:hover td, .ch-table tbody tr[data-gotier]:hover td { background: var(--card2); }
+.ch-table tr.sel td { background: #241f38; }
+.ch-table .good, .stat .v.good, .ch-spread .good { color: var(--accent2); }
+.ch-table .bad, .stat .v.bad, .ch-spread .bad { color: var(--danger); }
+.ch-spread { white-space: nowrap; font-size: .85rem; }
+.ch-chest { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; border: 1px solid #0006; }
+.c-wood { background: #9a6b3c; } .c-gold { background: #e6b422; } .c-diamond { background: #5fd3e6; }
+.c-emerald { background: #3fbf5f; } .c-obsidian { background: #3a2a5c; } .c-bedrock { background: #6b6b6b; }
+.ch-ico { width: 20px; height: 20px; image-rendering: pixelated; vertical-align: -5px; margin-right: 6px; display: inline-block; }
+.ch-mine { margin: 16px 0; }
+.ch-mine-h { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.ch-mine-h h3 { margin: 0; flex: 1; }
+.ch-got { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; margin: 12px 0; }
+.ch-item { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); cursor: pointer; font-size: .9rem; }
+.ch-item input { margin: 0 4px 0 0; }
+.ch-item span { flex: 1; min-width: 0; }
+.ch-item small { color: var(--muted); width: 100%; padding-left: 30px; }
+.ch-item.on { border-color: var(--accent); background: #211c33; }
+.ch-v { margin-top: 10px; padding: 10px 12px; border-radius: 8px; border-left: 4px solid var(--line); background: var(--bg); }
+.ch-v.good { border-left-color: var(--accent2); }
+.ch-v.bad { border-left-color: var(--danger); }
+.ch-loot { margin-top: 10px; }
+.ch-loot > summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.ch-loot > summary::-webkit-details-marker { display: none; }
+.ch-loot > summary h3::before { content: "▸ "; color: var(--muted); }
+.ch-loot[open] > summary h3::before { content: "▾ "; }
+.ch-how ul { padding-left: 18px; } .ch-how li { margin: 6px 0; }
+#dFloors { margin-top: 16px; }
+@media (max-width: 640px) { .ch-table th, .ch-table td { padding: 6px 6px; font-size: .85rem; } .ch-got { grid-template-columns: 1fr; } }
+.table-wrap { overflow-x: auto; }

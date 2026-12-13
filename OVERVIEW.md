@@ -36,6 +36,7 @@ Page addresses never move (the mod links to them). New tool: add it to `SECTIONS
 | | `garden/` | Garden Layout Designer: edits the mod's `aceclan_garden.json` through sync |
 | | `shards/` | Attribute Shards: tracker + fusion solver (`solver.js`, also run by Node tests; mod's FusionHelper mirrors it). `data/shards.json`, `fusion.json` |
 | | `uniques/` | Unique Minions: crafts, slots, cheapest next tiers |
+| | `chests/` | Croesus & Kuudra Chests: dungeon chest values per floor (simulated from the wiki loot tables in `data/codex/wiki.json`, `engine.js`, test `scripts/test_chest_engine.js`), Kuudra paid chest vs key, Dungeon Chest Key + Kismet reroll verdicts, live Bazaar/BIN prices. Mod has the same loot tables (Codex chest pages) but no chest prices |
 | My profile | `progress/` | What to Get Next: gear ladders per skill (`data/progress.json`) |
 | | `max/` | Max a Stat: every upgrade for a stat or setup (`data/max/*.json`, `shared/max_engine.js`; mod has a Java copy) |
 | | `talismans/` | Talisman Tracker: Magical Power, missing accessories, budget (`engine.js`; `data/accessories.json`, `accessory_sources.json`, `powers.json`) |

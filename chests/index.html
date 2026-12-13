@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-nologin>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Croesus &amp; Kuudra Chests · ACE Hypixel</title>
+  <meta name="description" content="Hypixel SkyBlock Croesus and Kuudra chest helper: which dungeon and Kuudra chests are worth opening at live prices, whether a Dungeon Chest Key or Kismet Feather reroll is worth it.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/site.css?v=20261211a">
+  <link rel="stylesheet" href="chests.css?v=20261213a">
+</head>
+<body>
+  <div class="sitebar">
+    <div class="wrap sitebar-inner">
+      <a class="ace" href="../">ACE<span>.</span> <small>Hypixel</small></a>
+      <nav><a href="../">All tools</a></nav>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="page-head">
+      <div>
+        <h2>Croesus &amp; Kuudra Chests</h2>
+        <p>Which chest is worth opening at today's prices, whether a second chest is worth a Dungeon Chest Key, and whether to reroll with a Kismet Feather.</p>
+      </div>
+      <div class="clock">
+        <div class="k">Prices</div>
+        <div class="v" id="priceAge">…</div>
+        <div class="hint" id="priceInfo"></div>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="dungeon" class="tab">Dungeon chests</button>
+      <button role="tab" data-tab="kuudra" class="tab">Kuudra chests</button>
+      <button role="tab" data-tab="how" class="tab">How it works</button>
+    </nav>
+
+    <section class="panel" data-panel="dungeon">
+      <div class="ch-pick" id="floors" role="tablist" aria-label="Floor"></div>
+      <details class="controls-wrap ch-settings" id="dSettings">
+        <summary>Chest quality and selling <span class="hint" id="dSetSum"></span></summary>
+        <div class="controls">
+          <label class="field chk"><input type="checkbox" id="splus"> S+ run (×1.05 quality)</label>
+          <label class="field">Treasure accessory
+            <select id="treasure"><option value="none">None</option><option value="talisman">Treasure Talisman</option><option value="ring">Treasure Ring</option><option value="artifact">Treasure Artifact</option></select>
+          </label>
+          <label class="field">Boss Luck perk
+            <select id="bossLuck"><option value="0">None</option><option value="1">I (+1)</option><option value="3">II (+3)</option><option value="5">III (+5)</option><option value="10">IV (+10)</option></select>
+          </label>
+          <label class="field">Catacombs Box shard
+            <input type="number" id="box" min="0" max="13" step="1" value="0">
+          </label>
+          <label class="field">Sell items by
+            <select class="sellMode"><option value="instant">Instant sell</option><option value="offer">Sell offer</option></select>
+          </label>
+        </div>
+      </details>
+      <div id="dTable"></div>
+      <div id="dMine"></div>
+      <div id="dLoot"></div>
+      <div id="dFloors"></div>
+    </section>
+
+    <section class="panel" data-panel="kuudra" hidden>
+      <div class="ch-pick" id="tiers" role="tablist" aria-label="Tier"></div>
+      <details class="controls-wrap ch-settings" id="kSettings">
+        <summary>Key cost and selling <span class="hint" id="kSetSum"></span></summary>
+        <div class="controls">
+          <label class="field">Buy the key from
+            <select id="faction"><option value="cheapest">Whichever is cheaper</option><option value="MAGE">Mage Emissary</option><option value="BARBARIAN">Barbarian Emissary</option></select>
+          </label>
+          <label class="field">Or type your key cost
+            <input type="number" id="keyOverride" min="0" step="1000" placeholder="coins">
+          </label>
+          <label class="field">Sell items by
+            <select class="sellMode"><option value="instant">Instant sell</option><option value="offer">Sell offer</option></select>
+          </label>
+        </div>
+      </details>
+      <div id="kTable"></div>
+      <div id="kMine"></div>
+      <div id="kLoot"></div>
+      <div id="kTiers"></div>
+    </section>
+
+    <section class="panel" data-panel="how" hidden>
+      <div class="card ch-how">
+        <h3>Where the numbers come from</h3>
+        <ul>
+          <li><b>Loot tables</b> are the wiki's chest tables, the same ones the mod's ACE Codex shows on its dungeon and Kuudra chest pages.</li>
+          <li><b>Dungeon chests</b> are rolled a few thousand times each the way the wiki describes it: the chest gets a quality, items are drawn by weight while their quality cost still fits, leftover quality turns into essence. With no buffs this lands within half a percentage point of the wiki's own chances. Your S+, Treasure accessory, Boss Luck and Catacombs Box shard raise the quality (the game applies those twice, a known bug, and so do we).</li>
+          <li><b>Cost to open</b> is the chest's base cost plus the extra cost of every item rolled into it, the same as the price Croesus shows.</li>
+          <li><b>Kuudra paid chests</b> hold the guaranteed items plus one item drawn by weight for each of the two slots. The wiki warns the Kuudra weights aren't fully confirmed.</li>
+          <li><b>Prices</b> are live: Bazaar from Hypixel, everything else from the lowest Auction House BIN. Values are before Auction House fees, and items with stars or a rarity upgrade from the chest are priced as plain items.</li>
+          <li><b>Kismet Feather</b>: a reroll gives you a brand new chest of the same kind, and you can still walk away from it if it's bad. So we compare what you have now with the average of a fresh chest where the bad ones count as zero, minus the feather's Bazaar price.</li>
+          <li><b>Dungeon Chest Key</b>: opens a second chest. Worth it when that chest's profit is more than the key's Bazaar price.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">Loot tables, chest qualities and costs from the <a href="https://hypixelskyblock.minecraft.wiki/w/Dungeon_Reward_Chest" target="_blank" rel="noopener">Hypixel SkyBlock Wiki</a> (CC BY-NC-SA 3.0). Prices from the Hypixel Bazaar and lowest BINs. Not affiliated with Hypixel or Mojang.</footer>
+  <script src="../config.js"></script>
+  <script src="../shared/sb.js?v=20261213a"></script>
+  <script src="engine.js?v=20261213a"></script>
+  <script src="app.js?v=20261213a"></script>
+<script src="../shared/nav.js?v=20261213v"></script>
+</body>
+</html>
