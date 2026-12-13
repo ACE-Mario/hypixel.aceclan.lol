@@ -53,7 +53,7 @@ ACE Clan's Hypixel SkyBlock tools. This is a separate site from the main clan si
   stopped or reset, last 300) and all-time totals. Minecraft names only.
 - Profile data: `shared/sb.js` sends keyed Hypixel API calls through `jerry.aceclan.lol/mc/hypixel/...`
   (G:\Discord\hypixel_proxy.py), which adds the key from G:\Discord\data\hypixel_key.txt, caches for a minute and
-  rate-limits. The key in `config.js` is only a fallback for when the PC is off.
+  rate-limits. The site itself never holds a key: when the PC is off, profile tools say so.
 - `map/`: SkyBlock map with island pictures (`map/img/`) and places (`map/islands.js`), from SkyGuide
   (see `map/SKYGUIDE-LICENSE.txt`). "Find the way" (`map/route.js`, `map/?to=NPC name`) draws the walking route to any NPC
   or place from the closest warp or a clan member sharing their location, using `data/island_graphs.json` (SkyHanni's
@@ -64,8 +64,8 @@ ACE Clan's Hypixel SkyBlock tools. This is a separate site from the main clan si
   version: copy the new jar in, delete the old one, update `mod/latest.json` (version, file, sha256, notes),
   then run `python scripts/build_changelog.py` to rebuild `mod/changelog.json`. The version text in
   `mod/index.html` is only a fallback for when latest.json can't load.
-- `config.js`: site settings, including the shared Hypixel API key every visitor uses. Development keys
-  expire, so edit this file (on GitHub: Edit button) whenever the key changes.
+- `config.js`: site settings. It must never hold the Hypixel API key (this repo is public). To change the key,
+  run `Launchers\Update Hypixel key.bat` on the clan PC, which writes G:\Discord\data\hypixel_key.txt only.
 - `shared/`: the shared stylesheet (`site.css`), helpers (`sb.js`: SkyBlock calendar, formatting, login, Hypixel
   API calls) and the skill-tree view used by HotM and HotF (`tree.js`). Every page loads `sb.js?v=<date>`: bump
   that date in all the pages when `sb.js` changes, so browsers don't keep the old copy.
