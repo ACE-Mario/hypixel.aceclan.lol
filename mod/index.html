@@ -16,6 +16,7 @@
     .dl { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
     .dl .btn { font-size: 17px; padding: 11px 20px; }
     .dl small { color: var(--muted); }
+    #mod-builds { display: flex; flex-wrap: wrap; gap: 8px; }
     .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .pill { font-size: 12px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
     .steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 10px; }
@@ -62,30 +63,38 @@
         <h2>Ace Clan Hypixel Mod</h2>
         <p>Track your SkyBlock drops live with the clan, and see everything in your sacks, ender chest, backpacks and island chests in one place. Your drops show up in Discord through Jerry, with a leaderboard for everyone playing.</p>
         <div class="pills">
-          <span class="pill">Minecraft 26.2</span>
+          <span class="pill">Minecraft 26.2 · 26.3 · 26.4</span>
           <span class="pill">Fabric</span>
           <span class="pill">Client-side only</span>
-          <span class="pill" id="mod-version">Version 1.26.6</span>
+          <span class="pill" id="mod-version">Version 1.26.7</span>
         </div>
       </div>
       <div class="dl">
-        <a class="btn" id="mod-get" href="ace-clan-hypixel-1.26.6.jar" download>⬇ Download the mod</a>
+        <div id="mod-builds">
+          <a class="btn" href="ace-clan-hypixel-1.26.7.jar" download>⬇ Minecraft 26.2</a>
+          <a class="btn" href="ace-clan-hypixel-1.26.7-mc26.3.jar" download>⬇ Minecraft 26.3</a>
+          <a class="btn" href="ace-clan-hypixel-1.26.7-mc26.4.jar" download>⬇ Minecraft 26.4</a>
+        </div>
         <a class="whatsnew" href="#changelog">What's new? See the changelog ↓</a>
-        <small id="mod-file">ace-clan-hypixel-1.26.6.jar · 1719 KB</small>
+        <small id="mod-file">Pick the one for your Minecraft version · about 1724 KB</small>
       </div>
     </div>
     <script>
-    // Version, jar and size come from latest.json (the same file the mod's own update check reads), so a new
+    // Version and one download per Minecraft version come from latest.json (the same file the mod's own update check reads), so a new
     // version only needs the jar + latest.json: this box can't go stale. The values above are the fallback.
     fetch('latest.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
       if (!d.version || !d.file) return;
-      var get = document.getElementById('mod-get');
-      get.href = encodeURIComponent(d.file);
       document.getElementById('mod-version').textContent = 'Version ' + d.version;
-      document.getElementById('mod-file').textContent = d.file;
-      return fetch(get.href, { method: 'HEAD' }).then(function (r) {
-        var n = +r.headers.get('content-length');
-        if (r.ok && n) document.getElementById('mod-file').textContent = d.file + ' · ' + Math.round(n / 1024) + ' KB';
+      var builds = d.builds || { '26.2': { file: d.file } };
+      var box = document.getElementById('mod-builds');
+      box.textContent = '';
+      Object.keys(builds).forEach(function (mc) {
+        var a = document.createElement('a');
+        a.className = 'btn';
+        a.href = encodeURIComponent(builds[mc].file);
+        a.setAttribute('download', '');
+        a.textContent = '⬇ Minecraft ' + mc;
+        box.appendChild(a);
       });
     }).catch(function () {});
     </script>
@@ -93,12 +102,12 @@
 
     <h3 class="section-h">Set it up</h3>
     <ol class="steps">
-      <li><b>Install Fabric for Minecraft 26.2</b>
-        <span>Use the <a href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener">Fabric installer</a>, or make a Fabric 26.2 instance in a launcher like Modrinth or Prism.</span></li>
+      <li><b>Install Fabric for Minecraft 26.2, 26.3 or 26.4</b>
+        <span>Use the <a href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener">Fabric installer</a>, or make a Fabric instance in a launcher like Modrinth or Prism.</span></li>
       <li><b>Add Fabric API</b>
-        <span>Download <a href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener">Fabric API</a> for 26.2 and put it in your <code>mods</code> folder.</span></li>
+        <span>Download <a href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener">Fabric API</a> for the same version and put it in your <code>mods</code> folder.</span></li>
       <li><b>Add the Ace Clan Hypixel mod</b>
-        <span>Download the jar above and put it in the same <code>mods</code> folder, then start the game.</span></li>
+        <span>Download the jar above for your Minecraft version and put it in the same <code>mods</code> folder, then start the game.</span></li>
       <li><b>Link to Jerry</b>
         <span>In the clan Discord, type <code>!jerry link</code>. Jerry sends you a private message with a command. Paste that command into Minecraft chat once. Don't share it.</span></li>
       <li><b>Start tracking</b>
