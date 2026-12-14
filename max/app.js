@@ -153,6 +153,22 @@ function phaseList(rows, phases, card) {
   return html || `<p class="empty-note">${rows.length ? 'You have everything here. Maxed!' : 'This list is still being written. Check back soon.'}</p>`;
 }
 
+/** Gear tabs (All, Armor, Rod...): only tabs that have steps; the count is what's still missing. Returns [bar html, rows to show]. */
+function gearTabs(rows, skill) {
+  const g = q().get('gear') || 'all';
+  const by = {};
+  for (const r of rows) (by[E.gearOf(r.step)] = by[E.gearOf(r.step)] || []).push(r);
+  const tabs = ['all', ...E.GEAR.filter(x => by[x])];
+  if (tabs.length <= 2) return ['', rows];
+  const cur = tabs.includes(g) ? g : 'all';
+  const left = list => list.filter(r => r.status !== 'done').length;
+  const bar = `<div class="mx-opts mx-gear"><div class="grp"><b>Gear</b>${tabs.map(t => {
+    const list = t === 'all' ? rows : by[t];
+    return `<button type="button" class="tab ${t === cur ? 'on' : ''}" data-opt="gear" data-val="${t === 'all' ? '' : t}">${U.esc(E.gearName(t, skill))} <small>${ctx ? left(list) : list.length}</small></button>`;
+  }).join('')}</div></div>`;
+  return [bar, cur === 'all' ? rows : by[cur]];
+}
+
 const tools = () => `<div class="mx-tools"><a href="./" data-home>← All stats</a>
   <label><input type="checkbox" id="hideDone" ${st.hideDone ? 'checked' : ''}> Hide what I have</label></div>`;
 
@@ -169,6 +185,7 @@ async function statView(id) {
   const v = q().get('v') || (vs[0] && vs[0].id) || null;
   const p = E.plan(stat, ctxOrManual(), { variant: v, names });
   const pct = p.total ? Math.min(100, p.have / p.total * 100) : 0;
+  const [gearBar, shownSteps] = gearTabs(p.steps, meta.skill);
   const vbar = vs.length ? `<div class="mx-opts"><div class="grp"><b>For</b>${vs.map(x =>
     `<button type="button" class="tab ${x.id === v ? 'on' : ''}" data-v="${U.esc(x.id)}">${x.icon ? img(x.icon) + ' ' : ''}${U.esc(x.name)}</button>`).join('')}</div></div>` : '';
   return `${tools()}<div class="mx-head"><h2 style="color:${U.MC[stat.colour] || ''}">${U.esc(stat.symbol || '')} ${U.esc(stat.name)}</h2>
@@ -177,7 +194,7 @@ async function statView(id) {
       <div class="track"><div class="fill" style="width:${pct}%"></div></div></div></div>
     ${stat.about ? `<p class="hint">${U.esc(stat.about)}</p>` : ''}${vbar}
     <p class="hint">${U.esc(d.name)} · <a href="?setup=${encodeURIComponent(meta.skill)}" data-go-setup="${U.esc(meta.skill)}">whole ${U.esc(d.name)} setup</a>${d.updated ? ' · checked ' + U.esc(d.updated) : ''}</p>
-    ${mayorHint(p.steps)}${phaseList(p.steps, stat.phases || E.PHASES, r => stepCard(r, stat, p.next === r, null))}`;
+    ${gearBar}${mayorHint(shownSteps)}${phaseList(shownSteps, stat.phases || E.PHASES, r => stepCard(r, stat, p.next === r, null))}`;
 }
 
 async function setupView(sk) {
@@ -197,6 +214,7 @@ async function setupView(sk) {
   const allVs = [];
   for (const s of d.stats) for (const x of s.variants || []) if (!allVs.some(y => y.id === x.id)) allVs.push(x);
   const vOpt = allVs.length ? opt({ id: 'v', name: 'For' }, allVs) : '';
+  const [gearBar, shownRows] = gearTabs(p.rows, sk);
   const total = p.rows.length, pct = total ? (p.done / total * 100) : 0;
   return `${tools()}<div class="mx-head"><h2>${img(d.icon)} ${U.esc(d.name)} setup</h2>
       <div class="mx-bar"><div class="lbl">${ctx ? `<b>${p.missing}</b> missing, ${p.done} of ${total} done${p.unknown ? `, ${p.unknown} can't be checked` : ''}`
@@ -205,7 +223,7 @@ async function setupView(sk) {
     <div class="mx-opts">${(d.options || []).map(o => opt(o, o.choices)).join('')}${statOpt}${vOpt.replace(/data-opt="v"/g, 'data-v-setup="1" data-opt="v"')}</div>
     <p class="hint">Everything from ${U.esc(d.name)}'s stats in one list, in the order to get it. ${d.stats.length ? 'Stat guides: ' + d.stats.map(s =>
       `<a href="?stat=${encodeURIComponent(s.id)}" data-go-stat="${U.esc(s.id)}">${U.esc(s.name)}</a>`).join(', ') : ''}</p>
-    ${mayorHint(p.rows)}${phaseList(p.rows, (d.setup && d.setup.phases) || (d.stats[0] && d.stats[0].phases) || E.PHASES, r => stepCard(r, null, false, r.gains))}`;
+    ${gearBar}${mayorHint(shownRows)}${phaseList(shownRows, (d.setup && d.setup.phases) || (d.stats[0] && d.stats[0].phases) || E.PHASES, r => stepCard(r, null, false, r.gains))}`;
 }
 
 let renderSeq = 0;

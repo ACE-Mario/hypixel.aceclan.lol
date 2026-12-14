@@ -80,6 +80,16 @@ for (const s of idx.skills) for (const t of s.statList || []) for (const w of [t
 }
 eq('setup alias + options', JSON.stringify(E.parseSetup(idx, 'cata mage m7').choices), JSON.stringify({ class: 'mage', floor: 'm7' }));
 eq('findStat spaced alias', E.findStat(idx, 'Crit Dmg').id, 'crit_damage');
+// gear tabs (the mod's MaxEngine.gearOf copies these rules)
+eq('gear armor kind', E.gearOf({ kind: 'armor', name: 'Angler Armor' }), 'armor');
+eq('gear enchant on armor', E.gearOf({ kind: 'enchant', name: 'Growth on all 4 armor pieces' }), 'armor');
+eq('gear enchant on necklace', E.gearOf({ kind: 'enchant', name: 'Quantum V on your necklace' }), 'equipment');
+eq('gear rod slot', E.gearOf({ kind: 'item', name: 'Challenging Rod', slot: 'rod:water' }), 'tool');
+eq('gear bare enchant', E.gearOf({ kind: 'enchant', name: 'Angler I-VI' }), 'tool');
+eq('gear pet item slot', E.gearOf({ kind: 'item', name: 'Yellow Bandana', slot: 'pet_item' }), 'pets');
+eq('gear perk', E.gearOf({ kind: 'perk', name: 'Loch Hook X (attribute)' }), 'upgrades');
+eq('gear override', E.gearOf({ kind: 'item', name: 'Fishing Bag', gear: 'upgrades' }), 'upgrades');
+eq('gear tab name', E.gearName('tool', 'fishing'), 'Rod');
 
 console.log(fails ? `${fails} failed` : 'all passed');
 process.exit(fails ? 1 : 0);
