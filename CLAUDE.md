@@ -85,6 +85,7 @@ Most data is built from the NotEnoughUpdates item repo (NEU), the Hypixel items 
 | `trophy.json` | none: hand-copied from the wiki (Trophy Fish/List, Trophy Frogs/List, Odger, Researcher Ribery) | trophy |
 | `max/*.json` | `build_max_farming.py`, `max_mining.py`, `check_max.py` (format: `data/max/README.md`) | max |
 | `island_graphs.json`, `npcs.json` | `convert_island_graphs.py` (SkyHanni, MIT) | map, Codex NPC pages |
+| `shop_reqs.json` | `extract_shop_reqs.py` (wiki shop pages: what unlocks each NPC shop item, e.g. Jake wants an Oasis Sheep first; also writes `req` onto npc recipes in `recipes.json`, re-applied by `extract_recipes.py`) | Codex, mod item viewer |
 
 **Updates itself:** `data_watch.py` (on the PC, every 6 h) watches NEU, the Hypixel items list, the wiki pages these
 scripts read, SkyHanni-REPO and SkyShards, re-runs the matching script above, catches renamed items

@@ -126,6 +126,8 @@ HAND_FILES = ['scripts/extract_progress.py', 'scripts/build_max_farming.py', 'sc
 STEPS = [
     {'id': 'recipes', 'srcs': ['neu'], 'script': 'extract_recipes.py', 'args': ['{neu}', '-', 'data/codex/wiki.json'],
      'out': ['data/recipes.json'], 'hand': ['data/codex/wiki.json']},
+    {'id': 'shop_reqs', 'srcs': ['neu'], 'after': ['recipes'], 'net': 'wiki', 'script': 'extract_shop_reqs.py', 'args': [],
+     'out': ['data/shop_reqs.json'], 'optional': True},  # also adds "req" to data/recipes.json
     {'id': 'lore', 'srcs': ['neu'], 'script': 'extract_lore.py', 'args': ['{neu}'], 'out': ['data/lore.json']},
     {'id': 'codex', 'srcs': ['neu'], 'script': 'extract_codex.py', 'args': ['{neu}'], 'out': ['data/codex/index.json', 'data/codex/lore', 'data/codex/pets.json']},
     {'id': 'minions', 'srcs': ['neu'], 'script': 'extract_neu.py', 'args': ['{neu_zip}', 'data'],
