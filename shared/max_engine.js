@@ -393,6 +393,37 @@
       || all.find(s => s.id.startsWith(k)) || null;
   }
 
-  const api = { buildCtx, value, passes, describe, plan, setupPlan, findStat, findSkill, parseSetup, petLevel, readPath, PHASES, RARITIES, SKILL_XP, HOTM_XP, HOTF_XP };
+
+  /* Gear tabs for the step lists ("All", "Armor", "Rod"...). A step can say `"gear": "<tab id>"`; otherwise its kind,
+     slot and name decide. The mod's MaxEngine.gearOf copies these rules word for word. */
+  const GEAR = ['armor', 'tool', 'equipment', 'accessories', 'pets', 'consumables', 'upgrades'];
+  const GEAR_WORDS = [
+    ['armor', /\b(armou?r|helmet|helm|chestplate|leggings|boots|hat|crown)\b/],
+    ['equipment', /\b(equipment|equip|necklace|cloak|belt|gloves?|gauntlet|bracelet|scarf|vest|cape)\b/],
+    ['accessories', /\b(accessor(y|ies)|talisman|ring|artifact|relic|acc)\b/],
+    ['tool', /\b(tool|rod|weapon|sword|bow|wand|staff|blade|dagger|hoe|axe|pickaxe|drill|shovel|shears|net|lasso|dicer|chopper|engine|sinker|hook|line|module|fuel tank|upgrade module)\b/]
+  ];
+  function gearOf(step) {
+    const s = step || {};
+    if (s.gear && GEAR.includes(s.gear)) return s.gear;
+    const kind = s.kind || 'other';
+    const slot = String(s.slot || '').toLowerCase();
+    if (kind === 'pet' || /^pet/.test(slot) || /\bpet item\b/i.test(String(s.name || ''))) return 'pets';
+    if (kind === 'accessory' || /^(acc|accessory|titanium_acc|mineral_tal)/.test(slot)) return 'accessories';
+    if (kind === 'armor') return 'armor';
+    if (kind === 'equipment') return 'equipment';
+    if (kind === 'consumable') return 'consumables';
+    if (kind === 'perk' || kind === 'level') return 'upgrades';
+    const text = (slot.replace(/[_:]+/g, ' ') + ' ' + String(s.name || '')).toLowerCase();
+    for (const [g, re] of GEAR_WORDS) if (re.test(text)) return g;
+    return kind === 'item' || kind === 'enchant' || kind === 'reforge' ? 'tool' : 'upgrades';
+  }
+  /** Tab names. The "tool" tab is named for what the skill holds (Rod for fishing, Weapon for combat...). */
+  function gearName(g, skill) {
+    if (g === 'tool') return ({ fishing: 'Rod', combat: 'Weapon', dungeons: 'Weapon', slayers: 'Weapon', kuudra: 'Weapon' })[skill] || 'Tool';
+    return ({ all: 'All', armor: 'Armor', equipment: 'Equipment', accessories: 'Accessories', pets: 'Pets', consumables: 'Consumables', upgrades: 'Upgrades & perks' })[g] || pretty(g);
+  }
+
+  const api = { buildCtx, value, passes, describe, plan, setupPlan, findStat, findSkill, parseSetup, petLevel, readPath, gearOf, gearName, GEAR, PHASES, RARITIES, SKILL_XP, HOTM_XP, HOTF_XP };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.MaxEngine = api;
 })(typeof window !== 'undefined' ? window : globalThis);

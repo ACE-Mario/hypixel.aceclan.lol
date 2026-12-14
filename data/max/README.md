@@ -129,7 +129,8 @@ other files may point at it with a stat of their own (own unique id, e.g. `encha
   "source": "craft",             // craft | npc | shop | drop | forge | quest | upgrade | bazaar | ah | event | level | other
   "ironman": "Craft at the Garden Desk from 2,560 Wheat...",   // REQUIRED: how to get it on Ironman, or false
   "note": "Optional extra line shown under the step.",
-  "wiki": "https://hypixelskyblock.minecraft.wiki/w/Euclid%27s_Wheat_Hoe"
+  "wiki": "https://hypixelskyblock.minecraft.wiki/w/Euclid%27s_Wheat_Hoe",
+  "gear": "tool"                 // optional: which gear tab it shows under (see 3.4); normally worked out for you
 }
 ```
 
@@ -164,6 +165,15 @@ Creature Chance, a pet giving fortune **and** wisdom), give it **the same step `
 same `have`/`levels.now`, and that stat's own `gain`. The setup view merges steps by id and lists every gain.
 Different things must have different ids (the checker fails if two steps share an id but not `have`).
 Setup order is by phase, then the order steps first appear in the file, so put the main stat first.
+
+### 3.4 Gear tabs
+
+The page and the mod's setup screen split a list into tabs: All, Armor, the tool tab (named Rod for fishing,
+Weapon for combat/dungeons/slayers/kuudra, Tool otherwise), Equipment, Accessories, Pets, Consumables, Upgrades &
+perks. `gearOf` in `shared/max_engine.js` picks the tab from `kind`, then `slot` + `name` words ("on all armor",
+"on your necklace", "rod"...): pets, accessories, armor, equipment and consumables by kind, perks and levels to
+Upgrades, a bare enchant/reforge/item to the tool tab. If a step lands in the wrong tab, set `"gear"` to one of
+`armor`, `tool`, `equipment`, `accessories`, `pets`, `consumables`, `upgrades`.
 
 ## 4. Conditions (`have`, `req`, `levels.now`)
 

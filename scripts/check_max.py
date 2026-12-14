@@ -25,7 +25,8 @@ SKILL_NAMES = {'FARMING', 'MINING', 'COMBAT', 'FORAGING', 'FISHING', 'ENCHANTING
                'RUNECRAFTING', 'SOCIAL', 'HUNTING'}
 ID_RE = re.compile(r'^[a-z0-9_]+$')
 STEP_KEYS = {'id', 'name', 'kind', 'phase', 'icon', 'items', 'slot', 'gain', 'gain_text', 'levels', 'only', 'req',
-             'have', 'cost', 'source', 'ironman', 'note', 'wiki', 'adds'}
+             'have', 'cost', 'source', 'ironman', 'note', 'wiki', 'adds', 'gear'}
+GEAR = {'armor', 'tool', 'equipment', 'accessories', 'pets', 'consumables', 'upgrades'}
 STAT_KEYS = {'id', 'name', 'aliases', 'symbol', 'colour', 'about', 'variants', 'cap', 'phases', 'steps', 'see'}
 
 
@@ -235,6 +236,8 @@ class Checker:
         for k in s:
             if k not in STEP_KEYS:
                 self.err(where, f'unknown key {k}')
+        if 'gear' in s and s['gear'] not in GEAR:
+            self.err(where, f"gear must be one of {sorted(GEAR)}")
         sid = s.get('id')
         if not isinstance(sid, str) or not ID_RE.match(sid):
             self.err(where, 'id must be snake_case')
