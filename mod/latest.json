@@ -1,22 +1,23 @@
 {
-  "version": "1.26.9",
-  "file": "ace-clan-hypixel-1.26.9.jar",
-  "sha256": "db24fb7525f380ee402a97cc2bf1ea82dadbae67023d9320e88a92a9fd59d0db",
+  "version": "1.27.0",
+  "file": "ace-clan-hypixel-1.27.0.jar",
+  "sha256": "98ade085bbce1fb73fc049700f23a22bbcfaa7dc445c82872103c733aa6cef8d",
   "builds": {
     "26.2": {
-      "file": "ace-clan-hypixel-1.26.9.jar",
-      "sha256": "db24fb7525f380ee402a97cc2bf1ea82dadbae67023d9320e88a92a9fd59d0db"
+      "file": "ace-clan-hypixel-1.27.0.jar",
+      "sha256": "98ade085bbce1fb73fc049700f23a22bbcfaa7dc445c82872103c733aa6cef8d"
     },
     "26.3": {
-      "file": "ace-clan-hypixel-1.26.9-mc26.3.jar",
-      "sha256": "fd388c2cd35ac41d1a2d179610093af93ce3d6ea308e340d9a9fd4ba43d4b8f5"
+      "file": "ace-clan-hypixel-1.27.0-mc26.3.jar",
+      "sha256": "5c0fd99d8e27b8c4af0c3a21123fa1b73fb758691f3025dd3a319173d49fb9cb"
     },
     "26.4": {
-      "file": "ace-clan-hypixel-1.26.9-mc26.4.jar",
-      "sha256": "3302eef1c8744940aab558fa9f9f79f464cdd4088b9a57a5422824e3dede3918"
+      "file": "ace-clan-hypixel-1.27.0-mc26.4.jar",
+      "sha256": "89f093674748e9daf3ba9481f26f3b35d285f38844a600c17fb0eac72c1bd58f"
     }
   },
   "notes": [
-    "ACE Codex recipe pages: a + under a Crafting Table recipe's result runs Hypixel's /recipe for that item, so you can craft or supercraft it straight away (also on Usages pages)"
+    "ACE member names: clan members get a gold ♠ and a purple-to-gold shaded name in chat, the tab list and their nametag (only people with the mod see it; switch it off under Other players)",
+    "Craft key: hover any item in a menu, your inventory or the ACE Codex and press C to run Hypixel's /recipe for it (change the key in Controls)"
   ]
 }

@@ -1,6 +1,14 @@
 {
   "versions": [
     {
+      "version": "1.27.0",
+      "date": "2026-12-14",
+      "notes": [
+        "ACE member names: clan members get a gold ♠ and a purple-to-gold shaded name in chat, the tab list and their nametag (only people with the mod see it; switch it off under Other players)",
+        "Craft key: hover any item in a menu, your inventory or the ACE Codex and press C to run Hypixel's /recipe for it (change the key in Controls)"
+      ]
+    },
+    {
       "version": "1.26.9",
       "date": "2026-12-14",
       "notes": [
