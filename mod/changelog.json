@@ -1,6 +1,14 @@
 {
   "versions": [
     {
+      "version": "1.26.8",
+      "date": "2026-12-14",
+      "notes": [
+        "/ace setup and /ace max open a proper screen instead of a chat list: tabs for All, Armor, Rod (Weapon or Tool for other skills), Equipment, Accessories, Pets, Consumables and Upgrades, hover a step for everything about it, click to open it in the Codex, tick boxes for steps the API can't see",
+        "Add \"chat\" to the command (e.g. /ace setup fishing chat) for the old chat list"
+      ]
+    },
+    {
       "version": "1.26.7",
       "date": "2026-12-13",
       "notes": [
