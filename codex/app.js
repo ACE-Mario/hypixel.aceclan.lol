@@ -535,7 +535,7 @@ function recipeHTML(out, r, showOut) {
         const s = stack(c);
         return s ? link(s[0], `<span class="cx-slot" title="${esc(nameOf(s[0]))}">${icon(s[0], 32)}${s[1] > 1 ? `<i>${fmtN(s[1])}</i>` : ''}</span>`) : '<span class="cx-slot"></span>';
       }).join('')}</div><span class="cx-arrow">→</span>${link(out, `<span class="cx-slot big">${icon(out, 40)}${r.out > 1 ? `<i>${r.out}</i>` : ''}</span>`)}</div>
-      ${r.supercraft === false ? '<div class="cx-note">Can\'t be supercrafted.</div>' : ''}<div class="cx-ins">${ins.map(([i, n]) => stackHTML(i, n, { priced: true, always: true })).join('')}</div>`;
+      ${r.supercraft === false ? '<div class="cx-note">Can\'t be supercrafted.</div>' : ''}${/^[A-Z0-9_-]+$/.test(out) ? `<button class="btn cx-recipecmd" data-id="${esc(out)}" title="Copies /recipe ${esc(out)}: paste it in Hypixel chat to open the craft menu. In the mod: the + under the result, or C over the item">＋ Copy /recipe</button>` : ''}<div class="cx-ins">${ins.map(([i, n]) => stackHTML(i, n, { priced: true, always: true })).join('')}</div>`;
       break;
     case 'forge': case 'kat':
       body = `<div class="cx-ins">${ins.map(([i, n]) => stackHTML(i, n, { priced: true })).join('')}</div>
@@ -769,6 +769,11 @@ function bind() {
     if (e.target.id === 'addPlan') {
       const qty = Math.max(1, parseInt($('#planQty').value, 10) || 1);
       location.href = '../ironman/?item=' + encodeURIComponent(current) + '&qty=' + qty;
+      return;
+    }
+    if (e.target.classList && e.target.classList.contains('cx-recipecmd')) {
+      const cmd = '/recipe ' + e.target.dataset.id;
+      (navigator.clipboard ? navigator.clipboard.writeText(cmd) : Promise.reject()).then(() => toast('Copied ' + cmd + ': paste it in Hypixel chat.'), () => toast(cmd));
       return;
     }
     if (e.target.id === 'copyLink') {
