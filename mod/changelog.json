@@ -1,6 +1,13 @@
 {
   "versions": [
     {
+      "version": "1.27.1",
+      "date": "2026-12-14",
+      "notes": [
+        "Fix: ACE member names no longer show as colour codes like <#B2A0E2> in other mods' HUD lines; the shading now only changes what Minecraft draws (chat box, tab list, nametags)"
+      ]
+    },
+    {
       "version": "1.27.0",
       "date": "2026-12-14",
       "notes": [

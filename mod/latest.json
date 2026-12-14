@@ -1,23 +1,22 @@
 {
-  "version": "1.27.0",
-  "file": "ace-clan-hypixel-1.27.0.jar",
-  "sha256": "98ade085bbce1fb73fc049700f23a22bbcfaa7dc445c82872103c733aa6cef8d",
+  "version": "1.27.1",
+  "file": "ace-clan-hypixel-1.27.1.jar",
+  "sha256": "5a3498c83ead99fc4a27b6f9253290132713bdbf874e578ced520e69ff578e40",
   "builds": {
     "26.2": {
-      "file": "ace-clan-hypixel-1.27.0.jar",
-      "sha256": "98ade085bbce1fb73fc049700f23a22bbcfaa7dc445c82872103c733aa6cef8d"
+      "file": "ace-clan-hypixel-1.27.1.jar",
+      "sha256": "5a3498c83ead99fc4a27b6f9253290132713bdbf874e578ced520e69ff578e40"
     },
     "26.3": {
-      "file": "ace-clan-hypixel-1.27.0-mc26.3.jar",
-      "sha256": "5c0fd99d8e27b8c4af0c3a21123fa1b73fb758691f3025dd3a319173d49fb9cb"
+      "file": "ace-clan-hypixel-1.27.1-mc26.3.jar",
+      "sha256": "ecf0cbca53123761cb1079fc0ba6413470aa3e4494f1510efdd61c9b41a5ec81"
     },
     "26.4": {
-      "file": "ace-clan-hypixel-1.27.0-mc26.4.jar",
-      "sha256": "89f093674748e9daf3ba9481f26f3b35d285f38844a600c17fb0eac72c1bd58f"
+      "file": "ace-clan-hypixel-1.27.1-mc26.4.jar",
+      "sha256": "cbdb373f05fc21ee53550f85f805d76725346287be8499618b9eb9eb95c2f5b9"
     }
   },
   "notes": [
-    "ACE member names: clan members get a gold ♠ and a purple-to-gold shaded name in chat, the tab list and their nametag (only people with the mod see it; switch it off under Other players)",
-    "Craft key: hover any item in a menu, your inventory or the ACE Codex and press C to run Hypixel's /recipe for it (change the key in Controls)"
+    "Fix: ACE member names no longer show as colour codes like <#B2A0E2> in other mods' HUD lines; the shading now only changes what Minecraft draws (chat box, tab list, nametags)"
   ]
 }
