@@ -1,0 +1,288 @@
+{
+"reqs": {
+"AGATHA_NPC": {
+"ATTRIBUTE_SHARD_FIG_SHARPENING;1": "Agatha Milestone II",
+"ATTRIBUTE_SHARD_MANGROVE_SHARPENING;1": "Agatha Milestone IV",
+"FIGHTING_BOOSTER": "Agatha Milestone IV",
+"FOREST_PLEDGE;3": "Agatha Milestone III",
+"GIANT_FROG_TREAT": "Agatha Milestone V",
+"LARGE_FROG_TREAT": "Agatha Milestone IV",
+"MEDIUM_FROG_TREAT": "Agatha Milestone III",
+"MOONGLADE_ARTIFACT": "Agatha Milestone V",
+"MOONGLADE_JEWEL": "Agatha Milestone I",
+"MOONGLADE_RING": "Agatha Milestone III",
+"MOONGLADE_TALISMAN": "Agatha Milestone I",
+"SHINIEST": "Agatha Milestone V",
+"SMALL_FROG_TREAT": "Agatha Milestone II"
+},
+"AMELIA_NPC": {
+"CONNECT_FOUR": "Social 7",
+"EGG_HUNT": "Social 3",
+"ISLAND_NPC": "Social 5",
+"PARKOUR_CONTROLLER": "Social 1",
+"PARKOUR_POINT": "Social 1",
+"PARKOUR_TIMES": "Social 1",
+"ROCK_PAPER_SHEARS": "Social 8",
+"SHOWCASE_BLOCK": "Social 10",
+"SOCIAL_DISPLAY": "Social 2",
+"TIC_TAC_TOE": "Social 6"
+},
+"ANITA_NPC": {
+"HOE_OF_GREATER_TILLING": "Farming 5",
+"HOE_OF_GREATEST_TILLING": "Farming 10",
+"HOE_OF_GREAT_TILLING": "Farming 2",
+"MECHAMIND_GARDEN_CHIP": "Gearing Up quest complete",
+"OVERDRIVE_GARDEN_CHIP": "Gearing Up quest complete"
+},
+"AN_NPC": {
+"BLAZE_ROD": "Be on the Barbarian faction",
+"GHAST_TEAR": "Be on the Barbarian faction",
+"MAGMA_CREAM": "Be on the Barbarian faction",
+"NETHER_STALK": "Be on the Barbarian faction",
+"QUARTZ": "Be on the Barbarian faction",
+"SAND-1": "Be on the Barbarian faction"
+},
+"ARGOFAY_BUGSHOPPER_RIFT_NPC": {
+"EMPTY_ODONATA_BOTTLE": "Showing the Argofay Bughunter a Larva Silk",
+"HARMONIOUS_SURGERY_TOOLKIT": "Showing the Argofay Bughunter a Larva Silk",
+"LARVA_HOOK": "Talking to the Argofay Bughunter"
+},
+"BARBARIAN_EMISSARY_NPC": {
+"KUUDRA_BURNING_TIER_KEY": "3000 Barbarian Reputation",
+"KUUDRA_FIERY_TIER_KEY": "7000 Barbarian Reputation",
+"KUUDRA_HOT_TIER_KEY": "1000 Barbarian Reputation",
+"KUUDRA_INFERNAL_TIER_KEY": "12000 Barbarian Reputation"
+},
+"BARTENDER_NPC": {
+"END_PORTAL_FUMES_MIXIN": "Enderman Slayer VIII",
+"GABAGOEY_MIXIN": "Blaze Slayer VIII",
+"GENERATOR_UPGRADE_STONE_REVENANT_12": "Zombie Slayer IX",
+"GENERATOR_UPGRADE_STONE_TARANTULA_12": "Spider Slayer IX",
+"SPIDER_EGG_MIXIN": "Spider Slayer VIII",
+"WOLF_FUR_MIXIN": "Wolf Slayer VIII",
+"ZOMBIE_BRAIN_MIXIN": "Zombie Slayer VIII"
+},
+"BINGO_NPC": {
+"BINGO_ARTIFACT": "Bingo rank 3",
+"BINGO_DISPLAY": "Bingo rank 0",
+"BINGO_RELIC": "Bingo rank 4",
+"BINGO_RING": "Bingo rank 2",
+"BINGO_TALISMAN": "Bingo rank 1",
+"BONZO_STATUE": "Bingo rank 0",
+"BOOK_OF_STATS": "Bingo rank 0",
+"COLLECTION_DISPLAY": "Bingo rank 0",
+"DITTO_SKIN": "Bingo rank 3",
+"DITTO_SKULL": "Bingo rank 2",
+"DYE_BINGO_BLUE": "Bingo rank 3",
+"GOLDEN_DANTE_STATUE": "Bingo rank 2",
+"SPRING_BOOTS": "Bingo rank 1"
+},
+"BRYNMOR_NPC": {
+"ATTRIBUTE_SHARD_FIESTA_FORTUNE;1": "Active Mining Fiesta",
+"CHILLED_PRISTINE_POTATO": "HotM 7",
+"FIESTA_FLASK": "Active Mining Fiesta",
+"FILET_O_FORTUNE": "HotM 4",
+"MINING_PUMPKIN": "HotM 1"
+},
+"BUBU_NPC": {
+"BANDAGED_MITHRIL_PICKAXE": "HotM 2",
+"MITHRIL_PICKAXE": "HotM 2",
+"REFINED_MITHRIL_PICKAXE": "HotM 3",
+"REFINED_TITANIUM_PICKAXE": "HotM 4",
+"TITANIUM_PICKAXE": "HotM 3"
+},
+"DRAKUU_NPC": {
+"KUUDRA_FOLLOWER_ARTIFACT": "The shop is accessed while wearing full Kuudra Follower Armor"
+},
+"EINARY_NPC": {
+"BLUE_GIFT_TALISMAN": "Only sold in December!",
+"GOLD_GIFT_TALISMAN": "Only sold in December!",
+"GREEN_GIFT_TALISMAN": "Only sold in December!",
+"PURPLE_GIFT_TALISMAN": "Only sold in December!",
+"WHITE_GIFT_TALISMAN": "Only sold in December!"
+},
+"FARM_MERCHANT_NPC": {
+"ROOKIE_FARMING_AXE": "Farming 1",
+"ROOKIE_HOE": "Farming 1"
+},
+"HILDA_NPC": {
+"MYCELIUM_GENERATOR_12": "12000 Mage Reputation"
+},
+"JAKE_NPC": {
+"CHICKEN_AXE": "Bringing a Chicken to Jake",
+"COW_AXE": "Bringing a Cow to Jake",
+"HARDENED_WOOD": "Bringing an Oasis Sheep to Jake",
+"LUCKY_DICE": "Bringing an Oasis Rabbit to Jake",
+"MUSHROOM_COW_AXE": "Bringing a Mooshroom to Jake",
+"PIG_AXE": "Bringing a Pig to Jake",
+"RABBIT_AXE": "Bringing a Rabbit to Jake",
+"SHEEP_AXE": "Bringing a Sheep to Jake"
+},
+"JAX_NPC": {
+"ARMORSHRED_ARROW": "Combat 22, Sand VII Collection, Target Practice III (3)",
+"BOUNCY_ARROW": "Combat 20, Slimeball VII Collection, Target Practice II (2)",
+"EMERALD_TIPPED_ARROW": "Combat 18, Target Practice II (2)",
+"EXPLOSIVE_ARROW": "Combat 23, Coal VII Collection, Target Practice III (3)",
+"GLUE_ARROW": "Combat 24, Spider Slayer III, Target Practice III (3)",
+"GOLD_TIPPED_ARROW": "Combat 8, Target Practice I (1)",
+"ICY_ARROW": "Combat 21, Ice VII Collection, Target Practice II (2)",
+"NANSORB_ARROW": "Combat 25, Cactus VII Collection, Target Practice III (3)",
+"REDSTONE_TIPPED_ARROW": "Combat 13, Target Practice I (1)",
+"REINFORCED_IRON_ARROW": "Combat 4, Target Practice I (1)"
+},
+"JUNKER_JOEL_NPC": {
+"TREASURE_HOOK": "Fishing 25"
+},
+"KAT_RIFT_NPC": {
+"DISINFESTOR_GLOVES": "Requires the player to vacuum 4 flies + 4 spiders + 4 silverfish to unlock for purchase",
+"FAKE_NEUROSCIENCE_DEGREE": "Requires the player to vacuum 30 flies + 40 spiders + 60 silverfish and unlock the Key to Infested House Soul for purchase to unlock for purchase",
+"KEY_TO_KAT_SOUL": "Requires the player to vacuum 40 silverfish and unlock the Rift Ferret Pet for purchase to unlock for purchase",
+"VERMIN_BELT": "Requires the player to vacuum 15 flies and unlock the Disinfestor Gloves for purchase to unlock for purchase"
+},
+"LIZ_NPC": {
+"AVARICIOUS_CHALICE": "Diaz's Stock Exchange perk",
+"FRESHLY_MINTED_COINS": "Diaz's Stock Exchange perk",
+"GOLDEN_BOUNTY": "Diaz's Stock Exchange perk",
+"GOLDEN_FRAGMENT": "Diaz's Stock Exchange perk"
+},
+"LONELY_PHILOSOPHER_NPC": {
+"HUB_CASTLE_TRAVEL_SCROLL": "MVP+"
+},
+"LUCIUS_NPC": {
+"CROOKED_ARTIFACT": "3 items purchased from Dark Auction",
+"SEAL_OF_THE_FAMILY": "7 items purchased from Dark Auction",
+"SHADY_RING": "1 item purchased from Dark Auction"
+},
+"MADAME_ELEANOR_Q_GOLDSWORTH_X_RIFT_NPC": {
+"SHENS_RINGALIA": "Completing all of The Mountaintop mirror puzzles"
+},
+"MAGE_EMISSARY_NPC": {
+"KUUDRA_BURNING_TIER_KEY": "3000 Mage Reputation",
+"KUUDRA_FIERY_TIER_KEY": "7000 Mage Reputation",
+"KUUDRA_HOT_TIER_KEY": "1000 Mage Reputation",
+"KUUDRA_INFERNAL_TIER_KEY": "12000 Mage Reputation"
+},
+"MARTHOS_NPC": {
+"RED_SAND_GENERATOR_12": "12000 Barbarian Reputation"
+},
+"MASTER_TACTICIAN_FINK_RIFT_NPC": {
+"TACTICIAN_MURDER_WEAPON": "During Detective Amog's first reverse-murder quest"
+},
+"MIRIA_NPC": {
+"ATTRIBUTE_SHARD_FOREST_FELLING;1": "Miria Milestone II",
+"ATTRIBUTE_SHARD_HELIX_SHARPENING;1": "Miria Milestone IV",
+"EXTREMELY_MILD_ADHESIVE": "Miria Milestone I",
+"GIANT_SLOTH_CLAW": "Miria Milestone V",
+"LARGE_SLOTH_CLAW": "Miria Milestone IV",
+"MEDIUM_SLOTH_CLAW": "Miria Milestone III",
+"PETALFALL;1": "Miria Milestone III",
+"RUBBER_SNORKEL": "Miria Milestone III",
+"SMALL_SLOTH_CLAW": "Miria Milestone II",
+"TORRHUS_ARTIFACT": "Miria Milestone V",
+"TORRHUS_RING": "Miria Milestone III",
+"TORRHUS_TALISMAN": "Miria Milestone I",
+"VIAL_OF_SPRING_WATER": "Miria Milestone V",
+"WINDING_IVY": "Miria Milestone IV"
+},
+"ODGER_NPC": {
+"BRONZE_HUNTER_BOOTS": "Novice Trophy Fisher",
+"BRONZE_HUNTER_CHESTPLATE": "Novice Trophy Fisher",
+"BRONZE_HUNTER_HELMET": "Novice Trophy Fisher",
+"BRONZE_HUNTER_LEGGINGS": "Novice Trophy Fisher",
+"BRONZE_TROPHY_FISHING_SACK": "Novice Trophy Fisher",
+"DIAMOND_HUNTER_BOOTS": "Master Trophy Fisher",
+"DIAMOND_HUNTER_CHESTPLATE": "Master Trophy Fisher",
+"DIAMOND_HUNTER_HELMET": "Master Trophy Fisher",
+"DIAMOND_HUNTER_LEGGINGS": "Master Trophy Fisher",
+"GOLD_HUNTER_BOOTS": "Expert Trophy Fisher",
+"GOLD_HUNTER_CHESTPLATE": "Expert Trophy Fisher",
+"GOLD_HUNTER_HELMET": "Expert Trophy Fisher",
+"GOLD_HUNTER_LEGGINGS": "Expert Trophy Fisher",
+"ODGERS_BRONZE_TOOTH": "Novice Trophy Fisher",
+"ODGERS_DIAMOND_TOOTH": "Master Trophy Fisher",
+"ODGERS_GOLD_TOOTH": "Expert Trophy Fisher",
+"ODGERS_SILVER_TOOTH": "Adept Trophy Fisher",
+"SILVER_HUNTER_BOOTS": "Adept Trophy Fisher",
+"SILVER_HUNTER_CHESTPLATE": "Adept Trophy Fisher",
+"SILVER_HUNTER_HELMET": "Adept Trophy Fisher",
+"SILVER_HUNTER_LEGGINGS": "Adept Trophy Fisher",
+"SILVER_TROPHY_FISHING_SACK": "Adept Trophy Fisher"
+},
+"OPHELIA_NPC": {
+"DEATH_BOW": "The Catacombs - Floor VI Completion",
+"DUNGEONBREAKER": "The Catacombs - Floor III Completion",
+"GIANT_CLEAVER": "The Catacombs - Floor VI Completion",
+"GOLD_BONZO_HEAD": "Bonzo 3 Collection",
+"GOLD_LIVID_HEAD": "Livid 2 Collection",
+"GOLD_NECRON_HEAD": "Necron 2 Collection",
+"GOLD_PROFESSOR_HEAD": "The Professor 3 Collection",
+"GOLD_SADAN_HEAD": "Sadan 2 Collection",
+"GOLD_SCARF_HEAD": "Scarf 3 Collection",
+"GOLD_THORN_HEAD": "Thorn 2 Collection",
+"HYPER_CLEAVER": "The Catacombs - Floor III Completion",
+"MENDER_CROWN": "The Catacombs - Floor VI Completion",
+"MENDER_FEDORA": "The Catacombs - Floor III Completion",
+"METAL_CHESTPLATE": "The Catacombs - Floor III Completion",
+"POTION_DUNGEON;2": "The Catacombs - Floor I Completion",
+"POTION_DUNGEON;3": "The Catacombs - Floor II Completion",
+"POTION_DUNGEON;4": "The Catacombs - Floor III Completion",
+"POTION_DUNGEON;5": "The Catacombs - Floor IV Completion",
+"POTION_DUNGEON;6": "The Catacombs - Floor V Completion",
+"POTION_DUNGEON;7": "The Catacombs - Floor VI Completion",
+"SHADOW_GOGGLES": "The Catacombs - Floor III Completion",
+"STEEL_CHESTPLATE": "The Catacombs - Floor VI Completion",
+"SUPER_UNDEAD_BOW": "The Catacombs - Floor III Completion",
+"WITHER_GOGGLES": "The Catacombs - Floor VI Completion"
+},
+"ROSETTA_NPC": {
+"CELESTE_BOOTS": "Combat 5",
+"CELESTE_CHESTPLATE": "Combat 5",
+"CELESTE_HELMET": "Combat 5",
+"CELESTE_LEGGINGS": "Combat 5",
+"CELESTE_WAND": "Combat 5",
+"MERCENARY_AXE": "Combat 9",
+"MERCENARY_BOOTS": "Combat 9",
+"MERCENARY_CHESTPLATE": "Combat 9",
+"MERCENARY_HELMET": "Combat 9",
+"MERCENARY_LEGGINGS": "Combat 9",
+"ROSETTA_BOOTS": "Combat 3",
+"ROSETTA_CHESTPLATE": "Combat 3",
+"ROSETTA_HELMET": "Combat 3",
+"ROSETTA_LEGGINGS": "Combat 3",
+"SQUIRE_BOOTS": "Combat 5",
+"SQUIRE_CHESTPLATE": "Combat 5",
+"SQUIRE_HELMET": "Combat 5",
+"SQUIRE_LEGGINGS": "Combat 5",
+"SQUIRE_SWORD": "Combat 5",
+"STARLIGHT_BOOTS": "Combat 9",
+"STARLIGHT_CHESTPLATE": "Combat 9",
+"STARLIGHT_HELMET": "Combat 9",
+"STARLIGHT_LEGGINGS": "Combat 9",
+"STARLIGHT_WAND": "Combat 9"
+},
+"SHERRY_NPC": {
+"FESTIVE_SINKER": "Fishing 5"
+},
+"SKYMART_NPC": {
+"AQUAMASTER_HYDROMAX": "DNA Analysis Milestone IV",
+"AQUAMASTER_X": "DNA Analysis Milestone III",
+"HYDRO_CAN_TURBO_2000": "DNA Analysis Milestone I",
+"HYDRO_CAN_ULTRA_3000": "DNA Analysis Milestone II"
+},
+"ULYN_NPC": {
+"BLAZE_ROD": "Be on the Mage faction",
+"GHAST_TEAR": "Be on the Mage faction",
+"MAGMA_CREAM": "Be on the Mage faction",
+"MYCEL": "Be on the Mage faction",
+"NETHER_STALK": "Be on the Mage faction",
+"QUARTZ": "Be on the Mage faction"
+},
+"WEAPONSMITH_NPC": {
+"ARTISANAL_SHORTBOW": "Combat 4"
+},
+"WINDMILL_OPERATOR_NPC": {
+"ROOKIE_HOE": "Farming 1"
+}
+},
+"source": "hypixelskyblock.minecraft.wiki, pages using Template:Merchant Item"
+}

@@ -527,7 +527,7 @@ function recipeHTML(out, r, showOut) {
   const ins = inputsOf(r);
   const cost = recipeCost(r);
   const costHTML = cost !== null && cost > 0 && r.type !== 'drop' ? `<div class="cx-cost">≈ ${coins(cost * (r.out || 1))} coins of ingredients${r.out > 1 ? ` (${coins(cost)} each)` : ''}</div>` : '';
-  const req = r.req ? `<div class="cx-req">Requires ${esc(r.req)}</div>` : '';
+  const req = r.req ? `<div class="cx-req">${r.type === 'npc' ? '🔒 To unlock: ' : 'Requires '}${esc(r.req)}</div>` : '';
   let body = '';
   switch (r.type) {
     case 'craft':

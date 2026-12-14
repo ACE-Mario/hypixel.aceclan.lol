@@ -23,7 +23,7 @@ Output (compact JSON):
   }
   recipe = {"type": craft|forge|npc|trade|kat|drop|stars|gemslots|skymart|perk|mine|anvil|rune|furnace, "in": [[id, count], ...] (not on craft: add up the grid), "out": count,
             "grid": 9 x "ID:n" or "" (craft only, A1..C3), "time": seconds (forge, kat),
-            "req": "HotM 5" (when the item says so), "npc": NPC_ID (npc), "mob": name, "chance": "5%" (drop),
+            "req": "HotM 5" (when the item says so; on npc: what unlocks it in that shop, from data/shop_reqs.json), "npc": NPC_ID (npc), "mob": name, "chance": "5%" (drop),
             "essence": ESSENCE_X + "levels": [[essence, [[id, n]...]] per star] (stars: in = the whole path),
             "slots": {SLOT_0: [[id, n]...]} (gemslots: in = every slot)}
             "super": true (craft: can be supercrafted), "min"/"max" (trade), "block": block id (mine),
@@ -552,6 +552,20 @@ def wiki_merge(path):
 
 if wiki_path:
     wiki_merge(wiki_path)
+
+# What unlocks an NPC shop item (NEU only has the price): data/shop_reqs.json, built by extract_shop_reqs.py.
+shop_reqs_path = os.path.join(os.path.dirname(os.path.abspath(out_path)), 'shop_reqs.json')
+if os.path.isfile(shop_reqs_path):
+    with open(shop_reqs_path, encoding='utf-8') as f:
+        shop_reqs = json.load(f).get('reqs', {})
+    n = 0
+    for out_id, lst in recipes.items():
+        for r in lst:
+            req = r.get('type') == 'npc' and shop_reqs.get(r.get('npc'), {}).get(out_id)
+            if req:
+                r['req'] = req
+                n += 1
+    print('shop unlocks:', n, 'npc recipes')
 
 doc = {'v': 1, 'items': recipes, 'names': names, 'npcs': npcs, 'mobs': mobs, 'islands': islands,
        'reforges': reforges, 'fits': fits, 'vanilla': sorted(vanilla), 'blocks': blocks}
