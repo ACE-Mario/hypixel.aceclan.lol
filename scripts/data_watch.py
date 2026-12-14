@@ -54,8 +54,19 @@ import traceback
 import urllib.parse
 import urllib.request
 
+if os.name == 'nt':
+    # The startup shortcut runs this with pythonw (no console), so every git/node/python call would open its own
+    # command prompt window. Run them all hidden unless a call asks for something else.
+    _popen_init = subprocess.Popen.__init__
+
+    def _hidden_popen_init(self, *args, **kwargs):
+        kwargs.setdefault('creationflags', subprocess.CREATE_NO_WINDOW)
+        _popen_init(self, *args, **kwargs)
+
+    subprocess.Popen.__init__ = _hidden_popen_init
+
 HERE = os.path.dirname(os.path.abspath(__file__))
-UA = {'User-Agent': 'ace-hypixel-data-watch/1.0'}
+UA ={'User-Agent': 'ace-hypixel-data-watch/1.0'}
 WIKI_API = 'https://hypixelskyblock.minecraft.wiki/api.php'
 HYPIXEL_ITEMS = 'https://api.hypixel.net/v2/resources/skyblock/items'
 # Builders open data files with a plain open(): on Windows that means cp1252, which breaks on the UTF-8 data.
