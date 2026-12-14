@@ -1,9 +1,9 @@
 {
  "v": 1,
  "about": "Written by scripts/data_watch.py each time it updates the data.",
- "updated": "2026-12-13T13:18:56+00:00",
+ "updated": "2026-12-14T02:56:11+00:00",
  "sources": {
-  "neu": "a695891ba7ca8ba4d468e5a5f9ed1ac4d6eb7977",
+  "neu": "c004fd64c70529e87e2fd8d2a1724fe4f765f2be",
   "skyhanni_graphs": "d3c1b6d610b0196b12c9d61fd391a45b2dafad2e",
   "skyhanni_garden": "6d419af4575076cfd3261f1fb20d6c54ed5fa331",
   "skyhanni_bingo": "c42ca306b0c7d42f470746de7c6fdb0a82a08d09",
@@ -25,11 +25,44 @@
     "Sven Packmaster"
    ],
    "since": "2026-12-13T13:18:45+00:00"
+  },
+  {
+   "file": "data/codex/wiki.json",
+   "pages": [
+    "Dark Auction"
+   ],
+   "since": "2026-12-14T02:48:23+00:00"
+  },
+  {
+   "file": "data/max/alchemy.json",
+   "pages": [
+    "God Potion Effect"
+   ],
+   "since": "2026-12-14T02:48:23+00:00"
+  },
+  {
+   "file": "data/max/fishing.json",
+   "pages": [
+    "Double Hook Chance",
+    "Sea Creature Chance",
+    "Treasure Chance",
+    "Trophy Chance"
+   ],
+   "since": "2026-12-14T02:48:23+00:00"
+  },
+  {
+   "file": "greenhouse/data.js",
+   "pages": [
+    "Greenhouse"
+   ],
+   "since": "2026-12-14T02:48:23+00:00"
   }
  ],
  "last": {
   "changed_steps": [
-   "visitors"
+   "codex",
+   "lore",
+   "recipes"
   ],
   "id_renames": {},
   "name_changes": [],
