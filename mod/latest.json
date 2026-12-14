@@ -1,23 +1,23 @@
 {
-  "version": "1.26.7",
-  "file": "ace-clan-hypixel-1.26.7.jar",
-  "sha256": "78b82806b56f7a5ad21087cfcad21ffd89811b7b68e69bcc38418ed7258cd70e",
+  "version": "1.26.8",
+  "file": "ace-clan-hypixel-1.26.8.jar",
+  "sha256": "b3366dadd4282765a7766e3e7023ae9d87d6f45310d145ceb3dddef5736fb918",
   "builds": {
     "26.2": {
-      "file": "ace-clan-hypixel-1.26.7.jar",
-      "sha256": "78b82806b56f7a5ad21087cfcad21ffd89811b7b68e69bcc38418ed7258cd70e"
+      "file": "ace-clan-hypixel-1.26.8.jar",
+      "sha256": "b3366dadd4282765a7766e3e7023ae9d87d6f45310d145ceb3dddef5736fb918"
     },
     "26.3": {
-      "file": "ace-clan-hypixel-1.26.7-mc26.3.jar",
-      "sha256": "c6476d5fb5f32a5ad603122b46fbf4d1e0aa9f1933120e1a15921e2ecd18a729"
+      "file": "ace-clan-hypixel-1.26.8-mc26.3.jar",
+      "sha256": "df9561b47ca111ae9d42b023c9dc1593eefd0882ef48158012e0da15d108babb"
     },
     "26.4": {
-      "file": "ace-clan-hypixel-1.26.7-mc26.4.jar",
-      "sha256": "6ba0a6d692ffecbe7d20d689a8c40cf846122bc76534ce30c75b96c0e41d4273"
+      "file": "ace-clan-hypixel-1.26.8-mc26.4.jar",
+      "sha256": "485d1265173a54fcb75f3bcec0a51b294669149b76daac3b54227ea9328578dd"
     }
   },
   "notes": [
-    "Now on Minecraft 26.2, 26.3 and 26.4 (26.4.1 too): pick your version on the mod page, and the in-game updater gets the right one for your game",
-    "Fix: on 26.3+ keys like Enter, Escape and the arrows map correctly (Minecraft changed its key codes)"
+    "/ace setup and /ace max open a proper screen instead of a chat list: tabs for All, Armor, Rod (Weapon or Tool for other skills), Equipment, Accessories, Pets, Consumables and Upgrades, hover a step for everything about it, click to open it in the Codex, tick boxes for steps the API can't see",
+    "Add \"chat\" to the command (e.g. /ace setup fishing chat) for the old chat list"
   ]
 }
