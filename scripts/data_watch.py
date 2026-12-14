@@ -885,9 +885,12 @@ class Job:
             # main moved on while we built: put our commit on top if it applies cleanly, else wait for the next run
             self.log('push refused:', (r.stderr or '').strip()[-300:])
             git(self.repo, 'fetch', '-q', 'origin', self.cfg['branch'])
+            # rebase rewrites the commit, so it needs the same committer as the commit itself (the PC has no git identity)
+            env = dict(os.environ, GIT_COMMITTER_NAME=self.cfg['git_name'], GIT_COMMITTER_EMAIL=self.cfg['git_email'])
             rb = subprocess.run(['git', 'rebase', '-q', 'origin/' + self.cfg['branch']], cwd=self.repo, capture_output=True,
-                                text=True)
+                                text=True, env=env)
             if rb.returncode:
+                self.log('rebase failed:', ((rb.stderr or '') + (rb.stdout or '')).strip()[-300:])
                 subprocess.run(['git', 'rebase', '--abort'], cwd=self.repo, capture_output=True)
                 break
         raise RuntimeError('could not push the data update to %s (main changed the same files?)' % target)
