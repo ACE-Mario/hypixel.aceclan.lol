@@ -1,6 +1,13 @@
 {
   "versions": [
     {
+      "version": "1.26.9",
+      "date": "2026-12-14",
+      "notes": [
+        "ACE Codex recipe pages: a + under a Crafting Table recipe's result runs Hypixel's /recipe for that item, so you can craft or supercraft it straight away (also on Usages pages)"
+      ]
+    },
+    {
       "version": "1.26.8",
       "date": "2026-12-14",
       "notes": [
