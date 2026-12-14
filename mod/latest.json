@@ -1,23 +1,22 @@
 {
-  "version": "1.26.8",
-  "file": "ace-clan-hypixel-1.26.8.jar",
-  "sha256": "b3366dadd4282765a7766e3e7023ae9d87d6f45310d145ceb3dddef5736fb918",
+  "version": "1.26.9",
+  "file": "ace-clan-hypixel-1.26.9.jar",
+  "sha256": "db24fb7525f380ee402a97cc2bf1ea82dadbae67023d9320e88a92a9fd59d0db",
   "builds": {
     "26.2": {
-      "file": "ace-clan-hypixel-1.26.8.jar",
-      "sha256": "b3366dadd4282765a7766e3e7023ae9d87d6f45310d145ceb3dddef5736fb918"
+      "file": "ace-clan-hypixel-1.26.9.jar",
+      "sha256": "db24fb7525f380ee402a97cc2bf1ea82dadbae67023d9320e88a92a9fd59d0db"
     },
     "26.3": {
-      "file": "ace-clan-hypixel-1.26.8-mc26.3.jar",
-      "sha256": "df9561b47ca111ae9d42b023c9dc1593eefd0882ef48158012e0da15d108babb"
+      "file": "ace-clan-hypixel-1.26.9-mc26.3.jar",
+      "sha256": "fd388c2cd35ac41d1a2d179610093af93ce3d6ea308e340d9a9fd4ba43d4b8f5"
     },
     "26.4": {
-      "file": "ace-clan-hypixel-1.26.8-mc26.4.jar",
-      "sha256": "485d1265173a54fcb75f3bcec0a51b294669149b76daac3b54227ea9328578dd"
+      "file": "ace-clan-hypixel-1.26.9-mc26.4.jar",
+      "sha256": "3302eef1c8744940aab558fa9f9f79f464cdd4088b9a57a5422824e3dede3918"
     }
   },
   "notes": [
-    "/ace setup and /ace max open a proper screen instead of a chat list: tabs for All, Armor, Rod (Weapon or Tool for other skills), Equipment, Accessories, Pets, Consumables and Upgrades, hover a step for everything about it, click to open it in the Codex, tick boxes for steps the API can't see",
-    "Add \"chat\" to the command (e.g. /ace setup fishing chat) for the old chat list"
+    "ACE Codex recipe pages: a + under a Crafting Table recipe's result runs Hypixel's /recipe for that item, so you can craft or supercraft it straight away (also on Usages pages)"
   ]
 }
