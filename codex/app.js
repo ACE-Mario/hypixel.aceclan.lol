@@ -6,6 +6,8 @@
                                 (scripts/extract_recipes.py). Usages are worked out from it here.
    - ../data/codex/wiki.json    optional: ways to get items NEU has no data for (Kuudra/dungeon chests, ...)
    Prices: Hypixel Bazaar (public), lowest BIN from lb.tricked.pro, a week of history from sky.coflnet.com.
+   Ironman mode (Craft.mode in shared/craft.js, one setting with the Craft and Forge planners) hides everything bought
+   from players: Bazaar and Auction House prices, costs worked out from them and the price history.
    Pages are #ITEM_ID (also ?item=ITEM_ID, which the mod and other tools can link to). */
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -208,6 +210,7 @@ const fmtN = n => (n >= 1e4 ? U.num(n) : String(Math.round(n * 100) / 100));
 
 /* ---------------- prices ---------------- */
 let bazaar = null, lbin = null;
+const iron = () => Craft.mode.get() === 'ironman';
 function bzId(id) {
   if (bazaar && bazaar[id]) return id;
   const e = byId.get(id);
@@ -216,6 +219,7 @@ function bzId(id) {
 }
 function priceOne(id) {
   if (id === COIN) return { v: 1, src: 'coins' };
+  if (iron()) return null;
   const b = bazaar && bazaar[bzId(id)];
   if (b && b.quick_status && b.quick_status.buyPrice > 0) return { v: b.quick_status.buyPrice, src: 'bz' };
   if (lbin && lbin[id] > 0) return { v: lbin[id], src: 'ah' };
@@ -229,6 +233,7 @@ function coins(n) {
   return U.num(n);
 }
 function loadPrices() {
+  if (iron()) return Promise.resolve();   // switching to Coins loads them
   const a = U.hypixel('/v2/skyblock/bazaar').then(j => { bazaar = j.products || {}; }).catch(() => { bazaar = bazaar || {}; });
   const b = getJSON('https://lb.tricked.pro/lowestbins').then(j => { lbin = j; }).catch(() => { lbin = lbin || {}; });
   return Promise.all([a, b]).then(() => { if (current) { renderPrices(current); if (tab && tab !== 'price' && document.querySelector(`#tabs [data-tab="${tab}"]`)) renderTab(current, tab); } });
@@ -320,7 +325,7 @@ async function showItem(id) {
   if (use.length) tabs.push(['use', 'Used in', use.length]);
   if (R.fits[id]) tabs.push(['reforge', 'Reforge stones', R.fits[id].length]);
   if (R.reforges[id]) tabs.push(['stone', 'Reforge', 1]);
-  if (!isNpc && !isMob && !id.startsWith('PERK:')) tabs.push(['price', 'Price history', null]);
+  if (!isNpc && !isMob && !id.startsWith('PERK:') && !iron()) tabs.push(['price', 'Price history', null]);
   const want = tab && tabs.some(t => t[0] === tab) ? tab : (tabs.find(t => t[2]) || tabs[0])[0];
   $('#tabs').innerHTML = tabs.map(([k, n, c]) => `<button data-tab="${k}" class="${k === want ? 'on' : ''}">${n}${c !== null ? `<small>${c}</small>` : ''}</button>`).join('');
   renderTab(id, want);
@@ -411,6 +416,10 @@ function renderPrices(id) {
   const el = $('#prices');
   if (!el || current !== id) return;
   if (R.npcs[id] || R.mobs[id] || id.startsWith('PERK:')) { el.innerHTML = ''; return; }
+  if (iron()) {
+    el.innerHTML = npcSell[id] ? `<span class="cx-price npc" title="What an NPC pays you for one">Sell to NPC <b>${coins(npcSell[id])}</b></span>` : '';
+    return;
+  }
   if (!bazaar && !lbin) { el.innerHTML = '<span class="muted">Loading prices…</span>'; return; }
   const out = [];
   const b = bazaar && bazaar[bzId(id)];
@@ -525,7 +534,7 @@ function recipeHTML(out, r, showOut) {
   r = wikiShape(r);
   const head = showOut ? `<div class="cx-rout">${link(out, `${icon(out, 28)} ${named(out)}`)}${r.out > 1 ? ` <b>×${r.out}</b>` : ''}</div>` : '';
   const ins = inputsOf(r);
-  const cost = recipeCost(r);
+  const cost = iron() ? null : recipeCost(r);
   const costHTML = cost !== null && cost > 0 && r.type !== 'drop' ? `<div class="cx-cost">≈ ${coins(cost * (r.out || 1))} coins of ingredients${r.out > 1 ? ` (${coins(cost)} each)` : ''}</div>` : '';
   const req = r.req ? `<div class="cx-req">${r.type === 'npc' ? '🔒 To unlock: ' : 'Requires '}${esc(r.req)}</div>` : '';
   let body = '';
@@ -664,8 +673,8 @@ function noSourceHTML(id, lore) {
   const si = lines.findIndex(l => /^Sources?:/i.test(l.trim()));
   if (si >= 0) for (let i = si + 1; i < lines.length && lines[i].trim().startsWith('-'); i++) hints.push(lines[i].trim().replace(/^-\s*/, ''));
   for (const l of lines) if (/(found in|obtained|dropped by|purchas|rewarded|reward from|caught|bought from)/i.test(l) && !hints.includes(l.trim())) hints.push(l.trim());
-  const label = e && e[5] === 'cosmetic' ? 'Shop, event or Auction House only' :
-    e && e[5] === 'book' ? 'Enchanting table, experiments, the Bazaar or drops (see the tooltip)' : 'Source unknown in the item data';
+  const label = e && e[5] === 'cosmetic' ? iron() ? 'Shop or event only' : 'Shop, event or Auction House only' :
+    e && e[5] === 'book' ? `Enchanting table, experiments${iron() ? '' : ', the Bazaar'} or drops (see the tooltip)` : 'Source unknown in the item data';
   return `<div class="cx-recipe"><b>${esc(label)}</b>
     ${hints.length ? `<ul class="cx-hints">${hints.map(h => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
     <div class="cx-note">NEU's data has no recipe for this. Check the wiki link at the top for more.</div></div>`;
@@ -824,6 +833,7 @@ async function start() {
   }).catch(() => {});
   $('#status').hidden = true;
   route();
+  Craft.mode.switcher($('#modeSwitch'), () => { loadPrices(); if (current) showItem(current); });
   loadPrices();
   setInterval(loadPrices, 5 * 60e3);
 }
