@@ -732,6 +732,9 @@ function renderAuto() {
   const nGardens = steps.reduce((n, s) => n + s.gardens.length, 0);
   const cyc = (c, T) => (c === Infinity ? 'never' : `≈ ${c < 10 ? c.toFixed(1) : Math.round(c)} cycles (${U.dur(c * T)})`);
   const list = obj => Object.entries(obj).sort((a, b) => b[1] - a[1]).map(([id, n]) => `<span class="need">${img(DEF[id].icon)}<b>${n}×</b> ${nameHTML(id)}</span>`).join(' ');
+  // Every garden of every step is a round: one greenhouse layout at a time, each starting when the one before is harvested.
+  const rounds = roundList(steps);
+  const roundOf = (si, gi) => rounds.find(x => x.si === si && x.gi === gi);
   const stepHTML = (s, si) => {
     const title = s.done ? 'nothing: you have enough' : Object.entries(s.want).map(([id, n]) => `${nameHTML(id)}${n ? ` ×${n}` : ''}`).join(', ');
     const time = s.gardens.reduce((x, g) => x + g.time, 0);
@@ -746,7 +749,7 @@ function renderAuto() {
         for (const p of g.plants) count[p.id] = (count[p.id] || 0) + 1;
         const soils = [...new Set(g.per.map(x => SOIL[MUT_BY_ID[x.id].soil]))];
         return `<div class="gh-garden${on ? ' on' : ''}">
-          <div class="gh-garden-h"><b>Garden ${gi + 1}</b>${s.gardens.length > 1 ? ` of ${s.gardens.length}` : ''}
+          <div class="gh-garden-h"><b>Round ${roundOf(si, gi).n}</b> <span class="muted">${U.esc(dayText(roundOf(si, gi)))}</span>
             <button class="btn small${on ? '' : ' ghost'}" data-view="${si},${gi}">${on ? 'On the grid' : 'Show on grid'}</button></div>
           <ul class="fx-list">${g.per.map(x => `<li>${nameHTML(x.id)}: ${x.spots} spot${x.spots > 1 ? 's' : ''} for ${x.copies} · ${MUT_BY_ID[x.id].chance}% a cycle · ${cyc(x.cycles, g.T)}${MUT_BY_ID[x.id].stages ? `, counting ${MUT_BY_ID[x.id].stages} cycles to grow` : ''}${x.rivals && x.rivals.length ? `<br><span class="ht-warn">${x.rivals.map(id => U.esc(MUT_BY_ID[id].name)).join(', ')} can grow in ${x.spots > 1 ? 'these spots' : 'this spot'} too (same plants around it), so expect it to take longer and harvest any ${x.rivals.length > 1 ? 'of those' : U.esc(MUT_BY_ID[x.rivals[0]].name)} that appears.</span>` : ''}</li>`).join('')}</ul>
           <div class="path">${list(count)}</div>
@@ -769,14 +772,91 @@ function renderAuto() {
     <label style="display:block;margin-top:4px"><input type="checkbox" id="aBlock" ${st.tool === 'block' ? 'checked' : ''}> Block slots: click slots on the grid the planner must leave alone${st.blocked.length ? ` (${st.blocked.length} blocked)` : ''}</label>
     <div class="toolbar" style="margin-top:10px"><button id="aGo" class="btn" ${st.reqs.length ? '' : 'disabled'}>${steps.length ? 'Plan again' : 'Make the plan'}</button>
       ${st.blocked.length ? '<button id="aUnblock" class="btn ghost small">Clear blocked slots</button>' : ''}</div>
-    ${steps.length ? `<div class="gh-total"><span><b>${steps.length}</b> step${steps.length > 1 ? 's' : ''}</span><span><b>${nGardens}</b> garden${nGardens === 1 ? '' : 's'}</span><span>≈ <b>${total === Infinity ? '—' : U.dur(total)}</b> in all</span>
+    ${steps.length ? `<div class="gh-total"><span><b>${steps.length}</b> step${steps.length > 1 ? 's' : ''}</span><span><b>${nGardens}</b> round${nGardens === 1 ? '' : 's'}</span><span>≈ <b>${total === Infinity ? '—' : U.dur(total)}</b> in all${total !== Infinity && total > 0 ? ` (${Math.max(1, Math.ceil(total / 86400))} day${Math.ceil(total / 86400) > 1 ? 's' : ''})` : ''}</span>
       ${nGardens > 1 ? `<span class="grow"></span><button class="btn ghost small" data-step="-1">◀ Previous</button><button class="btn ghost small" data-step="1">Next ▶</button>` : ''}</div>
+      ${nGardens > 1 ? `<p class="hint">It doesn't all fit in your greenhouse at once with ${st.open.length - st.blocked.length} slots, so it's split into ${nGardens} rounds. Plant round 1; when its mutations are grown and harvested, clear it and plant round 2, and so on. Days count from when you plant round 1.</p>` : ''}
+      <div class="toolbar" style="margin:6px 0 10px"><button id="aMod" class="btn small" title="The mod shows the round you pick as ghost crops in your real greenhouse (/jerry greenhouse)">Send rounds to the mod</button>
+        <span class="hint" style="margin:0">Then <code>/jerry greenhouse</code> in game: ghost crops in your greenhouse, round by round, and missing seeds to your craft plan.</span></div>
       ${steps.map(stepHTML).join('')}
       <p class="hint">Times are averages: each empty spot rolls its chance once a growth cycle, the plants around it must be fully grown,
         and a mutation that needs to grow keeps its spot busy until you harvest it. Keep everything watered: each cycle drains 20 water,
         and a plant at −100 stops growing and can't help mutations.</p>` : ''}
   </div>`;
 }
+/** Every garden of every step, in order, as rounds with the day each starts and ends (days from planting round 1). */
+function roundList(steps) {
+  const out = [];
+  let at = 0;
+  (steps || []).forEach((s, si) => s.gardens.forEach((g, gi) => {
+    const from = at, to = at + (g.time === Infinity ? 0 : g.time);
+    out.push({ n: out.length + 1, si, gi, g, from, to, never: g.time === Infinity });
+    at = to;
+  }));
+  return out;
+}
+const dayOf = sec => Math.floor(sec / 86400) + 1;
+function dayText(r) {
+  if (!r) return '';
+  if (r.never) return 'can\'t finish (a mutation never appears)';
+  const a = dayOf(r.from), b = dayOf(Math.max(r.from, r.to - 1));
+  return a === b ? `day ${a}` : `days ${a} to ${b}`;
+}
+
+/* ---------- the mod (/jerry greenhouse) ---------- */
+// What you plant for each crop or plant: SkyBlock item ids (mutations are planted as their own item).
+const SEED = {
+  WHEAT: 'SEEDS', CARROT: 'CARROT_ITEM', POTATO: 'POTATO_ITEM', PUMPKIN: 'PUMPKIN_SEEDS', MELON: 'MELON_SEEDS',
+  SUGAR_CANE: 'SUGAR_CANE', CACTUS: 'CACTUS', COCOA: 'INK_SACK:3', RED_MUSHROOM: 'RED_MUSHROOM', BROWN_MUSHROOM: 'BROWN_MUSHROOM',
+  NETHER_WART: 'NETHER_STALK', SUNFLOWER: 'DOUBLE_PLANT', MOONFLOWER: 'MOONFLOWER', WILD_ROSE: 'WILD_ROSE', FERMENTO: 'FERMENTO',
+};
+// Ghost colours in game: crops by what they look like, mutations by rarity.
+const GHOST = {
+  WHEAT: 0xE6C35C, CARROT: 0xF08A24, POTATO: 0xC8A060, PUMPKIN: 0xE07B00, SUGAR_CANE: 0x9BE36B, MELON: 0x5DBB3A, CACTUS: 0x2E8B3A,
+  COCOA: 0x8B5A2B, RED_MUSHROOM: 0xD83A3A, BROWN_MUSHROOM: 0x9A6B4A, NETHER_WART: 0x9E1B32, SUNFLOWER: 0xFFE030, MOONFLOWER: 0x6C8CFF,
+  WILD_ROSE: 0xFF6FA8, DEAD_PLANT: 0x777777, FERMENTO: 0xB06BFF, FIRE: 0xFF5A1F,
+};
+const RGHOST = { COMMON: 0xFFFFFF, UNCOMMON: 0x55FF55, RARE: 0x5555FF, EPIC: 0xAA00AA, LEGENDARY: 0xFFAA00 };
+/** The plan in the mod's format (config/aceclan_greenhouse.json, one entry per SkyBlock profile). */
+function modRounds() {
+  const rounds = roundList(st.auto || []);
+  const ids = new Set();
+  const out = rounds.map(r => {
+    const s = st.auto[r.si];
+    for (const p of r.g.plants) ids.add(p.id);
+    for (const t of r.g.targets) ids.add(t.id);
+    return {
+      n: r.n, step: r.si + 1, from: Math.round(r.from), to: r.never ? -1 : Math.round(r.to),
+      grow: r.g.per.map(x => `${MUT_BY_ID[x.id].name} ×${x.copies}`).join(', '),
+      plants: r.g.plants.map(p => ({ id: p.id, r: p.r, c: p.c, s: DEF[p.id].size || 1 })),
+      targets: r.g.targets.map(t => ({ id: t.id, r: t.r, c: t.c, s: MUT_BY_ID[t.id].size || 1 })),
+      soil: [...new Set(r.g.per.map(x => SOIL[MUT_BY_ID[x.id].soil]))].join(', '),
+      manual: s.manual.map(x => `${MUT_BY_ID[x.id].name} ×${x.n}`),
+    };
+  });
+  const info = {};
+  for (const id of ids) {
+    const d = DEF[id];
+    info[id] = { name: d.name, seed: SEED[id] || (d.kind === 'mut' ? id : ''), colour: d.kind === 'mut' ? RGHOST[d.r] : (GHOST[id] || 0xAAAAAA), r: d.r || '' };
+  }
+  return { rounds: out, info, open: st.open.filter(k => !st.blocked.includes(k)), sent: Date.now(), grid: GRID };
+}
+async function sendToMod() {
+  if (!window.ModSync || !ModSync.ready()) { toast('Link the mod first: paste your link code in the Mod sync bar above.'); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  if (!st.auto || !roundList(st.auto).length) { toast('Make the plan first.'); return; }
+  const prof = ModSync.profile() || 'default';
+  const plan = modRounds();
+  try {
+    await ModSync.edit('account', 'greenhouse', f => {
+      f = f && f.profiles ? f : { profiles: {} };
+      const old = f.profiles[prof] || {};
+      // keep where the mod found your greenhouse; a new plan starts at round 1
+      f.profiles[prof] = Object.assign({}, plan, { anchor: old.anchor || null, round: 0 });
+      return f;
+    });
+    toast(`Sent ${plan.rounds.length} round${plan.rounds.length > 1 ? 's' : ''} to the mod for ${prof}. In game: /jerry greenhouse (after /jerry sync now if Minecraft is open).`);
+  } catch (err) { toast(err.message); }
+}
+
 /** Put garden gi of step si on the grid. */
 function showGarden(si, gi) {
   const s = st.auto && st.auto[si], g = s && s.gardens[gi];
@@ -814,6 +894,7 @@ function bindAuto() {
       replan(); return;
     }
     if (t.id === 'aGo') { runPlan(); return; }
+    if (t.id === 'aMod') { sendToMod(); return; }
     if (t.id === 'aUnblock') { st.blocked = []; replan(); return; }
     const del = t.closest('[data-qdel]'), max = t.closest('[data-qmax]'), view = t.closest('[data-view]'), step = t.closest('[data-step]');
     if (del) { st.reqs.splice(+del.dataset.qdel, 1); replan(); }
@@ -960,4 +1041,9 @@ function applyProfile(d, fresh) {
 bind();
 bindAuto();
 render();
+if (window.ModSync) ModSync.bar($('#modSync'), {
+  what: 'your greenhouse rounds',
+  note: 'Rounds reach the game when Minecraft starts, or after /jerry sync now. Then /jerry greenhouse.',
+  extra: el => { el.innerHTML = '<button class="btn small" data-ghm="send">Send rounds to the mod</button>'; el.onclick = e => { if (e.target.closest('[data-ghm]')) sendToMod(); }; },
+});
 U.profileBar($('#profileBar'), { what: 'your Greenhouse', load: loadGarden, apply: applyProfile });
