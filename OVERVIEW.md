@@ -27,7 +27,7 @@ Page addresses never move (the mod links to them). New tool: add it to `SECTIONS
 
 | Section | Folder | What it is |
 | --- | --- | --- |
-| Codex | `codex/` | ACE Codex: a page per item/NPC/mob (`#ITEM_ID` or `?item=`): tooltip, every way to get it, uses, reforges, live Bazaar/BIN/NPC prices, cheapest recipe, price history, Add to craft plan. Reads `data/recipes.json`, `data/codex/` |
+| Codex | `codex/` | ACE Codex: a page per item/NPC/mob (`#ITEM_ID` or `?item=`): tooltip, every way to get it, uses, reforges, live Bazaar/BIN/NPC prices, cheapest recipe, price history, Add to craft plan. Ironman / Coins switch (`Craft.mode`, shared with the Craft and Forge planners): Ironman hides Bazaar and Auction House prices; the mod's twin is `IronmanMode`. Reads `data/recipes.json`, `data/codex/` |
 | Planners | `ironman/` | Craft Planner: any item down to raw materials (`?item=ID&qty=N`), syncs with the mod. Shared maths `shared/craft.js` |
 | | `minions/` | Minion Planner: output/day, storage fill, upgrade costs (`calc.js`, `data/minion_calc.json`) |
 | | `forge/` | Forge Queue Planner (`data/forge.json`, `shared/craft.js`) |
