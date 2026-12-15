@@ -424,6 +424,80 @@
     return ({ all: 'All', armor: 'Armor', equipment: 'Equipment', accessories: 'Accessories', pets: 'Pets', consumables: 'Consumables', upgrades: 'Upgrades & perks' })[g] || pretty(g);
   }
 
-  const api = { buildCtx, value, passes, describe, plan, setupPlan, findStat, findSkill, parseSetup, petLevel, readPath, gearOf, gearName, GEAR, PHASES, RARITIES, SKILL_XP, HOTM_XP, HOTF_XP };
+  /* ---------- attribute shards as steps (data/shards.json) ---------- */
+  /** Text of a shard's description with each number range as \u0001<index>\u0001 (the range comes just before
+      the stat it raises: "Grants +2.5-25 Farming Fortune"). */
+  function shardText(desc) {
+    let t = '', ranges = [];
+    for (const p of desc || []) {
+      if (Array.isArray(p)) t += String(p[0]);
+      else if (p && Array.isArray(p.r)) { t += '\u0001' + ranges.length + '\u0001'; ranges.push(p); }
+    }
+    return { text: t.replace(/\s+/g, ' '), ranges };
+  }
+  /** Where `name` (a stat name) stands as a stat of its own in the text: not the tail of a longer stat ("Speed" in
+      "Mining Speed") and not the start of one ("Health" in "Health Regen"). Returns the index or -1. */
+  function statAt(text, name) {
+    const want = name;   // case matters: "max health" isn't the Health stat
+    for (let i = text.indexOf(want); i >= 0; i = text.indexOf(want, i + 1)) {
+      const after = text.charAt(i + want.length);
+      if (/[A-Za-z]/.test(after) || (after === ' ' && /^ [A-Z][a-z]/.test(text.slice(i + want.length, i + want.length + 3)) && !/^ (and|or|during|while|when|for|in|on)\b/i.test(text.slice(i + want.length)))) continue;
+      const before = text.slice(0, i).replace(/\s+$/, '');
+      const prev = before.split(' ').pop() || '';
+      if (/[A-Za-z]$/.test(text.slice(0, i))) continue;            // inside a word
+      if (/^[A-Z]/.test(prev) && !/,$/.test(prev)) continue;        // "Mining Speed" when looking for "Speed"
+      return i;
+    }
+    return -1;
+  }
+  /** Shards needed to reach the top level, from data/shards.json levelling. */
+  const shardsToMax = (data, rarity) => (data.levelling[rarity] || []).reduce((a, b) => a + b, 0);
+  /**
+   * Every attribute shard that raises a stat, as Max a Stat steps (kind "other", last phase, "shard": true), so
+   * /ace max and the max/ page list them with the rest. A shard a step already covers (same attributes.stacks key
+   * or ATTRIBUTE_SHARD id) is left out. gain = the stat at the top level. The mod's MaxEngine.shardSteps copies it.
+   */
+  function shardSteps(stat, data) {
+    if (!stat || !data || !Array.isArray(data.shards) || stat.see || !stat.name) return [];
+    const used = new Set();
+    for (const s of stat.steps || []) {
+      for (const id of s.items || []) used.add(String(id).toUpperCase());
+      const m = JSON.stringify(s.have || '').match(/attributes\.stacks\.([a-z0-9_]+)/g) || [];
+      for (const x of m) used.add('ATTRIBUTE_SHARD_' + x.split('.').pop().toUpperCase() + ';1');
+    }
+    const phases = stat.phases || PHASES, phase = phases[phases.length - 1];
+    const names = [stat.name.replace(/\s*\(.*?\)\s*/g, ' ').trim()];
+    const out = [];
+    for (const sh of data.shards) {
+      if (!sh.key) continue;
+      const item = 'ATTRIBUTE_SHARD_' + sh.key.toUpperCase() + ';1';
+      if (used.has(item) || used.has(String(sh.id).toUpperCase())) continue;
+      const { text, ranges } = shardText(sh.desc);
+      let at = -1;
+      for (const n of names) if ((at = statAt(text, n)) >= 0) break;
+      if (at < 0) continue;
+      const marks = [...text.slice(0, at).matchAll(/\u0001(\d+)\u0001/g)];
+      // "+0.5 Gemstone Spread for every 20 Cold Resistance" doesn't raise Cold Resistance
+      if (marks.length && /\bevery\s*$/i.test(text.slice(0, marks[marks.length - 1].index))) continue;
+      const r = marks.length ? ranges[+marks[marks.length - 1][1]] : null;
+      const top = r ? +r.r[1] : 0, unit = r && r.u ? r.u : '';
+      const need = shardsToMax(data, sh.rarity);
+      const plain = text.replace(/\u0001(\d+)\u0001/g, (_, k) => { const x = ranges[+k]; return `+${x.r[0]}-${x.r[1]}${x.u || ''}`; }).trim();
+      out.push({
+        id: 'shard_' + sh.key, name: `${sh.ability} (${sh.name} Shard)`, kind: 'other', phase,
+        icon: sh.id, items: [item], shard: sh.code,
+        gain: unit === '%' ? 0 : top, gain_text: `${unit === '%' ? `+${top}% ` : ''}at level ${(data.levelling[sh.rarity] || []).length || 10}: ${plain}`,
+        have: { path: 'member.attributes.stacks.' + sh.key, min: need },
+        cost: { items: { [item]: need } },
+        source: 'shard', ironman: `Hunt or fuse ${need} ${sh.name} shards (${sh.short || 'Hunting'}), then use them at the Attribute Menu.`,
+        wiki: sh.wiki || 'https://hypixelskyblock.minecraft.wiki/w/Attributes'
+      });
+    }
+    return out;
+  }
+  /** The stat with its shard steps added at the end (a copy; the stat itself isn't changed). */
+  const withShards = (stat, data) => { const extra = shardSteps(stat, data); return extra.length ? Object.assign({}, stat, { steps: [...(stat.steps || []), ...extra] }) : stat; };
+
+  const api = { shardSteps, withShards, shardText, statAt, buildCtx, value, passes, describe, plan, setupPlan, findStat, findSkill, parseSetup, petLevel, readPath, gearOf, gearName, GEAR, PHASES, RARITIES, SKILL_XP, HOTM_XP, HOTF_XP };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.MaxEngine = api;
 })(typeof window !== 'undefined' ? window : globalThis);

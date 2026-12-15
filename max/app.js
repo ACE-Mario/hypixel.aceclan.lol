@@ -7,6 +7,8 @@ const $ = s => document.querySelector(s);
 const KEY = 'ace-hypixel.max.v1';
 let st = Object.assign({ hideDone: false }, U.readLS(KEY, {}));
 let idx = null, petData = null, names = {}, raw = null, ctx = null, apiOff = false;
+// Attribute shards (data/shards.json) become steps of the stats they raise; fusion.json + shards/solver.js give each one's fusion path.
+let shardData = null, fusion = null, solverModel = null, solverBest = null;
 const files = {};
 
 const loadJSON = p => fetch(p, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); });
@@ -138,9 +140,33 @@ function stepCard(r, stat, isNext, gains) {
       <div class="sub">${U.esc(kind)}${gains && s.gain_text ? ' · ' + U.esc(s.gain_text) : ''}</div>
       ${gainHtml}${iron}${costHtml(r.max && s.levels && Array.isArray(s.levels.cost) && r.now !== null && r.now < r.max ? s.levels.cost[r.now] : s.cost)}
       ${r.max && s.levels && Array.isArray(s.levels.cost) && r.now !== null && r.now < r.max ? '<div class="sub">(cost of the next level)</div>' : ''}
-      ${reqs}${s.note ? `<div class="sub">${U.esc(s.note)}</div>` : ''}${mayorNote(s)}${tick}
+      ${fusionHtml(r)}${reqs}${s.note ? `<div class="sub">${U.esc(s.note)}</div>` : ''}${mayorNote(s)}${tick}
       ${s.wiki ? `<div class="sub"><a href="${U.esc(s.wiki)}" target="_blank" rel="noopener">Wiki</a></div>` : ''}</div>
     <div><div class="gain">${right}</div><div class="st">${statusHtml(r)}</div></div></div>`;
+}
+
+/** A shard step's fusion path from the shard solver (fastest way, hunting time): what to hunt, then each fusion. */
+function fusionHtml(r) {
+  const s = r.step;
+  if (!s.shard || r.status === 'done' || !shardData) return '';
+  if (!fusion || !window.ShardSolver) return '<div class="sub muted">Working out the fusion path…</div>';
+  const S = window.ShardSolver;
+  if (!solverModel) {
+    solverModel = S.model(JSON.parse(JSON.stringify(shardData)), fusion);
+    solverBest = S.solve(solverModel, { lv: {} }, { mode: 'time' });
+  }
+  const sh = solverModel.byCode.get(s.shard);
+  if (!sh) return '';
+  const key = (s.have.path || '').split('.').pop();
+  const owned = raw && raw.member && raw.member.attributes && raw.member.attributes.stacks ? +raw.member.attributes.stacks[key] || 0 : 0;
+  const need = Math.max(1, (s.have.min || 1) - owned);
+  const p = S.plan(solverModel, solverBest, sh.idx, need, {});
+  if (!p || p.impossible) return '<div class="sub">No way to hunt or fuse it found.</div>';
+  const nmS = i => U.esc(solverModel.shards[i].name);
+  const hunt = [...p.leaves].filter(([, L]) => L.hunt > 0).map(([i, L]) => `${U.num(Math.ceil(L.hunt))} ${nmS(i)}`);
+  const fuses = p.steps.map(st => `${[...st.ins].map(([i, q2]) => `${U.num(q2)} ${nmS(i)}`).join(' + ')} → ${U.num(Math.round(st.made * 100) / 100)} ${nmS(st.i)}`);
+  return `<div class="sub mx-fuse"><b>Fusion path</b> for ${U.num(need)}${owned ? ` more (you have ${U.num(owned)})` : ''}: ${hunt.length ? `hunt ${hunt.join(', ')}` : ''}${fuses.length ? `${hunt.length ? ', then ' : ''}fuse ${fuses.join('; ')}` : ''}
+    · <a href="../shards/">shard planner</a></div>`;
 }
 
 function phaseList(rows, phases, card) {
@@ -181,6 +207,7 @@ async function statView(id) {
     const m2 = idx.stats.find(s => s.id === stat.see);
     if (m2) stat = (await file(m2.skill)).stats.find(s => s.id === stat.see) || stat;
   }
+  stat = E.withShards(stat, shardData);
   const vs = stat.variants || [];
   const v = q().get('v') || (vs[0] && vs[0].id) || null;
   const p = E.plan(stat, ctxOrManual(), { variant: v, names });
@@ -320,6 +347,9 @@ Promise.all([loadJSON('../data/max/index.json'), loadJSON('../data/pets.json').c
     mayorInfo = info; mayorPerks = info ? info.perks.map(x => x.name) : null;
     rebuildCtx(); render();
   });
+  // Attribute shards as steps, then the solver for their fusion paths (after the first draw).
+  loadJSON('../data/shards.json').then(sd => { shardData = sd; render(); return loadJSON('../data/fusion.json'); })
+    .then(f => { fusion = f; render(); }).catch(e => console.warn('No shard steps:', e));
   // Item names for costs and conditions (big file, so after the first draw).
   loadJSON('../data/codex/index.json').then(c => { for (const r of c.items) names[r[0]] = r[1]; render(); }).catch(() => {});
 }).catch(err => { console.error(err); $('#view').innerHTML = '<p class="empty-note">Could not load the stat lists. Try refreshing.</p>'; });

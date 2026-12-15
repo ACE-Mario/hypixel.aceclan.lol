@@ -1248,6 +1248,13 @@ async function profileItems(d) {
     if (!b || !b.data) continue;
     try { for (const it of await U.nbtItems(b.data)) add(it.id, it.count); } catch (e) { console.warn('Skipped unreadable storage', e); }
   }
+  // Pets you own count as "TYPE;tier" (the Codex's pet ids), and so do the pet items they hold
+  const RAR = ['COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHIC'];
+  for (const p of ((d.member.pets_data || {}).pets) || []) {
+    const t = RAR.indexOf(String(p.tier || '').toUpperCase());
+    if (p.type && t >= 0) add(String(p.type).toUpperCase() + ';' + t, 1);
+    if (p.heldItem) add(p.heldItem, 1);
+  }
   // Items being forged: each slot gives what its forge recipe makes (usually 1)
   const forges = (d.member.forge && d.member.forge.forge_processes) || {};
   for (const forge of Object.values(forges)) {
@@ -1279,7 +1286,7 @@ async function applyProfile(d, fresh) {
     saveState(); refresh();
   }
   profileCounts = counts;
-  return `"Have" filled in from ${U.num(n)} item types in your sacks, storage and purse` + (forging ? `, plus ${forging} in your Forge` : '');
+  return `"Have" filled in from ${U.num(n)} item types in your sacks, storage, wardrobe, pets, vault and purse` + (forging ? `, plus ${forging} in your Forge` : '');
 }
 
 /* ---------- start ---------- */
