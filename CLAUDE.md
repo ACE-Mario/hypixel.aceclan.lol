@@ -27,7 +27,7 @@ Page addresses never move (the mod links to them). New tool: add it to `SECTIONS
 
 | Section | Folder | What it is |
 | --- | --- | --- |
-| Codex | `codex/` | ACE Codex: a page per item/NPC/mob (`#ITEM_ID` or `?item=`): tooltip, every way to get it, uses, reforges, live Bazaar/BIN/NPC prices, cheapest recipe, price history, Add to craft plan. Reads `data/recipes.json`, `data/codex/` |
+| Codex | `codex/` | ACE Codex: a page per item/NPC/mob (`#ITEM_ID` or `?item=`): tooltip, every way to get it, uses, reforges, live Bazaar/BIN/NPC prices, cheapest recipe, price history, Add to craft plan. Armour set pages (`#SET:CRIMSON` or `?set=CRIMSON`, `codex/sets.js`, test `scripts/test_armor_sets.js`): pieces, set bonus, upgrade line, whole set to the planner; same page in the mod (`SetScreen`). Reads `data/recipes.json`, `data/codex/`, `data/armor_sets.json` |
 | Planners | `ironman/` | Craft Planner: any item down to raw materials (`?item=ID&qty=N`), syncs with the mod. Shared maths `shared/craft.js` |
 | | `minions/` | Minion Planner: output/day, storage fill, upgrade costs (`calc.js`, `data/minion_calc.json`) |
 | | `forge/` | Forge Queue Planner (`data/forge.json`, `shared/craft.js`) |
@@ -77,6 +77,7 @@ Most data is built from the NotEnoughUpdates item repo (NEU), the Hypixel items 
 | `shards.json`, `fusion.json` | `extract_shards.py` (SkyShards, MIT) | shards |
 | `accessories.json`, `powers.json` | `extract_accessories.py`, `extract_powers.py` | talismans |
 | `museum.json` | `extract_museum.py` | museum |
+| `armor_sets.json` | `build_armor_sets.py` (Hypixel's museum sets + matching ids, set bonus from `lore.json`, upgrades from `recipes.json` and Kuudra prestiges; run after those) | Codex set pages, mod (which also bundles a copy in `assets/aceclan/`) |
 | `pets.json` | `extract_pets.py` | HotM gear panel |
 | `hotm.json`, `hotf.json` | `extract_trees.py` | hotm, hotf |
 | `progress.json` | `extract_progress.py` | progress |
@@ -96,7 +97,7 @@ added to `STEPS` in `data_watch.py`; a new hand-copied file to `REVIEW_PAGES`. T
 
 Other scripts: `fetch_icons.py` (item icons into `icons/`, ~42 MB), `pet_icons.py`, `clear_icon_bg.py`,
 `build_changelog.py` (rebuilds `mod/changelog.json`). Node tests: `test_max_engine.js`, `test_mp_engine.js`,
-`test_shard_solver.js` (`node scripts/<file>`); fixtures in `scripts/fixtures/`.
+`test_shard_solver.js`, `test_armor_sets.js` (`node scripts/<file>`); fixtures in `scripts/fixtures/`.
 
 ## New mod version
 

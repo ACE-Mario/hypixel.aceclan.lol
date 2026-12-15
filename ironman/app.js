@@ -1375,6 +1375,16 @@ U.profileBar($('#profileBar'), { what: 'what you have', apply: applyProfile });
     let j;
     try { j = JSON.parse(sp.json); } catch { say("Couldn't read that plan."); return; }
     if (!j.target) { say('That plan has no item to plan (it was made in the mod from a list).'); return; }
+    // "Add set to plan" in the mod's Codex: the target is the set (SET:CRIMSON), so make it a custom set here
+    const setStep = /^SET:/.test(j.target) && (j.craft || []).find(s => s.id === j.target);
+    if (setStep) {
+      const items = setStep.in.map(([id, n]) => ({ id, count: n }));
+      let c = state.custom.find(x => x.name === sp.name);
+      if (c) c.items = items;
+      else { c = { id: 'CUSTOM_' + Date.now().toString(36).toUpperCase(), name: sp.name, items }; state.custom.push(c); }
+      registerCustom(c); renderPresets();
+      j.target = c.id;
+    }
     const existing = state.plans.find(p => p.target === j.target && p.qty === (j.qty || 1));
     if (existing) state.active = existing.id;
     else { const p = makePlan(sp.name || plainName(j.target)); p.target = j.target; p.qty = j.qty || 1; }
