@@ -167,10 +167,10 @@ const Gear = (() => {
     }
     const allPets = ((d.member.pets_data || {}).pets) || [];
     const inv = d.member.inventory || {};
-    const sources = [inv.inv_armor, inv.equipment_contents, inv.inv_contents, inv.ender_chest_contents, inv.wardrobe_contents,
+    const sources = [inv.inv_armor, inv.equipment_contents, inv.inv_contents, inv.ender_chest_contents, ...U.wardrobe(d.member),
       inv.personal_vault_contents, ...Object.values(inv.backpack_contents || {})];
     const got = Object.fromEntries(SLOTS.map(([k]) => [k, []]));
-    noWardrobe = !inv.wardrobe_contents;
+    noWardrobe = !U.wardrobe(d.member).length;
     const xp = ((d.member.player_data || {}).experience || {}).SKILL_MINING;
     skill = xp === undefined ? null : SKILL_XP.filter(n => xp >= n).length;
     const bag = (inv.bag_contents || {}).talisman_bag;

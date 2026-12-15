@@ -258,6 +258,15 @@ const U = (() => {
     run(false);
   }
 
+  /** Every saved armour and equipment set: since Hypixel's Loadouts update they're in member.loadout.armor / .equipment
+      ({"3": {id: 3, HELMET: {data}, ...}}, without the set being worn); older profiles have inventory.wardrobe_contents. */
+  function wardrobe(member) {
+    const out = [], inv = (member && member.inventory) || {}, lo = (member && member.loadout) || {};
+    if (inv.wardrobe_contents) out.push(inv.wardrobe_contents);
+    for (const k of ['armor', 'equipment']) for (const set of Object.values(lo[k] || {}))
+      if (set && typeof set === 'object') out.push(...Object.values(set).filter(x => x && x.data));
+    return out;
+  }
   /** Decode a gzip+base64 NBT inventory from the API into [{ id, count, name, lore, ea (ExtraAttributes) }]. */
   async function nbtItems(b64) {
     if (!b64 || typeof DecompressionStream === 'undefined') return [];
@@ -328,5 +337,5 @@ const U = (() => {
 
   return { esc, num, MC, countdown, dur, when, named, mcText, plain, sym, readLS, writeLS, pretty, roman, apiKey, hypixel,
     login, setLogin, skipped, skipLogin, avatar, MODES, lookupPlayer, skyblockProfiles, userChip,
-    myProfile, myGarden, myMuseum, apiError, changed, profileBar, nbtItems };
+    myProfile, myGarden, myMuseum, apiError, changed, profileBar, nbtItems, wardrobe };
 })();

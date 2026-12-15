@@ -32,13 +32,13 @@ Page addresses never move (the mod links to them). New tool: add it to `SECTIONS
 | | `minions/` | Minion Planner: output/day, storage fill, upgrade costs (`calc.js`, `data/minion_calc.json`) |
 | | `forge/` | Forge Queue Planner (`data/forge.json`, `shared/craft.js`) |
 | | `hotm/`, `hotf/` | Heart of the Mountain / Forest planners (`shared/tree.js`, `gear.js` stat panels, `data/hotm.json`/`hotf.json`); HotM syncs with the mod |
-| | `greenhouse/` | Greenhouse Planner + Auto-planner (`autoPlan` in `app.js`; crop/mutation facts hand-copied from the wiki in `data.js`) |
+| | `greenhouse/` | Greenhouse Planner + Auto-planner (`autoPlan` in `app.js`; crop/mutation facts hand-copied from the wiki in `data.js`). Splits a plan that doesn't fit into rounds with days; "Send rounds to the mod" syncs them as the `greenhouse` file (mod: `/jerry greenhouse`) |
 | | `garden/` | Garden Layout Designer: edits the mod's `aceclan_garden.json` through sync |
 | | `shards/` | Attribute Shards: tracker + fusion solver (`solver.js`, also run by Node tests; mod's FusionHelper mirrors it). `data/shards.json`, `fusion.json` |
 | | `uniques/` | Unique Minions: crafts, slots, cheapest next tiers |
 | | `chests/` | Croesus & Kuudra Chests: dungeon chest values per floor (simulated from the wiki loot tables in `data/codex/wiki.json`, `engine.js`, test `scripts/test_chest_engine.js`), Kuudra paid chest vs key, Dungeon Chest Key + Kismet reroll verdicts, live Bazaar/BIN prices. Mod has the same loot tables (Codex chest pages) but no chest prices |
 | My profile | `progress/` | What to Get Next: gear ladders per skill (`data/progress.json`) |
-| | `max/` | Max a Stat: every upgrade for a stat or setup (`data/max/*.json`, `shared/max_engine.js`; mod has a Java copy) |
+| | `max/` | Max a Stat: every upgrade for a stat or setup (`data/max/*.json`, `shared/max_engine.js`; mod has a Java copy). Attribute shards are steps too, with their fusion path from the shard solver |
 | | `talismans/` | Talisman Tracker: Magical Power, missing accessories, budget (`engine.js`; `data/accessories.json`, `accessory_sources.json`, `powers.json`) |
 | | `museum/` | Museum Tracker (`data/museum.json`) |
 | | `visitors/` | Garden Visitors: live requests from the garden API, logbook, milestones (`data/visitors.json`) |
@@ -57,6 +57,8 @@ Page addresses never move (the mod links to them). New tool: add it to `SECTIONS
 - `sb.js`: helpers for every page: SkyBlock calendar, formatting, login (Minecraft name), Hypixel API calls through
   Jerry's key relay (no key in the browser at all), lore glyph -> symbol mapping. Pages load `sb.js?v=<date>`:
   bump the date on every page when it changes.
+- `SB.wardrobe(member)` in `sb.js`: every stored armour set and equipment set. Hypixel moved them to
+  `member.loadout.armor` / `.equipment` (the worn set isn't in there); don't read `inventory.wardrobe_contents` yourself.
 - `nav.js`: the five sections bar. `sync.js`: ModSync, link code login, pull/push synced mod files (`/mc/sync`).
 - `craft.js`: recipe breakdown for Craft + Forge planners. `tree.js`: HotM/HotF tree view. `max_engine.js`: Max a Stat evaluator.
 - `ace.css`: shared "matte game night" tokens and fonts (same as the other two sites; load before a page's own style). `site.css`: older shared styles. `fonts/`: incl. `ace-symbols.woff2` for lore symbols.

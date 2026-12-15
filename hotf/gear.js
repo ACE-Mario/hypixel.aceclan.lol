@@ -78,7 +78,7 @@ const ForestGear = (() => {
       for (const it of list) { const st = itemStats(it); for (const k of Object.keys(acc)) acc[k] += st[k]; }
     }
     owned = Object.fromEntries(SLOTS.map(([k]) => [k, []]));
-    const sources = [inv.inv_armor, inv.equipment_contents, inv.inv_contents, inv.ender_chest_contents, inv.wardrobe_contents,
+    const sources = [inv.inv_armor, inv.equipment_contents, inv.inv_contents, inv.ender_chest_contents, ...U.wardrobe(d.member),
       inv.personal_vault_contents, ...Object.values(inv.backpack_contents || {})];
     // Armour donated to the Museum counts too (you can borrow it back).
     let museumSrc = [];
