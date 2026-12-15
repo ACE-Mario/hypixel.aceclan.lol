@@ -28,7 +28,7 @@ Page addresses never move (the mod links to them). New tool: add it to `SECTIONS
 | Section | Folder | What it is |
 | --- | --- | --- |
 | Codex | `codex/` | ACE Codex: a page per item/NPC/mob (`#ITEM_ID` or `?item=`): tooltip, every way to get it, uses, reforges, live Bazaar/BIN/NPC prices, cheapest recipe, price history, Add to craft plan. Reads `data/recipes.json`, `data/codex/` |
-| Planners | `ironman/` | Craft Planner: any item down to raw materials (`?item=ID&qty=N`), syncs with the mod. Shared maths `shared/craft.js` |
+| Planners | `ironman/` | Craft Planner: any item down to raw materials (`?item=ID&qty=N`), syncs with the mod. Shared maths `shared/craft.js`. Shops tab (`shops.js`, test `scripts/test_shops.js`): what your plans need from the bits, brass (copper), gem, mote, North Star and pelt shops, from `data/recipes.json` (npc/skymart recipes with a `SKYBLOCK_BIT`/`COPPER`/`GEM(S)`/`MOTE`/`NORTH_STAR`/`PELT` cost). Balances: brass, motes and pelts from the profile API; bits, gems and North Stars aren't in the API, so they're typed (localStorage). Twin of the mod's `/jerry shops` (`shops/ShopMaths.java`): keep the rules the same |
 | | `minions/` | Minion Planner: output/day, storage fill, upgrade costs (`calc.js`, `data/minion_calc.json`) |
 | | `forge/` | Forge Queue Planner (`data/forge.json`, `shared/craft.js`) |
 | | `hotm/`, `hotf/` | Heart of the Mountain / Forest planners (`shared/tree.js`, `gear.js` stat panels, `data/hotm.json`/`hotf.json`); HotM syncs with the mod |
@@ -96,7 +96,7 @@ added to `STEPS` in `data_watch.py`; a new hand-copied file to `REVIEW_PAGES`. T
 
 Other scripts: `fetch_icons.py` (item icons into `icons/`, ~42 MB), `pet_icons.py`, `clear_icon_bg.py`,
 `build_changelog.py` (rebuilds `mod/changelog.json`). Node tests: `test_max_engine.js`, `test_mp_engine.js`,
-`test_shard_solver.js` (`node scripts/<file>`); fixtures in `scripts/fixtures/`.
+`test_shard_solver.js`, `test_shops.js` (`node scripts/<file>`); fixtures in `scripts/fixtures/`.
 
 ## New mod version
 
