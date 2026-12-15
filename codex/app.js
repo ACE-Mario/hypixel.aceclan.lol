@@ -8,14 +8,14 @@
    Prices: Hypixel Bazaar (public), lowest BIN from lb.tricked.pro, a week of history from sky.coflnet.com.
    Ironman mode (Craft.mode in shared/craft.js, one setting with the Craft and Forge planners) hides everything bought
    from players: Bazaar and Auction House prices, costs worked out from them and the price history.
-   Pages are #ITEM_ID (also ?item=ITEM_ID, which the mod and other tools can link to). */
+   Pages are #ITEM_ID (also ?item=ITEM_ID, which the mod and other tools can link to). Armour sets are #SET:ID, in sets.js. */
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = U.esc;
 const COIN = 'SKYBLOCK_COIN';
 const PAGE = 120;
 
-const GROUPS = [['all', 'All'], ['weapon', 'Weapons'], ['armor', 'Armour'], ['accessory', 'Accessories'], ['tool', 'Tools'],
+const GROUPS = [['all', 'All'], ['weapon', 'Weapons'], ['armor', 'Armour'], ['set', 'Armour sets'], ['accessory', 'Accessories'], ['tool', 'Tools'],
   ['pet', 'Pets'], ['minion', 'Minions'], ['book', 'Enchanted books'], ['item', 'Materials & other'], ['shard', 'Shards'],
   ['cosmetic', 'Cosmetics'], ['npc', 'NPCs'], ['mob', 'Mobs']];
 const PET_TIERS = ['COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHIC', 'DIVINE', 'SPECIAL', 'VERY_SPECIAL'];
@@ -164,6 +164,7 @@ function iconFallbacks(i) {
 }
 function iconId(id) {
   if (id === COIN) return 'GOLD_NUGGET';
+  if (Sets.isSet(id) && Sets.get(id)) return Sets.get(id).pieces[0];
   const e = byId.get(id);
   if (e && e[5] === 'book') return 'ENCHANTED_BOOK';
   if (e && e[5] === 'pet') return 'PET_' + id.split(';')[0];
@@ -279,6 +280,7 @@ const groupName = g => (GROUPS.find(x => x[0] === g) || [, ''])[1];
 
 /* ---------------- item page ---------------- */
 async function showItem(id) {
+  if (Sets.get(id) && Sets.isSet(id)) { Sets.show(id); return; }
   current = id;
   $('#browse').hidden = true;
   const el = $('#item');
@@ -295,6 +297,7 @@ async function showItem(id) {
       <div class="cx-title">
         <h2>${named(id)}</h2>
         <div class="cx-sub">${sub ? `<span style="color:${U.MC[RARITY_COL[e[3]] || 'f']}">${esc(sub)}</span> · ` : ''}<code>${esc(id)}</code></div>
+        ${Sets.partOf(id)}
         <div class="cx-prices" id="prices"></div>
       </div>
       <div class="cx-actions">
@@ -735,7 +738,8 @@ async function priceHistory(id) {
 const known = id => byId.has(id) || recipesOf(id).length || usages.has(id) || wiki[id];
 function route() {
   const qp = new URLSearchParams(location.search);
-  if (qp.get('item')) { const id = qp.get('item').toUpperCase(); history.replaceState(null, '', location.pathname + '#' + encodeURIComponent(id)); }
+  if (qp.get('set')) history.replaceState(null, '', location.pathname + '#SET:' + encodeURIComponent(qp.get('set').toUpperCase()));
+  else if (qp.get('item')) { const id = qp.get('item').toUpperCase(); history.replaceState(null, '', location.pathname + '#' + encodeURIComponent(id)); }
   let id = '';
   try { id = decodeURIComponent(location.hash.slice(1)).trim(); } catch { /* bad % escape: show the list */ }
   // typed links like #hyperion or #ender_pearl
@@ -799,10 +803,11 @@ async function start() {
   bind();
   fetch('../icons/index.json').then(r => r.ok ? r.json() : []).catch(() => []).then(l => { localIcons = new Set(l); });
   try {
-    const [idx, rec, ren] = await Promise.all([getJSON('../data/codex/index.json'), getJSON('../data/recipes.json'),
-      getJSON('../data/renames.json').catch(() => null)]);
+    const [idx, rec, ren, sets] = await Promise.all([getJSON('../data/codex/index.json'), getJSON('../data/recipes.json'),
+      getJSON('../data/renames.json').catch(() => null), getJSON('../data/armor_sets.json').catch(() => null)]);
     for (const [o, v] of Object.entries((ren && ren.ids) || {})) renamed[o] = Array.isArray(v) ? v[0] : v;
-    IDX = idx.items;
+    Sets.load(sets);
+    IDX = idx.items.concat(Sets.rows(norm));
     for (const r of IDX) byId.set(r[0], r);
     R = rec;
     R.npcs = R.npcs || {}; R.mobs = R.mobs || {}; R.reforges = R.reforges || {}; R.fits = R.fits || {}; R.items = R.items || {};
