@@ -497,19 +497,20 @@ function render(res) {
   ].join('') + (loading ? '' : '');
 
   // tab badges
-  const counts = { raw: res.raw.size, tree: '', req: res.reqs.size, steps: res.steps.length };
+  const counts = { raw: res.raw.size, tree: '', req: res.reqs.size, steps: res.steps.length, shops: '' };
   document.querySelectorAll('.tab').forEach(t => {
     const k = t.dataset.tab;
     t.classList.toggle('on', state.tab === k);
     t.setAttribute('aria-selected', state.tab === k);
     t.innerHTML = t.textContent.replace(/\d+$/, '').trim() + (counts[k] !== '' ? ` <span class="n">${counts[k]}</span>` : '');
   });
-  ['raw', 'tree', 'req', 'steps'].forEach(k => ($('#tab-' + k).hidden = state.tab !== k));
+  ['raw', 'tree', 'req', 'steps', 'shops'].forEach(k => ($('#tab-' + k).hidden = state.tab !== k));
 
   if (state.tab === 'raw') renderRaw(p, res);
   if (state.tab === 'tree') renderTree(p, res);
   if (state.tab === 'req') renderReq(p, res);
   if (state.tab === 'steps') renderSteps(p, res);
+  if (state.tab === 'shops') ShopsTab.render();   // shops.js
 
   renderIngame();
   sendPlan(false);
@@ -1272,6 +1273,7 @@ async function profileItems(d) {
   return counts;
 }
 async function applyProfile(d, fresh) {
+  ShopsTab.profile(d);   // brass, motes and pelts (shops.js)
   try { unl = await Craft.unlocks(d); forgeSetup = Craft.forgeSetup(d); } catch (e) { console.warn(e); }
   const counts = await profileItems(d);
   if (!counts) return 'Your Inventory API is off, so items can\'t be read. Turn it on in SkyBlock Menu → Settings → API Settings';
