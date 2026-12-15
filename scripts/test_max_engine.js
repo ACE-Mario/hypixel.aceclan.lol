@@ -91,5 +91,21 @@ eq('gear perk', E.gearOf({ kind: 'perk', name: 'Loch Hook X (attribute)' }), 'up
 eq('gear override', E.gearOf({ kind: 'item', name: 'Fishing Bag', gear: 'upgrades' }), 'upgrades');
 eq('gear tab name', E.gearName('tool', 'fishing'), 'Rod');
 
+// attribute shards as steps (the mod's MaxEngine.shardSteps copies these rules)
+{
+  const shards = read('data/shards.json');
+  const ff = read('data/max/farming.json').stats.find(s => s.id === 'farming_fortune');
+  const names = E.shardSteps(ff, shards).map(s => s.id);
+  eq('shard step for Lunar Power', names.includes('shard_lunar_power') || names.some(n => /lunar/.test(n)), true);
+  eq('no shard step a step already has', names.includes('shard_fortunate_farmer'), false);
+  const hp = E.shardSteps({ id: 'health', name: 'Health', steps: [] }, shards).map(s => s.name);
+  eq('"max health" is not Health', hp.some(n => /Sycophant/.test(n)), false);
+  const sp = E.shardSteps({ id: 'speed', name: 'Speed', steps: [] }, shards).map(s => s.name);
+  eq('Mining Speed is not Speed', sp.some(n => /Royal Riches/.test(n)), false);
+  const grove = E.shardSteps({ id: 'health', name: 'Health', steps: [] }, shards).find(s => /Grove/.test(s.name));
+  eq('shard gain is the top level', grove && grove.gain, 20);
+  eq('shard have is shards to max', grove && grove.have.min, shards.levelling.COMMON.reduce((a, b) => a + b, 0));
+}
+
 console.log(fails ? `${fails} failed` : 'all passed');
 process.exit(fails ? 1 : 0);
