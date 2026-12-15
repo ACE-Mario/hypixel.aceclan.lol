@@ -6,6 +6,7 @@ body { font-family: Manrope, system-ui, -apple-system, "Segoe UI", Roboto, "Sego
 h1, h2, .tab { font-family: 'Rajdhani', 'Segoe UI', "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", 'ACE Symbols', Arial, sans-serif; }
 /* ACE Codex */
 .cx-search { flex: 1; max-width: 520px; min-width: 240px; }
+.cx-search #modeSwitch { display: block; margin-top: 8px; }
 .cx-search input { width: 100%; padding: 10px 14px; font-size: 1rem; }
 .cx-main { padding-top: 18px; padding-bottom: 40px; min-height: 60vh; }
 .cx-status { color: var(--muted); }
