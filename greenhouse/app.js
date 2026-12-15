@@ -838,7 +838,9 @@ function modRounds() {
     const d = DEF[id];
     info[id] = { name: d.name, seed: SEED[id] || (d.kind === 'mut' ? id : ''), colour: d.kind === 'mut' ? RGHOST[d.r] : (GHOST[id] || 0xAAAAAA), r: d.r || '' };
   }
-  return { rounds: out, info, open: st.open.filter(k => !st.blocked.includes(k)), sent: Date.now(), grid: GRID };
+  // Mutations no round could fit in your unlocked slots, so the mod can say what's left out
+  const wont = [...new Set((st.auto || []).flatMap(s => s.failed || []))].map(id => MUT_BY_ID[id].name);
+  return { rounds: out, info, wont, open: st.open.filter(k => !st.blocked.includes(k)), sent: Date.now(), grid: GRID };
 }
 async function sendToMod() {
   if (!window.ModSync || !ModSync.ready()) { toast('Link the mod first: paste your link code in the Mod sync bar above.'); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }

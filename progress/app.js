@@ -116,7 +116,7 @@ function render() {
 async function applyProfile(d) {
   const m = d.member, inv = m.inventory || {};
   const items = new Set(), museum = new Set();
-  const srcs = [inv.inv_armor, inv.equipment_contents, inv.inv_contents, inv.ender_chest_contents, inv.wardrobe_contents,
+  const srcs = [inv.inv_armor, inv.equipment_contents, inv.inv_contents, inv.ender_chest_contents, ...U.wardrobe(m),
     inv.personal_vault_contents, ...Object.values(inv.backpack_contents || {}), ...Object.values(inv.bag_contents || {})];
   for (const s of srcs) {
     if (!s || !s.data) continue;

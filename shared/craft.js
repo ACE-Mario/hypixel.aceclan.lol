@@ -221,7 +221,7 @@ window.Craft = (() => {
     const counts = {};
     const add = (id, n) => { if (id && n > 0) counts[id] = (counts[id] || 0) + n; };
     for (const [id, n] of Object.entries(inv.sacks_counts || {})) add(id, n);
-    const blobs = [inv.inv_contents, inv.ender_chest_contents, inv.personal_vault_contents, inv.wardrobe_contents, inv.inv_armor, inv.equipment_contents,
+    const blobs = [inv.inv_contents, inv.ender_chest_contents, inv.personal_vault_contents, ...U.wardrobe(d.member), inv.inv_armor, inv.equipment_contents,
       ...Object.values(inv.backpack_contents || {}), ...Object.entries(inv.bag_contents || {}).filter(([k]) => k !== 'sacks_bag').map(([, v]) => v)];
     for (const b of blobs) {
       if (!b || !b.data) continue;
