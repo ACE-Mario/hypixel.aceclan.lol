@@ -1,11 +1,11 @@
 {
  "v": 1,
  "about": "Written by scripts/data_watch.py each time it updates the data.",
- "updated": "2026-12-14T02:56:11+00:00",
+ "updated": "2026-12-15T03:03:44+00:00",
  "sources": {
-  "neu": "c004fd64c70529e87e2fd8d2a1724fe4f765f2be",
-  "skyhanni_graphs": "d3c1b6d610b0196b12c9d61fd391a45b2dafad2e",
-  "skyhanni_garden": "6d419af4575076cfd3261f1fb20d6c54ed5fa331",
+  "neu": "aa44505353881825421cc57efee84b9aafa415a4",
+  "skyhanni_graphs": "2b126f21d56f8f894e252602755d01760ff0f939",
+  "skyhanni_garden": "bc1f0ccda22b6ef53b47123b877bb3d31647c814",
   "skyhanni_bingo": "c42ca306b0c7d42f470746de7c6fdb0a82a08d09",
   "skyshards": "4692eef65d0e7f7d5835eb0f4510f506af4fb4e9,466dbe81d6c1ee35fec10de5455edffc4a00fb71,517c280691e19fbaf164dcea5c234beb53532297",
   "hypixel_items": "1796910414503"
@@ -15,14 +15,16 @@
    "file": "data/max/taming.json",
    "pages": [
     "Pet Growth",
-    "Pets"
+    "Pets",
+    "Taming"
    ],
    "since": "2026-12-13T07:18:14+00:00"
   },
   {
    "file": "data/max/slayers.json",
    "pages": [
-    "Sven Packmaster"
+    "Sven Packmaster",
+    "Voidgloom Seraph"
    ],
    "since": "2026-12-13T13:18:45+00:00"
   },
@@ -36,6 +38,7 @@
   {
    "file": "data/max/alchemy.json",
    "pages": [
+    "Alchemy Wisdom",
     "God Potion Effect"
    ],
    "since": "2026-12-14T02:48:23+00:00"
@@ -56,13 +59,40 @@
     "Greenhouse"
    ],
    "since": "2026-12-14T02:48:23+00:00"
+  },
+  {
+   "file": "data/max/dungeons.json",
+   "pages": [
+    "Catacombs",
+    "Dungeoneering"
+   ],
+   "since": "2026-12-14T08:56:48+00:00"
+  },
+  {
+   "file": "data/max/mining.json",
+   "pages": [
+    "Heart of the Mountain",
+    "Heat Resistance",
+    "Mining Spread"
+   ],
+   "since": "2026-12-14T08:56:48+00:00"
+  },
+  {
+   "file": "data/max/combat.json",
+   "pages": [
+    "Defense",
+    "Health",
+    "Speed",
+    "Vitality"
+   ],
+   "since": "2026-12-15T02:56:34+00:00"
   }
  ],
  "last": {
   "changed_steps": [
    "codex",
-   "lore",
-   "recipes"
+   "island_graphs",
+   "visitors"
   ],
   "id_renames": {},
   "name_changes": [],
