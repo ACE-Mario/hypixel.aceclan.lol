@@ -108,6 +108,7 @@ WIKI_SOURCES = {
     'wiki_powers': ['Powers/List of Accessory Powers', 'Power Stones/List of Power Stones'],
     'wiki_visitors': ['Garden Visitors/List', 'The Garden/Visitor Milestones'],
     'wiki_bingo': ['Bingo/Tasks'],
+    'wiki_sacks': ['Agronomy Sack', 'Combat Sack', 'Fishing Sack', 'Foraging Sack', 'Husbandry Sack', 'Mining Sack'],
 }
 # wiki pages behind files copied by hand (review only): file -> pages. Max a Stat files add their own "sources".
 REVIEW_PAGES = {
@@ -129,6 +130,8 @@ STEPS = [
     {'id': 'shop_reqs', 'srcs': ['neu'], 'after': ['recipes'], 'net': 'wiki', 'script': 'extract_shop_reqs.py', 'args': [],
      'out': ['data/shop_reqs.json'], 'optional': True},  # also adds "req" to data/recipes.json
     {'id': 'lore', 'srcs': ['neu'], 'script': 'extract_lore.py', 'args': ['{neu}'], 'out': ['data/lore.json']},
+    {'id': 'sacks', 'srcs': ['neu', 'wiki_sacks'], 'script': 'extract_sacks.py', 'args': ['{neu}'], 'out': ['data/sacks.json'],
+     'optional': True},
     {'id': 'codex', 'srcs': ['neu'], 'script': 'extract_codex.py', 'args': ['{neu}'], 'out': ['data/codex/index.json', 'data/codex/lore', 'data/codex/pets.json']},
     {'id': 'minions', 'srcs': ['neu'], 'script': 'extract_neu.py', 'args': ['{neu_zip}', 'data'],
      'out': ['data/minions.json', 'data/forge.json']},
@@ -157,7 +160,7 @@ STEPS = [
      'args': ['{neu_zip}'], 'out': ['icons'], 'optional': True},
 ]
 NODE_TESTS = ['scripts/test_max_engine.js', 'scripts/test_mp_engine.js', 'scripts/test_shard_solver.js',
-              'scripts/test_bingo_engine.js', 'scripts/test_armor_sets.js']
+              'scripts/test_bingo_engine.js', 'scripts/test_armor_sets.js', 'scripts/test_sacks_engine.js']
 RENAMES_FILE = 'data/renames.json'
 STATUS_FILE = 'data/auto_update.json'
 
