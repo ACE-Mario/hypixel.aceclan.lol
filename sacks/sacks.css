@@ -1,0 +1,14 @@
+.sk-table td { vertical-align: top; }
+.sk-name { display: flex; gap: 10px; align-items: flex-start; min-width: 200px; }
+.sk-name a { color: inherit; text-decoration: none; font-weight: 600; }
+.sk-name a:hover { text-decoration: underline; }
+.sk-ic { width: 32px; height: 32px; object-fit: contain; image-rendering: pixelated; flex: none; }
+.sk-fill { min-width: 130px; }
+.sk-fill .bar { margin-top: 4px; height: 6px; }
+.sk-fill.full b { color: #ff7a8a; }
+.sk-fill.near b { color: #ffb36b; }
+.sk-adds { color: var(--accent2); font-weight: 600; white-space: nowrap; }
+.sk-act { white-space: nowrap; text-align: right; }
+@media (max-width: 760px) { .sk-hide-sm { display: none; } }
+.sk-fill.full .bar span { background: #ff7a8a; }
+.sk-fill.near .bar span { background: #ffb36b; }

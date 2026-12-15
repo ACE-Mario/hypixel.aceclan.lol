@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sack Space · ACE Hypixel</title>
+  <meta name="description" content="Hypixel SkyBlock sack planner: which sacks you're missing, which items are full or nearly full, and the cheapest sack upgrades.">
+  <link rel="stylesheet" href="../shared/ace.css?v=20261213a">
+  <link rel="stylesheet" href="../shared/site.css?v=20261213a">
+  <link rel="stylesheet" href="sacks.css?v=20261215a">
+</head>
+<body>
+  <div class="sitebar">
+    <div class="wrap sitebar-inner">
+      <a class="ace" href="../">ACE<span>.</span> <small>Hypixel</small></a>
+      <nav><a href="../">All tools</a></nav>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="page-head">
+      <div>
+        <h2>Sack Space</h2>
+        <p>Which sacks you're missing, which items are full or nearly full, and the cheapest way to get more space. Same list as <code>/jerry missing sacks</code> in the mod.</p>
+      </div>
+      <div class="clock">
+        <div class="k">Sack of Sacks</div>
+        <div class="v" id="slots">–</div>
+        <div class="hint" id="slotsInfo"></div>
+      </div>
+    </div>
+
+    <div id="profileBar"></div>
+    <div id="stats" class="stats"></div>
+
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="missing" class="tab">Missing sacks <span class="n" id="nMissing">–</span></button>
+      <button role="tab" data-tab="fills" class="tab">Full or nearly full <span class="n" id="nFills">–</span></button>
+      <button role="tab" data-tab="upgrades" class="tab">Cheapest upgrades <span class="n" id="nUpgrades">–</span></button>
+    </nav>
+
+    <section class="panel">
+      <div class="toolbar">
+        <input id="q" type="search" placeholder="Search sacks or items…" autocomplete="off">
+        <button type="button" class="btn small" id="mode"></button>
+      </div>
+      <p class="hint" id="note"></p>
+      <div id="list"></div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">What each sack holds from <a href="https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO" target="_blank" rel="noopener">NotEnoughUpdates</a> and the <a href="https://hypixelskyblock.minecraft.wiki/w/Sacks" target="_blank" rel="noopener">Hypixel SkyBlock Wiki</a> (CC BY-NC-SA 3.0), your sacks from the Hypixel API (a few minutes behind the game). Not affiliated with Hypixel or Mojang.</footer>
+  <script src="../config.js"></script>
+  <script src="../shared/sb.js?v=20261215a"></script>
+  <script src="../talismans/engine.js?v=20261213a"></script>
+  <script src="engine.js?v=20261215a"></script>
+  <script src="app.js?v=20261215a"></script>
+<script src="../shared/nav.js?v=20261215a"></script>
+</body>
+</html>
