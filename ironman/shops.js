@@ -13,7 +13,6 @@
     { id: 'PELTS', label: 'Pelts', colour: '#c04ad0', ids: ['SKYBLOCK_PELT'], api: m => m.quests && m.quests.trapper_quest && m.quests.trapper_quest.pelt_count },
   ];
   const COINS = 'SKYBLOCK_COIN';
-  const TRADE_ONLY = ['dark_auction', 'bazaar', 'auction', 'ah'];
   const NOT_A_WAY = ['stars', 'gemslots', 'perk', 'skymart', 'npc'];   // they improve an item you have, or are the shops themselves
   const curOf = id => CUR.find(c => c.ids.includes(id)) || null;
 
@@ -26,7 +25,7 @@
   const hasCost = r => Object.keys(r.cost).length > 0;
 
   /** Looks things up in data/recipes.json: shops(id) = routes that cost a currency, others(id) = other ways to get it. */
-  function lookup(R, ironman = true) {
+  function lookup(R) {
     const of = id => (R.items && R.items[id]) || [];
     const npcName = k => { const n = (R.npcs || {})[k]; return n ? String(n.name).replace(/§./g, '').replace(/\s*\((Rift )?NPC\)\s*$/, '') : ''; };
     return {
@@ -38,7 +37,6 @@
       others: id => {
         const out = new Set();
         for (const r of of(id)) {
-          if (ironman && TRADE_ONLY.includes(r.type)) continue;
           if (r.type === 'npc') {
             if (!(r.in || []).some(x => x[0] !== COINS && x[0].startsWith('SKYBLOCK_'))) out.add('buy from ' + npcName(r.npc));
           } else if (!NOT_A_WAY.includes(r.type)) out.add(r.type === 'drop' && r.mob ? 'drop from ' + r.mob : r.type.replace(/_/g, ' '));
@@ -246,7 +244,7 @@
     if (!srcData) { host.innerHTML = '<p class="muted">Loading the shops…</p>'; return; }
     const more = plans.some(p => missing(p).length);
     if (more) loadAll();
-    const data = lookup(srcData, Craft.mode.get() === 'ironman');
+    const data = lookup(srcData);
     const have = id => Math.max(0, ...plans.map(p => +p.have[id] || 0));
     const res = solve(plans.map(asPlan), data, have, picked);
     const cards = CUR.map(c => {

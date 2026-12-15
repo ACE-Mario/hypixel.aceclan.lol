@@ -123,3 +123,13 @@ h1, h2, .tab { font-family: 'Rajdhani', 'Segoe UI', "Segoe UI Symbol", "Apple Sy
 .cx-pet-level { display: flex; align-items: center; gap: 10px; font-size: .9rem; }
 .cx-pet-level input[type=range] { flex: 1; accent-color: var(--accent); }
 .cx-pet-level input[type=number] { width: 4.5em; background: var(--card); color: inherit; border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; }
+
+/* armour set pages (sets.js) */
+.cx-partof { font-size: .9rem; margin: 0 0 8px; }
+.cx-has { border-color: #2f7a4a; }
+.cx-use .cx-tick { margin-left: auto; font-size: .8rem; white-space: nowrap; color: #ff8a8a; }
+.cx-has .cx-tick { color: #55ff55; }
+.cx-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.cx-step { display: flex; flex-direction: column; gap: 6px; }
+.cx-use.on { border-color: var(--accent); }
+#setPieces, #setLine { margin-bottom: 18px; }

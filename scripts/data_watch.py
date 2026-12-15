@@ -149,13 +149,15 @@ STEPS = [
      'out': ['data/shards.json', 'data/fusion.json', 'icons'], 'optional': True},
     {'id': 'museum', 'srcs': ['neu', 'hypixel_items'], 'net': 'hypixel_items', 'script': 'extract_museum.py',
      'args': ['{neu_zip}'], 'out': ['data/museum.json'], 'optional': True},
+    {'id': 'armor_sets', 'srcs': ['neu', 'hypixel_items'], 'after': ['recipes', 'lore', 'codex'], 'net': 'hypixel_items',
+     'script': 'build_armor_sets.py', 'args': [], 'out': ['data/armor_sets.json'], 'optional': True},
     {'id': 'accessories', 'srcs': ['neu', 'hypixel_items'], 'net': 'hypixel_items', 'script': 'extract_accessories.py',
      'args': [], 'out': ['data/accessories.json'], 'optional': True},
     {'id': 'icons', 'srcs': ['neu', 'hypixel_items'], 'net': 'hypixel_items', 'script': 'fetch_icons.py',
      'args': ['{neu_zip}'], 'out': ['icons'], 'optional': True},
 ]
 NODE_TESTS = ['scripts/test_max_engine.js', 'scripts/test_mp_engine.js', 'scripts/test_shard_solver.js',
-              'scripts/test_bingo_engine.js']
+              'scripts/test_bingo_engine.js', 'scripts/test_armor_sets.js']
 RENAMES_FILE = 'data/renames.json'
 STATUS_FILE = 'data/auto_update.json'
 
