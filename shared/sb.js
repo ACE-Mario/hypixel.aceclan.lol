@@ -286,6 +286,7 @@ const U = (() => {
     const rt = dv.getInt8(o++); str();
     const root = tag(rt);
     const out = [];
+    out.slots = (root.i || []).length;   // every slot, empty ones too (the Sack of Sacks: your unlocked slots)
     for (const it of root.i || []) {
       const ea = it && it.tag && it.tag.ExtraAttributes;
       if (!ea || !ea.id) continue;

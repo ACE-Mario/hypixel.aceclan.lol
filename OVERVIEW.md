@@ -44,6 +44,7 @@ Page addresses never move (the mod links to them). New tool: add it to `SECTIONS
 | | `visitors/` | Garden Visitors: live requests from the garden API, logbook, milestones (`data/visitors.json`) |
 | | `bingo/` | Bingo Helper: this month's card (public API), goals done (relay), difficulty, quickest order to finish (`engine.js`, test `scripts/test_bingo_engine.js`; `data/bingo.json`) |
 | | `trophy/` | Trophy Fish + Trophy Frogs: tiers had/missing from `member.trophy_fish`, where/how/when each bites, pity, Odger/Ribery ranks (`data/trophy.json`). Frogs aren't in the API: hand ticks in localStorage. Web twin of the mod's `/jerry trophy` |
+| | `sacks/` | Sack Space: missing sacks, full / nearly full items, cheapest upgrades (`engine.js`, mirrored by the mod's `SackEngine.java`: change both; test `scripts/test_sacks_engine.js`; costs from `talismans/engine.js`). Owned sacks and slots from `bag_contents.sacks_bag`, counts from `sacks_counts`. Web twin of the mod's `/jerry missing sacks` |
 | Live | `events/` | Event Timers from the SkyBlock calendar |
 | | `mayor/` | Mayor, minister and election votes (public Hypixel API) |
 | | `drops/` | Drop Trackers: live sessions from the PC's tracker (`/mc/drops-public`) |
@@ -82,6 +83,7 @@ Most data is built from the NotEnoughUpdates item repo (NEU), the Hypixel items 
 | `progress.json` | `extract_progress.py` | progress |
 | `visitors.json` | `extract_visitors.py` | visitors |
 | `bingo.json` | `extract_bingo.py` (wiki Bingo/Tasks difficulty + SkyHanni tips) | bingo |
+| `sacks.json` | `extract_sacks.py` (NEU sack contents and capacity lore; Beginner sacks' contents from the wiki). The mod bundles a copy as a fallback | sacks, mod `/jerry missing sacks` |
 | `trophy.json` | none: hand-copied from the wiki (Trophy Fish/List, Trophy Frogs/List, Odger, Researcher Ribery) | trophy |
 | `max/*.json` | `build_max_farming.py`, `max_mining.py`, `check_max.py` (format: `data/max/README.md`) | max |
 | `island_graphs.json`, `npcs.json` | `convert_island_graphs.py` (SkyHanni, MIT) | map, Codex NPC pages |
@@ -96,7 +98,7 @@ added to `STEPS` in `data_watch.py`; a new hand-copied file to `REVIEW_PAGES`. T
 
 Other scripts: `fetch_icons.py` (item icons into `icons/`, ~42 MB), `pet_icons.py`, `clear_icon_bg.py`,
 `build_changelog.py` (rebuilds `mod/changelog.json`). Node tests: `test_max_engine.js`, `test_mp_engine.js`,
-`test_shard_solver.js` (`node scripts/<file>`); fixtures in `scripts/fixtures/`.
+`test_shard_solver.js`, `test_sacks_engine.js` (`node scripts/<file>`); fixtures in `scripts/fixtures/`.
 
 ## New mod version
 
