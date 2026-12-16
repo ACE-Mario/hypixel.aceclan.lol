@@ -1,22 +1,29 @@
 {
-  "version": "1.27.1",
-  "file": "ace-clan-hypixel-1.27.1.jar",
-  "sha256": "5a3498c83ead99fc4a27b6f9253290132713bdbf874e578ced520e69ff578e40",
+  "version": "1.28.0",
+  "file": "ace-clan-hypixel-1.28.0.jar",
+  "sha256": "146bdc75c8b7cd1856348c46aff7f8757b5beac489bad7f561a53eb19be9bb57",
   "builds": {
     "26.2": {
-      "file": "ace-clan-hypixel-1.27.1.jar",
-      "sha256": "5a3498c83ead99fc4a27b6f9253290132713bdbf874e578ced520e69ff578e40"
+      "file": "ace-clan-hypixel-1.28.0.jar",
+      "sha256": "146bdc75c8b7cd1856348c46aff7f8757b5beac489bad7f561a53eb19be9bb57"
     },
     "26.3": {
-      "file": "ace-clan-hypixel-1.27.1-mc26.3.jar",
-      "sha256": "ecf0cbca53123761cb1079fc0ba6413470aa3e4494f1510efdd61c9b41a5ec81"
+      "file": "ace-clan-hypixel-1.28.0-mc26.3.jar",
+      "sha256": "f77c626c890a84a6010bb662d350d90d63af07bcfed679e1e5bf60001d6dee6b"
     },
     "26.4": {
-      "file": "ace-clan-hypixel-1.27.1-mc26.4.jar",
-      "sha256": "cbdb373f05fc21ee53550f85f805d76725346287be8499618b9eb9eb95c2f5b9"
+      "file": "ace-clan-hypixel-1.28.0-mc26.4.jar",
+      "sha256": "3a8a426ecb10ed9ad031786d721724b09064114fe361d6560b7dcee665e90120"
     }
   },
   "notes": [
-    "Fix: ACE member names no longer show as colour codes like <#B2A0E2> in other mods' HUD lines; the shading now only changes what Minecraft draws (chat box, tab list, nametags)"
+    "Greenhouse rounds: /jerry greenhouse shows your website Auto-planner layout as ghost crops, split into rounds when it doesn't fit at once, and sends the seeds you need to your craft plan",
+    "Currency shops: /jerry shops adds up what your plans need in bits, brass, gems, motes, North Stars and pelts",
+    "Sack space: /jerry missing sacks shows the sacks you're missing, what's full and the cheapest upgrades",
+    "Armour sets in the ACE Codex: set bonus, pieces you have, upgrade line, and add the whole set to your plan in one click",
+    "Ironman mode: one setting that keeps plans and the Codex to what you can get yourself (Auto follows your profile)",
+    "Storage now includes your wardrobe, equipment sets, pets and Personal Vault, and they count as items you have",
+    "/ace max lists attribute shards with how to fuse them",
+    "Fix: storage refresh works again; it goes through the clan PC instead of a key on the website"
   ]
 }

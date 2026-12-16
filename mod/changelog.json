@@ -1,6 +1,20 @@
 {
   "versions": [
     {
+      "version": "1.28.0",
+      "date": "2026-12-16",
+      "notes": [
+        "Greenhouse rounds: /jerry greenhouse shows your website Auto-planner layout as ghost crops, split into rounds when it doesn't fit at once, and sends the seeds you need to your craft plan",
+        "Currency shops: /jerry shops adds up what your plans need in bits, brass, gems, motes, North Stars and pelts",
+        "Sack space: /jerry missing sacks shows the sacks you're missing, what's full and the cheapest upgrades",
+        "Armour sets in the ACE Codex: set bonus, pieces you have, upgrade line, and add the whole set to your plan in one click",
+        "Ironman mode: one setting that keeps plans and the Codex to what you can get yourself (Auto follows your profile)",
+        "Storage now includes your wardrobe, equipment sets, pets and Personal Vault, and they count as items you have",
+        "/ace max lists attribute shards with how to fuse them",
+        "Fix: storage refresh works again; it goes through the clan PC instead of a key on the website"
+      ]
+    },
+    {
       "version": "1.27.1",
       "date": "2026-12-14",
       "notes": [
