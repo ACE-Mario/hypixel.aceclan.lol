@@ -57,6 +57,7 @@
 "END_PORTAL_FUMES_MIXIN": "Enderman Slayer VIII",
 "GABAGOEY_MIXIN": "Blaze Slayer VIII",
 "GENERATOR_UPGRADE_STONE_REVENANT_12": "Zombie Slayer IX",
+"GENERATOR_UPGRADE_STONE_SVEN_12": "Wolf Slayer IX",
 "GENERATOR_UPGRADE_STONE_TARANTULA_12": "Spider Slayer IX",
 "SPIDER_EGG_MIXIN": "Spider Slayer VIII",
 "WOLF_FUR_MIXIN": "Wolf Slayer VIII",
@@ -233,6 +234,15 @@
 "STEEL_CHESTPLATE": "The Catacombs - Floor VI Completion",
 "SUPER_UNDEAD_BOW": "The Catacombs - Floor III Completion",
 "WITHER_GOGGLES": "The Catacombs - Floor VI Completion"
+},
+"RESEARCHER_RIBERY_NPC": {
+"APPLICANT_STATEMENT": "Novice Frog Collector",
+"BRONZE_TROPHY_FROG_SACK": "Novice Frog Collector",
+"MASTER_THESIS": "Expert Frog Collector",
+"PHD_GRIMOIRE": "Master Frog Collector",
+"RIBBIT_THE_FISH": "Master Frog Collector",
+"SILVER_TROPHY_FROG_SACK": "Adept Frog Collector",
+"STUDENT_STUDIES": "Adept Frog Collector"
 },
 "ROSETTA_NPC": {
 "CELESTE_BOOTS": "Combat 5",
