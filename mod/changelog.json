@@ -1,6 +1,13 @@
 {
   "versions": [
     {
+      "version": "1.27.2",
+      "date": "2026-12-16",
+      "notes": [
+        "Fix: the Storage screen loads from Hypixel again instead of saying \"No API key on the clan website\""
+      ]
+    },
+    {
       "version": "1.27.1",
       "date": "2026-12-14",
       "notes": [

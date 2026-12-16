@@ -1,22 +1,22 @@
 {
-  "version": "1.27.1",
-  "file": "ace-clan-hypixel-1.27.1.jar",
-  "sha256": "5a3498c83ead99fc4a27b6f9253290132713bdbf874e578ced520e69ff578e40",
+  "version": "1.27.2",
+  "file": "ace-clan-hypixel-1.27.2.jar",
+  "sha256": "748440510d369fc88c5828bf12f088bd98a46429077af1c117ba95f94e566818",
   "builds": {
     "26.2": {
-      "file": "ace-clan-hypixel-1.27.1.jar",
-      "sha256": "5a3498c83ead99fc4a27b6f9253290132713bdbf874e578ced520e69ff578e40"
+      "file": "ace-clan-hypixel-1.27.2.jar",
+      "sha256": "748440510d369fc88c5828bf12f088bd98a46429077af1c117ba95f94e566818"
     },
     "26.3": {
-      "file": "ace-clan-hypixel-1.27.1-mc26.3.jar",
-      "sha256": "ecf0cbca53123761cb1079fc0ba6413470aa3e4494f1510efdd61c9b41a5ec81"
+      "file": "ace-clan-hypixel-1.27.2-mc26.3.jar",
+      "sha256": "ed6f10f1bc3ec0fac789ffc1ae45b551a2159af13d9634d42b776f5508178346"
     },
     "26.4": {
-      "file": "ace-clan-hypixel-1.27.1-mc26.4.jar",
-      "sha256": "cbdb373f05fc21ee53550f85f805d76725346287be8499618b9eb9eb95c2f5b9"
+      "file": "ace-clan-hypixel-1.27.2-mc26.4.jar",
+      "sha256": "b49e1d67cd6c9f194a89f4898d0bb6db6c5ed00c26ed11490354444831be96ce"
     }
   },
   "notes": [
-    "Fix: ACE member names no longer show as colour codes like <#B2A0E2> in other mods' HUD lines; the shading now only changes what Minecraft draws (chat box, tab list, nametags)"
+    "Fix: the Storage screen loads from Hypixel again instead of saying \"No API key on the clan website\""
   ]
 }
