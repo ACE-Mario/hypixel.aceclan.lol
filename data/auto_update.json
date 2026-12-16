@@ -1,10 +1,10 @@
 {
  "v": 1,
  "about": "Written by scripts/data_watch.py each time it updates the data.",
- "updated": "2026-12-16T05:39:11+00:00",
+ "updated": "2026-12-16T13:17:48+00:00",
  "sources": {
   "neu": "6654b4691d6a1a5b9cd76b012df0c550b0832e29",
-  "skyhanni_graphs": "883487807a13ba76d05cd80ed1fdb37942377dba",
+  "skyhanni_graphs": "c77ec66cbb080c095fdf1a396d1f42aa5998c810",
   "skyhanni_garden": "bc1f0ccda22b6ef53b47123b877bb3d31647c814",
   "skyhanni_bingo": "c42ca306b0c7d42f470746de7c6fdb0a82a08d09",
   "skyshards": "4692eef65d0e7f7d5835eb0f4510f506af4fb4e9,466dbe81d6c1ee35fec10de5455edffc4a00fb71,517c280691e19fbaf164dcea5c234beb53532297",
@@ -85,6 +85,7 @@
   {
    "file": "data/max/combat.json",
    "pages": [
+    "Crit Chance",
     "Defense",
     "Essence Shops",
     "Ferocity",
@@ -105,21 +106,11 @@
  ],
  "last": {
   "changed_steps": [
-   "codex",
    "island_graphs",
-   "lore",
-   "recipes",
-   "shards",
-   "shop_reqs"
+   "sacks"
   ],
   "id_renames": {},
-  "name_changes": [
-   [
-    "DYE_COPPER",
-    "Copper Dye",
-    "Brass Dye"
-   ]
-  ],
+  "name_changes": [],
   "old_name_mentions": [],
   "max_warnings": [],
   "hypixel_new": []
