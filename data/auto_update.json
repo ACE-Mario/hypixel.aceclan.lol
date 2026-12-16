@@ -1,14 +1,14 @@
 {
  "v": 1,
  "about": "Written by scripts/data_watch.py each time it updates the data.",
- "updated": "2026-12-15T03:03:44+00:00",
+ "updated": "2026-12-16T05:39:11+00:00",
  "sources": {
-  "neu": "aa44505353881825421cc57efee84b9aafa415a4",
-  "skyhanni_graphs": "2b126f21d56f8f894e252602755d01760ff0f939",
+  "neu": "6654b4691d6a1a5b9cd76b012df0c550b0832e29",
+  "skyhanni_graphs": "883487807a13ba76d05cd80ed1fdb37942377dba",
   "skyhanni_garden": "bc1f0ccda22b6ef53b47123b877bb3d31647c814",
   "skyhanni_bingo": "c42ca306b0c7d42f470746de7c6fdb0a82a08d09",
   "skyshards": "4692eef65d0e7f7d5835eb0f4510f506af4fb4e9,466dbe81d6c1ee35fec10de5455edffc4a00fb71,517c280691e19fbaf164dcea5c234beb53532297",
-  "hypixel_items": "1796910414503"
+  "hypixel_items": "1797380428119"
  },
  "review": [
   {
@@ -47,6 +47,7 @@
    "file": "data/max/fishing.json",
    "pages": [
     "Double Hook Chance",
+    "Fishing Speed",
     "Sea Creature Chance",
     "Treasure Chance",
     "Trophy Chance"
@@ -71,9 +72,13 @@
   {
    "file": "data/max/mining.json",
    "pages": [
+    "Gemstone Fortune",
     "Heart of the Mountain",
     "Heat Resistance",
-    "Mining Spread"
+    "Mining Fortune",
+    "Mining Speed",
+    "Mining Spread",
+    "Ore Fortune"
    ],
    "since": "2026-12-14T08:56:48+00:00"
   },
@@ -81,21 +86,40 @@
    "file": "data/max/combat.json",
    "pages": [
     "Defense",
+    "Essence Shops",
+    "Ferocity",
     "Health",
     "Speed",
     "Vitality"
    ],
    "since": "2026-12-15T02:56:34+00:00"
+  },
+  {
+   "file": "data/trophy.json",
+   "pages": [
+    "Odger",
+    "Researcher Ribery"
+   ],
+   "since": "2026-12-16T05:30:13+00:00"
   }
  ],
  "last": {
   "changed_steps": [
    "codex",
    "island_graphs",
-   "visitors"
+   "lore",
+   "recipes",
+   "shards",
+   "shop_reqs"
   ],
   "id_renames": {},
-  "name_changes": [],
+  "name_changes": [
+   [
+    "DYE_COPPER",
+    "Copper Dye",
+    "Brass Dye"
+   ]
+  ],
   "old_name_mentions": [],
   "max_warnings": [],
   "hypixel_new": []
