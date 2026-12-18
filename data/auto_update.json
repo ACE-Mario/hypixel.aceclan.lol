@@ -1,9 +1,9 @@
 {
  "v": 1,
  "about": "Written by scripts/data_watch.py each time it updates the data.",
- "updated": "2026-12-17T15:22:43+00:00",
+ "updated": "2026-12-18T05:22:39+00:00",
  "sources": {
-  "neu": "a8200665d5d47677d6e74b861e6b2d98192c3cf8",
+  "neu": "355c837c122dde98e1a2e32d9fbc11495345d644",
   "skyhanni_graphs": "c77ec66cbb080c095fdf1a396d1f42aa5998c810",
   "skyhanni_garden": "bc1f0ccda22b6ef53b47123b877bb3d31647c814",
   "skyhanni_bingo": "c42ca306b0c7d42f470746de7c6fdb0a82a08d09",
@@ -116,22 +116,14 @@
  "last": {
   "changed_steps": [
    "codex",
+   "icons",
    "lore",
-   "minion_calc",
-   "recipes"
+   "recipes",
+   "visitors"
   ],
   "id_renames": {},
-  "name_changes": [
-   [
-    "LAPIS_BLOCK",
-    "Lapis Lazuli Block",
-    "Block of Lapis Lazuli"
-   ]
-  ],
-  "old_name_mentions": [
-   "data/max/slayers.json kit_mana_flux: \"Lapis Lazuli Block\" (now \"Block of Lapis Lazuli\")",
-   "data/max/slayers.json kit_mana_flux: \"Lapis Lazuli Block\" (now \"Block of Lapis Lazuli\")"
-  ],
+  "name_changes": [],
+  "old_name_mentions": [],
   "max_warnings": [],
   "hypixel_new": []
  }
