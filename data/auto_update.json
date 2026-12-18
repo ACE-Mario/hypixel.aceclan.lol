@@ -1,14 +1,14 @@
 {
  "v": 1,
  "about": "Written by scripts/data_watch.py each time it updates the data.",
- "updated": "2026-12-18T05:22:39+00:00",
+ "updated": "2026-12-18T23:37:46+00:00",
  "sources": {
-  "neu": "355c837c122dde98e1a2e32d9fbc11495345d644",
+  "neu": "a648c07c514d3dfc5a01b8d0c0e07cf00d937542",
   "skyhanni_graphs": "c77ec66cbb080c095fdf1a396d1f42aa5998c810",
   "skyhanni_garden": "bc1f0ccda22b6ef53b47123b877bb3d31647c814",
   "skyhanni_bingo": "c42ca306b0c7d42f470746de7c6fdb0a82a08d09",
   "skyshards": "4692eef65d0e7f7d5835eb0f4510f506af4fb4e9,466dbe81d6c1ee35fec10de5455edffc4a00fb71,517c280691e19fbaf164dcea5c234beb53532297",
-  "hypixel_items": "1797380428119"
+  "hypixel_items": "1797634028559"
  },
  "review": [
   {
@@ -72,6 +72,7 @@
   {
    "file": "data/max/mining.json",
    "pages": [
+    "Cold Resistance",
     "Gemstone Fortune",
     "Heart of the Mountain",
     "Heat Resistance",
@@ -92,6 +93,7 @@
     "Essence Shops",
     "Ferocity",
     "Health",
+    "Magic Find",
     "Speed",
     "Vitality"
    ],
@@ -115,16 +117,16 @@
  ],
  "last": {
   "changed_steps": [
-   "codex",
    "icons",
-   "lore",
-   "recipes",
-   "visitors"
+   "recipes"
   ],
   "id_renames": {},
   "name_changes": [],
   "old_name_mentions": [],
   "max_warnings": [],
-  "hypixel_new": []
+  "hypixel_new": [
+   "STATION_BARN_SKIN",
+   "STATION_GREENHOUSE_SKIN"
+  ]
  }
 }
