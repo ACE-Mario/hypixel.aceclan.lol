@@ -27,6 +27,13 @@
 "SOCIAL_DISPLAY": "Social 2",
 "TIC_TAC_TOE": "Social 6"
 },
+"ANGLER_MARVIN_NPC": {
+"GIANT_DOLPHIN_CHARM": "Hub Guardian caught",
+"LARGE_DOLPHIN_CHARM": "Outpost Protector caught",
+"MASSIVE_DOLPHIN_CHARM": "Water Hydra caught",
+"MEDIUM_DOLPHIN_CHARM": "Sea Leech caught",
+"SMALL_DOLPHIN_CHARM": "Sea Archer caught"
+},
 "ANITA_NPC": {
 "HOE_OF_GREATER_TILLING": "Farming 5",
 "HOE_OF_GREATEST_TILLING": "Farming 10",

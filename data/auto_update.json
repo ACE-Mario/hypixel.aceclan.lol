@@ -1,9 +1,9 @@
 {
  "v": 1,
  "about": "Written by scripts/data_watch.py each time it updates the data.",
- "updated": "2026-12-18T23:37:46+00:00",
+ "updated": "2026-12-20T07:36:05+00:00",
  "sources": {
-  "neu": "a648c07c514d3dfc5a01b8d0c0e07cf00d937542",
+  "neu": "6090d986ce36000ed976c28c8b347372e2d40868",
   "skyhanni_graphs": "c77ec66cbb080c095fdf1a396d1f42aa5998c810",
   "skyhanni_garden": "bc1f0ccda22b6ef53b47123b877bb3d31647c814",
   "skyhanni_bingo": "c42ca306b0c7d42f470746de7c6fdb0a82a08d09",
@@ -39,7 +39,9 @@
    "file": "data/max/alchemy.json",
    "pages": [
     "Alchemy Wisdom",
-    "God Potion Effect"
+    "God Potion Effect",
+    "Parrot Pet",
+    "Witch Pet"
    ],
    "since": "2026-12-14T02:48:23+00:00"
   },
@@ -72,8 +74,10 @@
   {
    "file": "data/max/mining.json",
    "pages": [
+    "Block Fortune",
     "Cold Resistance",
     "Gemstone Fortune",
+    "Gemstone Spread",
     "Heart of the Mountain",
     "Heat Resistance",
     "Mining Fortune",
@@ -87,14 +91,18 @@
   {
    "file": "data/max/combat.json",
    "pages": [
+    "Combat Wisdom",
     "Crit Chance",
     "Crit Damage",
     "Defense",
     "Essence Shops",
     "Ferocity",
     "Health",
+    "Intelligence",
     "Magic Find",
     "Speed",
+    "Strength",
+    "True Defense",
     "Vitality"
    ],
    "since": "2026-12-15T02:56:34+00:00"
@@ -110,23 +118,25 @@
   {
    "file": "data/max/enchanting.json",
    "pages": [
-    "Experiments"
+    "Experiments",
+    "Guardian Pet"
    ],
    "since": "2026-12-17T15:14:48+00:00"
   }
  ],
  "last": {
   "changed_steps": [
-   "icons",
-   "recipes"
+   "codex",
+   "lore",
+   "pets",
+   "recipes",
+   "shop_reqs",
+   "visitors"
   ],
   "id_renames": {},
   "name_changes": [],
   "old_name_mentions": [],
   "max_warnings": [],
-  "hypixel_new": [
-   "STATION_BARN_SKIN",
-   "STATION_GREENHOUSE_SKIN"
-  ]
+  "hypixel_new": []
  }
 }
