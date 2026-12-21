@@ -1,9 +1,9 @@
 {
  "v": 1,
  "about": "Written by scripts/data_watch.py each time it updates the data.",
- "updated": "2026-12-20T13:44:25+00:00",
+ "updated": "2026-12-21T03:50:38+00:00",
  "sources": {
-  "neu": "aaf47177da03adf9b2666a258baddf64bf231f45",
+  "neu": "578aafc3621cfdc6f6c8e2f0e5841d5761f0e99b",
   "skyhanni_graphs": "c77ec66cbb080c095fdf1a396d1f42aa5998c810",
   "skyhanni_garden": "bc1f0ccda22b6ef53b47123b877bb3d31647c814",
   "skyhanni_bingo": "c42ca306b0c7d42f470746de7c6fdb0a82a08d09",
@@ -14,6 +14,7 @@
   {
    "file": "data/max/taming.json",
    "pages": [
+    "Changelog/2026/December 8",
     "Pet Growth",
     "Pets",
     "Taming"
@@ -23,6 +24,7 @@
   {
    "file": "data/max/slayers.json",
    "pages": [
+    "Inferno Demonlord",
     "Sven Packmaster",
     "Voidgloom Seraph"
    ],
@@ -123,12 +125,19 @@
     "Guardian Pet"
    ],
    "since": "2026-12-17T15:14:48+00:00"
+  },
+  {
+   "file": "data/max/runecrafting.json",
+   "pages": [
+    "Runebook"
+   ],
+   "since": "2026-12-21T03:43:32+00:00"
   }
  ],
  "last": {
   "changed_steps": [
    "codex",
-   "recipes"
+   "lore"
   ],
   "id_renames": {},
   "name_changes": [],
