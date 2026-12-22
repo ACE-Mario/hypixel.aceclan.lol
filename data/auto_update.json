@@ -1,9 +1,9 @@
 {
  "v": 1,
  "about": "Written by scripts/data_watch.py each time it updates the data.",
- "updated": "2026-12-21T03:50:38+00:00",
+ "updated": "2026-12-22T03:50:28+00:00",
  "sources": {
-  "neu": "578aafc3621cfdc6f6c8e2f0e5841d5761f0e99b",
+  "neu": "f03698a9757d2979880b0b93c5279be19dda1b64",
   "skyhanni_graphs": "c77ec66cbb080c095fdf1a396d1f42aa5998c810",
   "skyhanni_garden": "bc1f0ccda22b6ef53b47123b877bb3d31647c814",
   "skyhanni_bingo": "c42ca306b0c7d42f470746de7c6fdb0a82a08d09",
@@ -93,6 +93,7 @@
   {
    "file": "data/max/combat.json",
    "pages": [
+    "Ability Damage",
     "Combat Wisdom",
     "Crit Chance",
     "Crit Damage",
@@ -102,6 +103,7 @@
     "Health",
     "Intelligence",
     "Magic Find",
+    "Mending",
     "Speed",
     "Strength",
     "True Defense",
@@ -137,7 +139,9 @@
  "last": {
   "changed_steps": [
    "codex",
-   "lore"
+   "icons",
+   "lore",
+   "recipes"
   ],
   "id_renames": {},
   "name_changes": [],
