@@ -1,6 +1,14 @@
 {
   "versions": [
     {
+      "version": "1.28.1",
+      "date": "2026-12-23",
+      "notes": [
+        "Craft plans: an item an NPC trades for items (Anita's Ring, Kuudra Key, Witch's Artifact...) is now broken down into the materials the NPC takes, instead of being one thing to get",
+        "/jerry plan: hover a trader step to see which NPC to take the materials to"
+      ]
+    },
+    {
       "version": "1.28.0",
       "date": "2026-12-16",
       "notes": [

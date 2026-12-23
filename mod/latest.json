@@ -1,28 +1,23 @@
 {
-  "version": "1.28.0",
-  "file": "ace-clan-hypixel-1.28.0.jar",
-  "sha256": "146bdc75c8b7cd1856348c46aff7f8757b5beac489bad7f561a53eb19be9bb57",
+  "version": "1.28.1",
+  "file": "ace-clan-hypixel-1.28.1.jar",
+  "sha256": "de2878f5f47446ca1935ffd472a643389f4e26ba8e36939bb36eb846dedef0d9",
   "builds": {
     "26.2": {
-      "file": "ace-clan-hypixel-1.28.0.jar",
-      "sha256": "146bdc75c8b7cd1856348c46aff7f8757b5beac489bad7f561a53eb19be9bb57"
+      "file": "ace-clan-hypixel-1.28.1.jar",
+      "sha256": "de2878f5f47446ca1935ffd472a643389f4e26ba8e36939bb36eb846dedef0d9"
     },
     "26.3": {
-      "file": "ace-clan-hypixel-1.28.0-mc26.3.jar",
-      "sha256": "f77c626c890a84a6010bb662d350d90d63af07bcfed679e1e5bf60001d6dee6b"
+      "file": "ace-clan-hypixel-1.28.1-mc26.3.jar",
+      "sha256": "aa4742b035e44b1fef8ca2893b8a1a64be77179c47af097ad99ab3bd5795ed8e"
     },
     "26.4": {
-      "file": "ace-clan-hypixel-1.28.0-mc26.4.jar",
-      "sha256": "3a8a426ecb10ed9ad031786d721724b09064114fe361d6560b7dcee665e90120"
+      "file": "ace-clan-hypixel-1.28.1-mc26.4.jar",
+      "sha256": "42acc8f9fc7a19b3a95798ca8de0cf9eae877bbb9d42cd5cd2d7c99ff8c71298"
     }
   },
   "notes": [
-    "Greenhouse rounds: /jerry greenhouse shows your website Auto-planner layout as ghost crops, split into rounds when it doesn't fit at once, and sends the seeds you need to your craft plan",
-    "Currency shops: /jerry shops adds up what your plans need in bits, brass, gems, motes, North Stars and pelts",
-    "Sack space: /jerry missing sacks shows the sacks you're missing, what's full and the cheapest upgrades",
-    "Armour sets in the ACE Codex: set bonus, pieces you have, upgrade line, and add the whole set to your plan in one click",
-    "Ironman mode: one setting that keeps plans and the Codex to what you can get yourself (Auto follows your profile)",
-    "Storage now includes your wardrobe, equipment sets, pets and Personal Vault, and they count as items you have",
-    "/ace max lists attribute shards with how to fuse them"
+    "Craft plans: an item an NPC trades for items (Anita's Ring, Kuudra Key, Witch's Artifact...) is now broken down into the materials the NPC takes, instead of being one thing to get",
+    "/jerry plan: hover a trader step to see which NPC to take the materials to"
   ]
 }
