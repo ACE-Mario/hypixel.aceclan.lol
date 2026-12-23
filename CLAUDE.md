@@ -33,7 +33,7 @@ Page addresses never move (the mod links to them). New tool: add it to `SECTIONS
 | | `forge/` | Forge Queue Planner (`data/forge.json`, `shared/craft.js`) |
 | | `hotm/`, `hotf/` | Heart of the Mountain / Forest planners (`shared/tree.js`, `gear.js` stat panels, `data/hotm.json`/`hotf.json`); HotM syncs with the mod |
 | | `greenhouse/` | Greenhouse Planner + Auto-planner (`autoPlan` in `app.js`; crop/mutation facts hand-copied from the wiki in `data.js`). Splits a plan that doesn't fit into rounds with days; "Send rounds to the mod" syncs them as the `greenhouse` file (mod: `/jerry greenhouse`) |
-| | `garden/` | Garden Layout Designer: edits the mod's `aceclan_garden.json` through sync |
+| | `garden/` | Garden Layout Designer: edits the mod's `aceclan_garden.json` through sync. 2D / 3D switch (key V): `view3d.js` shows every layer as blocks (view only, three.js loaded on first use; "Hide layers above" cuts away) |
 | | `shards/` | Attribute Shards: tracker + fusion solver (`solver.js`, also run by Node tests; mod's FusionHelper mirrors it). `data/shards.json`, `fusion.json` |
 | | `uniques/` | Unique Minions: crafts, slots, cheapest next tiers |
 | | `chests/` | Croesus & Kuudra Chests: dungeon chest values per floor (simulated from the wiki loot tables in `data/codex/wiki.json`, `engine.js`, test `scripts/test_chest_engine.js`), Kuudra paid chest vs key, Dungeon Chest Key + Kismet reroll verdicts, live Bazaar/BIN prices. Mod has the same loot tables (Codex chest pages) but no chest prices |
@@ -63,6 +63,7 @@ Page addresses never move (the mod links to them). New tool: add it to `SECTIONS
 - `nav.js`: the five sections bar. `sync.js`: ModSync, link code login, pull/push synced mod files (`/mc/sync`).
 - `craft.js`: recipe breakdown for Craft + Forge planners. `tree.js`: HotM/HotF tree view. `max_engine.js`: Max a Stat evaluator.
 - `ace.css`: shared "matte game night" tokens and fonts (same as the other two sites; load before a page's own style). `site.css`: older shared styles. `fonts/`: incl. `ace-symbols.woff2` for lore symbols.
+- `vendor/three.min.js`: three.js r187 (MIT, see `vendor/README.md`), loaded only by 3D views.
 - `config.js` (root): site settings. No Hypixel key here (public repo): the key lives only on the PC (`G:\Discord\data\hypixel_key.txt`, set with `Launchers\Update Hypixel key.bat`).
 
 ## Data (`data/`) and scripts (`scripts/`)
