@@ -1,9 +1,9 @@
 {
  "v": 1,
  "about": "Written by scripts/data_watch.py each time it updates the data.",
- "updated": "2026-12-22T03:50:28+00:00",
+ "updated": "2026-12-23T03:48:59+00:00",
  "sources": {
-  "neu": "f03698a9757d2979880b0b93c5279be19dda1b64",
+  "neu": "e36b8e31069877fcd426f2c2b237b3c2c8799a32",
   "skyhanni_graphs": "c77ec66cbb080c095fdf1a396d1f42aa5998c810",
   "skyhanni_garden": "bc1f0ccda22b6ef53b47123b877bb3d31647c814",
   "skyhanni_bingo": "c42ca306b0c7d42f470746de7c6fdb0a82a08d09",
@@ -25,6 +25,7 @@
    "file": "data/max/slayers.json",
    "pages": [
     "Inferno Demonlord",
+    "Riftstalker Bloodfiend",
     "Sven Packmaster",
     "Voidgloom Seraph"
    ],
@@ -138,10 +139,7 @@
  ],
  "last": {
   "changed_steps": [
-   "codex",
-   "icons",
-   "lore",
-   "recipes"
+   "codex"
   ],
   "id_renames": {},
   "name_changes": [],
