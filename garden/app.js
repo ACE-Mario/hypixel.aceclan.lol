@@ -285,7 +285,27 @@
     if (send) send.classList.toggle('ghost', !dirty);
   }
 
-  function drawAll() { drawTop(); drawLayers(); drawPalette(); drawPlots(); drawMats(); draw(); }
+  function drawAll() { drawTop(); drawLayers(); drawPalette(); drawPlots(); drawMats(); draw(); draw3d(); }
+
+  /* ── 3D view (view3d.js, loaded the first time it's opened; editing stays on the 2D grid) ── */
+  let view3d = null, mode3d = false;
+  const draw3d = () => { if (mode3d && view3d) view3d.update({ cells, blocks: BY, layer, baseY: (L() || {}).baseY || 66, upTo: $('#cutAway').checked }); };
+  async function setMode(three) {
+    mode3d = three;
+    for (const b of document.querySelectorAll('[data-view]')) b.classList.toggle('on', (b.dataset.view === '3d') === three);
+    $('#cv').hidden = three; $('#hover').hidden = three;
+    $('#view3d').hidden = !three; $('#cutAwayWrap').hidden = !three;
+    for (const el of document.querySelectorAll('.gd-tools [data-tool], #sizeSel, #rowMode')) el.disabled = three;
+    if (!three) return fit();
+    if (!view3d) {
+      $('#view3d').innerHTML = '<div class="gd-3d-msg">Loading 3D…</div>';
+      try { view3d = await (await import('./view3d.js?v=20261223a')).mount($('#view3d')); }
+      catch (err) { $('#view3d').innerHTML = '<div class="gd-3d-msg">3D needs WebGL, which this browser has switched off.</div>'; console.warn(err); return; }
+    }
+    view3d.resize();
+    draw3d();
+  }
+  document.addEventListener('click', e => { const v = e.target.closest('[data-view]'); if (v) setMode(v.dataset.view === '3d'); });
 
   /* ── editing ── */
   function cellAt(e) {
@@ -373,7 +393,7 @@
     const t = e.target.closest('[data-tool],[data-layer],[data-block],[data-plot],[data-act]');
     if (!t) return;
     if (t.dataset.tool) setTool(t.dataset.tool);
-    else if (t.dataset.layer !== undefined) { layer = +t.dataset.layer; drawLayers(); draw(); }
+    else if (t.dataset.layer !== undefined) { layer = +t.dataset.layer; drawLayers(); draw(); draw3d(); }
     else if (t.dataset.block !== undefined) { block = t.dataset.block; if (tool === 'pick') setTool('paint'); drawPalette(); }
     else if (t.dataset.plot) {
       const l = L();
@@ -449,8 +469,9 @@
     else if ((e.ctrlKey || e.metaKey) && k === 'y') { e.preventDefault(); doUndo(redo, undo); }
     else if (e.ctrlKey || e.metaKey || e.altKey) return;
     else if (k === 'p') setTool('paint'); else if (k === 'r') setTool('rect'); else if (k === 'f') setTool('fill'); else if (k === 'i') setTool('pick');
-    else if (k === 'pageup' || k === ']') { layer = Math.min(MAX_LAYER, layer + 1); drawLayers(); draw(); }
-    else if (k === 'pagedown' || k === '[') { layer = Math.max(MIN_LAYER, layer - 1); drawLayers(); draw(); }
+    else if (k === 'pageup' || k === ']') { layer = Math.min(MAX_LAYER, layer + 1); drawLayers(); draw(); draw3d(); }
+    else if (k === 'pagedown' || k === '[') { layer = Math.max(MIN_LAYER, layer - 1); drawLayers(); draw(); draw3d(); }
+    else if (k === 'v') setMode(!mode3d);
   });
 
   let toastT = 0;
@@ -528,7 +549,8 @@
   P();
   openLayout(0);
   const fromLink = new URLSearchParams(location.search).get('crop');
-  window.addEventListener('resize', () => fit());
+  window.addEventListener('resize', () => { if (mode3d && view3d) view3d.resize(); else fit(); });
+  $('#cutAway').addEventListener('change', draw3d);
   drawAll();
   fit();
   if (fromLink) { const s = $('#presetSel'); s.value = fromLink; s.dispatchEvent(new Event('change')); }
