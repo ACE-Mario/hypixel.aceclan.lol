@@ -19,8 +19,15 @@ const iconFile = id => id.replace(/[^A-Za-z0-9_]/g, c => '-' + c.charCodeAt(0) +
 const cfId = id => /;\d+$/.test(id) && !/^(ATTRIBUTE_SHARD_|POTION_)/.test(id) ? (idx && idx.icons && /^PET_/.test(idx.icons[id] || '') ? idx.icons[id].slice(0, -4) : 'ENCHANTED_BOOK') : id;
 const img = (id, cls = '') => {
   id = id || 'BARRIER';
-  const f = (idx && idx.icons && idx.icons[id]) || iconFile(id);
+  const f = (idx && idx.icons && idx.icons[id]) || shardIcon(id) || iconFile(id);
   return `<img class="${cls}" src="../icons/${encodeURIComponent(f)}" alt="" loading="lazy" data-cf="${U.esc(cfId(id))}" onerror="maxIconFail(this)">`;
+};
+// shard steps added from data/shards.json (not in index.json "icons"): ATTRIBUTE_SHARD_VEIL;1 -> icons/SHARD_<mob>.png
+let shardIcons = null;
+const shardIcon = id => {
+  if (!shardData || !/^ATTRIBUTE_SHARD_/.test(id)) return '';
+  if (!shardIcons) { shardIcons = {}; for (const sh of shardData.shards || []) if (sh.key && sh.id) shardIcons['ATTRIBUTE_SHARD_' + sh.key.toUpperCase() + ';1'] = sh.id + '.png'; }
+  return shardIcons[id] || '';
 };
 // steps that name no item (levels, perks, reforges...) get a picture for their kind instead of a barrier
 const KIND_ICON = { level: 'EXP_BOTTLE', perk: 'BEACON', enchant: 'ENCHANTED_BOOK', reforge: 'ANVIL', upgrade: 'NETHER_STAR', other: 'SKYBLOCK_MENU' };

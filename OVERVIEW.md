@@ -51,7 +51,10 @@ Page addresses never move (the mod links to them). New tool: add it to `SECTIONS
 | | `map/` | Clan Map: island pictures (`img/`, SkyGuide), places (`islands.js`), Find the way routes (`route.js`, `?to=NPC`) using `data/island_graphs.json` + `data/npcs.json` (same as the mod's `/jerry path`) |
 | Mod | `mod/` | Mod download page + jars, `latest.json` (read by the mod's update check and aceclan.lol/download), `changelog.json` |
 
-`index.html` is the home page with the five sections.
+`index.html` is the home page with the five sections. `404.html` is GitHub Pages' not-found page: sends hand-typed
+links on (`/Codex` -> `/codex/`, `/item/HYPERION` -> `/codex/#HYPERION`, `/craft` -> `/ironman/`; lists in its script),
+otherwise offers All tools / Codex / mod. `favicon.ico` + `apple-touch-icon.png` = site icon; each page's `og:` tags
+(Discord link previews) use `shared/ace-512.png`: copy the block from a sibling page for a new tool.
 
 ## Shared code (`shared/`)
 
