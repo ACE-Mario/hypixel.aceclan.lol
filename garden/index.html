@@ -7,7 +7,7 @@
   <meta name="description" content="Design your Hypixel SkyBlock Garden plots block by block, layer by layer, and send the layouts to the Ace Clan mod, which projects them in game.">
   <link rel="stylesheet" href="../shared/ace.css?v=20261213a">
   <link rel="stylesheet" href="../shared/site.css?v=20261213a">
-  <link rel="stylesheet" href="garden.css?v=20261210a">
+  <link rel="stylesheet" href="garden.css?v=20261223a">
 </head>
 <body>
   <div class="sitebar">
@@ -57,11 +57,17 @@
           <label class="chk"><input type="checkbox" id="rowMode"> Whole row (north to south)</label>
           <button class="btn small ghost" id="undoBtn" title="Undo (Ctrl+Z)">↶ Undo</button>
           <button class="btn small ghost" id="redoBtn" title="Redo (Ctrl+Y)">↷ Redo</button>
+          <div class="seg gd-viewseg" role="group" aria-label="View">
+            <button data-view="2d" class="on" title="Paint on the grid">2D</button>
+            <button data-view="3d" title="See every layer in 3D (V)">3D</button>
+          </div>
+          <label class="chk" id="cutAwayWrap" hidden><input type="checkbox" id="cutAway"> Hide layers above the one picked</label>
         </div>
         <div class="gd-layers" id="layers"></div>
         <div class="gd-canvas-wrap">
           <div class="gd-compass">N ↑</div>
           <canvas id="cv" width="672" height="672" aria-label="Plot layout, 96 by 96 blocks"></canvas>
+          <div id="view3d" class="gd-3d" hidden aria-label="3D view of the layout"></div>
           <div class="gd-hover" id="hover"></div>
         </div>
       </section>
@@ -86,7 +92,7 @@
   <script src="../config.js"></script>
   <script src="../shared/sb.js?v=20261215a"></script>
   <script src="../shared/sync.js?v=20261210a"></script>
-  <script src="app.js?v=20261211a"></script>
+  <script src="app.js?v=20261223a"></script>
   <script src="../shared/nav.js?v=20261215a"></script>
 </body>
 </html>
