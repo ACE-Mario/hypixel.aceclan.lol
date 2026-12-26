@@ -1,9 +1,9 @@
 {
  "v": 1,
  "about": "Written by scripts/data_watch.py each time it updates the data.",
- "updated": "2026-12-25T05:27:59+00:00",
+ "updated": "2026-12-26T03:58:06+00:00",
  "sources": {
-  "neu": "d4765041f8a1c2bc9b0e817265a3ba722a6cd00b",
+  "neu": "ae8fbd914180c28ed149d7c2ec804c19838e2f43",
   "skyhanni_graphs": "c77ec66cbb080c095fdf1a396d1f42aa5998c810",
   "skyhanni_garden": "bc1f0ccda22b6ef53b47123b877bb3d31647c814",
   "skyhanni_bingo": "c42ca306b0c7d42f470746de7c6fdb0a82a08d09",
@@ -149,7 +149,6 @@
  ],
  "last": {
   "changed_steps": [
-   "accessories",
    "codex",
    "lore",
    "recipes"
