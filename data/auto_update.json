@@ -1,9 +1,9 @@
 {
  "v": 1,
  "about": "Written by scripts/data_watch.py each time it updates the data.",
- "updated": "2026-12-26T03:58:06+00:00",
+ "updated": "2026-12-26T21:44:06+00:00",
  "sources": {
-  "neu": "ae8fbd914180c28ed149d7c2ec804c19838e2f43",
+  "neu": "d8ddad22cda2c76d5b12eeecf3efd3d5b2cea3b6",
   "skyhanni_graphs": "c77ec66cbb080c095fdf1a396d1f42aa5998c810",
   "skyhanni_garden": "bc1f0ccda22b6ef53b47123b877bb3d31647c814",
   "skyhanni_bingo": "c42ca306b0c7d42f470746de7c6fdb0a82a08d09",
@@ -35,6 +35,7 @@
   {
    "file": "data/codex/wiki.json",
    "pages": [
+    "Chocolate Factory",
     "Dark Auction"
    ],
    "since": "2026-12-14T02:48:23+00:00"
@@ -71,7 +72,8 @@
    "file": "data/max/dungeons.json",
    "pages": [
     "Catacombs",
-    "Dungeoneering"
+    "Dungeoneering",
+    "Tutorial:Right-Click Mage Guide"
    ],
    "since": "2026-12-14T08:56:48+00:00"
   },
@@ -79,6 +81,7 @@
    "file": "data/max/mining.json",
    "pages": [
     "Block Fortune",
+    "Breaking Power",
     "Cold Resistance",
     "Gemstone Fortune",
     "Gemstone Spread",
@@ -88,7 +91,8 @@
     "Mining Speed",
     "Mining Spread",
     "Mining Wisdom",
-    "Ore Fortune"
+    "Ore Fortune",
+    "Pristine"
    ],
    "since": "2026-12-14T08:56:48+00:00"
   },
@@ -142,15 +146,26 @@
    "file": "data/max/foraging.json",
    "pages": [
     "Agatha",
+    "Miria",
     "Sweep"
    ],
    "since": "2026-12-24T09:09:37+00:00"
+  },
+  {
+   "file": "data/max/farming.json",
+   "pages": [
+    "Anita"
+   ],
+   "since": "2026-12-26T21:36:36+00:00"
   }
  ],
  "last": {
   "changed_steps": [
+   "armor_sets",
    "codex",
    "lore",
+   "minions",
+   "museum",
    "recipes"
   ],
   "id_renames": {},
