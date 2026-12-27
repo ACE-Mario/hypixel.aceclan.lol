@@ -1,0 +1,77 @@
+/* Storage page (storage/). Slots are drawn like Minecraft's: a dark square per slot, the icon, and the stack size
+   in the bottom-right corner. Colours come from shared/ace.css. */
+
+/* Lore symbols (❤ ❈ ❁ ✦ ...) need the same symbol font as the Codex tooltips. */
+@font-face { font-family: 'ACE Symbols'; src: url('../shared/fonts/ace-symbols.woff2') format('woff2'); font-display: swap;
+  unicode-range: U+0D60,U+0E51,U+0F15,U+16C3,U+16E4,U+16F7,U+1750,U+2023,U+204D,U+2051,U+210F,U+21F6,U+222E,U+2299,U+22B2,U+22B3,U+22D6,U+22D7,U+231B,U+238B,U+23E3,U+24B7,U+24C5,U+24C8,U+2588,U+259A,U+25B2,U+25B6,U+25C6,U+25CF,U+2600,U+2601,U+2602,U+2603,U+2604,U+2618,U+2620,U+2623,U+2624,U+262E,U+262F,U+263A,U+263D,U+2643,U+2646,U+2654,U+2666,U+2668,U+2682,U+2691,U+2693,U+2694,U+2699,U+269A,U+26B6,U+26C3,U+26CF,U+26E8,U+26FD,U+2708,U+270E,U+271C,U+2724,U+2726,U+2727,U+272A,U+272F,U+2730,U+273F,U+2741,U+2742,U+2743,U+2744,U+2748,U+274D,U+2763,U+2764,U+2765,U+278A,U+278B,U+278C,U+278D,U+278E,U+279C,U+27A4,U+2AFD,U+2E0E,U+2E15,U+2E19,U+2E2E; }
+
+/* A heading per group of containers (On you, Ender Chest, Backpacks...) */
+.st-group { font: 600 15px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 22px 0 10px; }
+.st-group:first-child { margin-top: 4px; }
+
+/* Containers sit side by side and wrap; each is only as wide as its grid. */
+.st-boxes { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.st-box { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 12px 12px; }
+.st-box.nohit { opacity: .45; }
+.st-box header { display: flex; gap: 10px; align-items: baseline; margin-bottom: 8px; }
+.st-box h3 { margin: 0; font-size: 14px; }
+.st-box header .muted { font-size: 12px; }
+.st-val { margin-left: auto; color: var(--gold); font-weight: 600; font-size: 13px; white-space: nowrap; }
+
+/* The slot grid: --cols is set per container (9 for chests, 4 for armour). */
+.st-grid { display: grid; grid-template-columns: repeat(var(--cols), 38px); gap: 3px; }
+.st-slot { box-sizing: border-box;   /* empty slots are .st-empty: site.css already has a padded .empty box */
+  position: relative; width: 38px; height: 38px; background: var(--surface-3); border: 1px solid var(--edge-line);
+  border-radius: 4px; display: flex; align-items: center; justify-content: center; text-decoration: none; }
+.st-slot.st-empty { background: var(--surface-1); }
+.st-slot img { width: 30px; height: 30px; object-fit: contain; image-rendering: pixelated; }
+.st-slot b { position: absolute; right: 2px; bottom: 0; font: 700 12px var(--body); color: #fff; text-shadow: 1px 1px 0 #3f3f3f; }
+.st-slot:hover { border-color: var(--accent); background: var(--accent-soft); }
+.st-slot.hit { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }   /* fits the search */
+.st-slot.dim { opacity: .22; }                                                    /* doesn't fit the search */
+.st-slot.fav::after { content: '★'; position: absolute; left: 2px; top: -2px; font-size: 10px; color: var(--gold); }
+
+/* Sacks: a list instead of a grid (thousands of kinds). */
+.st-box.sacks { flex: 1 1 100%; }
+.st-sacklist { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 16px; }
+.st-sackrow { margin: 0; display: grid; grid-template-columns: 38px 1fr auto 64px; gap: 8px; align-items: center; font-size: 13px; }
+.st-sackrow .st-val { text-align: right; }
+
+/* Starred row */
+.st-favs { display: flex; flex-wrap: wrap; gap: 8px; }
+.st-favcell { display: flex; gap: 8px; align-items: center; padding: 6px 10px; background: var(--surface-2); border: 1px solid var(--line);
+  border-radius: var(--r-sm); color: inherit; text-decoration: none; }
+.st-favcell img { width: 28px; height: 28px; image-rendering: pixelated; }
+.st-favcell small { display: block; color: var(--muted); }
+
+/* All items table */
+.st-table .num { text-align: right; white-space: nowrap; }
+.st-iname { display: flex; gap: 8px; align-items: center; text-decoration: none; }
+.st-iname img { width: 24px; height: 24px; image-rendering: pixelated; }
+.st-where { color: var(--text-2); font-size: 13px; }
+.st-where small { color: var(--muted); }
+.st-sort { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; padding: 0; }
+.st-sort.on { color: var(--accent-2); }
+.st-sort.on::after { content: ' ▾'; }
+.st-star { background: none; border: 0; color: var(--muted); font-size: 16px; cursor: pointer; }
+.st-star.on { color: var(--gold); }
+
+/* The tooltip: the game's dark purple-edged box */
+.st-tip { position: fixed; z-index: 50; max-width: 380px; padding: 8px 10px; pointer-events: none;
+  background: rgba(16, 0, 16, .94); border: 2px solid #25015b; border-radius: 4px; font-size: 13px; line-height: 1.35;
+  font-family: Manrope, system-ui, "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", 'ACE Symbols', sans-serif; box-shadow: var(--shadow-2); }
+.st-tip .st-tname { font-weight: 700; margin-bottom: 2px; }
+.st-tip hr { border: 0; border-top: 1px solid rgba(255, 255, 255, .12); margin: 6px 0; }
+.st-tip .muted { font-size: 12px; }
+.st-tval b { color: var(--gold); }
+
+/* Phones: smaller slots so a 9-wide chest still fits */
+@media (max-width: 520px) {
+  .st-grid { grid-template-columns: repeat(var(--cols), 32px); gap: 2px; }
+  .st-slot { width: 32px; height: 32px; }
+  .st-slot img { width: 26px; height: 26px; }
+  .st-box { padding: 8px; }
+}
+
+/* The search box takes the whole toolbar: it's the main way to use this page. */
+#q { flex: 1; width: 100%; max-width: 640px; }

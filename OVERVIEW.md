@@ -48,6 +48,7 @@ Page addresses never move (the mod links to them). New tool: add it to `SECTIONS
 | | `sacks/` | Sack Space: missing sacks, full / nearly full items, cheapest upgrades (`engine.js`, mirrored by the mod's `SackEngine.java`: change both; test `scripts/test_sacks_engine.js`; costs from `talismans/engine.js`). Owned sacks and slots from `bag_contents.sacks_bag`, counts from `sacks_counts`. Web twin of the mod's `/jerry missing sacks` |
 | | `fairysouls/` | Fairy Souls: all 295 souls on SVG maps of their islands (pictures + corners from `map/islands.js`, pan/zoom), ticks per soul in localStorage (the API only has the total: `member.fairy_soul`), shortest walk through the rest (`route.js` nearest neighbour + 2-opt, climbing 1.5x; test `scripts/test_fairy_route.js`), Tia exchanges + backpack slots. `data/fairy_souls.json` |
 | | `pets/` | Pet Score: your score (each kind of pet counts once: rarity 1-6, +1 at max level) and the Magic Find it gives, pets to get, rarity upgrades (Kat), pets to level to max, cheapest picks to the next Magic Find total, + Craft plan (`engine.js`, test `scripts/test_pet_engine.js` with `scripts/fixtures/pet_score_pets.json`, costs from `talismans/engine.js`; `data/pet_score.json`). Pets from `member.pets_data.pets`. Web twin of the mod's `/jerry pets` (`petscore/PetScoreEngine.java`): keep the rules the same |
+| | `storage/` | Storage: everything you own on one page (inventory, armour, equipment, Ender Chest pages, backpacks, wardrobe, vault, bags, pets, sacks) drawn as game-style slot grids with tooltips, search across names/lore (`in:wardrobe` for one place), All items table (total, where, worth), starred items (localStorage). Grouping/totals/search in `engine.js` (test `scripts/test_storage_engine.js`, which also checks `U.nbtItems` slot numbers). Worth: `Craft.sell` in Coins mode, NPC price in Ironman. Web twin of the mod's storage viewer |
 | Live | `events/` | Event Timers from the SkyBlock calendar |
 | | `mayor/` | Mayor, minister and election votes (public Hypixel API) |
 | | `drops/` | Drop Trackers: live sessions from the PC's tracker (`/mc/drops-public`) |
@@ -62,7 +63,7 @@ otherwise offers All tools / Codex / mod. `favicon.ico` + `apple-touch-icon.png`
 ## Shared code (`shared/`)
 
 - `sb.js`: helpers for every page: SkyBlock calendar, formatting, login (Minecraft name), Hypixel API calls through
-  Jerry's key relay (no key in the browser at all), lore glyph -> symbol mapping. Pages load `sb.js?v=<date>`:
+  Jerry's key relay (no key in the browser at all), lore glyph -> symbol mapping, `U.nbtItems` (decodes the API's gzip NBT inventories; each item keeps its `slot`). Pages load `sb.js?v=<date>`:
   bump the date on every page when it changes.
 - `SB.wardrobe(member)` in `sb.js`: every stored armour set and equipment set. Hypixel moved them to
   `member.loadout.armor` / `.equipment` (the worn set isn't in there); don't read `inventory.wardrobe_contents` yourself.
@@ -111,7 +112,7 @@ added to `STEPS` in `data_watch.py`; a new hand-copied file to `REVIEW_PAGES`. T
 
 Other scripts: `fetch_icons.py` (item icons into `icons/`, ~42 MB), `pet_icons.py`, `clear_icon_bg.py`,
 `build_changelog.py` (rebuilds `mod/changelog.json`). Node tests: `test_max_engine.js`, `test_mp_engine.js`,
-`test_shard_solver.js`, `test_shops.js`, `test_armor_sets.js`, `test_sacks_engine.js`, `test_fairy_route.js`, `test_slayer_engine.js`, `test_pet_engine.js` (`node scripts/<file>`); fixtures in `scripts/fixtures/`.
+`test_shard_solver.js`, `test_shops.js`, `test_armor_sets.js`, `test_sacks_engine.js`, `test_fairy_route.js`, `test_slayer_engine.js`, `test_pet_engine.js`, `test_storage_engine.js` (`node scripts/<file>`); fixtures in `scripts/fixtures/`.
 
 ## New mod version
 

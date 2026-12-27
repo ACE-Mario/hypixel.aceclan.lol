@@ -1,3 +1,17 @@
+/* Craft Planner (hypixel.aceclan.lol/ironman/): breaks any item down to raw materials, with a recipe tree, unlocks,
+ * crafting steps in order, and a Shops tab (shops.js).
+ *
+ * Where things come from:
+ *  - Recipes: each item's own file in the NotEnoughUpdates repo on GitHub (REPO below), fetched as the tree needs it
+ *    and kept in localStorage for 3 days. (The Codex and the mod use data/recipes.json instead.)
+ *  - The search list: Hypixel's public items list (no key needed), kept for a day.
+ *  - How to get a raw material (mine / NPC / drop...): data/recipes.json, loaded the first time it's needed.
+ *  - Prices, unlocks, forge set-up, Ironman / Coins switch: shared/craft.js (Craft.*), shared with the Forge planner
+ *    and the Codex. Your items: the logged-in profile (U.profileBar in shared/sb.js).
+ *
+ * The mod: "Show in game" posts the plan's raw materials + crafting graph to Jerry (/mc/plan) under a private code;
+ * the mod's HUD reads it with /jerry plan link <code>. The mod's own plan list is the synced "plans" file
+ * (shared/sync.js, bottom of this file). Links in: ?item=ID&qty=N, ?items=ID:n,ID:n&name=... (a custom set). */
 'use strict';
 
 /* ---------- config ---------- */
@@ -8,8 +22,9 @@ const RECIPE_CACHE_KEY = 'ironman-planner.recipes.v2';
 const LIST_CACHE_KEY = 'ironman-planner.list.v1';
 const RECIPE_TTL = 3 * 864e5;   // 3 days
 const LIST_TTL = 864e5;         // 1 day
-const MAX_NODES = 6000;
+const MAX_NODES = 6000;   // a tree bigger than this is cut off (some end-game items have huge trees)
 
+// Minecraft colour codes -> CSS, rarity -> colour code, slayer_req keys -> boss names, NEU's grid keys (A1 = top left).
 const MC = { 0: '#8a8a8a', 1: '#6b6bff', 2: '#3cc13c', 3: '#3cc1c1', 4: '#d94040', 5: '#c04ad0', 6: '#ffaa00', 7: '#aaaaaa',
   8: '#8a8a8a', 9: '#6f6fff', a: '#55ff55', b: '#55ffff', c: '#ff5555', d: '#ff55ff', e: '#ffff55', f: '#ffffff' };
 const TIER = { COMMON: 'f', UNCOMMON: 'a', RARE: '9', EPIC: '5', LEGENDARY: '6', MYTHIC: 'd', DIVINE: 'b',
@@ -35,6 +50,7 @@ function dur(sec) {
 }
 function readLS(key, fb) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fb; } catch { return fb; } }
 function writeLS(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); return true; } catch { return false; } }
+// WISE_DRAGON_HELMET -> Wise Dragon Helmet
 const pretty = id => id.split(/[_;]/).map(w => w.charAt(0) + w.slice(1).toLowerCase()).join(' ');
 let toastT;
 function toast(msg) {
@@ -43,7 +59,7 @@ function toast(msg) {
 }
 
 /* ---------- item list (search) ---------- */
-let itemList = [];
+let itemList = [];   // [{id, name, tier, lc (lower-case name)}]
 const listById = new Map();
 function setList(items) {
   itemList = items;
@@ -51,6 +67,7 @@ function setList(items) {
   for (const i of items) listById.set(i.id, i);
   for (const i of items) i.lc = i.name.toLowerCase();
 }
+// The search list from Hypixel's items API (cached a day; an old copy is used if the API is down).
 async function loadItemList() {
   const c = readLS(LIST_CACHE_KEY, null);
   if (c && Date.now() - c.t < LIST_TTL) { setList(c.items); return; }
@@ -68,9 +85,10 @@ async function loadItemList() {
 
 /* ---------- recipes ---------- */
 const info = new Map();      // id -> parsed item
-const pending = new Map();
-let disk = readLS(RECIPE_CACHE_KEY, {});
+const pending = new Map();   // id -> fetch in flight (so 50 tree nodes needing one item fetch it once)
+let disk = readLS(RECIPE_CACHE_KEY, {});   // {id: {t, d}}: parsed items kept between visits
 let persistT;
+// Save the recipe cache a moment after the last change (many items load at once). If localStorage is full, start over.
 function persist() {
   clearTimeout(persistT);
   persistT = setTimeout(() => {
@@ -78,13 +96,16 @@ function persist() {
   }, 800);
 }
 
+// NEU names sometimes have mojibake (Â) and pet names a [Lvl {LVL}] placeholder.
 const cleanName = s => (s || '').replace(/Â/g, '').replace(/\[Lvl \{LVL\}\]\s*/g, '').trim();
+// "ID:3" -> {id, count}
 function stack(s) {
   if (!s || typeof s !== 'string') return null;
   const i = s.lastIndexOf(':');
   if (i < 0) return { id: s, count: 1 };
   return { id: s.slice(0, i), count: parseFloat(s.slice(i + 1)) || 1 };
 }
+// Add up repeated inputs and pull coins out: {inputs: [{id, count}], coins}.
 function merge(list) {
   const m = new Map();
   for (const s of list) if (s && s.id) m.set(s.id, (m.get(s.id) || 0) + s.count);
@@ -92,6 +113,8 @@ function merge(list) {
   for (const [id, count] of m) { if (id === 'SKYBLOCK_COIN') c += count; else inputs.push({ id, count }); }
   return { inputs, coins: c };
 }
+// One NEU recipe -> {type: craft|forge|npc|kat|trade, inputs, coins, count, duration?}, or null for kinds we don't plan
+// with (drops, etc.) and recipes that cost nothing.
 function parseRecipe(r, fallbackType) {
   const type = r.type || fallbackType;
   let out = null;
@@ -112,7 +135,9 @@ function parseRecipe(r, fallbackType) {
   if (!out || (!out.inputs.length && !out.coins)) return null;
   return out;
 }
+// Same type, output count and inputs = the same recipe (NEU often lists a recipe twice).
 const sig = r => r.type + '|' + r.count + '|' + r.inputs.map(i => i.id + ':' + i.count).sort().join(',');
+// A NEU item file -> what the planner keeps: name, unlock requirements, wiki link, vanilla?, glint?, recipes.
 function parseItem(d) {
   const recipes = [];
   const add = r => { if (r && !recipes.some(x => sig(x) === sig(r))) recipes.push(r); };
@@ -134,6 +159,8 @@ function parseItem(d) {
     recipes,
   };
 }
+// Get an item's data: memory, then the 3-day cache, then GitHub. A 404 is an item with no recipe file (a raw
+// material); a network error is marked `offline` so the page can say recipes are missing.
 function fetchItem(id) {
   if (info.has(id)) return Promise.resolve(info.get(id));
   if (pending.has(id)) return pending.get(id);
@@ -154,6 +181,7 @@ function fetchItem(id) {
 
 const COIN = 'SKYBLOCK_COIN';
 const PUA = /[-]/g; // Minecraft font glyphs (e.g. the gemstone symbol) show as boxes on the web
+// Names keep their § colour code (nameHTML turns it into a colour); plainName drops it.
 function nameStr(id) {
   return nameRaw(id).replace(PUA, '').replace(/\s+/g, ' ');
 }
@@ -171,6 +199,7 @@ function nameHTML(id) {
   return `<span class="mc" style="color:${m ? MC[m[1].toLowerCase()] : MC.f}">${esc(s.replace(/§./g, '').trim())}</span>`;
 }
 const plainName = id => nameStr(id).replace(/§./g, '').trim();
+// "wiki ↗" link: NEU's wiki link when it has one, else a wiki search.
 function wikiLink(id) {
   if (isCustom(id) || id === COIN) return '';
   const i = info.get(id);
@@ -179,8 +208,12 @@ function wikiLink(id) {
 }
 
 /* ---------- plans ---------- */
+// Everything saved: plans, the active one, open tab, view settings and custom items.
+// A plan: {id, name, target, qty, have: {id: n}, fromProfile: [ids filled in from the profile], raw: {id: true =
+// treat as raw / false = break down}, choice: {id: recipe index}, done: {id: true = ticked as made}}.
 let state = readLS(STORE_KEY, null) || { plans: [], active: null, tab: 'raw', hideDone: false };
 function saveState() { writeLS(STORE_KEY, state); }
+// New plan, starting with what the profile holds (if it has been read).
 function makePlan(name) {
   const counts = profileCounts || {};
   const p = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, target: null, qty: 1, have: { ...counts }, fromProfile: Object.keys(counts), raw: {}, choice: {}, done: {} };
@@ -196,9 +229,11 @@ const PRESETS = [
   ['Full Final Destination', 'FINAL_DESTINATION'], ['Full Fermento Armor', 'FERMENTO'], ['Full Superior Dragon', 'SUPERIOR_DRAGON'],
 ].map(([name, base]) => ({ id: 'CUSTOM_FULL_' + base, name, preset: true, items: SET4.map(s => ({ id: base + '_' + s, count: 1 })) }));
 const isCustom = id => /^CUSTOM_/.test(id);
+const newCustomId = () => 'CUSTOM_' + Date.now().toString(36).toUpperCase();
 state.custom = state.custom || [];
 const allCustom = () => PRESETS.concat(state.custom);
 const customById = id => allCustom().find(c => c.id === id) || null;
+// A custom item is planned as an item with one "set" recipe made of its parts.
 function registerCustom(c) {
   info.set(c.id, {
     name: '§d' + c.name, req: [], wiki: null, vanilla: false, glint: false, custom: true,
@@ -207,12 +242,17 @@ function registerCustom(c) {
 }
 allCustom().forEach(registerCustom);
 
+// Is this item a leaf of the tree? The plan's own choice wins; otherwise anything without a recipe, and vanilla
+// items (NEU has recipes for planks etc. that nobody wants listed).
 function isRaw(p, id, inf) {
   if (p.raw[id] !== undefined) return p.raw[id];
   return !inf.recipes.length || inf.vanilla;
 }
 
 /* ---------- compute ---------- */
+// Walk the recipe tree of the plan's target. Returns the tree (root), raw materials (id -> qty), ids whose recipes
+// aren't loaded yet (missing: refresh() fetches them and runs this again), the crafting steps, unlocks needed, coins,
+// forge and Kat time. What you have is taken off as the walk goes (pool), first come first served.
 function compute(p) {
   const pool = { ...p.have };
   const raw = new Map();
@@ -223,6 +263,7 @@ function compute(p) {
 
   function walk(id, qty, path) {
     nodes++;
+    // key = the path from the root, so the same item in two places of the tree is two nodes (open/closed separately).
     const key = path.length ? path.join('>') + '>' + id : id;
     const n = { id, qty, key, depth: path.length, children: [] };
     const inf = info.get(id);
@@ -246,7 +287,7 @@ function compute(p) {
     if (need <= 0) return n;
     const ri = Math.min(p.choice[id] || 0, inf.recipes.length - 1);
     const r = inf.recipes[ri];
-    const crafts = Math.ceil(need / r.count - 1e-9);
+    const crafts = Math.ceil(need / r.count - 1e-9);   // - 1e-9: 3 / 0.1-style float noise mustn't add a whole craft
     Object.assign(n, { recipe: r, ri, crafts, extra: crafts * r.count - need, options: inf.recipes });
     // Spares from rounding up go back in the pool, so the next place that needs this item uses them first.
     if (n.extra > 0) pool[id] = (pool[id] || 0) + n.extra;
@@ -278,7 +319,8 @@ function compute(p) {
 }
 
 /* ---------- refresh loop ---------- */
-let tok = 0, last = null;
+let tok = 0, last = null;   // tok: a newer refresh() makes older ones stop; last = the latest compute() result
+// Compute, draw, fetch the recipes it was missing, and repeat until the whole tree is loaded (80 rounds at most).
 async function refresh() {
   const my = ++tok;
   const p = plan();
@@ -406,13 +448,16 @@ function sourceOf(id) {
 }
 
 /** Forge steps of the plan fitted into your forge slots (each waits for the forge parts it uses). */
+// Forge slots and time cut: the Forge planner's saved settings when there are any, else the profile's.
+// Cole's Molten Forge perk takes 25% off on top of Quick Forge.
 function forgeSettings() {
   const f = readLS('ace-hypixel.forge.v2', null);
   const slots = f && f.slots ? f.slots : forgeSetup ? forgeSetup.slots : 2;
   const qf = f && f.qf !== undefined ? f.qf : forgeSetup ? forgeSetup.qf : 0;
   const cole = f && f.cole ? f.cole === 'on' || (f.cole === 'auto' && moltenNow === true) : moltenNow === true;
-  return { slots, cut: Math.min(100, Craft.quickForgePct(qf) + (cole ? 25 : 0)) };
+  return { slots, cut: Math.min(100, Craft.quickForgePct(qf) + (cole ? 25 : 0)) };   // Molten Forge: 25% off
 }
+// Fit the plan's (unticked) forge steps into the forge slots: {span: total time, slots, cut, forges, jobs}.
 function forgeSchedule(p, res) {
   const fs = forgeSettings();
   const forges = res.steps.filter(s => s.recipe.type === 'forge' && !p.done[s.id]);
@@ -429,6 +474,7 @@ function forgeSchedule(p, res) {
 }
 
 /* ---------- render ---------- */
+// The plan picker.
 function renderPlans() {
   const sel = $('#planSelect');
   sel.innerHTML = state.plans.length
@@ -438,6 +484,8 @@ function renderPlans() {
   $('#renamePlan').disabled = $('#deletePlan').disabled = !plan();
 }
 
+// Draw the whole plan view from a compute() result: header, stat cards, tab badges and the open tab. Keeps the focus
+// in the box you were typing in (data-focus), since the HTML is rebuilt on every change.
 function render(res) {
   last = res;
   const p = plan();
@@ -468,7 +516,6 @@ function render(res) {
   const coinHave = Math.min(p.have[COIN] || 0, res.coins);
   const itemTypes = res.raw.size - (res.raw.has(COIN) ? 1 : 0);
   const stepsDone = res.steps.filter(s => p.done[s.id]).length;
-  const loading = res.missing.size > 0;
   $('#stats').innerHTML = [
     stat('Materials gathered', `${pct.toFixed(pct >= 99.95 || pct === 0 ? 0 : 1)}%`, pct),
     stat('Raw materials done', `${doneTypes} / ${itemTypes}`),
@@ -494,7 +541,7 @@ function render(res) {
         + (t ? stat('Or buy it', coins(t.v * p.qty) + `<small class="muted"> ${Craft.src(t.src)}</small>`) : '');
     })() : '',
     res.kat ? stat('Kat upgrade time', dur(res.kat)) : '',
-  ].join('') + (loading ? '' : '');
+  ].join('');
 
   // tab badges
   const counts = { raw: res.raw.size, tree: '', req: res.reqs.size, steps: res.steps.length, shops: '' };
@@ -527,6 +574,7 @@ const JERRY = 'https://jerry.aceclan.lol';
 const SYNC_KEY = 'ace-hypixel.ironman.sync';
 let sync = readLS(SYNC_KEY, null) || { on: false, code: '' };
 let lastSent = '', sentAt = 0, sendTimer = 0, sendErr = '';
+// A random 24-letter code (no look-alike letters like l/1/O/0) that pairs this browser's plan with the mod.
 function newCode() {
   const a = new Uint8Array(24);
   crypto.getRandomValues(a);
@@ -547,11 +595,13 @@ function recipeGraph(p) {
   })(p.target);
   return { craft: [...craft.values()], raws: [...raws] };
 }
+// What Jerry (and the mod's plan list) stores: {code, name, target, qty, items: raw materials, craft: the graph}.
 function planPayload(p, res) {
   const g = recipeGraph(p);
   const items = g.raws.map(id => ({ id, name: plainName(id), need: Math.ceil(res.raw.get(id) || 0), have: Math.floor(p.have[id] || 0), forge: forgeCounts[id] || 0 }));
   return { code: sync.code, name: plainName(p.target), target: p.target, qty: p.qty, items: items.slice(0, 400), craft: g.craft };
 }
+// Send the plan to Jerry when it changed (1.2 s after the last change, so typing doesn't send every key).
 function sendPlan(force) {
   const p = plan();
   if (!sync.on || !sync.code || !p || !p.target || !last || last.missing.size) return;
@@ -566,6 +616,7 @@ function sendPlan(force) {
       .then(renderIngame);
   }, force ? 0 : 1200);
 }
+// The "Show in game" bar.
 function renderIngame() {
   const el = $('#ingame');
   if (!el) return;
@@ -602,11 +653,13 @@ function bindIngame() {
   renderIngame();
 }
 
+// One stat card, with a progress bar when pct is given.
 function stat(k, v, pct) {
   const bar = pct === undefined ? '' : `<div class="bar ${pct >= 100 ? 'full' : ''}"><span style="width:${Math.min(100, pct)}%"></span></div>`;
   return `<div class="stat"><div class="k">${esc(k)}</div><div class="v">${v}</div>${bar}</div>`;
 }
 
+// Every node of a tree, depth first.
 function treeNodes(n, out = []) { if (n) { out.push(n); for (const c of n.children || []) treeNodes(c, out); } return out; }
 
 /**
@@ -643,6 +696,8 @@ function formsRow(p, r) {
   </div></td></tr>`;
 }
 
+// Raw materials tab: needed / have / left per item, where to get it, and (Coins mode) what the rest costs to buy.
+// Compacted forms you hold (Enchanted Mithril for Mithril...) are typed in under the raw item and count toward it.
 function renderRaw(p, res) {
   const forms = new Map([...compactForms(p)].filter(([, m]) => m.size > 1));
   // Same plan without any of those forms in hand, to get the full amount of each raw material
@@ -685,23 +740,27 @@ function renderRaw(p, res) {
     </div>
     <table class="table">
       <thead><tr><th>Item</th><th class="num">Needed</th><th class="num">Have</th><th class="num">Left</th><th class="barcell">Progress</th>${priced ? '<th class="num">Cost to buy</th>' : ''}</tr></thead>
-      <tbody>${body || `<tr><td colspan="5" class="muted">${rows.length ? 'Everything is gathered! 🎉' : 'Loading…'}</td></tr>`}</tbody>
+      <tbody>${body || `<tr><td colspan="${priced ? 6 : 5}" class="muted">${rows.length ? 'Everything is gathered! 🎉' : 'Loading…'}</td></tr>`}</tbody>
     </table>`;
 }
 
 const openState = new Map(); // key -> bool (user toggled)
+// Not toggled: the list view opens two levels, the picture view eight.
 function isOpen(n) { return openState.has(n.key) ? openState.get(n.key) : n.depth < (state.treeView === 'list' ? 2 : 8); }
 const RTYPE = { craft: ['Craft', ''], forge: ['Forge', 'forge'], npc: ['NPC shop', 'npc'], kat: ['Kat upgrade', 'kat'], trade: ['Trade', 'npc'], set: ['Custom set', 'custom'] };
+// "Craft: 3 Enchanted Iron, 1000 coins -> 2" (recipe picker and tooltips).
 function recipeLabel(r) {
   const ins = r.inputs.map(i => `${num(i.count)} ${plainName(i.id)}`);
   if (r.coins) ins.push(coins(r.coins) + ' coins');
   return `${RTYPE[r.type][0]}: ${ins.join(', ')}${r.count > 1 ? ` → ${num(r.count)}` : ''}`;
 }
+// An unlock chip: green when the profile has it, red when it doesn't, plain when we can't tell (not logged in).
 function reqChip(r) {
   const c = unl ? unl.check(r) : { ok: null };
   return c.ok === true ? `<span class="chip ok" title="Unlocked">✓ ${esc(r)}</span>`
     : `<span class="chip req ${c.ok === false ? 'lock' : ''}" ${c.have ? `title="You have ${esc(c.have)}"` : ''}>🔒 ${esc(r)}</span>`;
 }
+// Coins mode: buy-or-make chip for a tree node (and how much making saves).
 function priceChip(n) {
   const m = makeOrBuy(n.id);
   const p = plan();
@@ -712,6 +771,7 @@ function priceChip(n) {
   const buyBetter = m.buy <= m.make;
   return `<span class="chip coin ${buyBetter ? 'warn' : ''}" title="Buy: ${isFinite(m.buy) ? coins(m.buy) + ' each (' + Craft.src(m.src) + ')' : 'no price'} · Make: ${coins(m.make)} each">${buyBetter ? (n.raw ? 'buy ' : 'cheaper to buy: ') + coins(m.buy * left) : 'make ' + coins(m.make * left) + (isFinite(m.buy) ? ', saves ' + coins((m.buy - m.make) * left) : '')}</span>`;
 }
+// One node of the list view, with its chips and controls, and its children when open.
 function nodeHTML(p, n) {
   const kids = n.children.length > 0;
   const open = kids && isOpen(n);
@@ -784,11 +844,13 @@ window.iconFail = img => {
 /** Items that shimmer in-game (NEU marks them with ench:[]), or anything named Enchanted. */
 const hasGlint = id => { const i = info.get(id); return !!(i && i.glint) || /^ENCHANTED_/.test(id); };
 let selectedKey = null;
+// 1.2M / 15k / 3.5 for the small number under each picture.
 function shortNum(n) {
   if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'M';
   if (n >= 1e4) return (n / 1e3).toFixed(n >= 1e5 ? 0 : 1).replace(/\.0$/, '') + 'k';
   return String(Math.round(n * 100) / 100);
 }
+// One node of the picture view (an icon box) and its children.
 function picHTML(p, n) {
   const kids = n.children.length > 0;
   const open = kids && isOpen(n);
@@ -803,6 +865,7 @@ function picHTML(p, n) {
     ${open ? `<div class="vt-kids">${n.children.map(c => picHTML(p, c)).join('')}</div>` : ''}
   </div>`;
 }
+// Details of the picked picture node, under the picture.
 function selectedPanel(p, res) {
   const n = selectedKey && findNode(res.root, selectedKey);
   if (!n) return '<p class="hint">Click an item to see its details. Items with a small corner mark have hidden ingredients.</p>';
@@ -831,6 +894,7 @@ function selectedPanel(p, res) {
   </div>`;
 }
 
+// Tree tab; keeps the picture view's scroll position across redraws.
 function renderTree(p, res) {
   const pic = state.treeView !== 'list';
   const oldFrame = $('#tab-tree .vt-frame');
@@ -861,6 +925,7 @@ function renderTreeHTML(p, res, pic) {
       : `<ul class="tree">${nodeHTML(p, res.root)}</ul>`}`;
 }
 
+// Unlocks tab: locked ones first, then unknown, then unlocked.
 function renderReq(p, res) {
   const list = [...res.reqs].map(([r, ids]) => ({ r, ids, c: unl ? unl.check(r) : { ok: null } }))
     .sort((a, b) => (a.c.ok === false ? 0 : a.c.ok === null ? 1 : 2) - (b.c.ok === false ? 0 : b.c.ok === null ? 1 : 2) || a.r.localeCompare(b.r));
@@ -875,6 +940,7 @@ function renderReq(p, res) {
     </div>` : '<p class="muted">No collection, slayer or HotM requirements were found for this plan.</p>';
 }
 
+// Steps tab: every craft in order (ingredients before what they make) with a tick box.
 function renderSteps(p, res) {
   $('#tab-steps').innerHTML = res.steps.length ? `
     <div class="toolbar"><span>Crafts in order, with ingredients first. Tick them off as you go: a ticked craft counts as made, so its ingredients come off the materials list.</span></div>
@@ -897,6 +963,8 @@ function renderSteps(p, res) {
 
 /* ---------- search ---------- */
 let sugg = [], sIdx = 0;
+// Search: every word must be in the name; exact name, then starts-with, then shorter names. Custom sets go first,
+// and something that looks like an id can be used as one even if it isn't in the list (new items).
 function searchItems(q, opts = {}) {
   q = q.trim().toLowerCase();
   if (!q) return [];
@@ -930,6 +998,7 @@ function showSuggest() {
     <span class="id">${i.custom ? 'custom set' : esc(i.id)}</span></button>`).join('');
   box.hidden = false;
 }
+// Plan the picked item: in the empty plan if there is one, else a new plan.
 function pick(i) {
   $('#suggest').hidden = true;
   $('#search').value = '';
@@ -990,6 +1059,7 @@ function bind() {
     if (!confirm('Clear every "have" amount and ticked step in this plan?')) return;
     p.have = {}; p.done = {}; saveState(); refresh();
   });
+  // Export / import: the plan (and its custom set, if any) as base64 JSON. unescape/escape make btoa/atob UTF-8 safe.
   $('#exportPlan').addEventListener('click', async () => {
     const p = plan(); if (!p) return;
     const c = isCustom(p.target) && state.custom.find(x => x.id === p.target);
@@ -1059,6 +1129,7 @@ function bind() {
     }
   });
 }
+// The node with this key, or null.
 function findNode(n, key) {
   if (!n) return null;
   if (n.key === key) return n;
@@ -1068,6 +1139,7 @@ function findNode(n, key) {
 
 /* ---------- zoom the picture tree (mouse wheel or +/- buttons) ---------- */
 let treeZoom = Math.min(2.5, Math.max(0.3, +state.treeZoom || 1));
+// Zoom between 30% and 250%.
 function setZoom(z, frame, cx, cy) {
   z = Math.min(2.5, Math.max(0.3, Math.round(z * 100) / 100));
   const canvas = frame && frame.querySelector('.vt-canvas');
@@ -1127,10 +1199,12 @@ document.addEventListener('click', e => {
 /* ---------- custom item editor ---------- */
 let draft = null; // { id, name, items: [{id, count}] }
 let cSugg = [];
+// The custom set chips (presets + your own).
 function renderPresets() {
   $('#presetChips').innerHTML = allCustom().map(c =>
     `<button class="chip custom" data-preset="${esc(c.id)}" title="${esc(c.items.map(i => (i.count > 1 ? i.count + '× ' : '') + plainName(i.id)).join(', '))}">${esc(c.name)}</button>`).join('');
 }
+// Open the custom item editor on a copy (draft), so Close throws changes away.
 function openEditor(c) {
   draft = c ? { id: c.id, name: c.name, items: c.items.map(i => ({ ...i })) } : { id: null, name: '', items: [] };
   $('#customEditor').hidden = false;
@@ -1166,7 +1240,7 @@ function saveDraft() {
   if (!draft.items.length) { toast('Add at least one item.'); $('#customSearch').focus(); return; }
   let c = draft.id && state.custom.find(x => x.id === draft.id);
   if (c) Object.assign(c, { name: draft.name, items: draft.items });
-  else { c = { id: 'CUSTOM_' + Date.now().toString(36).toUpperCase(), name: draft.name, items: draft.items }; state.custom.push(c); }
+  else { c = { id: newCustomId(), name: draft.name, items: draft.items }; state.custom.push(c); }
   registerCustom(c);
   // Plans that already use it pick up the change; otherwise start a plan for it.
   for (const p of state.plans) if (p.target === c.id) p.name = c.name;
@@ -1268,10 +1342,12 @@ async function profileItems(d) {
       forging += 1;
     }
   }
-  const coins = (d.member.currencies && d.member.currencies.coin_purse || 0) + (d.profile.banking && d.profile.banking.balance || 0);
-  if (coins) counts[COIN] = Math.floor(coins);
+  const purse = (d.member.currencies && d.member.currencies.coin_purse || 0) + (d.profile.banking && d.profile.banking.balance || 0);
+  if (purse) counts[COIN] = Math.floor(purse);
   return counts;
 }
+// Called by the profile bar with a fresh profile: read unlocks, forge set-up and items, and fill "have" in every
+// plan (only when the items changed, so hand-typed numbers aren't overwritten on every visit).
 async function applyProfile(d, fresh) {
   ShopsTab.profile(d);   // brass, motes and pelts (shops.js)
   try { unl = await Craft.unlocks(d); forgeSetup = Craft.forgeSetup(d); } catch (e) { console.warn(e); }
@@ -1311,7 +1387,7 @@ if (state.plans.length && !plan()) state.active = state.plans[0].id;
     const name = (qp.get('name') || 'Linked set').slice(0, 60);
     let c = state.custom.find(x => x.name === name);
     if (c) c.items = items;
-    else { c = { id: 'CUSTOM_' + Date.now().toString(36).toUpperCase(), name, items }; state.custom.push(c); }
+    else { c = { id: newCustomId(), name, items }; state.custom.push(c); }
     registerCustom(c); renderPresets();
     const p = state.plans.find(x => x.target === c.id) || makePlan(name);
     p.target = c.id; p.qty = 1; state.active = p.id; state.tab = 'raw';
@@ -1383,7 +1459,7 @@ U.profileBar($('#profileBar'), { what: 'what you have', apply: applyProfile });
       const items = setStep.in.map(([id, n]) => ({ id, count: n }));
       let c = state.custom.find(x => x.name === sp.name);
       if (c) c.items = items;
-      else { c = { id: 'CUSTOM_' + Date.now().toString(36).toUpperCase(), name: sp.name, items }; state.custom.push(c); }
+      else { c = { id: newCustomId(), name: sp.name, items }; state.custom.push(c); }
       registerCustom(c); renderPresets();
       j.target = c.id;
     }

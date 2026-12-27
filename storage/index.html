@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Storage · ACE Hypixel</title>
+  <meta name="description" content="Everything you own in Hypixel SkyBlock on one page: inventory, Ender Chest, backpacks, wardrobe, vault, bags, pets and sacks, with search, where each item is and what it's worth.">
+  <meta name="theme-color" content="#0b0b10">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:site_name" content="ACE Hypixel">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hypixel.aceclan.lol/storage/">
+  <meta property="og:title" content="Storage · ACE Hypixel">
+  <meta property="og:description" content="Everything you own in Hypixel SkyBlock on one page: inventory, Ender Chest, backpacks, wardrobe, vault, bags, pets and sacks, with search, where each item is and what it's worth.">
+  <meta property="og:image" content="https://hypixel.aceclan.lol/shared/ace-512.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../shared/ace.css?v=20261213a">
+  <link rel="stylesheet" href="../shared/site.css?v=20261213a">
+  <link rel="stylesheet" href="storage.css?v=20261227a">
+</head>
+<body>
+  <div class="sitebar">
+    <div class="wrap sitebar-inner">
+      <a class="ace" href="../">ACE<span>.</span> <small>Hypixel</small></a>
+      <nav><a href="../">All tools</a></nav>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="page-head">
+      <div>
+        <h2>Storage</h2>
+        <p>Everything you own on one page: inventory, Ender Chest, backpacks, wardrobe, vault, bags, pets and sacks. Search to see where something is, hover for its tooltip, right-click to star it. Same as the mod's storage viewer (<code>Y</code> → Storage).</p>
+      </div>
+      <div id="mode"></div>
+    </div>
+
+    <div id="profileBar"></div>
+    <div id="stats" class="stats"></div>
+
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="boxes" class="tab">Storage <span class="n" id="nBoxes">–</span></button>
+      <button role="tab" data-tab="items" class="tab">All items <span class="n" id="nItems">–</span></button>
+    </nav>
+
+    <section class="panel">
+      <div class="toolbar">
+        <input id="q" type="search" placeholder="Search names and lore… (add in:wardrobe to search one place)" autocomplete="off">
+      </div>
+      <div id="list"><p class="hint">Loading…</p></div>
+    </section>
+    <div id="tip" class="st-tip" hidden></div>
+  </main>
+
+  <footer class="wrap foot">Your items from the Hypixel API (a few minutes behind the game; turn on the Inventory API in SkyBlock Menu → Settings → API Settings). Prices from the Hypixel Bazaar and <a href="https://lb.tricked.pro/lowestbins" target="_blank" rel="noopener">lowest BINs</a>. Not affiliated with Hypixel or Mojang.</footer>
+  <script src="../config.js"></script>
+  <script src="../shared/sb.js?v=20261227a"></script>
+  <script src="../shared/craft.js?v=20261215a"></script>
+  <script src="engine.js?v=20261227a"></script>
+  <script src="app.js?v=20261227a"></script>
+<script src="../shared/nav.js?v=20261227a"></script>
+</body>
+</html>
