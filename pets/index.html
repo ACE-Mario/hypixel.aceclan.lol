@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pet Score · ACE Hypixel</title>
+  <meta name="description" content="Hypixel SkyBlock Pet Score planner: your Pet Score and Magic Find, every pet you're missing, the cheapest rarity upgrades and which pets to level to max.">
+  <meta name="theme-color" content="#0b0b10">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:site_name" content="ACE Hypixel">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hypixel.aceclan.lol/pets/">
+  <meta property="og:title" content="Pet Score · ACE Hypixel">
+  <meta property="og:description" content="Hypixel SkyBlock Pet Score planner: your Pet Score and Magic Find, every pet you're missing, the cheapest rarity upgrades and which pets to level to max.">
+  <meta property="og:image" content="https://hypixel.aceclan.lol/shared/ace-512.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../shared/ace.css?v=20261213a">
+  <link rel="stylesheet" href="../shared/site.css?v=20261213a">
+  <link rel="stylesheet" href="pets.css?v=20261227a">
+</head>
+<body>
+  <div class="sitebar">
+    <div class="wrap sitebar-inner">
+      <a class="ace" href="../">ACE<span>.</span> <small>Hypixel</small></a>
+      <nav><a href="../">All tools</a></nav>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="page-head">
+      <div>
+        <h2>Pet Score</h2>
+        <p>Every kind of pet you own adds to your Pet Score, which gives Magic Find. See your score, the pets you're missing, the cheapest rarity upgrades and which pets are close to max level. Same list as <code>/jerry pets</code> in the mod.</p>
+      </div>
+      <div class="clock">
+        <div class="k">Pet Score</div>
+        <div class="v" id="score">–</div>
+        <div class="hint" id="scoreInfo"></div>
+      </div>
+    </div>
+
+    <div id="profileBar"></div>
+    <div id="stats" class="stats"></div>
+    <div id="next"></div>
+
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="new" class="tab">Pets to get <span class="n" id="nNew">–</span></button>
+      <button role="tab" data-tab="rarity" class="tab">Rarity upgrades <span class="n" id="nRarity">–</span></button>
+      <button role="tab" data-tab="level" class="tab">Level to max <span class="n" id="nLevel">–</span></button>
+      <button role="tab" data-tab="all" class="tab">Every pet <span class="n" id="nAll">–</span></button>
+    </nav>
+
+    <section class="panel">
+      <div class="toolbar">
+        <input id="q" type="search" placeholder="Search pets or materials…" autocomplete="off">
+        <span id="mode"></span>
+      </div>
+      <p class="hint" id="note"></p>
+      <div id="list"></div>
+      <h3 class="sub">How Pet Score works</h3>
+      <div id="rules"></div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">Pets and how to get them from <a href="https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO" target="_blank" rel="noopener">NotEnoughUpdates</a>, Pet Score rules from the <a href="https://hypixelskyblock.minecraft.wiki/w/Pets#Pet_Score" target="_blank" rel="noopener">Hypixel SkyBlock Wiki</a> (CC BY-NC-SA 3.0), your pets from the Hypixel API (a few minutes behind the game). Not affiliated with Hypixel or Mojang.</footer>
+  <script src="../config.js"></script>
+  <script src="../shared/sb.js?v=20261215a"></script>
+  <script src="../shared/craft.js?v=20261215a"></script>
+  <script src="../talismans/engine.js?v=20261213a"></script>
+  <script src="engine.js?v=20261227a"></script>
+  <script src="app.js?v=20261227a"></script>
+<script src="../shared/nav.js?v=20261227g"></script>
+</body>
+</html>

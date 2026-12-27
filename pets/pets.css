@@ -1,0 +1,28 @@
+/* Pet Score page (pets/). Shared look from ../shared/ace.css + site.css; only this page's bits here. */
+.pt-table td { vertical-align: top; }
+.pt-name { display: flex; gap: 10px; align-items: flex-start; min-width: 200px; }
+.pt-name a { color: inherit; text-decoration: none; font-weight: 600; }
+.pt-name a:hover { text-decoration: underline; }
+.pt-ic { width: 32px; height: 32px; object-fit: contain; image-rendering: pixelated; flex: none; }
+.pt-table .bar { margin-top: 4px; height: 6px; max-width: 260px; }
+.pt-gain { color: var(--accent2); font-weight: 700; white-space: nowrap; }
+.pt-gain.zero { color: var(--muted); font-weight: 400; }
+.pt-act { white-space: nowrap; text-align: right; }
+.pt-miss { opacity: .7; }
+
+/* One chip per rarity on the Every pet tab: outlined in the rarity's colour, filled when you have it */
+.pt-tiers { display: flex; gap: 3px; }
+.pt-tier { width: 22px; height: 22px; display: inline-grid; place-items: center; border-radius: 5px;
+  border: 1px solid var(--c); color: var(--c); font: 700 .7rem/1 system-ui, sans-serif; opacity: .55; }
+.pt-tier.have { background: var(--c); color: var(--bg); opacity: 1; }
+
+/* The "next Magic Find" box and the Magic Find ladder under the rules */
+.next-box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin: 0 0 14px; }
+.next-box h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.next-box ol { margin: 6px 0 0; padding-left: 20px; }
+.next-box li { margin: 3px 0; }
+h3.sub { margin: 22px 0 8px; font-size: 1rem; }
+.pt-mf { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.pt-mfstep { padding: 3px 8px; border-radius: 6px; border: 1px dashed var(--line); color: var(--muted); font-size: .85rem; }
+.pt-mfstep.have { border-style: solid; border-color: #255a3c; color: var(--text); }
+@media (max-width: 760px) { .pt-name { min-width: 140px; } }
