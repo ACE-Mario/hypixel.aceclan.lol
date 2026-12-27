@@ -44,14 +44,7 @@
     return lbin && lbin[id] > 0 ? lbin[id] : null;
   }
 
-  function coins(n) {
-    if (n == null || !isFinite(n)) return '?';
-    const s = n < 0 ? '-' : '', a = Math.abs(n);
-    if (a >= 1e9) return s + (a / 1e9).toFixed(2).replace(/\.?0+$/, '') + 'B';
-    if (a >= 1e6) return s + (a / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M';
-    if (a >= 1e4) return s + (a / 1e3).toFixed(1).replace(/\.0$/, '') + 'k';
-    return s + U.num(Math.round(a));
-  }
+  const coins = n => U.coins(n);   // shared short format (shared/sb.js)
   const signed = n => (n > 0 ? '+' : '') + coins(n);
   const pct = p => (p >= 0.995 ? '100%' : p <= 0 ? '0%' : p < 0.001 ? '<0.1%' : (p * 100).toFixed(p < 0.1 ? 1 : 0) + '%');
   const cls = n => (n > 0 ? 'good' : n < 0 ? 'bad' : '');

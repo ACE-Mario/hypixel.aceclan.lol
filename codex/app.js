@@ -257,13 +257,7 @@ function priceOne(id) {
   return null;
 }
 // 1.5B / 2.25M / 12.5k / 999 (trailing zeros dropped).
-function coins(n) {
-  if (!isFinite(n)) return '';
-  if (n >= 1e9) return (n / 1e9).toFixed(2).replace(/\.?0+$/, '') + 'B';
-  if (n >= 1e6) return (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M';
-  if (n >= 1e4) return (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'k';
-  return U.num(n);
-}
+const coins = n => U.coins(n, '');   // shared short format (shared/sb.js); unknown prices show nothing
 // Bazaar (Jerry's key relay) + lowest BINs, then redraw the open page. Runs every 5 minutes; a failed source keeps
 // its last copy.
 function loadPrices() {

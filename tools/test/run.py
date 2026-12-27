@@ -35,6 +35,10 @@ NODE_TESTS = [
     ("sacks-engine", "scripts/test_sacks_engine.js", "Sack Space engine (the mod's SackEngine.java mirrors it)"),
     ("bingo-engine", "scripts/test_bingo_engine.js", "Bingo Helper: goal difficulty and quickest line"),
     ("chest-engine", "scripts/test_chest_engine.js", "Croesus & Kuudra chest values from the wiki loot tables"),
+    ("fairy-route", "scripts/test_fairy_route.js", "Fairy Souls shortest walk (nearest neighbour + 2-opt)"),
+    ("slayer-engine", "scripts/test_slayer_engine.js", "Slayer Planner: costs to a level, RNG Meter maths"),
+    ("pet-engine", "scripts/test_pet_engine.js", "Pet Score and Magic Find picks (the mod's PetScoreEngine mirrors it)"),
+    ("storage-engine", "scripts/test_storage_engine.js", "Storage page grouping, totals, search and NBT slot numbers"),
 ]
 TESTS = [
     ("site-check", "quick", [PY, "-I", "tools/test/site_check.py"], False,
