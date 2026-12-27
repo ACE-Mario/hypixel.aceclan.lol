@@ -8,17 +8,22 @@
    Prices: Hypixel Bazaar (public), lowest BIN from lb.tricked.pro, a week of history from sky.coflnet.com.
    Ironman mode (Craft.mode in shared/craft.js, one setting with the Craft and Forge planners) hides everything bought
    from players: Bazaar and Auction House prices, costs worked out from them and the price history.
-   Pages are #ITEM_ID (also ?item=ITEM_ID, which the mod and other tools can link to). Armour sets are #SET:ID, in sets.js. */
+   Pages are #ITEM_ID (also ?item=ITEM_ID, which the mod and other tools can link to). Armour sets are #SET:ID, in sets.js.
+   The mod has its own Codex (item viewer, R/U tabs, SetScreen) built on the same recipes.json, so recipe types and
+   their names here follow the mod's. "Add to craft plan" hands the item to the Craft Planner (../ironman/?item=&qty=). */
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = U.esc;
 const COIN = 'SKYBLOCK_COIN';
-const PAGE = 120;
+const PAGE = 120;   // cards shown at first on the browse page ("Show more" adds two pages)
 
+// Browse shelves: [group id from codex/index.json column 5, label].
 const GROUPS = [['all', 'All'], ['weapon', 'Weapons'], ['armor', 'Armour'], ['set', 'Armour sets'], ['accessory', 'Accessories'], ['tool', 'Tools'],
   ['pet', 'Pets'], ['minion', 'Minions'], ['book', 'Enchanted books'], ['item', 'Materials & other'], ['shard', 'Shards'],
   ['cosmetic', 'Cosmetics'], ['npc', 'NPCs'], ['mob', 'Mobs']];
+// Pet ids are TYPE;N where N is the position in this list (BLAZE;4 = Legendary Blaze).
 const PET_TIERS = ['COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHIC', 'DIVINE', 'SPECIAL', 'VERY_SPECIAL'];
+// Rarity -> Minecraft colour code (U.MC turns the code into a CSS colour).
 const RARITY_COL = { COMMON: 'f', UNCOMMON: 'a', RARE: '9', EPIC: '5', LEGENDARY: '6', MYTHIC: 'd', DIVINE: 'b', SPECIAL: 'c',
   'VERY SPECIAL': 'c', SUPREME: '4', ULTIMATE: '4', ADMIN: '4' };
 
@@ -37,21 +42,27 @@ const typeIcon = t => (TYPES[t] || [, '•'])[1];
 const typeOrder = t => { const i = Object.keys(TYPES).indexOf(t); return i < 0 ? 99 : i; };
 
 /* ---------------- data ---------------- */
+// IDX = codex/index.json rows [id, name, colour, rarity, type, group, skull hash?]; byId = the same by id;
+// R = recipes.json; usages = id -> [[output id, recipe]] (what it's used in); wiki = extra ways to get items;
+// localIcons = file names in ../icons/ (null until icons/index.json loads: then every icon is tried locally).
 let IDX = [], byId = new Map(), R = null, usages = new Map(), wiki = {}, localIcons = null;
 // old id -> new id, from data/renames.json (scripts/data_watch.py), so links to a renamed item still open it
 let renamed = {};
-const loreCache = new Map();
+const loreCache = new Map();   // bucket "07" -> promise of that lore file
 
 function bucket(id) {   // same as codex_bucket() in scripts/extract_codex.py
   let h = 0;
   for (const ch of id) h = (Math.imul(h, 31) + ch.codePointAt(0)) >>> 0;
   return h % 64;
 }
+// fetch + JSON, throwing on a 404/500 so callers can fall back.
 async function getJSON(url, opt) {
   const r = await fetch(url, opt);
   if (!r.ok) throw new Error(url + ': HTTP ' + r.status);
   return r.json();
 }
+// Tooltip lines, wiki link, pet numbers etc. of one item. Lore is split into 64 files by a hash of the id, so a page
+// downloads ~1/64 of it; each file is fetched once.
 function loreFor(id) {
   if (!id) return Promise.resolve(null);
   const b = String(bucket(id)).padStart(2, '0');
@@ -60,6 +71,8 @@ function loreFor(id) {
 }
 
 const recipesOf = id => (R && R.items[id]) || [];
+// [[id, qty], ...] a recipe takes. Crafting recipes only store the 3x3 grid (to keep recipes.json small), so the
+// grid is added up here, the same way the mod does it.
 const inputsOf = r => {
   if (r.in && r.in.length) return r.in;
   if (r.grid) {
@@ -69,6 +82,7 @@ const inputsOf = r => {
   }
   return [];
 };
+// "ID:3" -> ["ID", 3]. Pets (FROG;0) and books (ENCHANT;5) have no count; the last ":" is the count, if it's a number.
 function stack(s) {
   if (!s || typeof s !== 'string') return null;
   const i = s.lastIndexOf(':');
@@ -76,6 +90,8 @@ function stack(s) {
   const n = parseFloat(s.slice(i + 1));
   return isNaN(n) ? [s, 1] : [s.slice(0, i), n];
 }
+// The "Used in" index, made once at load: for every recipe, each different input points back at the output.
+// Essence stars and gem slots also count their per-level extras. Coins and the item itself are skipped.
 function buildUsages() {
   usages = new Map();
   for (const [out, list] of Object.entries(R.items)) {
@@ -124,6 +140,7 @@ let wikiTypes = {};
 const wikiSrc = t => (wikiTypes[t] && wikiTypes[t].source) ? ` <a href="${esc(wikiTypes[t].source)}" target="_blank" rel="noopener" class="cx-src">wiki ↗</a>` : '';
 
 /* names, colours, icons */
+// Shown name: the Codex index, then recipes.json names (NPCs, mobs, perks), then the id made readable.
 function nameOf(id) {
   const e = byId.get(id);
   if (e) return U.sym(e[1]);
@@ -133,6 +150,7 @@ function nameOf(id) {
   if (id.startsWith('PERK:')) return U.pretty(id.split(':').pop());
   return U.pretty(id);
 }
+// Minecraft colour code of the name (its rarity colour).
 function colourOf(id) {
   const e = byId.get(id);
   if (e) return e[2];
@@ -149,6 +167,8 @@ function petLabel(id) {   // "Blaze (Legendary)": every tier of a pet has the sa
 }
 const named = (id, extra = '') => `<span style="color:${U.MC[colourOf(id)] || U.MC.f}">${esc(nameOf(id) + petLabel(id))}</span>${extra}`;
 
+// The file name of an id in ../icons/: anything but letters, digits and _ becomes -<char code>- (so ";" and ":"
+// work on every file system). Must match icon_file() in scripts/check_max.py and fetch_icons.py.
 const iconFile = id => id.replace(/[^A-Za-z0-9_]/g, c => '-' + c.charCodeAt(0) + '-') + '.png';
 /* Variants with no icon of their own use the base item's: STAINED_GLASS-15 -> STAINED_GLASS:15 (how icons/ names
    damage values) or STAINED_GLASS, POTION_SPEED;5 -> POTION, ICE_RUNE;3 -> RUNE, ATTRIBUTE_SHARD_X;1 -> ATTRIBUTE_SHARD. */
@@ -162,6 +182,7 @@ function iconFallbacks(i) {
   if (/_RUNE;\d+$/.test(i)) out.push('RUNE');
   return out;
 }
+// Which item's picture to draw: books all look like an Enchanted Book, pets use PET_<TYPE>, a set its first piece.
 function iconId(id) {
   if (id === COIN) return 'GOLD_NUGGET';
   if (Sets.isSet(id) && Sets.get(id)) return Sets.get(id).pieces[0];
@@ -172,9 +193,12 @@ function iconId(id) {
   if (/^ESSENCE_/.test(id)) return id;
   return id;
 }
+// The texture hash inside a base64 skull "textures" value (mc-heads.net draws heads from that hash).
 function skinHash(b64) {
   try { const j = JSON.parse(atob(b64)); return j.textures.SKIN.url.split('/').pop(); } catch { return null; }
 }
+// Picture URL: player heads from mc-heads.net, NPCs/mobs without a skin get none (a letter is drawn), items come
+// from ../icons/ (or a base item's icon), and sky.coflnet.com when we have nothing.
 function iconURL(id) {
   const e = byId.get(id);
   if (e && e[6]) return 'https://mc-heads.net/head/' + e[6] + '/64';
@@ -186,6 +210,7 @@ function iconURL(id) {
   const alt = iconFallbacks(i).find(a => localIcons.has(iconFile(a)));
   return alt ? '../icons/' + iconFile(alt) : 'https://sky.coflnet.com/static/icon/' + encodeURIComponent(i);
 }
+// An <img> icon in a fixed-size box; on error it tries coflnet once, then shows the item's first letter.
 function icon(id, size = 32) {
   const letter = esc((nameOf(id)[0] || '?').toUpperCase());
   const url = iconURL(id);
@@ -200,6 +225,7 @@ window.iconFail = img => {
   }
   img.replaceWith(Object.assign(document.createElement('span'), { className: 'cx-letter', textContent: img.dataset.letter }));
 };
+// Link to another Codex page, and an item with its amount (and its price with opt.priced).
 const link = (id, inner) => `<a class="cx-link" href="#${encodeURIComponent(id)}">${inner}</a>`;
 function stackHTML(id, n, opt = {}) {
   if (id === COIN) return `<span class="cx-stack coin">${icon(COIN, 24)}<b>${U.num(n)}</b> coins</span>`;
@@ -207,17 +233,21 @@ function stackHTML(id, n, opt = {}) {
   const cost = opt.priced && p ? `<small class="cx-each">${coins(p.v * n)}</small>` : '';
   return link(id, `<span class="cx-stack">${icon(id, 24)}${n !== 1 || opt.always ? `<b>${fmtN(n)}×</b>` : ''} ${named(id)}${cost}</span>`);
 }
+// Amounts: 12,345 when big, up to 2 decimals when small (drops can be 0.25 a kill).
 const fmtN = n => (n >= 1e4 ? U.num(n) : String(Math.round(n * 100) / 100));
 
 /* ---------------- prices ---------------- */
-let bazaar = null, lbin = null;
+let bazaar = null, lbin = null;   // Bazaar products and {id: lowest BIN}; null until loaded
 const iron = () => Craft.mode.get() === 'ironman';
+// The Bazaar's id for an item. Enchanted books are sold as ENCHANTMENT_<NAME>_<LEVEL>, everything else by its own id.
 function bzId(id) {
   if (bazaar && bazaar[id]) return id;
   const e = byId.get(id);
   if (e && e[5] === 'book') { const [n, l] = id.split(';'); return 'ENCHANTMENT_' + n + '_' + l; }
   return id;
 }
+// What one costs to buy right now: {v, src: 'bz' | 'ah' | 'coins'}, or null (Ironman, or nobody sells it).
+// Bazaar instant-buy first (it's what you'd actually pay), lowest BIN when the Bazaar doesn't have it.
 function priceOne(id) {
   if (id === COIN) return { v: 1, src: 'coins' };
   if (iron()) return null;
@@ -226,6 +256,7 @@ function priceOne(id) {
   if (lbin && lbin[id] > 0) return { v: lbin[id], src: 'ah' };
   return null;
 }
+// 1.5B / 2.25M / 12.5k / 999 (trailing zeros dropped).
 function coins(n) {
   if (!isFinite(n)) return '';
   if (n >= 1e9) return (n / 1e9).toFixed(2).replace(/\.?0+$/, '') + 'B';
@@ -233,6 +264,8 @@ function coins(n) {
   if (n >= 1e4) return (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'k';
   return U.num(n);
 }
+// Bazaar (Jerry's key relay) + lowest BINs, then redraw the open page. Runs every 5 minutes; a failed source keeps
+// its last copy.
 function loadPrices() {
   if (iron()) return Promise.resolve();   // switching to Coins loads them
   const a = U.hypixel('/v2/skyblock/bazaar').then(j => { bazaar = j.products || {}; }).catch(() => { bazaar = bazaar || {}; });
@@ -244,6 +277,8 @@ function loadPrices() {
 let group = 'all', shown = PAGE, current = null;
 // "_" counts as a space so IDs typed with underscores (ender_pearl) find the item too
 function norm(s) { return s.toLowerCase().replace(/_/g, ' ').replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' '); }
+// The browse list for the search box and shelf: every word must match (name or id); exact names first, then names
+// that start with it, then shorter names.
 function search() {
   const q = norm($('#q').value.trim());
   let list = IDX;
@@ -261,6 +296,7 @@ function search() {
   scored.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2][0].localeCompare(b[2][0], undefined, { numeric: true }));
   return scored.map(x => x[2]);
 }
+// Shelf chips with counts, and the result cards ("3 ways to get · used in 12").
 function renderBrowse() {
   const counts = {};
   for (const r of IDX) counts[r[5]] = (counts[r[5]] || 0) + 1;
@@ -279,6 +315,8 @@ function renderBrowse() {
 const groupName = g => (GROUPS.find(x => x[0] === g) || [, ''])[1];
 
 /* ---------------- item page ---------------- */
+// Draw one item / NPC / mob page: header, prices, tabs (the remembered tab if this page has it, else the first one
+// with something in it), then the tooltip once its lore file has loaded.
 async function showItem(id) {
   if (Sets.get(id) && Sets.isSet(id)) { Sets.show(id); return; }
   current = id;
@@ -334,7 +372,7 @@ async function showItem(id) {
   renderTab(id, want);
 
   const lore = await loreFor(id);
-  if (current !== id) return;
+  if (current !== id) return;   // the reader moved on to another page while the lore loaded
   if (e && e[5] === 'pet') renderPet(id, e, lore);
   else $('#tip').innerHTML = lore && lore.lore && lore.lore.length
     ? `<div class="cx-tip-name">${U.mcText((e && e[2] ? '§' + e[2] : '') + nameOf(id))}</div>` + lore.lore.map(l => `<div>${U.mcText(l) || '&nbsp;'}</div>`).join('')
@@ -354,8 +392,11 @@ async function showItem(id) {
    from NEU petnums.json; ../data/codex/pets.json = NEU's XP per level + rarity offsets + custom curves. */
 let petXP = null, petLevel = null;
 const petXPData = () => petXP || (petXP = getJSON('../data/codex/pets.json').catch(() => null));
+// Highest level of a pet type (100, or e.g. 200 for Golden Dragon).
 function petMax(type, xp) { return (xp && xp.custom[type] && xp.custom[type].max_level) || 100; }
 function petXPTo(type, rarity, level, xp) {   // total pet XP from level 1 to `level`
+  // One shared XP table; each rarity starts further into it (rarity offset), and a few pets have their own extra
+  // levels past 100 (pet_levels) or their own offsets.
   const c = xp.custom[type] || {};
   const off = ((c.rarity_offset || xp.offset)[rarity]) ?? 0;
   const lv = xp.levels.slice(off, off + 99).concat(c.pet_levels || []);
@@ -363,6 +404,8 @@ function petXPTo(type, rarity, level, xp) {   // total pet XP from level 1 to `l
   for (let i = 0; i < level - 1 && i < lv.length; i++) t += lv[i];
   return t;
 }
+// The tooltip numbers at `level`: straight-line between the level 1 and level 100 values. A curve "a:b:..." means the
+// stats only grow between levels a and b (pets that go past 100 grow over their own range).
 function petNums(pet, level) {
   const [a, b] = pet.curve ? pet.curve.split(':').map(Number) : [1, 100];
   const f = Math.min(1, Math.max(0, (level - a) / (b - a)));
@@ -372,7 +415,9 @@ function petNums(pet, level) {
   hi.o.forEach((v, i) => { o[i] = (lo.o[i] ?? 0) + (v - (lo.o[i] ?? 0)) * f; });
   return { s, o };
 }
+// 1 decimal for numbers >= 1, 2 below, no trailing zeros.
 const petFmt = v => { const d = Math.abs(v) >= 1 ? 10 : 100, r = Math.round(v * d) / d; return Number.isInteger(r) ? String(r) : r.toFixed(2).replace(/0+$/, '').replace(/\.$/, ''); };
+// Pet page extras above the tooltip: rarity chips, level slider, and the XP to reach that level.
 async function renderPet(id, e, lore) {
   const [type, tier] = id.split(';');
   const rarity = PET_TIERS[+tier] || e[3];
@@ -415,6 +460,8 @@ async function renderPet(id, e, lore) {
   draw();
 }
 
+// The price chips under the item name: Bazaar, lowest BIN, NPC sell price and "Make it for" (cheapest recipe at
+// today's prices). Ironman shows only the NPC price.
 function renderPrices(id) {
   const el = $('#prices');
   if (!el || current !== id) return;
@@ -448,14 +495,15 @@ function renderPrices(id) {
   }
   el.innerHTML = out.join('') || '<span class="muted">Not sold on the Bazaar or Auction House right now.</span>';
 }
-let npcSell = {};
+let npcSell = {};   // {id: coins an NPC pays}, from Hypixel's items list
+// Coins for one of the recipe's output, buying every input; null when any input has no price.
 function recipeCost(r) {
   let t = 0;
   for (const [i, n] of inputsOf(r)) { const p = priceOne(i); if (!p) return null; t += p.v * n; }
   return t / Math.max(1, r.out || 1);
 }
 
-let tab = null;
+let tab = null;   // the open tab, kept when moving to another item that has the same tab
 function renderTab(id, which, lore) {
   tab = which;
   for (const b of document.querySelectorAll('#tabs button')) b.classList.toggle('on', b.dataset.tab === which);
@@ -482,6 +530,7 @@ function renderTab(id, which, lore) {
   }
 }
 
+// Recipes in sections by type (Crafting, Forge, NPC shop...), in TYPES order. showOut: say what each one makes.
 function grouped(pairs, showOut) {
   const by = new Map();
   for (const pr of pairs) { const t = pr[1].type; if (!by.has(t)) by.set(t, []); by.get(t).push(pr); }
@@ -489,6 +538,7 @@ function grouped(pairs, showOut) {
   return keys.map(t => `<section class="cx-rgroup"><h3>${typeIcon(t)} ${esc(typeName(t))} <small>${by.get(t).length}</small></h3>
     <div class="cx-recipes">${by.get(t).map(([out, r]) => recipeHTML(out, r, showOut)).join('')}</div></section>`).join('');
 }
+// The "Used in" tab: type filter chips, then the recipes; past 60 a compact list instead of full recipe cards.
 function usesHTML(id, list) {
   const types = [...new Set(list.map(x => x[1].type))].sort((a, b) => typeOrder(a) - typeOrder(b));
   const f = usesFilter && types.includes(usesFilter) ? usesFilter : 'all';
@@ -501,6 +551,7 @@ function usesHTML(id, list) {
     : grouped(shownList, true));
 }
 let usesFilter = 'all';
+// How many of `id` a recipe takes (including star / gem slot extras).
 function qtyIn(r, id) {
   let n = 0;
   for (const [i, c] of inputsOf(r)) if (i === id) n += c;
@@ -509,6 +560,7 @@ function qtyIn(r, id) {
   return n;
 }
 
+// "📍 Hub 12, 70, -30" for an NPC or mob.
 function where(placeId, kind) {
   const p = kind === 'npc' ? R.npcs[placeId] : R.mobs[placeId];
   if (!p) return '';
@@ -522,6 +574,9 @@ function islandName(k) {
   return typeof v === 'string' ? v : v && v.name ? v.name : U.pretty(k);
 }
 const dur = s => s ? U.dur(s) : '';
+// "Level 50 · 300 coins · 120 Combat XP" for a mob (drop cards and the mob page's Where box).
+const mobStats = m => [m.level && 'Level ' + m.level, m.coins && U.num(m.coins) + ' coins',
+  m.combat_xp && U.num(m.combat_xp) + ' Combat XP', m.fishing_xp && U.num(m.fishing_xp) + ' Fishing XP'].filter(Boolean).join(' · ');
 
 /* extract_recipes.py (mod 1.26.0) merges the wiki types into recipes.json with shorter field names; read both shapes. */
 const WIKI_ALIAS = { avg_chance: 'chance', overall_chance: 'chance', spawn_chance: 'chance', needs_adjacent: 'adj', growth_surface: 'surface', factory_level: 'level', yearly_stock: 'stock' };
@@ -533,6 +588,7 @@ function wikiShape(r) {
   if (typeof o.yearly_stock === 'string') o.yearly_stock = o.yearly_stock.trim();
   return o;
 }
+// One recipe card. Each type has its own layout; every card can add "Requires..." and the ingredient cost.
 function recipeHTML(out, r, showOut) {
   r = wikiShape(r);
   const head = showOut ? `<div class="cx-rout">${link(out, `${icon(out, 28)} ${named(out)}`)}${r.out > 1 ? ` <b>×${r.out}</b>` : ''}</div>` : '';
@@ -559,8 +615,7 @@ function recipeHTML(out, r, showOut) {
       break;
     case 'drop': {
       const m = R.mobs[r.mobId] || {};
-      const stats = [m.level && 'Level ' + m.level, m.coins && U.num(m.coins) + ' coins',
-        m.combat_xp && U.num(m.combat_xp) + ' Combat XP', m.fishing_xp && U.num(m.fishing_xp) + ' Fishing XP'].filter(Boolean).join(' · ');
+      const stats = mobStats(m);
       body = `<div class="cx-drop">${r.mobId ? link(r.mobId, `${icon(r.mobId, 28)} ${named(r.mobId)}`) : esc(r.mob || '')}
         ${r.chance ? `<span class="cx-chance">${esc(r.chance)}</span>` : ''}${r.out > 1 ? ` <b>×${r.out}</b>` : ''}</div>
         ${where(r.mobId, 'mob')}${stats ? `<div class="cx-note">${esc(stats)}</div>` : ''}${m.req && m.req.length ? `<div class="cx-req">Needs ${esc([].concat(m.req).join(', '))}</div>` : ''}`;
@@ -637,6 +692,7 @@ function recipeHTML(out, r, showOut) {
   }
   return `<div class="cx-recipe">${head}${body}${req}${costHTML}</div>`;
 }
+// One row of an NPC's Sells tab (with its price) or a mob's Drops tab (with the chance).
 function sellRow(out, r, which) {
   const ins = inputsOf(r);
   return link(out, `<span class="cx-sell">${icon(out, 28)}<span>${named(out)}${r.out > 1 ? ` ×${r.out}` : ''}
@@ -668,6 +724,7 @@ function stoneHTML(stone, forItem) {
   }
   return `<div class="cx-recipe cx-stone">${head}${s.ability ? `<div class="cx-note">${U.mcText(s.ability)}</div>` : ''}${body}</div>`;
 }
+// "How to get it" for an item with no recipe: a best guess from its type, plus any source lines in its tooltip.
 function noSourceHTML(id, lore) {
   const e = byId.get(id);
   const lines = (lore && lore.lore || []).map(U.plain);
@@ -682,13 +739,14 @@ function noSourceHTML(id, lore) {
     ${hints.length ? `<ul class="cx-hints">${hints.map(h => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
     <div class="cx-note">NEU's data has no recipe for this. Check the wiki link at the top for more.</div></div>`;
 }
+// NPC / mob pages: the Where box, with a "Show the way" link to the clan map's route finder for NPCs.
 function renderSide(id) {
   const out = [];
   const n = R.npcs[id], m = R.mobs[id];
   if (n || m) {
     const p = n || m;
     out.push(`<div class="cx-box"><h4>Where</h4>${where(id, n ? 'npc' : 'mob') || '<span class="muted">Not listed.</span>'}
-      ${m ? `<div class="cx-note">${[m.level && 'Level ' + m.level, m.coins && U.num(m.coins) + ' coins', m.combat_xp && U.num(m.combat_xp) + ' Combat XP', m.fishing_xp && U.num(m.fishing_xp) + ' Fishing XP'].filter(Boolean).join(' · ')}</div>` : ''}
+      ${m ? `<div class="cx-note">${mobStats(m)}</div>` : ''}
       ${n && n.island && n.name ? `<a href="../map/?to=${encodeURIComponent(n.name)}">Show the way on the map →</a>`
         : p.island ? `<a href="../map/">Open the clan map →</a>` : ''}</div>`);
   }
@@ -696,6 +754,7 @@ function renderSide(id) {
 }
 
 /* coflnet price history: a small SVG line chart (average per point) */
+const SIX_HOURS = 6 * 3600e3;
 async function priceHistory(id) {
   const el = $('#chart');
   const bz = bazaar && bazaar[bzId(id)];
@@ -708,16 +767,17 @@ async function priceHistory(id) {
       .filter(p => p.v > 0 && isFinite(p.t)).sort((a, b) => a.t - b.t);
     if (!bz) {   // auction sales are lumpy hour to hour: show 6-hour blocks (median average sale, cheapest sale)
       const blocks = new Map();
-      for (const p of pts) { const k = Math.floor(p.t / 216e5); if (!blocks.has(k)) blocks.set(k, []); blocks.get(k).push(p); }
+      for (const p of pts) { const k = Math.floor(p.t / SIX_HOURS); if (!blocks.has(k)) blocks.set(k, []); blocks.get(k).push(p); }
       pts.length = 0;
       for (const [k, list] of blocks) {
         const v = list.map(p => p.v).sort((a, b) => a - b);
-        pts.push({ t: k * 216e5 + 108e5, v: v[Math.floor(v.length / 2)], lo: Math.min(...list.map(p => p.lo || p.v)) });
+        pts.push({ t: k * SIX_HOURS + SIX_HOURS / 2, v: v[Math.floor(v.length / 2)], lo: Math.min(...list.map(p => p.lo || p.v)) });
       }
       pts.sort((a, b) => a.t - b.t);
     }
     if (pts.length < 2) { el.innerHTML = '<span class="muted">No sales in the last week.</span>'; return; }
-    const W = 640, H = 200, P = 34;
+    const W = 640, H = 200, P = 34;   // SVG size and the left margin for the price labels
+    // The y range skips the top and bottom 2% so one silly sale doesn't flatten the whole line.
     const t0 = pts[0].t, t1 = pts[pts.length - 1].t;
     const vs = pts.flatMap(p => [p.v, p.lo]).filter(v => v > 0).sort((a, b) => a - b);
     const lo = vs[Math.floor(vs.length * 0.02)], hi = vs[Math.floor(vs.length * 0.98)] || vs[vs.length - 1];
@@ -735,7 +795,10 @@ async function priceHistory(id) {
 }
 
 /* ---------------- routing + events ---------------- */
+// Does the Codex have a page for this id?
 const known = id => byId.has(id) || recipesOf(id).length || usages.has(id) || wiki[id];
+// Show whatever the address asks for: ?set= / ?item= become #SET:ID / #ID, lower-case ids are fixed, renamed ids
+// are sent on to their new page (data/renames.json), anything else shows the browse list.
 function route() {
   const qp = new URLSearchParams(location.search);
   if (qp.get('set')) history.replaceState(null, '', location.pathname + '#SET:' + encodeURIComponent(qp.get('set').toUpperCase()));
@@ -757,6 +820,7 @@ function route() {
   $('#browse').hidden = false;
   renderBrowse();
 }
+// Search box (typing waits 120 ms), "/" to search, shelves, Show more, and the buttons on item pages.
 function bind() {
   let t;
   $('#q').addEventListener('input', () => {
@@ -799,6 +863,8 @@ function bind() {
 let toastT;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (t.hidden = true), 3000); }
 
+// Load everything: icons list (no wait), then the index, recipes, renames and armour sets together; wiki.json and
+// NPC sell prices arrive later and redraw what's open.
 async function start() {
   bind();
   fetch('../icons/index.json').then(r => r.ok ? r.json() : []).catch(() => []).then(l => { localIcons = new Set(l); });

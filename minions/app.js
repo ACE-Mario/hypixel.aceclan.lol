@@ -1,14 +1,33 @@
+/* Minion Planner (hypixel.aceclan.lol/minions/).
+ *
+ * Two tabs:
+ *  - My minions: your minions with fuel, upgrades, storage and selling picked per row. Each row shows what it makes a
+ *    day (items, coins, skill XP), when its storage is full, a "better upgrades" hint, and what the next tiers cost.
+ *  - Best minions: every minion ranked by coins or XP a day with the same gear.
+ *
+ * Data: data/minions.json (tiers + crafting recipes, scripts/extract_neu.py) and data/minion_calc.json (action times,
+ * drops, tier XII trades and raw-material break-downs, scripts/extract_minion_calc.py). All the maths (speed, fuel,
+ * upgrades, storage fill, value) is in calc.js (window.MinionCalc); this file is the page around it.
+ * Prices: the Bazaar and the NPC sell prices from the public Hypixel API via U.hypixel (Jerry's key relay).
+ * The current mayor (Derpy's TURBO MINIONS!!!, Cole's Prospection) comes from shared/mayor.js.
+ * Saved in localStorage only (no mod sync). The Unique Minions page links here with ?plan=ID&tier=N.
+ */
 'use strict';
 
 const KEY = 'ace-hypixel.minions.v1';
 const $ = s => document.querySelector(s);
 const C = window.MinionCalc;
 
+// Filled once the two data files load (bottom of the file).
 let minions = [], byId = new Map(), names = {}, calc = {}, itemNames = {};
+let trades = {}, rawOf = {};   // tier XII trades (Generator Upgrade Stone recipes) and {id: [[raw id, qty]]} break-downs
+// npc = what an NPC pays, bzSell = Bazaar insta-sell, bzOffer/bzBuy = Bazaar insta-buy (calc.js reads all four).
 const prices = { npc: {}, bzSell: {}, bzOffer: {}, bzBuy: {} };
 let pricesState = 'loading';   // loading | ok | failed
 
 /* ---------- saved state (v1 saves are upgraded in place) ---------- */
+// Old saves stored fuel/storage as list positions and upgrades as lower-case keys; they're turned into item ids below
+// so nobody loses their list. The OLD_* tables must never be reordered.
 let st = U.readLS(KEY, null) || {};
 st.island = st.island || { beacon: 0, scorched: false, postcard: false, crystal: false, other: +st.bonus || 0, afk: false };
 delete st.bonus;
@@ -35,20 +54,25 @@ for (const r of st.rows) {
 }
 const save = () => U.writeLS(KEY, st);
 const ironman = () => st.mode === 'ironman';
+// Where things are sold: Ironman can only sell to NPCs; otherwise the "Sell to" pick (best / npc / bazaar).
 const how = () => ironman() ? 'npc' : st.sell;
 
 /* ---------- formatting ---------- */
+// 1.23B / 4.56M / 12.3k / 999 (coins and XP).
 const coins = n => {
   const a = Math.abs(n), s = n < 0 ? '-' : '';
   return s + (a >= 1e9 ? (a / 1e9).toFixed(2) + 'B' : a >= 1e6 ? (a / 1e6).toFixed(2) + 'M' : a >= 1e4 ? (a / 1e3).toFixed(1) + 'k' : Math.round(a).toLocaleString());
 };
+// Items a day: whole numbers when big, 2 decimals when small (slow minions make 0.3 of something a day).
 const amount = n => n >= 100 ? Math.round(n).toLocaleString() : n >= 1 ? n.toFixed(1) : n >= 0.01 ? n.toFixed(2) : n > 0 ? '<0.01' : '0';
 const nameOf = id => (itemNames[id] || names[id] || [null, U.pretty(id)])[1];
 const ingName = id => {
   const n = itemNames[id] || names[id];
   return n ? U.named(n[0], n[1]) : U.esc(U.pretty(id));
 };
+// Days -> "3d 4h", or Never for a minion that never fills (a hopper sells it all).
 const days = d => d === Infinity ? 'Never' : d * 86400 < 60 ? '<1m' : U.dur(d * 86400);
+// <option>s from [[value, label]], with `sel` picked.
 const opts = (list, sel) => list.map(([v, label]) => `<option value="${U.esc(v)}" ${String(v) === String(sel) ? 'selected' : ''}>${U.esc(label)}</option>`).join('');
 const SKILLS = ['Farming', 'Mining', 'Combat', 'Foraging', 'Fishing'];
 const xpText = xp => Object.entries(xp).filter(([, v]) => v > 0).map(([k, v]) => `${coins(v)} ${k}`).join(' · ') || '—';
@@ -57,15 +81,18 @@ const WHERE = { npc: 'NPC', bazaar: 'Bazaar', hopper: 'hopper' };
 /* ---------- maths for a row ---------- */
 let mayorInfo, mayorState = 'loading';   // shared/mayor.js: who's in office (null = couldn't load)
 const MAYOR_PERKS = ['Prospection', 'TURBO MINIONS!!!'];
+// Which minion mayor perks count: the picked one, or (auto) whoever is in office now.
 function mayorPerks() {
   const mode = st.island.mayor || 'auto';
   if (mode === 'none') return {};
   if (mode === 'prospection') return { prospection: true };
   if (mode === 'turbo') return { turbo: true };
   if (!mayorInfo) return {};
-  return { prospection: mayorInfo.has('Prospection'), turbo: mayorInfo.has('TURBO MINIONS!!!') };
+  return { prospection: mayorInfo.has(MAYOR_PERKS[0]), turbo: mayorInfo.has(MAYOR_PERKS[1]) };
 }
+// The island-wide boosts calc.js needs. Infernos count because each Inferno Minion boosts the others (Inferno fuel).
 function island() { return { ...st.island, ...mayorPerks(), infernos: st.rows.filter(r => r.id === 'INFERNO').reduce((n, r) => n + r.count, 0) }; }
+// Simulate one row: sim = speed, drops, XP, fill time; val = what that's worth a day (null for unknown minions).
 function run(row) {
   const m = calc[row.id];
   if (!m) return null;
@@ -74,6 +101,7 @@ function run(row) {
 }
 
 /* ---------- top controls ---------- */
+// Mode buttons, island boosts, mayor line and which tab is showing.
 function renderTop() {
   $('#modeCoins').classList.toggle('ghost', ironman());
   $('#modeIron').classList.toggle('ghost', !ironman());
@@ -99,18 +127,22 @@ function renderTop() {
 }
 
 /* ---------- my minions ---------- */
+// Dropdown choices for one minion. Fuel shows its boost and how long it lasts (some fuels only work on some minions,
+// and combat minions get a different speed from a few fuels).
 const fuelOpts = mid => C.FUELS.filter(f => !f.only || f.only.includes(mid)).map(f => [f.id,
   f.id ? `${f.name} (${f.mult ? 'x' + f.mult : '+' + ((C.COMBAT_MOB.includes(mid) && f.combatSpeed) || f.speed) + '%'}${isFinite(f.h) ? `, ${f.h < 1 ? f.h * 60 + 'm' : f.h + 'h'}` : ''})` : 'None']);
 const upgOpts = mid => C.UPGRADES.filter(u => C.usable(u, mid)).map(u => [u.id, u.name + (u.speed ? ` (+${u.speed}%)` : '')]);
 const storeOpts = C.STORAGES.map(s => [s.id, s.slots ? `${s.name} (+${s.slots} slots)` : 'None']);
 const shipOpts = C.SHIPPING.map(s => [s.id, s.name]);
 
+// The "makes a day" chips under a minion.
 function outputs(val) {
   if (!val.rows.length) return '<span class="muted">Nothing</span>';
   return val.rows.map(r => `<span class="chip" title="${U.esc(nameOf(r.id))}: ${amount(r.n)} a day at ${coins(r.each)} each (${WHERE[r.where]})">
     ${amount(r.n)} ${ingName(r.id)}${pricesState === 'ok' ? ` <span class="muted">${coins(r.coins)}</span>` : ''}</span>`).join('');
 }
 
+// My minions: a card per row, then the totals strip.
 function renderList() {
   if (!st.rows.length) {
     $('#list').innerHTML = '<p class="empty-note">No minions yet. Search for one above, or pick one from Best minions.</p>';
@@ -124,6 +156,7 @@ function renderList() {
     const { sim, val } = r;
     const best = pricesState === 'ok' ? C.bestUpgrades(row.id, calc[row.id], row, isl, prices, how()) : null;
     const gain = best ? best.v - val.net : 0;
+    // Only suggest other upgrades when they're worth it: more than 1 coin and 1% more a day.
     const showBest = best && gain > Math.max(1, Math.abs(val.net) * 0.01);
     return `<div class="card minion">
       <div class="minion-top">
@@ -175,26 +208,36 @@ function renderList() {
 }
 
 /* ---------- upgrade cost ---------- */
+// Wooden tools and the fishing rod in tier I recipes: NPCs sell them for next to nothing, so they aren't priced.
 const FREE = /^(WOOD_(AXE|HOE|PICKAXE|SPADE|SWORD)|FISHING_ROD)$/;
+// Coins to buy a Map of {id: qty} on the Bazaar, or null in Ironman / without prices.
+// Things the Bazaar doesn't sell are priced from their raw materials (rawOf) if all of those are on the Bazaar,
+// otherwise listed in `missing`.
 function buyCost(sum) {
   if (pricesState !== 'ok' || ironman()) return null;
   let total = 0; const missing = [];
   for (const [id, n] of sum) {
     if (FREE.test(id)) continue;
     if (id === 'SKYBLOCK_COIN') { total += n; continue; }
-    const bz = i => prices.bzSell[i.replace('-', ':')] || prices.bzBuy[i.replace('-', ':')];   // a buy order fills at about the insta-sell price
+    // Bazaar ids use ":" for block variants (INK_SACK:3) where NEU uses "-". A buy order fills at about the
+    // insta-sell price, so that's the price; insta-buy is the fallback when nobody is selling.
+    const bz = i => prices.bzSell[i.replace('-', ':')] || prices.bzBuy[i.replace('-', ':')];
     const parts = rawOf[id];
     const p = bz(id) || (parts && parts.every(([b]) => bz(b)) ? parts.reduce((a, [b, k]) => a + bz(b) * k, 0) : 0);
     if (p) total += p * n; else missing.push(id);
   }
   return { total, missing };
 }
+// What crafting tier t of minion m takes, or null when it has no normal recipe.
+// Tier XII of most minions is a trade (Generator Upgrade Stone + items) that's stored apart in minion_calc.json's
+// tier12; when NEU only lists the stone, the trade's full list is used instead.
 function tierIngredients(m, t) {
   const tt = m.tiers.find(x => x.tier === t);
   if (tt && tt.in.length && !(t === 12 && tt.in.length === 1 && /^GENERATOR_UPGRADE_STONE/.test(tt.in[0][0]) && trades[m.id])) return tt.in;
   return t === 12 && trades[m.id] ? trades[m.id].in : null;
 }
-let trades = {}, rawOf = {};
+// Upgrade cards: everything needed to go from the current tier up to the target (times the row's count),
+// its Bazaar cost and how many days it takes to pay for itself. craft1 = "craft tier I" (from ?plan=ID&tier=1).
 function renderUpgrades() {
   if (!st.rows.length) { $('#upgrades').innerHTML = '<p class="empty-note">Add a minion to see what its upgrades cost.</p>'; return; }
   $('#upgrades').innerHTML = `<div class="cards">${st.rows.map((row, i) => {
@@ -242,6 +285,8 @@ function renderUpgrades() {
 }
 
 /* ---------- best minions ---------- */
+// Best minions tab: every minion at the picked tier (or its max) with the picked fuel, upgrades (or the best two
+// for it when Auto is on) and an XX-Large Storage, sorted by coins or XP a day.
 function renderBest() {
   const R = st.rank;
   $('#rTier').value = R.tier; $('#rFuel').value = R.fuel; $('#rU0').value = R.upg[0]; $('#rU1').value = R.upg[1];
@@ -279,6 +324,7 @@ function renderBest() {
       ${pricesState === 'failed' ? 'Prices could not load, so coins show as ?.' : ''}</p>`;
 }
 
+// Redraw whatever is showing and save. Every change goes through here.
 function render() {
   renderTop();
   if (st.tab === 'mine') { renderList(); renderUpgrades(); } else renderBest();
@@ -286,6 +332,8 @@ function render() {
 }
 
 /* ---------- adding ---------- */
+// A new My minions row. It copies the gear of the last row you added (most people use the same set-up on every
+// minion), dropping upgrades or fuels this minion can't use.
 function newRow(m, tier, extra = {}) {
   const prev = st.rows[st.rows.length - 1];
   const keep = k => C.UPG[k] && C.usable(C.UPG[k], m.id) ? k : '';
@@ -299,6 +347,7 @@ function newRow(m, tier, extra = {}) {
   };
 }
 
+// The "add a minion" search box: up to 25 matches with tier count and action time range.
 function search() {
   const q = $('#search').value.trim().toLowerCase();
   const box = $('#results');
@@ -310,6 +359,7 @@ function search() {
     : '<p class="empty-note">No minion matches that.</p>';
 }
 
+// All the event handlers (one listener per area, reading data-* attributes off the clicked element).
 function bind() {
   $('#modeCoins').addEventListener('click', () => { st.mode = 'coins'; render(); });
   $('#modeIron').addEventListener('click', () => { st.mode = 'ironman'; render(); });
@@ -334,6 +384,7 @@ function bind() {
     $('#search').value = ''; $('#results').hidden = true;
     render();
   });
+  // Any dropdown/box on a minion card: data-k = which field, data-i = which row.
   const onChange = e => {
     const { k, i } = e.target.dataset;
     const r = st.rows[i];
@@ -373,10 +424,11 @@ function bind() {
     st.rows.push(newRow(m, +b.dataset.tier, { upg: b.dataset.u.split(','), fuel: b.dataset.f, storage: 'XXLARGE_ENCHANTED_CHEST',
       infusion: !!st.rank.infusion, freewill: !!st.rank.freewill }));
     st.tab = 'mine'; render();
-    U.toast ? U.toast(`Added ${m.name}`) : null;
+    if (U.toast) U.toast(`Added ${m.name}`);
   });
 }
 
+// The Best minions dropdowns (only general fuels and upgrades: the per-minion ones would rank unfairly).
 function fillBestControls() {
   $('#rTier').innerHTML = opts([[0, 'Max']].concat([...Array(12)].map((_, i) => [i + 1, U.roman(i + 1)])), st.rank.tier);
   $('#rFuel').innerHTML = opts(C.FUELS.filter(f => !f.only).map(f => [f.id, f.id ? `${f.name} (${f.mult ? 'x' + f.mult : '+' + f.speed + '%'})` : 'None']), st.rank.fuel);
@@ -401,6 +453,7 @@ function planFromUrl() {
   return true;
 }
 
+// Bazaar + NPC prices. Either one failing still leaves the other usable; only both failing shows "?".
 async function loadPrices() {
   const bz = U.hypixel('/v2/skyblock/bazaar').then(j => {
     for (const [id, p] of Object.entries(j.products || {})) {
@@ -427,6 +480,7 @@ async function guessMode() {
   } catch { /* not logged in / offline */ }
 }
 
+// Start: load both data files, drop saved rows for minions that no longer exist, draw, then fetch prices and the mayor.
 Promise.all([fetch('../data/minions.json').then(r => r.json()), fetch('../data/minion_calc.json').then(r => r.json())]).then(([d, c]) => {
   minions = d.minions; names = d.names; calc = c.minions; trades = c.tier12 || {}; rawOf = c.raw || {}; itemNames = c.names || {};
   byId = new Map(minions.map(m => [m.id, m]));

@@ -1,5 +1,10 @@
 'use strict';
-/* Shared helpers for the ACE Hypixel tools. */
+/* Shared helpers for the ACE Hypixel tools, loaded by every page as shared/sb.js?v=<date> (bump the date on every
+   page when this changes, so browsers don't keep the old copy).
+   - SB: the SkyBlock calendar (dates, clock) for the event timers and anything time-based.
+   - U: formatting, Minecraft colours / lore symbols, localStorage helpers, the login (Minecraft name + profile kept
+     in this browser), Hypixel API calls through Jerry's key relay (no key is ever in the browser), the logged-in
+     profile / garden / museum with a short cache, the "From your profile" bar, wardrobe + NBT inventory reading. */
 
 const SB = (() => {
   // SkyBlock calendar: Year 1, Early Spring 1st began at this unix time.
@@ -28,8 +33,11 @@ const SB = (() => {
     return EPOCH + (year - 1) * YEAR + month * MONTH + (day - 1) * DAY + hour / 24 * DAY;
   }
 
+  // 1st 2nd 3rd 4th ... 11th 12th 13th ... 21st. The (n % 100 >> 3 ^ 1) part is 0 for 8-15 (so 11-13 get "th"),
+  // otherwise the last digit picks st/nd/rd.
   const ordinal = n => n + ([, 'st', 'nd', 'rd'][(n % 100 >> 3 ^ 1) && n % 10] || 'th');
   const fmtDate = d => `${d.monthName} ${ordinal(d.day)}`;
+  // The in-game clock moves in 10-minute steps, so show it the same way ("6:40am").
   function fmtClock(d) {
     const h = d.hour % 12 || 12;
     return `${h}:${String(d.minute - d.minute % 10).padStart(2, '0')}${d.hour < 12 ? 'am' : 'pm'}`;
@@ -41,6 +49,7 @@ const SB = (() => {
 const U = (() => {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const num = n => (+n).toLocaleString(undefined, { maximumFractionDigits: 1 });
+  // Minecraft colour codes (§0-§f) -> CSS, tuned a little for the dark page background.
   const MC = { 0: '#8a8a8a', 1: '#6b6bff', 2: '#3cc13c', 3: '#3cc1c1', 4: '#d94040', 5: '#c04ad0', 6: '#ffaa00', 7: '#aaaaaa',
     8: '#8a8a8a', 9: '#6f6fff', a: '#55ff55', b: '#55ffff', c: '#ff5555', d: '#ff55ff', e: '#ffff55', f: '#ffffff' };
 
@@ -80,6 +89,7 @@ const U = (() => {
      normal font has. Swap them for the classic SkyBlock symbols (❤ Health, ❈ Defense, ❁ Strength...); unknown ones go. */
   const PUA = {'\ue001':'⚔','\ue002':'๑','\ue003':'✎','\ue004':'✎','\ue005':'Ⓟ','\ue006':'❄','\ue007':'☠','\ue008':'❈','\ue009':'⚓','\ue00a':'☠','\ue00b':'⫽','\ue00c':'☂','\ue00d':'❁','\ue00e':'⛽','\ue00f':'▚','\ue010':'❤','\ue011':'❣','\ue012':'♨','\ue013':'✜','\ue014':'☄','\ue015':'⸕','\ue016':'▚','\ue017':'⇶','\ue018':'ൠ','\ue019':'ൠ','\ue01a':'✯','\ue01b':'❍','\ue01c':'✧','\ue01d':'⚶','\ue01e':'❁','\ue01f':'❤','\ue020':'ф','\ue021':'α','\ue022':'✦','\ue023':'∮','\ue024':'Ⓢ','\ue025':'⛃','\ue027':'❂','\ue028':'♨','\ue02a':'♔','\ue02b':'✿','\ue02c':'☣','\ue02d':'ᛷ','\ue02e':'⸙','\ue02f':'♦','\ue050':'❁','\ue051':'☘','\ue053':'☘','\ue054':'☘','\ue05b':'☘','\ue067':'⏣','\ue068':'⚚','\ue070':'✈','\ue071':'☮','\ue072':'⚓','\ue073':'♃','\ue074':'Ж','\ue075':'⚙','\ue076':'⚂','\ue077':'⌛','\ue078':'⊙','\ue079':'☃','\ue07a':'❄','\ue07b':'✰','\ue07c':'♨','\ue07d':'♆','\ue07e':'✿','\ue07f':'ൠ','\ue080':'⛨','\ue081':'☠','\ue082':'☽','\ue083':'⛏','\ue084':'༕','\ue085':'☠','\ue086':'⸙','\ue087':'☺','\ue088':'☁'};
   const sym = s => String(s || '').replace(/[\ue000-\uf8ff]/g, c => PUA[c] || '');
+  // § codes: 0-9a-f set a colour (and end bold), l = bold, r = reset; k/m/n/o are ignored.
   function mcText(s) {
     let color = MC[7], bold = false, out = '';
     const parts = sym(s).replace(/Â/g, '').split(/§([0-9a-fk-or])/i);
@@ -93,8 +103,10 @@ const U = (() => {
     }
     return out;
   }
+  // Text without § codes (and with the lore symbols swapped in).
   const plain = s => sym(s).replace(/Â/g, '').replace(/§./g, '');
 
+  // localStorage as JSON; a broken value or blocked storage gives the fallback instead of throwing.
   function readLS(key, fb) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fb; } catch { return fb; } }
   function writeLS(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch { /* storage unavailable */ } }
 
@@ -114,6 +126,7 @@ const U = (() => {
   const RELAY = 'https://jerry.aceclan.lol/mc/hypixel';
   const fail = (j, status) => Object.assign(new Error(j.cause || 'HTTP ' + status), { status });
 
+  // Straight to api.hypixel.net (public endpoints only).
   async function direct(path, key) {
     const r = await fetch('https://api.hypixel.net' + path, { headers: key ? { 'API-Key': key } : {} });
     const j = await r.json().catch(() => ({}));
@@ -126,6 +139,7 @@ const U = (() => {
     if (key !== undefined || PUBLIC.test(path)) return direct(path, key || '');
     let r = null;
     try { r = await fetch(RELAY + path, { cache: 'no-store' }); } catch { /* PC or tunnel down */ }
+    // 502 / 504 / 530 come from Cloudflare when the PC or its tunnel is down: that's "offline", not an API error.
     if (r && r.status !== 502 && r.status !== 504 && r.status !== 530) {
       const j = await r.json().catch(() => ({}));
       // The relay answers 503 + key "expired" when the PC's key has run out: same message as an expired key here.
@@ -137,6 +151,7 @@ const U = (() => {
   }
 
   /* ---------- login (Minecraft name + SkyBlock profile, saved in this browser) ---------- */
+  // LOGIN = {name, uuid, profileId, cuteName, mode}; SKIP = "don't send me to the login page" (also used by tests).
   const LOGIN = 'ace-hypixel.login.v1', SKIP = 'ace-hypixel.skiplogin';
   const login = () => readLS(LOGIN, null);
   function setLogin(v) {
@@ -173,6 +188,8 @@ const U = (() => {
 
   /* ---------- the logged-in profile's data (cached for a few minutes per tab) ---------- */
   const CACHE_TTL = 5 * 60e3, memo = {}, inFlight = {};
+  // One API answer, kept 5 minutes in memory and sessionStorage (so moving between tool pages doesn't ask again).
+  // force = Refresh: always ask.
   async function cachedApi(key, path, force) {
     if (!force) {
       if (memo[key] && Date.now() - memo[key].t < CACHE_TTL) return memo[key];
@@ -212,6 +229,7 @@ const U = (() => {
     const c = await cachedApi('ace-hypixel.m.' + l.profileId, '/v2/skyblock/museum?profile=' + encodeURIComponent(l.profileId), force);
     return { at: c.t, museum: (c.j.members || {})[l.uuid] || {}, login: l };
   }
+  // A friendly message for a failed profile load.
   const apiError = e => e.status === 403 ? "The clan's Hypixel API key has expired, so profile data can't load right now. It's been reported, so it should be back soon."
     : e.status === 429 ? 'Too many requests to Hypixel right now. Try Refresh in a minute.' : (e.message || 'Could not load profile data.');
 
@@ -267,7 +285,8 @@ const U = (() => {
       if (set && typeof set === 'object') out.push(...Object.values(set).filter(x => x && x.data));
     return out;
   }
-  /** Decode a gzip+base64 NBT inventory from the API into [{ id, count, name, lore, ea (ExtraAttributes) }]. */
+  /** Decode a gzip+base64 NBT inventory from the API into [{ id, count, name, lore, ea (ExtraAttributes), slot }].
+      The array also carries .slots: how many slots the container has, empty ones included. */
   async function nbtItems(b64) {
     if (!b64 || typeof DecompressionStream === 'undefined') return [];
     const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
@@ -292,13 +311,15 @@ const U = (() => {
       }
       throw new Error('Unreadable item data');
     }
+    // NBT: each tag is a type byte, a name (u16 length + UTF-8) and its value. Numbers we never need (longs, arrays)
+    // are skipped over rather than read. The root is a compound whose "i" list holds one compound per slot.
     const rt = dv.getInt8(o++); str();
     const root = tag(rt);
     const out = [];
     out.slots = (root.i || []).length;   // every slot, empty ones too (the Sack of Sacks: your unlocked slots)
-    for (const it of root.i || []) {
+    (root.i || []).forEach((it, slot) => {
       const ea = it && it.tag && it.tag.ExtraAttributes;
-      if (!ea || !ea.id) continue;
+      if (!ea || !ea.id) return;   // an empty slot (or a menu filler without a SkyBlock id)
       let id = ea.id;
       // Enchanted books are stored per enchant in recipe data (e.g. SHARPNESS;5)
       if (id === 'ENCHANTED_BOOK' && ea.enchantments) {
@@ -306,8 +327,9 @@ const U = (() => {
         if (e.length === 1) id = e[0][0].toUpperCase() + ';' + e[0][1];
       }
       const d = it.tag.display || {};
-      out.push({ id, count: it.Count || 1, name: d.Name, lore: d.Lore || [], ea });
-    }
+      // slot = where it sits in the container, so pages like Storage can draw the grid the way the game does
+      out.push({ id, count: it.Count || 1, name: d.Name, lore: d.Lore || [], ea, slot });
+    });
     return out;
   }
 

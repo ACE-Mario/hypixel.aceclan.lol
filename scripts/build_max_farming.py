@@ -7,17 +7,26 @@ Garden Chips, Account & Profile Upgrades. Item ids and simple shop/craft costs c
 data/recipes.json so they stay in step with the Codex.
 
 Run:  python3 scripts/build_max_farming.py   (then python3 scripts/check_max.py data/max/farming.json)
-Format: /mnt/project-files/hypixel/max-stat-spec.md
+Format: /mnt/project-files/hypixel/max-stat-spec.md (short version: data/max/README.md)
+
+How it fits together: the file this writes is read by the Max a Stat page (max/, shared/max_engine.js) and by the
+mod's Java copy of that engine. Each "step" is one upgrade: what it is, how much stat it gives, how to tell from the
+profile API whether the player already has it (`have` / `levels.now`), what it costs and how to get it on Ironman.
+data_watch.py doesn't re-run this (it's a hand-made file, listed in HAND_FILES): when the wiki changes, edit the
+numbers here, run it, run check_max.py, and commit both. Never hand-edit farming.json itself, or the next run of
+this script quietly undoes it.
 """
 import json
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RECIPES = json.load(open(os.path.join(ROOT, 'data', 'recipes.json')))['items']
-W = 'https://hypixelskyblock.minecraft.wiki/w/'
+with open(os.path.join(ROOT, 'data', 'recipes.json'), encoding='utf-8') as _f:
+    RECIPES = json.load(_f)['items']  # {item id: [recipe, ...]} (schema: scripts/extract_recipes.py)
+W = 'https://hypixelskyblock.minecraft.wiki/w/'  # step() adds this in front of a bare page name
 
 # ---------------------------------------------------------------- helpers
 
+# Recipe inputs that are currencies, not items: which field of a step's cost they go in.
 CURRENCY = {'SKYBLOCK_COPPER': 'copper', 'SKYBLOCK_COIN': 'coins', 'SKYBLOCK_BIT': 'bits',
             'SKYBLOCK_PELT': 'pelts', 'SKYBLOCK_MOTE': 'motes', 'SKYBLOCK_GEM': 'gems',
             'SKYBLOCK_NORTH_STAR': 'north_stars'}
@@ -26,6 +35,7 @@ NOTE_ONLY = {'SKYBLOCK_PEST', 'SKYBLOCK_GOLD_MEDAL', 'SKYBLOCK_SILVER_MEDAL', 'S
 
 
 def add(c, k, n):
+    """c[k] += n, starting from 0."""
     c[k] = c.get(k, 0) + n
 
 
@@ -53,6 +63,7 @@ def recipe_cost(item, skip=()):
 
 
 def costs(items, skip=()):
+    """recipe_cost() of several items (e.g. the four armour pieces) added together."""
     total = {}
     for i in items:
         for k, v in recipe_cost(i, skip).items():
@@ -65,6 +76,9 @@ def costs(items, skip=()):
 
 
 def step(id, name, kind, phase, gain, ironman, wiki, **kw):
+    """One step dict with its keys in the same order as the README, so farming.json diffs stay readable.
+    Extra keyword arguments are the optional keys (icon, items, slot, gain_text, levels, only, req, have, cost,
+    source, note); an unknown one fails the assert instead of being dropped."""
     s = {'id': id, 'name': name, 'kind': kind, 'phase': phase}
     for k in ('icon', 'items', 'slot'):
         if k in kw:
@@ -83,6 +97,8 @@ def step(id, name, kind, phase, gain, ironman, wiki, **kw):
 
 
 def own(*ids, min=None):
+    """Condition: owns any of these items (anywhere the API shows: inventory, wardrobe, storage...).
+    min = how many of them, e.g. min=4 for a full armour set."""
     c = {'item': list(ids)}
     if min:
         c['min'] = min
@@ -90,17 +106,22 @@ def own(*ids, min=None):
 
 
 def manual(text):
+    """Condition the API can't see: the page shows a tick box with this text."""
     return {'manual': text}
 
 
 def skill(n):
+    """Condition: Farming level n or higher."""
     return {'skill': 'FARMING', 'min': n}
 
 
-ARMOR = lambda p: [p + '_HELMET', p + '_CHESTPLATE', p + '_LEGGINGS', p + '_BOOTS']
-PIECES = lambda p: [p + '_HELMET', p + '_CHESTPLATE', p + '_LEGGINGS', p + '_BOOTS']
+def ARMOR(p):
+    """The four armour piece ids of a set, e.g. ARMOR('MELON') -> MELON_HELMET ... MELON_BOOTS."""
+    return [p + '_HELMET', p + '_CHESTPLATE', p + '_LEGGINGS', p + '_BOOTS']
 
-# The four Garden armor families (each set is crafted from the one before it)
+
+# The Garden armour line (each set is crafted from the one before it).
+# key: (item id prefix, name, Farming Fortune of the full set, Bonus Pest Chance of the full set)
 SETS = {
     'farmhand': ('FARM_SUIT', 'Farmhand Armor', 20, 0),
     'haymaker': ('FARM_ARMOR', 'Haymaker Armor', 40, 0),
@@ -146,10 +167,13 @@ FERMENTO_CROPS = [c for c in CROP_IDS if c not in ('wild_rose', 'sunflower', 'mo
 PESTS = ['pests']
 CROPS_ONLY = CROP_IDS  # steps that are crop fortune (never pests)
 
-SHARD_TOTAL = {'COMMON': 96, 'UNCOMMON': 64, 'RARE': 48, 'EPIC': 32, 'LEGENDARY': 24}  # data/shards.json levelling
+# How many shards of each rarity take an attribute to level X (data/shards.json levelling).
+SHARD_TOTAL = {'COMMON': 96, 'UNCOMMON': 64, 'RARE': 48, 'EPIC': 32, 'LEGENDARY': 24}
 
 
 def shard_step(id, name, shard_item, attr_key, rarity, gain, phase, ironman, note=None, only=None, gain_text=None):
+    """An attribute shard levelled to X. Done when member.attributes.stacks.<attr_key> holds enough shards;
+    attr_key is the lower-case Codex id, not the ability name (check_max.py warns when it isn't)."""
     kw = {}
     if note:
         kw['note'] = note
@@ -169,6 +193,8 @@ SHARD_IRONMAN = 'Hunt the shard yourself (Hunting skill: nets, traps and Fusion 
 
 
 def farming_fortune():
+    """Farming Fortune steps, roughly in the order a player gets them. `only` limits a step to some crops
+    (the stat's variants: one per crop + pests)."""
     S = []
     # ----- Early
     S.append(step('farming_levels', 'Farming levels 1-50', 'level', 'Early', 200,
@@ -619,12 +645,14 @@ def farming_fortune():
 
 
 def RECIPE_NAME(i):
+    """Rough display name from an item id (EXPIRED_PUMPKIN -> Expired Pumpkin) for the manual tick box texts."""
     return i.replace('_', ' ').title()
 
 
 # ---------------------------------------------------------------- Farming Wisdom
 
 def farming_wisdom():
+    """Farming Wisdom (+1% Farming XP each) steps."""
     S = []
     S.append(step('xp_boost_potion', 'Farming XP Boost III potion', 'consumable', 'Early', 20,
                   'Brew it yourself (Enchanted Wheat base + Alchemy).', 'Farming_XP_Boost_Potion',
@@ -648,7 +676,7 @@ def farming_wisdom():
                   'Agarimoo_Artifact', items=['AGARIMOO_ARTIFACT'], have=own('AGARIMOO_ARTIFACT'), source='other'))
     S.append(step('booster_cookie', 'Booster Cookie', 'consumable', 'Mid', 25,
                   'On Ironman: from the Community Shop with gems, or as a reward; see the wiki.', 'Booster_Cookie',
-                  items=['BOOSTER_COOKIE'], have={'path': 'profile.cookie_active'}, source='other',
+                  items=['BOOSTER_COOKIE'], have={'path': 'member.profile.cookie_buff_active'}, source='other',
                   note='Booster Cookie status isn\'t in the profile API; tick it if active.'))
     S.append(step('blessed_reforge', 'Blessed reforge on your tool', 'reforge', 'Mid', 5,
                   'Blessed Fruit from the Smithmonger (16 Trade Tokens), needs Mining 25 to apply.', 'Blessed_Fruit',
@@ -707,6 +735,7 @@ def farming_wisdom():
 # ---------------------------------------------------------------- Bonus Pest Chance
 
 def bonus_pest_chance():
+    """Bonus Pest Chance steps (more Pests at once on the Garden)."""
     S = []
     S.append(step('pesthunter_badge', 'Pesthunter Badge', 'accessory', 'Early', 20,
                   'Pesthunter Phillip for 25 Pests.', 'Pesthunter_Badge', items=['PESTHUNTER_BADGE'], slot='acc:pesthunter',
@@ -781,6 +810,7 @@ def bonus_pest_chance():
 
 
 def build():
+    """The whole farming.json: three stats, Farming Fortune with one variant per crop plus Pests."""
     variants = [{'id': c[0], 'name': c[1], 'icon': c[2]} for c in CROPS]
     variants.append({'id': 'pests', 'name': 'Pests', 'icon': 'PEST_TRAP'})
     data = {
@@ -797,7 +827,7 @@ def build():
             ['Wiki: Anita', W + 'Anita'],
         ],
         'stats': [
-            {'id': 'farming_fortune', 'name': 'Farming Fortune', 'aliases': ['ff', 'fortune', 'crop_fortune', 'farming'],
+            {'id': 'farming_fortune', 'name': 'Farming Fortune', 'aliases': ['ff', 'crop_fortune', 'farming'],
              'symbol': '☘', 'colour': '6',
              'about': 'Each 100 is one extra drop per crop or Pest broken. Crop Fortune adds for one crop only.',
              'variants': variants, 'steps': farming_fortune()},
@@ -809,6 +839,7 @@ def build():
              'steps': bonus_pest_chance()},
         ],
     }
+    # Tidy up: step ids must be unique per stat, and empty only / cost keys are left out of the file.
     for st in data['stats']:
         ids = [s['id'] for s in st['steps']]
         assert len(ids) == len(set(ids)), [i for i in ids if ids.count(i) > 1]
@@ -824,7 +855,7 @@ if __name__ == '__main__':
     out = os.path.join(ROOT, 'data', 'max', 'farming.json')
     os.makedirs(os.path.dirname(out), exist_ok=True)
     d = build()
-    with open(out, 'w') as f:
+    with open(out, 'w', encoding='utf-8') as f:  # utf-8: the stat symbols (☘ ☯) aren't in Windows' default codepage
         json.dump(d, f, indent=1, ensure_ascii=False)
         f.write('\n')
     print(out, sum(len(s['steps']) for s in d['stats']), 'steps', os.path.getsize(out) // 1024, 'KB')

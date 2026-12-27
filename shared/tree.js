@@ -1,10 +1,16 @@
 /* Skill tree planner shared by the Heart of the Mountain and Heart of the Forest pages.
    Tree data (positions, max levels, costs, stats) comes from data/hotm.json / data/hotf.json,
-   built by scripts/extract_trees.py from the NotEnoughUpdates repo. */
+   built by scripts/extract_trees.py from the NotEnoughUpdates repo. Costs and perk stats are NEU's own formulas
+   (small lisp-style expressions), worked out by the evaluator below, so a wiki/NEU change needs no code here.
+   Tree.page(cfg) builds the whole planner (grid, perk details, totals, to-do list, presets, saved plans, profile);
+   hotm/app.js and hotf/app.js only pass their settings, presets and extra panels (gear.js). The mod's HotM screen uses
+   the same numbering (see potm below), and hotm/app.js syncs the plan with it. Pages load tree.js?v=<date>. */
 'use strict';
 
 const Tree = (() => {
   /* ---------- a tiny evaluator for NEU's lisp-style expressions ---------- */
+  // e.g. (floor (pow (+ level 1) 3)): a list is (function args...), :name is a plain word, anything else a number
+  // or a variable from env (level, maxLevel, potm, hotm).
   function tokenize(src) {
     const out = [];
     const re = /\s*(\(|\)|"[^"]*"|[^\s()]+)/g;
@@ -12,6 +18,7 @@ const Tree = (() => {
     while ((m = re.exec(src))) out.push(m[1]);
     return out;
   }
+  // Tokens -> nested arrays (lists), numbers, {str} and {sym} nodes.
   function parse(tokens) {
     const t = tokens.shift();
     if (t === '(') {
@@ -24,7 +31,7 @@ const Tree = (() => {
     const n = Number(t);
     return Number.isNaN(n) ? { sym: t } : n;
   }
-  const cache = new Map();
+  const cache = new Map();   // expression text -> parsed tree (the same few formulas run thousands of times)
   function compile(src) {
     if (!cache.has(src)) cache.set(src, src ? parse(tokenize(src)) : null);
     return cache.get(src);
@@ -40,6 +47,7 @@ const Tree = (() => {
     'round-decimals': (n, p) => Math.round(n * 10 ** p) / 10 ** p,
     'list.new': (...a) => a, 'list.at': (l, i) => l[i],
   };
+  // Evaluate a parsed node. "if" is lazy (only the taken branch runs); an unknown function gives undefined.
   function ev(node, env) {
     if (typeof node === 'number' || node === null || node === undefined) return node;
     if (node.str !== undefined) return node.str;
@@ -52,6 +60,9 @@ const Tree = (() => {
   const run = (src, env) => (src === '' || src === undefined ? undefined : ev(compile(String(src)), env));
 
   /* ---------- tree maths ---------- */
+  // The tree and its rules from one data file. Perks sit on a grid (x = column 0-6, tier = row, 1 at the bottom);
+  // a perk counts only if it's connected, through levelled neighbours, to the tier 1 perk (root). The core perk
+  // (Heart of the Mountain / Forest's centre) uses no token and is never refunded by a reset.
   function makeTree(data) {
     const perks = data.perks;
     const ids = Object.keys(perks);
@@ -82,16 +93,19 @@ const Tree = (() => {
       }
       return into;
     }
+    // Tree tier from its XP (data.xp = XP needed for each tier).
     function tierFromXp(xp) {
       let t = 1;
       data.xp.forEach((need, i) => { if (xp >= need) t = i + 1; });
       return t;
     }
+    // Tokens you have: per-tier tokens up to your tier, plus the ones the core's levels give.
     function tokensAt(tier, coreLv) {
       let n = data.tokens.slice(0, tier).reduce((a, b) => a + b, 0);
       for (const [lv, k] of Object.entries(data.coreTokens)) if (coreLv >= +lv) n += k;
       return n;
     }
+    // Every levelled perk but the core takes one token.
     const tokensUsed = levels => ids.filter(id => !perks[id].core && levels[id] > 0).length;
 
     /** Perks that are levelled but not connected back to the first perk. */
@@ -138,6 +152,8 @@ const Tree = (() => {
   /* ---------- page ---------- */
   const PUA = /[-]/g;
 
+  // A perk's tooltip at level lv: its stat formulas worked out, {stat}-style placeholders filled in, and lines that
+  // only show under a condition (onlyIf) left out when it's false.
   function loreHTML(t, id, lv, s) {
     const p = t.perks[id];
     const e = t.env(lv, s);
@@ -167,6 +183,8 @@ const Tree = (() => {
     const P = t.data.powders;
     const rows = t.data.rows;
     const blank = () => Object.fromEntries(ids.map(id => [id, 0]));
+    // Saved state: tier, plan + cur (levels per perk: planned / in game now), ability + curAbility, have (powder you
+    // own), sel (perk shown in the detail box), xp (from the profile), rate (powder per hour), saved (named plans).
     let s = U.readLS(cfg.storeKey, null) || {};
     s = {
       tier: s.tier || rows, plan: { ...blank(), ...(s.plan || {}) }, cur: { ...blank(), ...(s.cur || {}) },
@@ -178,6 +196,7 @@ const Tree = (() => {
     const costLine = c => Object.keys(P).filter(k => c[k]).map(k => `${U.num(c[k])} ${pname(k)}`).join(' + ') || 'Free';
     const abilities = ids.filter(id => perks[id].ability);
 
+    // Powder for the plan (plan), on top of your tree now (up), and what lowering perks frees up (refund).
     function totals() {
       const plan = {}, up = {}, refund = {};
       for (const id of ids) {
@@ -217,6 +236,7 @@ const Tree = (() => {
       return `${lines.map(l => U.mcText(l)).join('<br>')}<br>${lore}${cost}${warn}`;
     }
 
+    // The in-game style grid, top tier first, each row starting with its tier marker.
     function renderGrid() {
       const loose = t.disconnected(s.plan);
       const cells = [];
@@ -261,6 +281,7 @@ const Tree = (() => {
     $('#grid').addEventListener('mouseleave', () => { tip.hidden = true; });
     Tree.tip = { el: tip, place: placeTip };
 
+    // The box for the picked perk: level buttons, lore at the planned (and current) level, and costs.
     function renderDetail() {
       const id = s.sel, p = perks[id];
       if (!p) { $('#detail').innerHTML = ''; return; }
@@ -314,6 +335,7 @@ const Tree = (() => {
       });
     }
 
+    // Token and powder cards, warnings, and the "powder you own / per hour" boxes.
     function renderStats() {
       const tot = totals();
       const coreLv = t.coreId ? s.plan[t.coreId] : 0;
@@ -356,6 +378,7 @@ const Tree = (() => {
         + `<span class="ht-break"></span>${rateRow}`;
     }
 
+    // The to-do list: what to level, tier by tier, and whether a reset comes first.
     function renderList() {
       const changed = ids.filter(id => s.plan[id] !== s.cur[id]);
       if (!changed.length) { $('#todo').innerHTML = '<p class="empty-note">Your plan matches your tree. Pick a build above or click a perk to change it.</p>'; return; }
@@ -387,6 +410,7 @@ const Tree = (() => {
         ${s.ability && s.ability !== s.curAbility ? `<p class="hint">Then select <b>${U.esc(perks[s.ability].name)}</b> as your ability.</p>` : ''}`;
     }
 
+    // Build cards (from cfg.presets) with Plan / Only what my tier allows / Best I can do.
     function renderPresets() {
       $('#presets').innerHTML = cfg.presets.map(p => `<div class="card ht-preset">
         <h3>${U.esc(p.name)}</h3><p>${U.esc(p.desc)}</p>
@@ -406,6 +430,7 @@ const Tree = (() => {
       levelCost: (id, lv) => { const c = t.step(id, lv - 1, s); return c ? c[1] : 0; },
       pname,
     };
+    // Redraw everything and save.
     function render() {
       $('#tier').value = s.tier;
       renderGrid(); renderDetail(); renderStats(); renderList();
@@ -413,6 +438,7 @@ const Tree = (() => {
       if (cfg.onRender) cfg.onRender(api);
     }
 
+    // Plan a build. tierOnly: drop the build's last perks until the tokens at your tier are enough.
     function applyPreset(p, tierOnly) {
       // Perks are listed in priority order, so when they don't all fit the last ones are dropped.
       let want = Object.entries(p.levels).filter(([id]) => perks[id] && (!tierOnly || perks[id].tier <= s.tier));
@@ -439,6 +465,7 @@ const Tree = (() => {
       ($(cfg.presetScroll || '#grid') || $('#grid')).scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
+    // Set a perk's planned level (clamped), keeping the selected ability sensible.
     function setLevel(id, v) {
       const p = perks[id];
       // A reset never refunds the core (or the powder in it), so it can't go below the level you have.
@@ -537,6 +564,8 @@ const Tree = (() => {
     renderPresets();
     render();
 
+    // Called by the profile bar: your perks (skill_tree.nodes), tree XP, selected ability and powder. The plan is
+    // reset to your tree only when the tree changed in game (or on Refresh), so a plan you're working on stays.
     async function applyProfile(d, fresh) {
       const m = d.member, st = m.skill_tree || {};
       const nodes = (st.nodes || {})[cfg.node] || {};

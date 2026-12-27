@@ -66,7 +66,7 @@ if os.name == 'nt':
     subprocess.Popen.__init__ = _hidden_popen_init
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-UA ={'User-Agent': 'ace-hypixel-data-watch/1.0'}
+UA = {'User-Agent': 'ace-hypixel-data-watch/1.0'}
 WIKI_API = 'https://hypixelskyblock.minecraft.wiki/api.php'
 HYPIXEL_ITEMS = 'https://api.hypixel.net/v2/resources/skyblock/items'
 # Builders open data files with a plain open(): on Windows that means cp1252, which breaks on the UTF-8 data.
@@ -74,7 +74,9 @@ HYPIXEL_ITEMS = 'https://api.hypixel.net/v2/resources/skyblock/items'
 
 
 def child_env():
+    """Environment for the builder scripts: UTF-8 on stdout too, so a print of an item name can't crash a step."""
     return dict(os.environ, PYTHONIOENCODING='utf-8')
+
 
 DEFAULTS = {
     'repo_url': 'https://github.com/ACE-Mario/hypixel.aceclan.lol.git',
@@ -85,9 +87,9 @@ DEFAULTS = {
     'report_url': 'http://127.0.0.1:5000/errors/report',   # Jerry's Errors tab ('' = off)
     'git_name': 'ACE data watch',
     'git_email': 'data-watch@aceclan.lol',
-    'step_timeout': 1500,
+    'step_timeout': 1500,           # seconds one builder may take (fetch_icons on a fresh clone is the slow one)
 }
-SHRINK = 0.8
+SHRINK = 0.8   # a data file that comes out smaller than 80% of before is treated as a broken build, not an update
 
 # name -> how to fingerprint it. git sources: fingerprint = HEAD, or the tree hashes of `paths` when given (so a
 # commit elsewhere in a big repo doesn't count).
@@ -175,15 +177,18 @@ STEPS = [
     {'id': 'icons', 'srcs': ['neu', 'hypixel_items'], 'net': 'hypixel_items', 'script': 'fetch_icons.py',
      'args': ['{neu_zip}'], 'out': ['icons'], 'optional': True},
 ]
+# Every Node test in scripts/: they read the data files this job rebuilds, so a bad build fails one of them.
 NODE_TESTS = ['scripts/test_max_engine.js', 'scripts/test_mp_engine.js', 'scripts/test_shard_solver.js',
               'scripts/test_bingo_engine.js', 'scripts/test_armor_sets.js', 'scripts/test_sacks_engine.js',
-              'scripts/test_pet_engine.js']
+              'scripts/test_pet_engine.js', 'scripts/test_shops.js', 'scripts/test_chest_engine.js']
 RENAMES_FILE = 'data/renames.json'
 STATUS_FILE = 'data/auto_update.json'
 
 
 # ---------------------------------------------------------------- small helpers
 class Log:
+    """log(...) prints a timestamped line (unless quiet) and adds it to the log file."""
+
     def __init__(self, path=None, quiet=False):
         self.path, self.quiet = path, quiet
 
@@ -212,6 +217,7 @@ def read_json(path, default=None):
 
 
 def write_json(path, data, compact=False):
+    """Write through a .tmp file and rename, so a crash mid-write never leaves half a JSON file behind."""
     tmp = path + '.tmp'
     with open(tmp, 'w', encoding='utf-8', newline='\n') as f:
         if compact:
@@ -228,6 +234,7 @@ def http_json(url, timeout=60):
 
 
 def git(cwd, *args, check=True, timeout=600):
+    """Run git in cwd and return its output; check=True raises with git's own message when it fails."""
     r = subprocess.run(['git', *args], cwd=cwd, capture_output=True, text=True, encoding='utf-8', errors='replace',
                        timeout=timeout)
     if check and r.returncode:
@@ -253,6 +260,7 @@ def sync_git(work, name, spec, log):
     git(folder, 'fetch', '-q', '--depth', '1', 'origin', spec['ref'], timeout=1800)
     git(folder, 'reset', '-q', '--hard', 'FETCH_HEAD')
     head = git(folder, 'rev-parse', 'HEAD')
+    # HEAD:<path> is the tree/blob hash of just that path: it only changes when something under it changes.
     if spec.get('paths'):
         fp = ','.join(git(folder, 'rev-parse', 'HEAD:' + p, check=False) or 'missing' for p in spec['paths'])
     else:
@@ -269,6 +277,7 @@ def wiki_revisions(pages):
         q = urllib.parse.urlencode({'action': 'query', 'prop': 'info', 'redirects': 1, 'format': 'json',
                                     'titles': '|'.join(part)})
         d = http_json(WIKI_API + '?' + q)['query']
+        # The answer uses the wiki's own spelling of each title (normalised, after redirects): map it back to ours.
         back = {}
         for n in d.get('normalized', []):
             back[n['to']] = n['from']
@@ -327,6 +336,7 @@ def detect_renames(old, new):
                 continue
             if (name_sim == 1.0 and (same_base or id_sim >= 0.6)) or (name_sim >= 0.8 and id_sim >= 0.75):
                 pairs.append((name_sim + id_sim + (0.5 if same_base else 0), g, a))
+    # Greedy: best-scoring pairs first, each old and each new id used at most once.
     renames, used = {}, set()
     for _, g, a in sorted(pairs, reverse=True):
         if g in renames or a in used:
@@ -410,6 +420,7 @@ def apply_renames(repo, id_map, name_changes, log):
                 continue
             nd, c = walk_replace(d, id_map)
             if c:
+                # keep each file's own style: wiki.json may be one long line, the max files are indented
                 compact = rel.endswith('wiki.json') and '\n' not in open(p, encoding='utf-8').read().strip()
                 write_json(p, nd, compact=compact)
                 done[rel] = c
@@ -420,6 +431,7 @@ def apply_renames(repo, id_map, name_changes, log):
             with open(p, encoding='utf-8') as f:
                 s = f.read()
             c = 0
+            # Only whole quoted ids ('ID' or "ID"), so an id that's part of a longer one is left alone.
             for o, n in id_map.items():
                 pat = re.compile(r'([\'"])' + re.escape(o) + r'\1')
                 s, k = pat.subn(lambda m: m.group(1) + n + m.group(1), s)
@@ -428,6 +440,7 @@ def apply_renames(repo, id_map, name_changes, log):
                 with open(p, 'w', encoding='utf-8', newline='') as f:
                     f.write(s)
                 done[rel] = c
+    # NPC renames are skipped: Max a Stat steps never name an NPC item, and NPC names repeat a lot.
     names = [(i, plain(o), plain(n)) for i, o, n in name_changes if not i.endswith('_NPC')]
     mentions = []
     if names:
@@ -480,11 +493,13 @@ def update_renames_file(repo, id_map, name_changes, official):
 
 # ---------------------------------------------------------------- checks
 def count_names(path):
+    """How many item names recipes.json has (a quick "did NEU parse fully" check)."""
     d = read_json(path, {}) or {}
     return len(d.get('names', {}))
 
 
 def check_max(repo):
+    """Run check_max.py: (exit code, number of warnings, ERROR lines, last part of its output)."""
     r = subprocess.run([sys.executable, '-I', '-X', 'utf8', 'scripts/check_max.py'], cwd=repo, capture_output=True, text=True,
                        encoding='utf-8', errors='replace', env=child_env())
     warn = sum(1 for l in r.stdout.splitlines() if l.startswith('warning:'))
@@ -534,8 +549,10 @@ def run_checks(repo, before, log):
 
 
 def changed_files(repo):
+    """Every changed, added or deleted file in the work tree (paths relative to the repo)."""
     r = subprocess.run(['git', 'status', '--porcelain', '-z', '--untracked-files=all', '--no-renames'], cwd=repo,
                        capture_output=True, text=True, encoding='utf-8', errors='replace', check=True)
+    # -z entries are "XY path" (two status letters and a space), NUL-separated, so odd file names are safe.
     return [e[3:] for e in r.stdout.split('\0') if len(e) > 3]
 
 
@@ -557,6 +574,8 @@ def drop_noop_changes(repo):
 
 
 def output_sizes(repo):
+    """{file: bytes} of every step output (and the Max a Stat files) before a run, for the SHRINK check.
+    icons/ is skipped: thousands of files, and a picture getting smaller is fine."""
     sizes = {}
     for st in STEPS:
         for rel in st['out'] + st.get('hand', []):
@@ -575,6 +594,8 @@ def output_sizes(repo):
 
 # ---------------------------------------------------------------- the job
 class Job:
+    """One data watch: settings, the work clone, the source fingerprints and the run itself (run())."""
+
     def __init__(self, args):
         self.args = args
         self.work = os.path.abspath(args.work or os.path.join(os.path.expanduser('~'), '.ace-data-watch'))
@@ -585,19 +606,21 @@ class Job:
         self.state_path = os.path.join(self.work, 'state.json')
         self.state = read_json(self.state_path, {}) or {}
         self.repo = os.path.abspath(args.repo) if args.repo else os.path.join(self.work, 'site')
-        self.paths = {}
+        self.paths = {}   # source clone folders ({neu}, {skyhanni}...) and their heads, filled by fingerprints()
 
     # -- status / reports
     def save_state(self):
         write_json(self.state_path, self.state)
 
     def status(self, **kw):
+        """Update status.json in the work folder (what the PC's status panel shows)."""
         s = read_json(os.path.join(self.work, 'status.json'), {}) or {}
         s.update(kw)
         s['updated'] = now_iso()
         write_json(os.path.join(self.work, 'status.json'), s)
 
     def report(self, message, kind='data-update', extra=None):
+        """Send a problem to Jerry's Errors tab (not when testing on a --repo checkout)."""
         url = self.cfg.get('report_url')
         if not url or self.args.repo:
             return
@@ -611,6 +634,7 @@ class Job:
 
     # -- repo
     def prepare_repo(self):
+        """Make the work clone exactly origin/main (local branch data-watch). With --repo, just refuse a dirty tree."""
         if self.args.repo:
             if changed_files(self.repo):
                 raise RuntimeError('%s has uncommitted changes; commit or stash them first' % self.repo)
@@ -625,6 +649,8 @@ class Job:
 
     # -- fingerprints
     def fingerprints(self):
+        """({source: fingerprint}, {source: error}) for every git source, wiki source and the Hypixel items list.
+        A source that can't be reached only skips the steps that need it."""
         fps, errors = {}, {}
         for name, spec in GIT_SOURCES.items():
             try:
@@ -672,6 +698,7 @@ class Job:
 
     # -- steps
     def run_step(self, st):
+        """Run one builder script in the repo with its {placeholders} filled in. Returns (ok, last 3 output lines)."""
         subs = {'neu': self.paths.get('neu', ''), 'skyhanni': self.paths.get('skyhanni', ''),
                 'skyhanni_head': self.paths.get('skyhanni_head', '')}
         args = []
@@ -688,17 +715,22 @@ class Job:
         return r.returncode == 0, '\n'.join(tail)
 
     def step_changed(self, st):
+        """Did this step change any of its outputs (after putting back files whose data didn't really change)?"""
         drop_noop_changes(self.repo)
         files = changed_files(self.repo)
         return any(f == o or f.startswith(o.rstrip('/') + '/') for f in files for o in st['out'])
 
     def revert(self, outs):
+        """Throw away changes (and new files) under these paths."""
         for o in outs:
             git(self.repo, 'checkout', '--', o, check=False)
             git(self.repo, 'clean', '-q', '-fd', '--', o, check=False)
 
     # -- one run
     def run(self, check_only=False):
+        """One whole run. Returns 0 (done or nothing to do), 2 (checks failed, nothing published); raises on a
+        broken step or push. In order: fingerprints -> which steps to run -> run them (renames after recipes) ->
+        checks -> commit -> push -> remember the fingerprints."""
         t0 = time.time()
         self.status(state='running', started=now_iso())
         self.prepare_repo()
@@ -721,6 +753,7 @@ class Job:
             self.status(state='idle', result='nothing new', changed=[], unreachable=errors, review=review,
                         took=round(time.time() - t0))
             return 0
+        # What things looked like before, for the checks (sizes, check_max counts) and for spotting renames.
         mx = check_max(self.repo)
         before = {'sizes': output_sizes(self.repo), 'max_warn': mx[1], 'max_errs': len(mx[2]),
                   'names': count_names(os.path.join(self.repo, 'data', 'recipes.json'))}
@@ -730,6 +763,7 @@ class Job:
         self.retry_srcs = set()
         id_map, name_changes, mentions = {}, [], []
         for st in STEPS:
+            # A step runs when one of its sources changed, or a step it builds on changed its output this run.
             why = self.args.all or bool(set(st['srcs']) & set(changed)) or bool(set(st.get('after', [])) & outputs_changed)
             if not why:
                 continue
@@ -740,6 +774,7 @@ class Job:
                 continue
             ok, tail = self.run_step(st)
             if not ok:
+                # optional step: drop just its output and try its sources again next run; otherwise stop everything
                 if st.get('optional'):
                     self.revert(st['out'])
                     self.retry_srcs |= set(st['srcs'])
@@ -805,6 +840,7 @@ class Job:
         return 0
 
     def finish(self, fps, errors, review, official_ok):
+        """Remember the fingerprints (so the next run only does what's new) and the snapshots for next time."""
         srcs = dict(self.state.get('sources', {}))
         for k, v in fps.items():
             if k not in getattr(self, 'retry_srcs', ()):     # a step that failed tries again next run
@@ -855,6 +891,7 @@ class Job:
                 'renamed': [(k, prev[k], new[k]) for k in sorted(new) if k in prev and plain(prev[k]) != plain(new[k])]}
 
     def write_public_status(self, fps, review, summary):
+        """data/auto_update.json in the repo: the public "last data update" note (sources, review list, renames)."""
         p = os.path.join(self.repo, STATUS_FILE)
         d = read_json(p, {}) or {}
         d.update({'v': 1, 'about': 'Written by scripts/data_watch.py each time it updates the data.',
@@ -864,6 +901,7 @@ class Job:
         write_json(p, d)
 
     def commit(self, changed, summary):
+        """Commit the data changes as "ACE data watch" with a message listing what changed and what needs a person."""
         git(self.repo, 'add', '-A', '--', 'data', 'icons', *[f for f in HAND_FILES if os.path.exists(os.path.join(self.repo, f))])
         lines = ['Data watch: ' + (', '.join(summary['changed_steps']) or 'renames') + ' updated', '',
                  'Sources that changed: ' + (', '.join(changed) or 'none (full rebuild)')]
@@ -893,6 +931,7 @@ class Job:
         return sha
 
     def publish(self, sha):
+        """Push to main (or force-push the data-update branch). Returns the branch pushed to, '' when not pushing."""
         mode = 'none' if (self.args.no_publish or self.args.repo) else self.cfg['publish']
         if mode == 'none':
             self.log('not pushing (publish none / --no-publish / --repo)')
@@ -921,6 +960,8 @@ class Job:
 
 
 def main(argv=None):
+    """Command line. A lock file stops two runs at once (stale after 6 h); --loop sleeps in 1-minute steps so a
+    'stop' file in the work folder ends it, and restarts itself when the auto deploy brings a new data_watch.py."""
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--once', action='store_true')

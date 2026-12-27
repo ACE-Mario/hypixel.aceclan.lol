@@ -1,16 +1,23 @@
 'use strict';
-/* Garden Layout Designer: edits the same file as the mod's garden planner (config/aceclan_garden.json, synced as
+/* Garden Layout Designer (hypixel.aceclan.lol/garden/): edits the same file as the mod's garden planner (config/aceclan_garden.json, synced as
    "garden" per Minecraft account). Format, from the mod's GardenLayouts.java:
    {projection, allLayers, layer, profiles: {<SkyBlock profile>: {layouts: [{name, baseY, layers: {"<n>": RLE}}], plots: {"<plot>": name}}}}
    A layer is 96x96 cells (x + z*96), each a block letter or "." for nothing; saved run-length ("96.3w93f").
-   Layer 0 is the ground at baseY, 1 the block above it. Blocks and presets mirror GardenBlock / GardenPresets. */
+   Layer 0 is the ground at baseY, 1 the block above it. Blocks and presets mirror GardenBlock / GardenPresets.
+   Where it's kept: localStorage (LOCAL) always, and the mod's copy through shared/sync.js (ModSync, Jerry's /mc/sync)
+   when the page is linked: "Load the mod's layouts" / "Send to the mod". In game the mod draws the picked layout as a
+   projection on each plot it's assigned to. 2D editing is on the canvas here; view3d.js is a look-only 3D view.
+   Links: ?crop=<preset name> (e.g. ?crop=Melon) opens with that crop's preset applied. */
 (() => {
+  // A Garden plot is 96 x 96 blocks. Layers go a bit below the ground (water channels) and well above (cocoa walls).
   const SIZE = 96, CELLS = SIZE * SIZE, NONE = '.', MIN_LAYER = -6, MAX_LAYER = 12;
+  const BASE_Y = 66;   // a new layout's ground height: the Garden's plot surface
   const LOCAL = 'ace-hypixel.garden.v1';
   const $ = s => document.querySelector(s);
   const esc = U.esc;
 
-  // code, label, colour, SkyBlock item per block (null = nothing), per block, tip
+  // code, label, colour, SkyBlock item it's placed with (null = nothing), items per block, tip.
+  // The codes are what the saved file holds, shared with the mod: never change or reuse one.
   const BLOCKS = [
     ['_', 'Air (keep empty)', '#3A3F55', null, 0, 'Must stay empty: the projection outlines anything in the way'],
     ['d', 'Dirt', '#7A5634', 'DIRT', 1, ''],
@@ -49,6 +56,8 @@
   const ERASE = { code: NONE, label: 'Nothing (erase)', color: 'transparent', tip: 'Leaves the block as it is in the world' };
 
   // Presets, the same patterns as GardenPresets.java: (x, layer, z) -> code or null
+  // rows: water every 9th row (x % 9 === 4) hydrates the 4 rows on each side of it, the usual farmland reach.
+  // stems: every 3rd row is a dirt "fruit spot" row shared by the stem rows either side of it.
   const rows = (crop, ground) => (x, l) => { const w = x % 9 === 4; return l === 0 ? (w ? 'w' : ground) : l === 1 ? (w ? null : crop) : null; };
   const stems = stem => (x, l) => { const f = x % 3 === 0; return l === 0 ? (f ? 'd' : 'f') : l === 1 ? (f ? 'r' : stem) : null; };
   const flowers = fl => (x, l) => (l === 0 ? 'd' : l === 1 ? fl : null);
@@ -76,6 +85,7 @@
   const GRID = [[21, 13, 9, 14, 22], [15, 5, 1, 6, 16], [10, 2, 0, 3, 11], [17, 7, 4, 8, 18], [23, 19, 12, 20, 24]];
 
   /* ── run-length text, exactly like GardenLayouts.encode/decode ── */
+  // ["." x 96, "w" x 3, ...] -> "96.3w..." (a count only in front of runs longer than 1).
   function encode(cells) {
     let s = '';
     for (let i = 0; i < cells.length;) {
@@ -87,6 +97,7 @@
     }
     return s;
   }
+  // The other way. Unknown block letters (from a newer mod) become "." so they're left alone, not mis-drawn.
   function decode(s) {
     const out = new Array(CELLS).fill(NONE);
     let at = 0, n = 0;
@@ -105,38 +116,45 @@
   let file = load();          // the whole garden file (all profiles), as the mod writes it
   let prof = '';              // which profile's layouts we're editing
   let cur = 0;                // index of the layout being edited
-  let layer = 1;
-  let block = 'W';
-  let tool = 'paint';
-  let size = 1;
-  let rowMode = false;
-  let undo = [], redo = [];
+  let layer = 1;              // layer being edited (1 = crop layer)
+  let block = 'W';            // block code being painted
+  let tool = 'paint';         // paint | rect | fill | pick
+  let size = 1;               // brush width (1, 3, 5...)
+  let rowMode = false;        // paint whole z columns at once (one click = one crop row)
+  let undo = [], redo = [];   // snapshots of `cells` (JSON), 40 deep
   let dirty = false;          // changed since the last send to / load from the mod
   let modVersion = 0, modT = 0;
   let cells = {};             // decoded layers of the current layout: {layer: array}
+  let cellsOf = null;         // the layout object `cells` belongs to, so flush() always writes back to the right one
 
+  // This browser's copy of the garden file (or an empty one).
   function load() {
     try { const j = JSON.parse(localStorage.getItem(LOCAL) || 'null'); if (j && j.profiles) return j; } catch { /* broken copy */ }
     return { projection: true, allLayers: true, layer: 1, profiles: {} };
   }
+  // Save to localStorage; _dirty remembers "not sent to the mod yet" across reloads.
   function saveLocal() {
     flush();
     try { localStorage.setItem(LOCAL, JSON.stringify(Object.assign(file, { _dirty: dirty }))); } catch { /* full */ }
   }
+  // The profile being edited (made on first use) and its open layout.
   const P = () => (file.profiles[prof] = file.profiles[prof] || { layouts: [], plots: {} });
   const L = () => P().layouts[cur] || null;
 
+  // Save the open layout's edits, then decode layout i of the current profile for editing.
   function openLayout(i) {
     flush();
     cur = Math.max(0, Math.min(i, P().layouts.length - 1));
     cells = {};
-    const l = L();
+    const l = cellsOf = L();
     if (l) for (const [k, v] of Object.entries(l.layers || {})) cells[k] = decode(v);
     undo = []; redo = [];
   }
   /** Write the decoded layers back into the file (drops empty ones, like Layout.tidy). */
+  // It writes into cellsOf, not L(): after a delete, a profile switch or loading the mod's file, L() is already a
+  // different layout and writing `cells` there would wipe it.
   function flush() {
-    const l = L();
+    const l = cellsOf;
     if (!l) return;
     const layers = {};
     for (const k of Object.keys(cells).map(Number).sort((a, b) => a - b)) {
@@ -144,16 +162,19 @@
     }
     l.layers = layers;
   }
+  // Read / write one cell. Layers are only made when something is put in them.
   const get = (ly, x, z) => (cells[ly] ? cells[ly][x + z * SIZE] : NONE);
   function set(ly, x, z, c) {
     if (x < 0 || z < 0 || x >= SIZE || z >= SIZE) return;
     if (!cells[ly]) { if (c === NONE) return; cells[ly] = new Array(CELLS).fill(NONE); }
     cells[ly][x + z * SIZE] = c;
   }
+  // Undo: call remember() before a change; changed() after it (saves and redraws).
   const snapshot = () => JSON.stringify(cells);
   function remember() { undo.push(snapshot()); if (undo.length > 40) undo.shift(); redo = []; }
   function changed() { dirty = true; saveLocal(); drawAll(); }
 
+  // base, or "base 2", "base 3"... whichever isn't taken in this profile.
   function freeName(base) {
     let n = base;
     for (let i = 2; P().layouts.some(l => l.name === n); i++) n = base + ' ' + i;
@@ -162,7 +183,8 @@
 
   /* ── drawing ── */
   const cv = $('#cv'), ctx = cv.getContext('2d');
-  let px = 7;
+  let px = 7;   // pixels per block on screen
+  // Size the canvas to its box (up to 7 px a block) at the screen's pixel density, then redraw.
   function fit() {
     const w = Math.min(672, cv.parentElement.clientWidth - 4);
     px = Math.max(3, Math.floor(w / SIZE));
@@ -173,6 +195,8 @@
     draw();
   }
   let preview = null; // rectangle being dragged: {x0,z0,x1,z1}
+  // The 2D grid: the layer below faded, this layer, grid lines, and the rectangle being dragged.
+  // Air ("must stay empty") is drawn as a diagonal line so it can't be mistaken for a block.
   function draw() {
     const W = px * SIZE;
     ctx.fillStyle = '#11141b';
@@ -220,19 +244,23 @@
     }
   }
 
+  // Layer buttons. Far layers are hidden until used, so the bar stays short: only one spare layer beyond the used ones.
   function drawLayers() {
     const used = new Set(Object.keys(cells).filter(k => cells[k].some(c => c !== NONE)).map(Number));
     let h = '<span class="muted small">Layer</span>';
     for (let i = MAX_LAYER; i >= MIN_LAYER; i--) {
       if (i > 5 && !used.has(i) && i !== layer && i > Math.max(4, ...used) + 1) continue;
       if (i < -2 && !used.has(i) && i !== layer && i < Math.min(-1, ...used) - 1) continue;
-      h += `<button data-layer="${i}" class="${i === layer ? 'on' : ''}${used.has(i) ? ' used' : ''}" title="${i === 0 ? 'Ground (Y ' + ((L() || {}).baseY || 66) + ')' : 'Y ' + (((L() || {}).baseY || 66) + i)}">${i === 0 ? '0 ground' : i === 1 ? '1 crop' : i}</button>`;
+      const y = baseY() + i;
+      h += `<button data-layer="${i}" class="${i === layer ? 'on' : ''}${used.has(i) ? ' used' : ''}" title="${i === 0 ? 'Ground (Y ' + y + ')' : 'Y ' + y}">${i === 0 ? '0 ground' : i === 1 ? '1 crop' : i}</button>`;
     }
     $('#layers').innerHTML = h;
   }
 
+  // Block buttons in two groups, and the tip for the picked block.
   function drawPalette() {
-    const groups = [['Ground and building', BLOCKS.slice(0, 17)], ['Crops', BLOCKS.slice(17)]];
+    const firstCrop = BLOCKS.findIndex(b => b[0] === 'W');   // BLOCKS lists ground/building blocks, then crops from Wheat
+    const groups = [['Ground and building', BLOCKS.slice(0, firstCrop)], ['Crops', BLOCKS.slice(firstCrop)]];
     $('#palette').innerHTML = groups.map(([t, list]) => `<div class="gd-pg"><div class="muted small">${t}</div>` +
       list.map(b => `<button data-block="${esc(b[0])}" class="${block === b[0] ? 'on' : ''}" title="${esc(b[1])}"><i style="background:${b[2]}"></i>${esc(b[1])}</button>`).join('') + '</div>').join('') +
       `<div class="gd-pg"><button data-block="." class="${block === NONE ? 'on' : ''}"><i class="erase"></i>Nothing (erase)</button></div>`;
@@ -240,9 +268,11 @@
     $('#tip').innerHTML = `<b>${esc(b.label)}</b>${b.tip ? ': ' + esc(b.tip) : ''}`;
   }
 
+  // The 5x5 plot map: click a plot to give it the open layout (again to clear). Each layout gets its own colour.
   function drawPlots() {
     const p = P(), l = L();
     const names = [...new Set(Object.values(p.plots))];
+    // 67 degrees apart on the colour wheel: neighbouring layouts get clearly different colours.
     const hue = n => (names.indexOf(n) * 67) % 360;
     $('#plots').innerHTML = GRID.map(row => row.map(n => {
       if (n === 0) return '<div class="gd-plot barn">Barn</div>';
@@ -252,6 +282,7 @@
     }).join('')).join('');
   }
 
+  // Materials list: blocks of every layer added up per SkyBlock item (links to the Codex).
   function drawMats() {
     const n = {};
     for (const arr of Object.values(cells)) for (const c of arr) if (c !== NONE) n[c] = (n[c] || 0) + 1;
@@ -263,7 +294,7 @@
       items[b.item].need += b.per ? b.per * k : 0;
       items[b.item].blocks.push(b.label);
     }
-    if (items.WATER_BUCKET) items.WATER_BUCKET.need = 1;
+    if (items.WATER_BUCKET) items.WATER_BUCKET.need = 1;   // one infinite Water Bucket places every source
     const rows = Object.entries(items).sort((a, b) => b[1].need - a[1].need);
     const total = Object.entries(n).filter(([c]) => c !== '_').reduce((a, [, k]) => a + k, 0);
     $('#mats').innerHTML = rows.length ? `<table class="gd-mtable"><tbody>${rows.map(([id, r]) =>
@@ -271,6 +302,7 @@
       <p class="muted small">${U.num(total)} blocks planned over every layer.</p>` : '<p class="muted small">Nothing planned yet.</p>';
   }
 
+  // Layout / profile pickers and the "in step with the mod" note.
   function drawTop() {
     const p = P();
     $('#layoutSel').innerHTML = p.layouts.length ? p.layouts.map((l, i) => `<option value="${i}"${i === cur ? ' selected' : ''}>${esc(l.name)}</option>`).join('') : '<option value="">No layouts yet</option>';
@@ -289,7 +321,9 @@
 
   /* ── 3D view (view3d.js, loaded the first time it's opened; editing stays on the 2D grid) ── */
   let view3d = null, mode3d = false;
-  const draw3d = () => { if (mode3d && view3d) view3d.update({ cells, blocks: BY, layer, baseY: (L() || {}).baseY || 66, upTo: $('#cutAway').checked }); };
+  const baseY = () => (L() || {}).baseY || BASE_Y;
+  const draw3d = () => { if (mode3d && view3d) view3d.update({ cells, blocks: BY, layer, baseY: baseY(), upTo: $('#cutAway').checked }); };
+  // Switch between the 2D editor and the 3D view (the drawing tools are off in 3D). three.js only loads the first time.
   async function setMode(three) {
     mode3d = three;
     for (const b of document.querySelectorAll('[data-view]')) b.classList.toggle('on', (b.dataset.view === '3d') === three);
@@ -308,15 +342,19 @@
   document.addEventListener('click', e => { const v = e.target.closest('[data-view]'); if (v) setMode(v.dataset.view === '3d'); });
 
   /* ── editing ── */
+  // Pointer position -> [x, z] cell (the canvas may be scaled by CSS, so use its real on-screen size).
   function cellAt(e) {
     const r = cv.getBoundingClientRect();
     return [Math.floor((e.clientX - r.left) / (r.width / SIZE)), Math.floor((e.clientY - r.top) / (r.height / SIZE))];
   }
+  // Paint a brush-sized square at (x, z), or the whole column (all z) in row mode.
   function paintAt(x, z) {
     const h = Math.floor(size / 2);
     if (rowMode) { for (let zz = 0; zz < SIZE; zz++) for (let dx = -h; dx <= h; dx++) set(layer, x + dx, zz, block); return; }
     for (let dz = -h; dz <= h; dz++) for (let dx = -h; dx <= h; dx++) set(layer, x + dx, z + dz, block);
   }
+  // Bucket fill: every connected cell (4 directions) with the same block as the clicked one. A stack, not
+  // recursion, so a big empty layer (9,216 cells) can't overflow.
   function fillFrom(x, z) {
     const from = get(layer, x, z);
     if (from === block) return;
@@ -334,7 +372,8 @@
     for (let i = 0; i <= n; i++) paintAt(Math.round(x0 + (x1 - x0) * i / n), Math.round(z0 + (z1 - z0) * i / n));
   }
 
-  let down = null;
+  // Mouse / touch on the canvas. One undo step per stroke: remember() on pointer down, changed() on pointer up.
+  let down = null;   // last cell of the stroke being drawn (null = not drawing)
   cv.addEventListener('pointerdown', e => {
     if (!L()) return;
     e.preventDefault();
@@ -372,6 +411,7 @@
   cv.addEventListener('pointercancel', up);
   cv.addEventListener('pointerleave', () => { $('#hover').textContent = ''; });
 
+  // Eyedropper: the top block at (x, z) from this layer downwards.
   function pick(x, z) {
     for (let ly = layer; ly >= MIN_LAYER; ly--) { const c = get(ly, x, z); if (c !== NONE) { block = c; break; } }
     setTool('paint');
@@ -382,6 +422,7 @@
     for (const b of document.querySelectorAll('[data-tool]')) b.classList.toggle('on', b.dataset.tool === t);
     cv.style.cursor = t === 'pick' ? 'copy' : 'crosshair';
   }
+  // Undo (from = undo, to = redo) or redo (the other way round).
   function doUndo(from, to) {
     if (!from.length) return;
     to.push(snapshot());
@@ -389,6 +430,7 @@
     changed();
   }
 
+  // Every button in the page's tool bars, by its data-* attribute.
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-tool],[data-layer],[data-block],[data-plot],[data-act]');
     if (!t) return;
@@ -404,18 +446,19 @@
     } else act(t.dataset.act);
   });
 
+  // The layout buttons: new, copy, rename, delete. Plots follow a renamed layout and are cleared with a deleted one.
   function act(a) {
     const p = P(), l = L();
     if (a === 'new') {
       const name = prompt('Name for the new layout', freeName('Layout'));
       if (!name || !name.trim()) return;
       flush();
-      p.layouts.push({ name: freeName(name.trim()), baseY: 66, layers: {} });
+      p.layouts.push({ name: freeName(name.trim()), baseY: BASE_Y, layers: {} });
       openLayout(p.layouts.length - 1);
       changed();
     } else if (a === 'copy' && l) {
       flush();
-      p.layouts.push({ name: freeName(l.name + ' copy'), baseY: l.baseY || 66, layers: Object.assign({}, l.layers) });
+      p.layouts.push({ name: freeName(l.name + ' copy'), baseY: l.baseY || BASE_Y, layers: Object.assign({}, l.layers) });
       openLayout(p.layouts.length - 1);
       changed();
     } else if (a === 'rename' && l) {
@@ -442,13 +485,14 @@
   $('#undoBtn').addEventListener('click', () => doUndo(undo, redo));
   $('#redoBtn').addEventListener('click', () => doUndo(redo, undo));
   for (const [name, tip] of PRESETS) $('#presetSel').insertAdjacentHTML('beforeend', `<option title="${esc(tip)}">${esc(name)}</option>`);
+  // Start from a crop: fills layers -1 to 4 with the preset's pattern (a new layout if none is open).
   $('#presetSel').addEventListener('change', e => {
     const pr = PRESETS.find(x => x[0] === e.target.value);
     e.target.value = '';
     if (!pr) return;
     let l = L();
     if (!l) {
-      P().layouts.push({ name: freeName(pr[0]), baseY: 66, layers: {} });
+      P().layouts.push({ name: freeName(pr[0]), baseY: BASE_Y, layers: {} });
       openLayout(P().layouts.length - 1);
       l = L();
     } else if (Object.values(cells).some(a => a.some(c => c !== NONE)) && !confirm(`Replace layers -1 to 4 of "${l.name}" with the ${pr[0]} pattern?`)) return;
@@ -462,6 +506,7 @@
     toast(pr[1]);
     changed();
   });
+  // Keys: Ctrl+Z / Ctrl+Shift+Z / Ctrl+Y, P R F I tools, [ ] or PageUp/PageDown layers, V 2D/3D.
   document.addEventListener('keydown', e => {
     if (e.target.closest('input,select,textarea')) return;
     const k = e.key.toLowerCase();
@@ -482,6 +527,8 @@
   }
 
   /* ── the mod ── */
+  // Take the mod's garden file (quiet = no toast when it has nothing, used on link). The mod's copy wins for every
+  // profile it has; profiles only this browser has are kept.
   async function fromMod(quiet) {
     try {
       const r = await ModSync.get('account', 'garden', true);
@@ -511,6 +558,8 @@
       else if (!quiet) toast(`Loaded ${P().layouts.length} layout${P().layouts.length === 1 ? '' : 's'} from the mod (${ModSync.ago(r.t)}).`);
     } catch (err) { toast(err.message); }
   }
+  // Send this profile's layouts to the mod. ModSync.edit reads the newest copy and changes only this profile, so
+  // other profiles (and the mod's own settings in the same file) aren't overwritten.
   async function toMod() {
     flush();
     const mineP = JSON.parse(JSON.stringify(P()));
@@ -527,6 +576,7 @@
     } catch (err) { toast(err.message); }
   }
 
+  // The link bar (shared/sync.js) with this page's Load / Send buttons.
   ModSync.bar($('#modSync'), {
     what: 'your garden layouts',
     note: 'Layouts reach the game when Minecraft starts, or after /jerry sync now on mod 1.26.1 or newer.',
@@ -554,5 +604,6 @@
   drawAll();
   fit();
   if (fromLink) { const s = $('#presetSel'); s.value = fromLink; s.dispatchEvent(new Event('change')); }
+  // For the browser console and tests.
   window.GardenDesigner = { encode, decode, get file() { flush(); return file; } };
 })();

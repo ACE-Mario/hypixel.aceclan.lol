@@ -42,6 +42,15 @@ Output (compact JSON):
     chocolate_shop {"in": other items it costs, "chocolate": "2m", "level": factory level, "stock": per year}
     faction_rabbit {"faction", "rarity"}                                                    (faction rabbits)
     anvil / rune / furnace from the wiki file only when the item has none of that kind yet.
+
+Who reads it: the Codex (codex/app.js), the Craft and Forge planners (shared/craft.js), the Shops tab and the mod's
+item viewer / Craft Planner, which downloads this same file. So the schema above only ever grows: never rename or
+drop a field, the mod in players' hands still expects it. data_watch.py re-runs this when NEU changes (STEPS entry
+'recipes', with data/codex/wiki.json as the third input).
+
+How it runs, top to bottom: read every NEU item file, turn each item's recipes into ours, then the constants files
+(essence stars, gemstone slots, SkyMart, essence/event shops, mining blocks), the recipes we work out ourselves
+(anvil, runes, furnace), reforge stones, the optional wiki file, and last the shop unlocks from data/shop_reqs.json.
 """
 import json
 import os
@@ -52,6 +61,7 @@ repo = sys.argv[1]
 wiki_path = sys.argv[3] if len(sys.argv) > 3 else None
 out_path = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] != '-' else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'recipes.json')
 
+# NEU's crafting grid keys, in reading order (row A = top). Our "grid" keeps this order.
 SLOTS = ['A1', 'A2', 'A3', 'B1', 'B2', 'B3', 'C1', 'C2', 'C3']
 
 
@@ -70,6 +80,7 @@ def stack(s):
 
 
 def merge(stacks):
+    """(id, n) stacks -> [[id, total], ...], adding up repeats (a grid with 3 slots of the same item), in first-seen order."""
     out = {}
     for st in stacks:
         if st and st[0]:
@@ -78,22 +89,27 @@ def merge(stacks):
 
 
 def plain(s):
+    """Display name without colour codes (§x) or NEU's pet level placeholder. 'Â' is mojibake NEU sometimes has
+    in front of §."""
     s = (s or '').replace('Â', '')
     s = re.sub(r'\[Lvl \{LVL\}\]\s*', '', s)
     return re.sub(r'§.', '', s).strip()
 
 
 def colour(s):
+    """The first colour code of a name (its rarity colour), 'f' (white) when there is none."""
     s = re.sub(r'\[Lvl \{LVL\}\]\s*', '', (s or '').replace('Â', ''))
     m = re.search(r'§([0-9a-f])', s)
     return m.group(1) if m else 'f'
 
 
 def skin(d):
+    """The base64 skull texture in an item's NBT (NPC and mob heads), or None."""
     m = re.search(r'Value:"([A-Za-z0-9+/=]{40,})', d.get('nbttag') or '')
     return m.group(1) if m else None
 
 
+# slayer_req keys (ZOMBIE_5) -> the boss name players know.
 SLAYER = {'ZOMBIE': 'Revenant Horror', 'SPIDER': 'Tarantula Broodfather', 'WOLF': 'Sven Packmaster', 'EMAN': 'Voidgloom Seraph',
           'BLAZE': 'Inferno Demonlord', 'VAMPIRE': 'Riftstalker Bloodfiend'}
 
@@ -115,6 +131,7 @@ def req_text(d):
     return ', '.join(parts)
 
 
+# Every NEU item file, by internal id. A broken file is skipped rather than stopping the whole build.
 items = {}
 for n in os.listdir(os.path.join(repo, 'items')):
     if not n.endswith('.json'):
@@ -129,10 +146,12 @@ for n in os.listdir(os.path.join(repo, 'items')):
 # NEU's short entity names (its "render" field) -> vanilla entity ids
 ENTITY_NAMES = {'Eisengolem': 'iron_golem', 'Dragon': 'ender_dragon', 'Pigman': 'zombified_piglin', 'Snowman': 'snow_golem',
                 'Horse': 'horse', 'PigZombie': 'zombified_piglin', 'LavaSlime': 'magma_cube', 'Mooshroom': 'mooshroom'}
+# NEU equipment modifier keys -> our model "eq" slots.
 EQ_SLOTS = {'helmet': 'head', 'chestplate': 'chest', 'leggings': 'legs', 'feet': 'feet', 'boots': 'feet', 'hand': 'hand'}
 
 
 def entity_id(name):
+    """NEU's entity name -> vanilla entity id: minecraft:zombie / a known old name / CamelCase -> camel_case."""
     if not name:
         return None
     name = str(name)
@@ -144,6 +163,8 @@ def entity_id(name):
 
 
 def model_from(entity, mods, depth=0):
+    """Our model dict from an entity id + NEU's render modifiers. Riders nest (a jockey), but only two deep so a
+    bad file can't loop forever."""
     m = {'e': entity}
     for mo in mods or []:
         t = mo.get('type')
@@ -195,7 +216,8 @@ def mob_model(render, name):
     return m
 
 
-recipes = {}
+# What the build collects (all written out at the end).
+recipes = {}   # output id -> [recipe, ...]
 vanilla = []
 mobs = {}
 npcs = {}
@@ -203,6 +225,8 @@ names = {}
 
 
 def add(out_id, r):
+    """Add a recipe for out_id unless the exact same one is already there (NEU often lists a recipe twice:
+    once in "recipe", once in "recipes")."""
     lst = recipes.setdefault(out_id, [])
     sig = json.dumps(r, sort_keys=True)
     if not any(json.dumps(x, sort_keys=True) == sig for x in lst):
@@ -210,6 +234,7 @@ def add(out_id, r):
 
 
 def crafting(iid, d, r):
+    """A 3x3 crafting recipe. overrideOutputId: NEU sometimes puts a recipe on the item it's used in."""
     grid = []
     for k in SLOTS:
         st = stack(r.get(k))
@@ -227,6 +252,7 @@ def crafting(iid, d, r):
     add(r.get('overrideOutputId') or iid, out)
 
 
+# ---- every item: its name, NPC location, and the recipes NEU lists on it ----
 for iid, d in items.items():
     names[iid] = [colour(d.get('displayname')), plain(d.get('displayname')) or iid]
     if iid.endswith('_NPC') and 'island' in d:
@@ -249,6 +275,7 @@ for iid, d in items.items():
             if req:
                 out['req'] = req
             add(r.get('overrideOutputId') or iid, out)
+        # NPC shops sit on the NPC's item: the result is the thing sold, the NPC is iid.
         elif t == 'npc_shop':
             res = stack(r.get('result'))
             if not res:
@@ -262,11 +289,13 @@ for iid, d in items.items():
                 if r.get('min') is not None:
                     o['min'], o['max'] = r.get('min'), r.get('max')
                 add(res[0], o)
+        # Kat pet upgrades: the pet going in, extra items, coins, and how long Kat takes.
         elif t == 'katgrade':
             ins = merge([stack(r.get('input'))] + [stack(s) for s in r.get('items') or []])
             if r.get('coins'):
                 ins.append(['SKYBLOCK_COIN', r['coins']])
             add(r.get('output') or iid, {'type': 'kat', 'in': ins, 'out': 1, 'time': int(r.get('time') or 0)})
+        # Mob drops sit on the mob's item: we also keep the mob itself (where, level, XP, 3D model) for its Codex page.
         elif t == 'drops':
             mob = plain(r.get('name')) or plain(d.get('displayname'))
             m = mobs.setdefault(iid, {'name': mob})
@@ -298,6 +327,7 @@ for iid, d in items.items():
 
 
 def const(name):
+    """A file from NEU's constants/ folder, {} when it's missing (so an old repo checkout still builds)."""
     try:
         with open(os.path.join(repo, 'constants', name), encoding='utf-8') as f:
             return json.load(f)
@@ -306,10 +336,11 @@ def const(name):
 
 
 # ---- dungeon / essence stars: the whole upgrade path as one recipe, each star in "levels" ----
+# essencecosts.json: {item: {type: Wither, "1": essence for star 1, ..., items: {"1": [extra stacks]}}}
 for iid, e in const('essencecosts.json').items():
     ess = 'ESSENCE_' + str(e.get('type') or '').upper()
     levels, total = [], {}
-    for n in range(1, 16):
+    for n in range(1, 16):  # up to 15 stars (5 normal + 10 master); stops at the first missing star
         if str(n) not in e:
             break
         extra = merge(stack(x) for x in (e.get('items') or {}).get(str(n)) or [])
@@ -332,10 +363,12 @@ for iid, slots in const('gemstonecosts.json').items():
         add(iid, {'type': 'gemslots', 'in': [[k, v] for k, v in total.items()], 'out': 1, 'slots': per})
 
 # ---- SkyMart (the Garden's copper shop) ----
+# SkyMart prices are in copper (shown in game as Brass since late 2026), some in coins or gems.
 CURRENCY = {'copper': 'SKYBLOCK_COPPER', 'coins': 'SKYBLOCK_COIN', 'gems': 'SKYBLOCK_GEMS'}
 for iid, e in const('skymart.json').items():
     cur = CURRENCY.get(e.get('currency'), 'SKYBLOCK_COIN')
     add(iid, {'type': 'skymart', 'in': [[cur, e.get('price') or 0]], 'out': 1})
+# Currencies aren't NEU items, so give them names for the planners.
 names.setdefault('SKYBLOCK_COPPER', ['c', 'Copper'])
 names.setdefault('SKYBLOCK_GEMS', ['a', 'SkyBlock Gems'])
 names.setdefault('SKYBLOCK_COIN', ['6', 'Coins'])
@@ -365,6 +398,7 @@ for root_dir, _, files in os.walk(os.path.join(repo, 'mining', 'blocks')):
                 b = json.load(f)
         except Exception:
             continue
+        # NEU lists the block twice (1.8.9 and 1.21 block states), each with the islands it's on.
         where = sorted({i for v in (b.get('blocks189') or []) + (b.get('blocks1_21') or []) for i in (v.get('onlyIn') or [])})
         bid = fn[:-5]
         blocks[bid] = {'name': b.get('name') or bid, 'power': b.get('breakingPower'), 'strength': b.get('blockStrength'),
@@ -373,9 +407,11 @@ for root_dir, _, files in os.walk(os.path.join(repo, 'mining', 'blocks')):
             add(b['baseDrop'], {'type': 'mine', 'in': [], 'out': 1, 'block': bid})
 
 # ---- worked out from the data: anvil books, rune fusing, furnace ----
+# Two books of level N make level N+1 on an anvil, but only up to the enchanting table's max (higher levels come
+# from elsewhere); ultimates combine up to V. Runes fuse the same way at the Runic Pedestal, up to their top level.
 ench = const('enchants.json')
 maxlv = {k.upper(): v for k, v in (ench.get('max_xp_table_levels') or {}).items()}
-levels = {}
+levels = {}  # base id -> every level NEU has an item for (ENCHANT;5 -> SHARPNESS: {1..7})
 for iid in items:
     base, sep, lv = iid.partition(';')
     if sep and lv.isdigit():
@@ -389,6 +425,7 @@ for base, lvs in levels.items():
     for n in sorted(lvs):
         if n + 1 in lvs and n + 1 <= top:
             add('%s;%d' % (base, n + 1), {'type': 'rune' if is_rune else 'anvil', 'in': [['%s;%d' % (base, n), 2]], 'out': 1})
+# Vanilla smelting the planners need (input, output); only added when NEU has both items.
 FURNACE = [('IRON_ORE', 'IRON_INGOT'), ('GOLD_ORE', 'GOLD_INGOT'), ('COBBLESTONE', 'STONE'), ('SAND', 'GLASS'),
            ('PORK', 'GRILLED_PORK'), ('RAW_BEEF', 'COOKED_BEEF'), ('RAW_CHICKEN', 'COOKED_CHICKEN'), ('RAW_RABBIT', 'COOKED_RABBIT'),
            ('MUTTON', 'COOKED_MUTTON'), ('RAW_FISH', 'COOKED_FISH'), ('RAW_FISH:1', 'COOKED_FISH:1'), ('POTATO_ITEM', 'BAKED_POTATO'),
@@ -399,6 +436,7 @@ for a, b in FURNACE:
     if a in items and b in items:
         add(b, {'type': 'furnace', 'in': [[a, 1]], 'out': 1})
 
+# Island ids -> shown names (constants/islands.json area_names).
 islands = {}
 try:
     with open(os.path.join(repo, 'constants', 'islands.json'), encoding='utf-8') as f:
@@ -422,6 +460,8 @@ TYPE_GROUPS = {
 
 
 def item_type(d):
+    """The item type from the rarity line at the bottom of the lore ("LEGENDARY DUNGEON SWORD" -> "SWORD").
+    Longest rarity first, so VERY SPECIAL isn't read as SPECIAL."""
     lore = d.get('lore') or []
     for line in reversed(lore[-3:]):
         t = plain(line).upper()
@@ -442,6 +482,7 @@ try:
         stones = json.load(f)
 except Exception:
     stones = {}
+# itemTypes is either {internalName: [ids]} (stone fits only those items) or a type string like "ARMOR/EQUIPMENT".
 for sid, st in stones.items():
     it = st.get('itemTypes')
     ok_ids = set()
@@ -463,12 +504,16 @@ for sid, st in stones.items():
         ability = next(iter(ability.values()), '')
     reforges[sid] = {'name': st.get('reforgeName') or sid, 'types': label, 'stats': stats,
                      'cost': st.get('reforgeCosts') or {}, 'ability': plain(ability) if ability else ''}
-    for iid in ok_ids:
+    # sorted: a set's order changes from run to run (string hashing is random per process), which reshuffled
+    # "fits" on every build, so recipes.json differed byte for byte even when NEU hadn't changed.
+    for iid in sorted(ok_ids):
         fits.setdefault(iid, []).append(sid)
 
 
 # ── community wiki sources (optional third input) ──────────────────────────
 def wiki_merge(path):
+    """Add the recipe kinds NEU doesn't have from data/codex/wiki.json (made from the community wiki). Every one is
+    marked "src": "wiki" so the Codex can say where it's from. Additive only: nothing from NEU is changed."""
     with open(path, encoding='utf-8') as f:
         w = json.load(f)
     t = w.get('types') or {}
@@ -476,6 +521,7 @@ def wiki_merge(path):
     added = 0
 
     def num(v):
+        """Wiki amounts are text ("1,000", "2"); anything that isn't a number counts as 1."""
         try:
             n = float(str(v).replace(',', ''))
             return int(n) if n == int(n) else n
@@ -567,6 +613,7 @@ if os.path.isfile(shop_reqs_path):
                 n += 1
     print('shop unlocks:', n, 'npc recipes')
 
+# Compact JSON (no spaces): the file is ~3 MB and the mod and every Codex visit download it.
 doc = {'v': 1, 'items': recipes, 'names': names, 'npcs': npcs, 'mobs': mobs, 'islands': islands,
        'reforges': reforges, 'fits': fits, 'vanilla': sorted(vanilla), 'blocks': blocks}
 os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
