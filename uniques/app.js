@@ -8,7 +8,7 @@ const SLOT_AT = [5, 15, 30, 50, 75, 100, 125, 150, 175, 200, 225, 250, 275, 300,
 const BASE_SLOTS = 5;
 // Plain Minecraft tools in tier I recipes: cheap enough to count as free.
 const FREE = /^(WOOD_(AXE|HOE|PICKAXE|SPADE|SWORD)|FISHING_ROD)$/;
-const coins = n => n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : String(Math.round(n));
+const coins = n => U.coins(n);   // shared short format (shared/sb.js)
 
 let st = U.readLS(KEY, null) || {};
 st = { tab: st.tab || 'next', manual: st.manual || {}, canNow: !!st.canNow, mode: st.mode || '', buy: st.buy || 'order', ahead: st.ahead || 1 };

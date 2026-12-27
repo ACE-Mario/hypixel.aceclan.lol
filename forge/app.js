@@ -37,14 +37,7 @@ const nameOf = id => {
 };
 const plainName = id => id === COIN ? 'Coins' : U.sym((byId.get(id) || {}).name || (names[id] || [])[1] || U.pretty(id)).trim();
 // -1.5M / 2.25B / 12.5k / 999
-const coins = n => {
-  if (!isFinite(n)) return '?';
-  const a = Math.abs(n), s = n < 0 ? '-' : '';
-  if (a >= 1e9) return s + (a / 1e9).toFixed(2).replace(/\.?0+$/, '') + 'B';
-  if (a >= 1e6) return s + (a / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M';
-  if (a >= 1e4) return s + (a / 1e3).toFixed(1).replace(/\.0$/, '') + 'k';
-  return s + U.num(Math.round(a));
-};
+const coins = n => U.coins(n);   // shared short format (shared/sb.js)
 
 /* ---------- forge time ---------- */
 let profile = null;        // { tier, slots, qf } from the profile

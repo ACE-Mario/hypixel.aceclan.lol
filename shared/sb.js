@@ -49,6 +49,19 @@ const SB = (() => {
 const U = (() => {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const num = n => (+n).toLocaleString(undefined, { maximumFractionDigits: 1 });
+  /**
+   * Short coin amount, the one format every page uses: 2.7, 950, 15.3k, 1.25M, 3B (negative amounts keep their sign).
+   * Under 100 it keeps one decimal (cheap Bazaar items cost a few coins each), up to 10k it's whole coins.
+   * `bad` is what an unknown amount (null, NaN, Infinity) shows as.
+   */
+  function coins(n, bad = '?') {
+    if (n == null || !isFinite(n)) return bad;
+    const s = n < 0 ? '-' : '', a = Math.abs(n);
+    if (a >= 1e9) return s + (a / 1e9).toFixed(2).replace(/\.?0+$/, '') + 'B';
+    if (a >= 1e6) return s + (a / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M';
+    if (a >= 1e4) return s + (a / 1e3).toFixed(1).replace(/\.0$/, '') + 'k';
+    return s + num(a < 100 ? a : Math.round(a));
+  }
   // Minecraft colour codes (§0-§f) -> CSS, tuned a little for the dark page background.
   const MC = { 0: '#8a8a8a', 1: '#6b6bff', 2: '#3cc13c', 3: '#3cc1c1', 4: '#d94040', 5: '#c04ad0', 6: '#ffaa00', 7: '#aaaaaa',
     8: '#8a8a8a', 9: '#6f6fff', a: '#55ff55', b: '#55ffff', c: '#ff5555', d: '#ff55ff', e: '#ffff55', f: '#ffffff' };
@@ -358,7 +371,7 @@ const U = (() => {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', userChip); else userChip();
 
-  return { esc, num, MC, countdown, dur, when, named, mcText, plain, sym, readLS, writeLS, pretty, roman, apiKey, hypixel,
+  return { esc, num, coins, MC, countdown, dur, when, named, mcText, plain, sym, readLS, writeLS, pretty, roman, apiKey, hypixel,
     login, setLogin, skipped, skipLogin, avatar, MODES, lookupPlayer, skyblockProfiles, userChip,
     myProfile, myGarden, myMuseum, apiError, changed, profileBar, nbtItems, wardrobe };
 })();

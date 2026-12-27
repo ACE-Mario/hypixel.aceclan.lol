@@ -19,7 +19,7 @@ let donatedApi = null;  // Set of ids donated, from the logged-in profile
 /* ---------- helpers ---------- */
 const nameOf = id => id === COIN ? U.named('6', 'Coins') : names[id] ? U.named(names[id][0], names[id][1]) : U.esc(U.pretty(id));
 const plain = id => id === COIN ? 'Coins' : names[id] ? names[id][1] : U.pretty(id);
-const coins = n => n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : String(Math.round(n));
+const coins = n => U.coins(n);   // shared short format (shared/sb.js)
 function icon(id, name) {
   return `<span class="sh-icon small"><img src="../icons/${encodeURIComponent(id)}.png" alt="" loading="lazy"
     onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'vt-letter',textContent:'${U.esc((name || '?').charAt(0))}'}))"></span>`;
