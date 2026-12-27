@@ -36,13 +36,7 @@ function icon(a) {
   return `<span class="sh-icon small"><img src="../icons/${encodeURIComponent(a.id)}.png" alt="" loading="lazy"
     onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'vt-letter',textContent:'${U.esc(a.name.charAt(0))}'}))"></span>`;
 }
-function coins(n) {
-  if (!isFinite(n)) return '';
-  if (n >= 1e9) return (n / 1e9).toFixed(2).replace(/\.?0+$/, '') + 'B';
-  if (n >= 1e6) return (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M';
-  if (n >= 1e4) return (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'k';
-  return U.num(Math.round(n));
-}
+const coins = n => U.coins(n, '');   // shared short format (shared/sb.js)
 function parseCoins(s) {
   const m = String(s || '').trim().toLowerCase().replace(/,/g, '').match(/^([\d.]+)\s*([kmb]?)$/);
   if (!m) return 0;

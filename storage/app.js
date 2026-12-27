@@ -41,14 +41,8 @@ function unit(id) {
   return p ? p.v : 0;
 }
 
-/** 1234567 -> "1.23M", 15300 -> "15.3k": the short coin format the other pages use. */
-function coins(n) {
-  if (!n) return '–';
-  if (n >= 1e9) return (n / 1e9).toFixed(2).replace(/\.?0+$/, '') + 'B';
-  if (n >= 1e6) return (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M';
-  if (n >= 1e4) return (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'k';
-  return U.num(Math.round(n));
-}
+/** Short coin format shared by every page (U.coins in shared/sb.js); nothing worth anything shows as a dash. */
+const coins = n => n ? U.coins(n) : '–';
 
 /** The Codex address and icon file for an id. Pets ("BLAZE;4") use the PET_BLAZE icon; books use the book icon. */
 const codexUrl = id => '../codex/#' + encodeURIComponent(id);

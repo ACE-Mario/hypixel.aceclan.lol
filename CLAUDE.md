@@ -28,7 +28,7 @@ Page addresses never move (the mod links to them). New tool: add it to `SECTIONS
 | Section | Folder | What it is |
 | --- | --- | --- |
 | Codex | `codex/` | ACE Codex: a page per item/NPC/mob (`#ITEM_ID` or `?item=`): tooltip, every way to get it, uses, reforges, live Bazaar/BIN/NPC prices, cheapest recipe, price history, Add to craft plan. Ironman / Coins switch (`Craft.mode`, shared with the Craft and Forge planners): Ironman hides Bazaar and Auction House prices; the mod's twin is `IronmanMode`. Armour set pages (`#SET:CRIMSON` or `?set=CRIMSON`, `codex/sets.js`, test `scripts/test_armor_sets.js`): pieces, set bonus, upgrade line, whole set to the planner; same page in the mod (`SetScreen`). Reads `data/recipes.json`, `data/codex/`, `data/armor_sets.json` |
-| Planners | `ironman/` | Craft Planner: any item down to raw materials (`?item=ID&qty=N`), syncs with the mod. Shared maths `shared/craft.js`. Shops tab (`shops.js`, test `scripts/test_shops.js`): what your plans need from the bits, brass (copper), gem, mote, North Star and pelt shops, from `data/recipes.json` (npc/skymart recipes with a `SKYBLOCK_BIT`/`COPPER`/`GEM(S)`/`MOTE`/`NORTH_STAR`/`PELT` cost). Balances: brass, motes and pelts from the profile API; bits, gems and North Stars aren't in the API, so they're typed (localStorage). Twin of the mod's `/jerry shops` (`shops/ShopMaths.java`): keep the rules the same |
+| Planners | `ironman/` | Craft Planner: any item down to raw materials (`?item=ID&qty=N`), syncs with the mod. Recipes from `data/recipes.json` (craft, forge, Kat, trade, and NPCs that trade items; coin-only shop items stay raw, like the mod), wiki links/shimmer from `data/codex/lore/`. Shared maths `shared/craft.js`. Shops tab (`shops.js`, test `scripts/test_shops.js`): what your plans need from the bits, brass (copper), gem, mote, North Star and pelt shops, from `data/recipes.json` (npc/skymart recipes with a `SKYBLOCK_BIT`/`COPPER`/`GEM(S)`/`MOTE`/`NORTH_STAR`/`PELT` cost). Balances: brass, motes and pelts from the profile API; bits, gems and North Stars aren't in the API, so they're typed (localStorage). Twin of the mod's `/jerry shops` (`shops/ShopMaths.java`): keep the rules the same |
 | | `minions/` | Minion Planner: output/day, storage fill, upgrade costs (`calc.js`, `data/minion_calc.json`) |
 | | `forge/` | Forge Queue Planner (`data/forge.json`, `shared/craft.js`) |
 | | `hotm/`, `hotf/` | Heart of the Mountain / Forest planners (`shared/tree.js`, `gear.js` stat panels, `data/hotm.json`/`hotf.json`); HotM syncs with the mod |
@@ -80,7 +80,7 @@ Most data is built from the NotEnoughUpdates item repo (NEU), the Hypixel items 
 
 | Data | Script | Used by |
 | --- | --- | --- |
-| `recipes.json` | `extract_recipes.py` (shared with the mod; keep the schema additive) | Codex, mod item viewer |
+| `recipes.json` | `extract_recipes.py` (shared with the mod; keep the schema additive) | Codex, Craft Planner (all its recipes), mod item viewer |
 | `codex/index.json`, `codex/lore/*.json`, `codex/wiki.json` | `extract_codex.py`; wiki.json copied from project files | Codex |
 | `lore.json` | `extract_lore.py` | mod Codex tooltips |
 | `minions.json`, `forge.json` | `extract_neu.py` | minions, forge |

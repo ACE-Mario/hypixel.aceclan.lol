@@ -59,10 +59,7 @@ const how = () => ironman() ? 'npc' : st.sell;
 
 /* ---------- formatting ---------- */
 // 1.23B / 4.56M / 12.3k / 999 (coins and XP).
-const coins = n => {
-  const a = Math.abs(n), s = n < 0 ? '-' : '';
-  return s + (a >= 1e9 ? (a / 1e9).toFixed(2) + 'B' : a >= 1e6 ? (a / 1e6).toFixed(2) + 'M' : a >= 1e4 ? (a / 1e3).toFixed(1) + 'k' : Math.round(a).toLocaleString());
-};
+const coins = n => U.coins(n);   // shared short format (shared/sb.js)
 // Items a day: whole numbers when big, 2 decimals when small (slow minions make 0.3 of something a day).
 const amount = n => n >= 100 ? Math.round(n).toLocaleString() : n >= 1 ? n.toFixed(1) : n >= 0.01 ? n.toFixed(2) : n > 0 ? '<0.01' : '0';
 const nameOf = id => (itemNames[id] || names[id] || [null, U.pretty(id)])[1];

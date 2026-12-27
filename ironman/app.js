@@ -2,8 +2,8 @@
  * crafting steps in order, and a Shops tab (shops.js).
  *
  * Where things come from:
- *  - Recipes: each item's own file in the NotEnoughUpdates repo on GitHub (REPO below), fetched as the tree needs it
- *    and kept in localStorage for 3 days. (The Codex and the mod use data/recipes.json instead.)
+ *  - Recipes: data/recipes.json, the same file the Codex and the mod use (one download, cached by the browser);
+ *    wiki links and the enchant shimmer from the Codex lore files (data/codex/lore/NN.json).
  *  - The search list: Hypixel's public items list (no key needed), kept for a day.
  *  - How to get a raw material (mine / NPC / drop...): data/recipes.json, loaded the first time it's needed.
  *  - Prices, unlocks, forge set-up, Ironman / Coins switch: shared/craft.js (Craft.*), shared with the Forge planner
@@ -15,34 +15,24 @@
 'use strict';
 
 /* ---------- config ---------- */
-const REPO = 'https://raw.githubusercontent.com/NotEnoughUpdates/NotEnoughUpdates-REPO/master/items/';
 const ITEMS_API = 'https://api.hypixel.net/v2/resources/skyblock/items';
 const STORE_KEY = 'ironman-planner.v1';
-const RECIPE_CACHE_KEY = 'ironman-planner.recipes.v2';
+const RECIPE_CACHE_KEY = 'ironman-planner.recipes.v2';   // the old per-item recipe cache: removed on load
 const LIST_CACHE_KEY = 'ironman-planner.list.v1';
-const RECIPE_TTL = 3 * 864e5;   // 3 days
 const LIST_TTL = 864e5;         // 1 day
 const MAX_NODES = 6000;   // a tree bigger than this is cut off (some end-game items have huge trees)
 
-// Minecraft colour codes -> CSS, rarity -> colour code, slayer_req keys -> boss names, NEU's grid keys (A1 = top left).
+// Minecraft colour codes -> CSS, rarity -> colour code.
 const MC = { 0: '#8a8a8a', 1: '#6b6bff', 2: '#3cc13c', 3: '#3cc1c1', 4: '#d94040', 5: '#c04ad0', 6: '#ffaa00', 7: '#aaaaaa',
   8: '#8a8a8a', 9: '#6f6fff', a: '#55ff55', b: '#55ffff', c: '#ff5555', d: '#ff55ff', e: '#ffff55', f: '#ffffff' };
 const TIER = { COMMON: 'f', UNCOMMON: 'a', RARE: '9', EPIC: '5', LEGENDARY: '6', MYTHIC: 'd', DIVINE: 'b',
   SPECIAL: 'c', VERY_SPECIAL: 'c', SUPREME: '4', ULTIMATE: '4' };
-const SLAYER = { ZOMBIE: 'Revenant Horror', SPIDER: 'Tarantula Broodfather', WOLF: 'Sven Packmaster',
-  EMAN: 'Voidgloom Seraph', ENDERMAN: 'Voidgloom Seraph', BLAZE: 'Inferno Demonlord', VAMPIRE: 'Riftstalker Bloodfiend' };
-const SLOTS = ['A1', 'A2', 'A3', 'B1', 'B2', 'B3', 'C1', 'C2', 'C3'];
 
 /* ---------- helpers ---------- */
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const num = n => (+n).toLocaleString(undefined, { maximumFractionDigits: 2 });
-function coins(n) {
-  if (n >= 1e9) return (n / 1e9).toFixed(2).replace(/\.?0+$/, '') + 'B';
-  if (n >= 1e6) return (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M';
-  if (n >= 1e4) return (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'k';
-  return num(n);
-}
+const coins = n => U.coins(n, '');   // shared short format (shared/sb.js)
 function dur(sec) {
   if (!sec) return '0m';
   const d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600), m = Math.round(sec % 3600 / 60);
@@ -84,21 +74,38 @@ async function loadItemList() {
 }
 
 /* ---------- recipes ---------- */
-const info = new Map();      // id -> parsed item
-const pending = new Map();   // id -> fetch in flight (so 50 tree nodes needing one item fetch it once)
-let disk = readLS(RECIPE_CACHE_KEY, {});   // {id: {t, d}}: parsed items kept between visits
-let persistT;
-// Save the recipe cache a moment after the last change (many items load at once). If localStorage is full, start over.
-function persist() {
-  clearTimeout(persistT);
-  persistT = setTimeout(() => {
-    if (!writeLS(RECIPE_CACHE_KEY, disk)) { disk = {}; writeLS(RECIPE_CACHE_KEY, disk); }
-  }, 800);
+// Every recipe comes from the site's own data/recipes.json (built from the NEU repo by scripts/extract_recipes.py,
+// the same file the Codex and the mod use), so a plan here breaks down exactly like the Codex and /jerry plan do.
+// It used to fetch each item's NEU file from GitHub one by one (hundreds of requests for a big tree); now it's one
+// file, which the browser caches. The few things recipes.json leaves out (wiki link, enchant shimmer) come from the
+// Codex's lore files, 64 small files split by a hash of the id, each fetched once.
+const info = new Map();      // id -> parsed item: { name, req, wiki, vanilla, glint, recipes }
+const pending = new Map();   // id -> lookup in flight (so 50 tree nodes needing one item look it up once)
+try { localStorage.removeItem(RECIPE_CACHE_KEY); } catch { /* the old per-item GitHub cache isn't used any more */ }
+
+/** data/recipes.json, loaded once and shared with sourceOf() and the Shops tab (srcData). */
+let recipesP = null;
+function recipeData() {
+  if (!recipesP) {
+    recipesP = fetch('../data/recipes.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(d => { if (!srcData) { srcData = d; if (last) render(last); } return d; });
+    recipesP.catch(() => { recipesP = null; });   // a failed load is tried again next time
+  }
+  return recipesP;
 }
 
-// NEU names sometimes have mojibake (Â) and pet names a [Lvl {LVL}] placeholder.
-const cleanName = s => (s || '').replace(/Â/g, '').replace(/\[Lvl \{LVL\}\]\s*/g, '').trim();
-// "ID:3" -> {id, count}
+/** The Codex lore entry for an id: { wiki: [urls], glint, vanilla, req } or null. bucket() = codex_bucket() in
+    scripts/extract_codex.py (and bucket() in codex/app.js): the same hash picks the same file. */
+const loreFiles = new Map();
+function loreFor(id) {
+  let h = 0;
+  for (const ch of id) h = (Math.imul(h, 31) + ch.codePointAt(0)) >>> 0;
+  const b = String(h % 64).padStart(2, '0');
+  if (!loreFiles.has(b)) loreFiles.set(b, fetch('../data/codex/lore/' + b + '.json').then(r => r.ok ? r.json() : {}).catch(() => ({})));
+  return loreFiles.get(b).then(m => m[id] || null);
+}
+
+// "ID:3" -> {id, count} (crafting grids in recipes.json store each slot this way)
 function stack(s) {
   if (!s || typeof s !== 'string') return null;
   const i = s.lastIndexOf(':');
@@ -113,68 +120,66 @@ function merge(list) {
   for (const [id, count] of m) { if (id === 'SKYBLOCK_COIN') c += count; else inputs.push({ id, count }); }
   return { inputs, coins: c };
 }
-// One NEU recipe -> {type: craft|forge|npc|kat|trade, inputs, coins, count, duration?}, or null for kinds we don't plan
-// with (drops, etc.) and recipes that cost nothing.
-function parseRecipe(r, fallbackType) {
-  const type = r.type || fallbackType;
+const pairs = list => (list || []).map(([id, count]) => ({ id, count }));   // recipes.json's [[id, n], ...]
+
+// Which recipe kinds the planner breaks an item into, in the order it offers them (the first is the default).
+// Drops, chests, mining and the like aren't steps you plan: an item that only comes that way is a raw material.
+const PLAN_TYPES = ['craft', 'forge', 'kat', 'trade', 'npc'];
+
+/** One recipes.json recipe -> {type, inputs, coins, count, duration?}, or null when the planner doesn't use it. */
+function parseRecipe(r) {
   let out = null;
-  if (type === 'crafting') {
-    out = { type: 'craft', ...merge(SLOTS.map(k => stack(r[k]))), count: parseFloat(r.count) || 1 };
-  } else if (type === 'forge') {
-    out = { type: 'forge', ...merge((r.inputs || []).map(stack)), count: parseFloat(r.count) || 1, duration: r.duration || 0 };
-  } else if (type === 'npc_shop') {
-    const res = stack(r.result);
-    out = { type: 'npc', ...merge((r.cost || []).map(stack)), count: res ? res.count : 1 };
-  } else if (type === 'katgrade') {
-    const m = merge([stack(r.input), ...(r.items || []).map(stack)]);
-    out = { type: 'kat', inputs: m.inputs, coins: m.coins + (r.coins || 0), count: 1, duration: r.time || 0 };
-  } else if (type === 'trade') {
-    const res = stack(r.result);
-    out = { type: 'trade', ...merge([stack(r.cost)]), count: res ? res.count : 1 };
+  if (r.type === 'craft') out = { type: 'craft', ...merge((r.grid || []).map(stack)), count: r.out || 1 };
+  else if (r.type === 'forge') out = { type: 'forge', ...merge(pairs(r.in)), count: r.out || 1, duration: r.time || 0 };
+  else if (r.type === 'kat') out = { type: 'kat', ...merge(pairs(r.in)), count: 1, duration: r.time || 0 };
+  else if (r.type === 'trade') out = { type: 'trade', ...merge(pairs(r.in)), count: r.out || 1 };
+  else if (r.type === 'npc') {
+    // Only NPCs that trade items for it (Anita's Ring, Kuudra Key, Witch's Artifact...): those break down into
+    // what the NPC takes, like the mod's /jerry plan does. Something an NPC sells for coins alone stays a raw
+    // material (you'd gather or buy it), so plain shop items don't turn every leaf of the tree into "coins".
+    out = { type: 'npc', ...merge(pairs(r.in)), count: r.out || 1 };
+    if (!out.inputs.length) return null;
   }
   if (!out || (!out.inputs.length && !out.coins)) return null;
   return out;
 }
 // Same type, output count and inputs = the same recipe (NEU often lists a recipe twice).
 const sig = r => r.type + '|' + r.count + '|' + r.inputs.map(i => i.id + ':' + i.count).sort().join(',');
-// A NEU item file -> what the planner keeps: name, unlock requirements, wiki link, vanilla?, glint?, recipes.
-function parseItem(d) {
+
+/** Everything the planner keeps about one item, from recipes.json + its Codex lore entry. */
+function parseItem(id, R, lore) {
+  const name = (R.names || {})[id];
+  const raw = (R.items || {})[id] || [];
+  if (!name && !raw.length) return { name: null, req: [], wiki: null, vanilla: false, recipes: [], missing: true };
   const recipes = [];
-  const add = r => { if (r && !recipes.some(x => sig(x) === sig(r))) recipes.push(r); };
-  if (d.recipe) add(parseRecipe(d.recipe, 'crafting'));
-  for (const r of d.recipes || []) add(parseRecipe(r));
-  const req = [];
-  const ct = (d.crafttext || '').replace(/^Requires:?\s*/i, '').trim();
-  if (ct) req.push(ct);
-  if (d.slayer_req && !/slayer/i.test(ct)) {
-    const [boss, lvl] = d.slayer_req.split('_');
-    req.push(`${SLAYER[boss] || pretty(boss)} ${lvl || ''}`.trim());
+  for (const t of PLAN_TYPES) for (const r of raw) {
+    if (r.type !== t) continue;
+    const p = parseRecipe(r);
+    if (p && !recipes.some(x => sig(x) === sig(p))) recipes.push(p);
   }
+  // Unlocks: craft and forge recipes carry the item's own requirement ("Mithril VII", "Revenant Horror 5"...),
+  // written by req_text() in extract_recipes.py; split it so each shows on its own line.
+  const req = [];
+  for (const r of raw) if ((r.type === 'craft' || r.type === 'forge') && r.req)
+    for (const part of r.req.split(', ')) if (!req.includes(part)) req.push(part);
   return {
-    name: cleanName(d.displayname),
+    name: name ? '§' + (name[0] || 'f') + name[1] : null,
     req,
-    wiki: (d.info || []).find(u => /^https?:\/\//.test(u)) || null,
-    vanilla: !!d.vanilla,
-    glint: /\bench:\[/.test(d.nbttag || ''),
+    wiki: lore && lore.wiki ? lore.wiki[0] : null,
+    vanilla: (R.vanilla || []).includes(id) || !!(lore && lore.vanilla),
+    glint: !!(lore && lore.glint),
     recipes,
   };
 }
-// Get an item's data: memory, then the 3-day cache, then GitHub. A 404 is an item with no recipe file (a raw
-// material); a network error is marked `offline` so the page can say recipes are missing.
+/** Look an item up. Resolves to its parsed data; if recipes.json can't be loaded the item is marked `offline` so
+    the page can say recipes are missing (and the next refresh tries again). */
 function fetchItem(id) {
   if (info.has(id)) return Promise.resolve(info.get(id));
   if (pending.has(id)) return pending.get(id);
-  const c = disk[id];
-  if (c && Date.now() - c.t < RECIPE_TTL) { info.set(id, c.d); return Promise.resolve(c.d); }
-  const p = fetch(REPO + encodeURIComponent(id) + '.json')
-    .then(async r => {
-      if (r.status === 404) return { name: null, req: [], wiki: null, vanilla: false, recipes: [], missing: true };
-      if (!r.ok) throw new Error(r.status);
-      return parseItem(await r.json());
-    })
-    .then(d => { disk[id] = { t: Date.now(), d }; persist(); return d; })
+  const p = Promise.all([recipeData(), loreFor(id)])
+    .then(([R, lore]) => { const d = parseItem(id, R, lore); info.set(id, d); return d; })
     .catch(() => ({ name: null, req: [], wiki: null, vanilla: false, recipes: [], missing: true, offline: true }))
-    .then(d => { info.set(id, d); pending.delete(id); return d; });
+    .finally(() => pending.delete(id));
   pending.set(id, p);
   return p;
 }
@@ -407,12 +412,12 @@ async function cheapestPath() {
   toast('Set every step to the cheapest way: buy or make.');
 }
 
-/** How to get a raw material, from data/recipes.json (loaded the first time it's needed). */
+/** How to get a raw material, from data/recipes.json (the same load as the recipes: recipeData()). */
 let srcData = null, srcLoading = false;
 function loadSources() {
   if (srcData || srcLoading) return;
   srcLoading = true;
-  fetch('../data/recipes.json').then(r => r.json()).then(d => { srcData = d; if (last) render(last); }).catch(() => { srcData = { items: {} }; });
+  recipeData().catch(() => { srcData = { items: {} }; });   // same download as the recipes themselves
 }
 function sourceOf(id) {
   if (!srcData || id === COIN) return '';

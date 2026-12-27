@@ -23,8 +23,7 @@ function nameOf(id) {
   if (MP.isCurrency(id)) return MP.CURRENCY_NAMES[id] || U.pretty(id.replace(/^SKYBLOCK_/, ''));
   return n ? U.plain(String(Array.isArray(n) ? n[n.length - 1] : n)) : U.pretty(id.replace(/;.*/, ''));
 }
-const coins = n => n >= 1e9 ? (n / 1e9).toFixed(2).replace(/\.?0+$/, '') + 'B' : n >= 1e6 ? (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M'
-  : n >= 1e4 ? (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'k' : U.num(Math.round(n));
+const coins = n => U.coins(n);   // shared short format (shared/sb.js)
 const codex = id => '../codex/#' + encodeURIComponent(E.codexId(id));
 const icon = id => `<img class="sk-ic" src="../icons/${encodeURIComponent(E.codexId(id).replace(/;.*/, ''))}.png" alt="" width="32" height="32" loading="lazy" onerror="this.style.visibility='hidden'">`;
 const nameCell = (id, name, sub) => `<div class="sk-name">${icon(id)}<div><a href="${codex(id)}" title="Open in the Codex">${U.esc(name)}</a><div class="hint">${sub}</div></div></div>`;
