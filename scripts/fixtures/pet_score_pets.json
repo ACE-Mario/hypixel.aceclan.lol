@@ -1,0 +1,21 @@
+{
+  "about": "A made-up pets_data.pets list for scripts/test_pet_engine.js and the mod's PetScoreEngineTest (both must give the expected answers below).",
+  "pets": [
+    {"type": "ENDERMAN", "tier": "LEGENDARY", "exp": 25353230, "heldItem": null},
+    {"type": "ENDERMAN", "tier": "EPIC", "exp": 99999999, "heldItem": null},
+    {"type": "BEE", "tier": "COMMON", "exp": 0, "heldItem": null},
+    {"type": "BEE", "tier": "COMMON", "exp": 5624785, "heldItem": null},
+    {"type": "GOLDEN_DRAGON", "tier": "LEGENDARY", "exp": 30000000, "heldItem": "PET_ITEM_TIER_BOOST"},
+    {"type": "JERRY", "tier": "SPECIAL", "exp": 0},
+    {"type": "SCATHA", "tier": "RARE", "exp": 1000}
+  ],
+  "expect": {
+    "score": 16,
+    "mf": 1,
+    "next": 25,
+    "have": 4,
+    "maxed": 2,
+    "points": {"ENDERMAN": 6, "BEE": 2, "GOLDEN_DRAGON": 5, "SCATHA": 3},
+    "levels": {"ENDERMAN": 100, "BEE": 100, "SCATHA": 4}
+  }
+}
