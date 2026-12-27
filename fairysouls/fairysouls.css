@@ -1,0 +1,50 @@
+/* Fairy Souls page. Uses the shared tokens from shared/ace.css and the tool styles in shared/site.css. */
+.fs-tabs { flex-wrap: wrap; }
+.fs-tabs .tab.done .n { color: var(--good); }
+
+/* map on the left, list on the right; stacked on phones */
+.fs-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 860px) { .fs-layout { grid-template-columns: 1fr; } }
+.fs-mapcol { position: sticky; top: 76px; }
+@media (max-width: 860px) { .fs-mapcol { position: static; } }
+.fs-map { aspect-ratio: 1 / 1; background: var(--surface-2, #15151d); border: 1px solid var(--line); border-radius: var(--r-md, 12px); overflow: hidden; }
+.fs-map svg { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; user-select: none; }
+.fs-map svg:active { cursor: grabbing; }
+.fs-map image { image-rendering: pixelated; }
+.fs-map .empty-note { padding: 30px; }
+.fs-blank { fill: var(--surface-1); }
+.fs-grid { stroke: rgba(255, 255, 255, .06); stroke-width: .6; }
+.fs-mapbar { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+
+/* dots: pink = still to find, grey = found; the first stop of the walk is bigger with a ring */
+.fs-route { fill: none; stroke: #ff7ad9; stroke-opacity: .75; stroke-linejoin: round; stroke-dasharray: 6 4; }
+.fs-dot { cursor: pointer; }
+.fs-dot circle { fill: #ff55ff; stroke: #1a0c1a; }
+.fs-dot.found circle { fill: #6b6b78; stroke: #2a2a33; opacity: .75; }
+.fs-dot.first circle { stroke: #fff; }
+.fs-dot text { fill: #160716; font: 800 1px var(--body); text-anchor: middle; pointer-events: none; }
+.fs-dot:hover circle, .fs-dot:focus circle { fill: #ffaaff; }
+.fs-dot:focus { outline: none; }
+
+/* list */
+.fs-bulk { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+.fs-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.fs-item { display: grid; grid-template-columns: 22px 26px 1fr; gap: 8px; align-items: start; padding: 9px 10px; background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--r-sm, 8px); }
+.fs-item.found { opacity: .55; }
+.fs-tick input { width: 18px; height: 18px; margin-top: 2px; accent-color: #ff55ff; }
+.fs-step { font: 700 .95rem/1.5 var(--display); color: #ff7ad9; text-align: center; }
+.fs-body .chip { margin-left: 6px; font-size: .72rem; }
+.fs-acts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
+.fs-acts .btn { font-family: ui-monospace, Consolas, monospace; font-size: .78rem; }
+
+/* Tia's backpack slot ladder */
+.fs-slots { display: flex; gap: 6px; flex-wrap: wrap; }
+.fs-slot { display: grid; place-items: center; min-width: 58px; padding: 6px 8px; border-radius: var(--r-sm, 8px); background: var(--surface-1); border: 1px solid var(--line); color: var(--muted); }
+.fs-slot b { font: 700 1.05rem/1 var(--display); color: var(--text); }
+.fs-slot small { font-size: .7rem; }
+.fs-slot.have { border-color: rgba(255, 85, 255, .5); background: rgba(255, 85, 255, .08); }
+.fs-other { margin: 0; padding-left: 18px; }
+.fs-other li { margin: 4px 0; }
+h3.sub { margin: 22px 0 8px; font-size: 1rem; }
+/* keep the list beside the map instead of a mile-long page: it scrolls on its own on wide screens */
+@media (min-width: 861px) { .fs-list { max-height: 640px; overflow-y: auto; padding-right: 4px; } }

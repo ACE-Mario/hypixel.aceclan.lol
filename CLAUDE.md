@@ -37,6 +37,7 @@ Page addresses never move (the mod links to them). New tool: add it to `SECTIONS
 | | `shards/` | Attribute Shards: tracker + fusion solver (`solver.js`, also run by Node tests; mod's FusionHelper mirrors it). `data/shards.json`, `fusion.json` |
 | | `uniques/` | Unique Minions: crafts, slots, cheapest next tiers |
 | | `chests/` | Croesus & Kuudra Chests: dungeon chest values per floor (simulated from the wiki loot tables in `data/codex/wiki.json`, `engine.js`, test `scripts/test_chest_engine.js`), Kuudra paid chest vs key, Dungeon Chest Key + Kismet reroll verdicts, live Bazaar/BIN prices. Mod has the same loot tables (Codex chest pages) but no chest prices |
+| | `slayers/` | Slayer Planner: bosses + coins (or motes) to any slayer level per tier, cheapest/quickest tier, time from your minutes per kill, RNG Meter (wiki formula: 100 x 500 (Vampire 225) / best base chance of tiers you've beaten; average kills with the meter filling, `engine.js`, test `scripts/test_slayer_engine.js`), every drop per tier. Aatrox perks auto from `shared/mayor.js`, Veteran -4% from Zombie/Spider/Wolf 7. `data/slayers.json` |
 | My profile | `progress/` | What to Get Next: gear ladders per skill (`data/progress.json`) |
 | | `max/` | Max a Stat: every upgrade for a stat or setup (`data/max/*.json`, `shared/max_engine.js`; mod has a Java copy). Attribute shards are steps too, with their fusion path from the shard solver |
 | | `talismans/` | Talisman Tracker: Magical Power, missing accessories, budget (`engine.js`; `data/accessories.json`, `accessory_sources.json`, `powers.json`) |
@@ -45,6 +46,7 @@ Page addresses never move (the mod links to them). New tool: add it to `SECTIONS
 | | `bingo/` | Bingo Helper: this month's card (public API), goals done (relay), difficulty, quickest order to finish (`engine.js`, test `scripts/test_bingo_engine.js`; `data/bingo.json`) |
 | | `trophy/` | Trophy Fish + Trophy Frogs: tiers had/missing from `member.trophy_fish`, where/how/when each bites, pity, Odger/Ribery ranks (`data/trophy.json`). Frogs aren't in the API: hand ticks in localStorage. Web twin of the mod's `/jerry trophy` |
 | | `sacks/` | Sack Space: missing sacks, full / nearly full items, cheapest upgrades (`engine.js`, mirrored by the mod's `SackEngine.java`: change both; test `scripts/test_sacks_engine.js`; costs from `talismans/engine.js`). Owned sacks and slots from `bag_contents.sacks_bag`, counts from `sacks_counts`. Web twin of the mod's `/jerry missing sacks` |
+| | `fairysouls/` | Fairy Souls: all 295 souls on SVG maps of their islands (pictures + corners from `map/islands.js`, pan/zoom), ticks per soul in localStorage (the API only has the total: `member.fairy_soul`), shortest walk through the rest (`route.js` nearest neighbour + 2-opt, climbing 1.5x; test `scripts/test_fairy_route.js`), Tia exchanges + backpack slots. `data/fairy_souls.json` |
 | | `pets/` | Pet Score: your score (each kind of pet counts once: rarity 1-6, +1 at max level) and the Magic Find it gives, pets to get, rarity upgrades (Kat), pets to level to max, cheapest picks to the next Magic Find total, + Craft plan (`engine.js`, test `scripts/test_pet_engine.js` with `scripts/fixtures/pet_score_pets.json`, costs from `talismans/engine.js`; `data/pet_score.json`). Pets from `member.pets_data.pets`. Web twin of the mod's `/jerry pets` (`petscore/PetScoreEngine.java`): keep the rules the same |
 | Live | `events/` | Event Timers from the SkyBlock calendar |
 | | `mayor/` | Mayor, minister and election votes (public Hypixel API) |
@@ -92,6 +94,8 @@ Most data is built from the NotEnoughUpdates item repo (NEU), the Hypixel items 
 | `visitors.json` | `extract_visitors.py` | visitors |
 | `bingo.json` | `extract_bingo.py` (wiki Bingo/Tasks difficulty + SkyHanni tips) | bingo |
 | `sacks.json` | `extract_sacks.py` (NEU sack contents and capacity lore; Beginner sacks' contents from the wiki). The mod bundles a copy as a fallback | sacks, mod `/jerry missing sacks` |
+| `fairy_souls.json` | `extract_fairy_souls.py` (wiki "Fairy Souls/List" + one sub-page per island, keeps the wiki's soul numbers; Tia rewards + no-map souls typed in the script) | fairysouls |
+| `slayers.json` | `extract_slayers.py` (wiki boss pages: tier costs/XP from Mob Variants, flat drop chances from Mob Drops Table; level XP table + RNG Meter rules typed in the script from "Slayer"; names -> ids via `codex/index.json`) | slayers |
 | `pet_score.json` | `build_pet_score.py` (pets + rarities from `codex/index.json`, levelling from `codex/pets.json`, Pet Score rules hand-copied from the wiki into the script; run after `extract_codex.py`) | pets, mod `/jerry pets` |
 | `trophy.json` | none: hand-copied from the wiki (Trophy Fish/List, Trophy Frogs/List, Odger, Researcher Ribery) | trophy |
 | `max/*.json` | `build_max_farming.py`, `max_mining.py`, `check_max.py` (format: `data/max/README.md`) | max |
@@ -107,7 +111,7 @@ added to `STEPS` in `data_watch.py`; a new hand-copied file to `REVIEW_PAGES`. T
 
 Other scripts: `fetch_icons.py` (item icons into `icons/`, ~42 MB), `pet_icons.py`, `clear_icon_bg.py`,
 `build_changelog.py` (rebuilds `mod/changelog.json`). Node tests: `test_max_engine.js`, `test_mp_engine.js`,
-`test_shard_solver.js`, `test_shops.js`, `test_armor_sets.js`, `test_sacks_engine.js`, `test_pet_engine.js` (`node scripts/<file>`); fixtures in `scripts/fixtures/`.
+`test_shard_solver.js`, `test_shops.js`, `test_armor_sets.js`, `test_sacks_engine.js`, `test_fairy_route.js`, `test_slayer_engine.js`, `test_pet_engine.js` (`node scripts/<file>`); fixtures in `scripts/fixtures/`.
 
 ## New mod version
 
