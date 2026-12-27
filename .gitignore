@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 NotEnoughUpdates-REPO-master.zip
+tools/test/node_modules/
+test-logs/

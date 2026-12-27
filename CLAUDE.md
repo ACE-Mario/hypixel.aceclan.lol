@@ -114,6 +114,18 @@ Other scripts: `fetch_icons.py` (item icons into `icons/`, ~42 MB), `pet_icons.p
 `build_changelog.py` (rebuilds `mod/changelog.json`). Node tests: `test_max_engine.js`, `test_mp_engine.js`,
 `test_shard_solver.js`, `test_shops.js`, `test_armor_sets.js`, `test_sacks_engine.js`, `test_fairy_route.js`, `test_slayer_engine.js`, `test_pet_engine.js`, `test_storage_engine.js` (`node scripts/<file>`); fixtures in `scripts/fixtures/`.
 
+## Tests (`tools/test/`)
+
+`python tools/test/run.py` runs every test (~3 min; `quick` = no browser, `--list`): the `scripts/test_*` engine tests,
+`check_max.py`, and new ones below. GitHub runs it on every PR and push to main (`.github/workflows/tests.yml`, no
+secrets). A new `scripts/test_*.js` goes in `NODE_TESTS` in `run.py`.
+- `pages.test.cjs`: every tool from `nav.js` SECTIONS in Chromium as a guest with the PC off, at phone size, and logged in
+  as a made-up player (`scripts/fixtures/max_profile.json` served by a stand-in Hypixel relay); Codex item/set pages;
+  `404.html` redirects. No page errors allowed.
+- `site_wiring.py`: SECTIONS vs folders/home/`404.html`/this file, the same `?v=` for a shared file on every page and
+  not older than the file's last commit, `og:image`, `mod/latest.json` jars + sha256, data watch STEPS has every builder.
+- `site_check.py` (same file in all three repos): local links, JSON, JS (+ inline `<script>`) and Python syntax.
+
 ## New mod version
 
 Copy the jar into `mod/`, update `mod/latest.json` (version, file, sha256, notes), run
