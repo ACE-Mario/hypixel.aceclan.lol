@@ -1,13 +1,13 @@
 {
  "v": 1,
  "about": "Written by scripts/data_watch.py each time it updates the data.",
- "updated": "2026-12-27T03:52:09+00:00",
+ "updated": "2026-12-27T09:53:18+00:00",
  "sources": {
   "neu": "c91cc9216aebb29ebaba964aa455df4110dd0020",
   "skyhanni_graphs": "c77ec66cbb080c095fdf1a396d1f42aa5998c810",
   "skyhanni_garden": "bc1f0ccda22b6ef53b47123b877bb3d31647c814",
   "skyhanni_bingo": "c42ca306b0c7d42f470746de7c6fdb0a82a08d09",
-  "skyshards": "4692eef65d0e7f7d5835eb0f4510f506af4fb4e9,466dbe81d6c1ee35fec10de5455edffc4a00fb71,517c280691e19fbaf164dcea5c234beb53532297",
+  "skyshards": "1986a71ba9db19cdf93d578b3a558a6be9ada3d1,34f25b80ed083850dd4657294c695c4b6c60996c,5c27e5ba733106f735f2ca904f9dd68592e60124",
   "hypixel_items": "1797634028559"
  },
  "review": [
@@ -160,7 +160,7 @@
  ],
  "last": {
   "changed_steps": [
-   "recipes"
+   "shards"
   ],
   "id_renames": {},
   "name_changes": [],
