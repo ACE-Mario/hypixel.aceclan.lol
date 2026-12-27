@@ -62,9 +62,8 @@ const bat = r.steps.find(s => s.kind === 'new' && s.type === 'BAT');
 assert(bat && bat.way.type === 'craft' && bat.way.ins.length, 'Bat crafting grid');
 const noWay = r.steps.filter(s => s.kind === 'new' && !s.way);
 assert(noWay.every(s => s.gain === D.points[s.to]));
-// Sorted: things you can make first (cheapest per point), level steps after them, then finds and unknowns
-const kinds = r.steps.map(s => !s.way && s.kind !== 'level' ? 3 : s.kind === 'level' ? 1 : E.FIND[s.way.type] ? 2 : 0);
-for (let i = 1; i < kinds.length; i++) assert(kinds[i] >= kinds[i - 1] || kinds[i - 1] === 0 && kinds[i] === 0, 'order at ' + i);
+// Sorted by effort: things you can make (cheapest per point), then levelling, then finds, then no way
+r.steps.forEach((s, i) => assert(!i || E.effort(s) >= E.effort(r.steps[i - 1]), 'order at ' + i));
 
 // Next total: picks add up to what's needed, one per kind
 const n = E.toNext(r);
