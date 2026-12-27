@@ -45,6 +45,7 @@ Page addresses never move (the mod links to them). New tool: add it to `SECTIONS
 | | `bingo/` | Bingo Helper: this month's card (public API), goals done (relay), difficulty, quickest order to finish (`engine.js`, test `scripts/test_bingo_engine.js`; `data/bingo.json`) |
 | | `trophy/` | Trophy Fish + Trophy Frogs: tiers had/missing from `member.trophy_fish`, where/how/when each bites, pity, Odger/Ribery ranks (`data/trophy.json`). Frogs aren't in the API: hand ticks in localStorage. Web twin of the mod's `/jerry trophy` |
 | | `sacks/` | Sack Space: missing sacks, full / nearly full items, cheapest upgrades (`engine.js`, mirrored by the mod's `SackEngine.java`: change both; test `scripts/test_sacks_engine.js`; costs from `talismans/engine.js`). Owned sacks and slots from `bag_contents.sacks_bag`, counts from `sacks_counts`. Web twin of the mod's `/jerry missing sacks` |
+| | `pets/` | Pet Score: your score (each kind of pet counts once: rarity 1-6, +1 at max level) and the Magic Find it gives, pets to get, rarity upgrades (Kat), pets to level to max, cheapest picks to the next Magic Find total, + Craft plan (`engine.js`, test `scripts/test_pet_engine.js` with `scripts/fixtures/pet_score_pets.json`, costs from `talismans/engine.js`; `data/pet_score.json`). Pets from `member.pets_data.pets`. Web twin of the mod's `/jerry pets` (`petscore/PetScoreEngine.java`): keep the rules the same |
 | Live | `events/` | Event Timers from the SkyBlock calendar |
 | | `mayor/` | Mayor, minister and election votes (public Hypixel API) |
 | | `drops/` | Drop Trackers: live sessions from the PC's tracker (`/mc/drops-public`) |
@@ -91,6 +92,7 @@ Most data is built from the NotEnoughUpdates item repo (NEU), the Hypixel items 
 | `visitors.json` | `extract_visitors.py` | visitors |
 | `bingo.json` | `extract_bingo.py` (wiki Bingo/Tasks difficulty + SkyHanni tips) | bingo |
 | `sacks.json` | `extract_sacks.py` (NEU sack contents and capacity lore; Beginner sacks' contents from the wiki). The mod bundles a copy as a fallback | sacks, mod `/jerry missing sacks` |
+| `pet_score.json` | `build_pet_score.py` (pets + rarities from `codex/index.json`, levelling from `codex/pets.json`, Pet Score rules hand-copied from the wiki into the script; run after `extract_codex.py`) | pets, mod `/jerry pets` |
 | `trophy.json` | none: hand-copied from the wiki (Trophy Fish/List, Trophy Frogs/List, Odger, Researcher Ribery) | trophy |
 | `max/*.json` | `build_max_farming.py`, `max_mining.py`, `check_max.py` (format: `data/max/README.md`) | max |
 | `island_graphs.json`, `npcs.json` | `convert_island_graphs.py` (SkyHanni, MIT) | map, Codex NPC pages |
@@ -105,7 +107,7 @@ added to `STEPS` in `data_watch.py`; a new hand-copied file to `REVIEW_PAGES`. T
 
 Other scripts: `fetch_icons.py` (item icons into `icons/`, ~42 MB), `pet_icons.py`, `clear_icon_bg.py`,
 `build_changelog.py` (rebuilds `mod/changelog.json`). Node tests: `test_max_engine.js`, `test_mp_engine.js`,
-`test_shard_solver.js`, `test_shops.js`, `test_armor_sets.js`, `test_sacks_engine.js` (`node scripts/<file>`); fixtures in `scripts/fixtures/`.
+`test_shard_solver.js`, `test_shops.js`, `test_armor_sets.js`, `test_sacks_engine.js`, `test_pet_engine.js` (`node scripts/<file>`); fixtures in `scripts/fixtures/`.
 
 ## New mod version
 

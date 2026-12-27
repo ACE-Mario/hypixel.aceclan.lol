@@ -114,6 +114,7 @@ WIKI_SOURCES = {
 REVIEW_PAGES = {
     'greenhouse/data.js': ['Greenhouse', 'Mutations'],
     'data/trophy.json': ['Trophy Fish/List', 'Trophy Frogs/List', 'Odger', 'Researcher Ribery'],
+    'scripts/build_pet_score.py': ['Pets'],   # Pet Score points and Magic Find totals (RULES in the script)
     'data/codex/wiki.json': ['Kuudra/Loot', 'Dungeon Reward Chest', 'Dark Auction', 'Mutations', 'Potions',
                              'Chocolate Factory'],
 }
@@ -133,6 +134,8 @@ STEPS = [
     {'id': 'sacks', 'srcs': ['neu', 'wiki_sacks'], 'script': 'extract_sacks.py', 'args': ['{neu}'], 'out': ['data/sacks.json'],
      'optional': True},
     {'id': 'codex', 'srcs': ['neu'], 'script': 'extract_codex.py', 'args': ['{neu}'], 'out': ['data/codex/index.json', 'data/codex/lore', 'data/codex/pets.json']},
+    {'id': 'pet_score', 'srcs': ['neu'], 'after': ['codex'], 'script': 'build_pet_score.py', 'args': [],
+     'out': ['data/pet_score.json'], 'hand': ['scripts/build_pet_score.py']},
     {'id': 'minions', 'srcs': ['neu'], 'script': 'extract_neu.py', 'args': ['{neu_zip}', 'data'],
      'out': ['data/minions.json', 'data/forge.json']},
     {'id': 'pets', 'srcs': ['neu'], 'script': 'extract_pets.py', 'args': ['{neu_zip}'], 'out': ['data/pets.json']},
@@ -160,7 +163,8 @@ STEPS = [
      'args': ['{neu_zip}'], 'out': ['icons'], 'optional': True},
 ]
 NODE_TESTS = ['scripts/test_max_engine.js', 'scripts/test_mp_engine.js', 'scripts/test_shard_solver.js',
-              'scripts/test_bingo_engine.js', 'scripts/test_armor_sets.js', 'scripts/test_sacks_engine.js']
+              'scripts/test_bingo_engine.js', 'scripts/test_armor_sets.js', 'scripts/test_sacks_engine.js',
+              'scripts/test_pet_engine.js']
 RENAMES_FILE = 'data/renames.json'
 STATUS_FILE = 'data/auto_update.json'
 
