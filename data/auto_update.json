@@ -1,9 +1,9 @@
 {
  "v": 1,
  "about": "Written by scripts/data_watch.py each time it updates the data.",
- "updated": "2026-12-26T21:44:06+00:00",
+ "updated": "2026-12-27T03:52:09+00:00",
  "sources": {
-  "neu": "d8ddad22cda2c76d5b12eeecf3efd3d5b2cea3b6",
+  "neu": "c91cc9216aebb29ebaba964aa455df4110dd0020",
   "skyhanni_graphs": "c77ec66cbb080c095fdf1a396d1f42aa5998c810",
   "skyhanni_garden": "bc1f0ccda22b6ef53b47123b877bb3d31647c814",
   "skyhanni_bingo": "c42ca306b0c7d42f470746de7c6fdb0a82a08d09",
@@ -31,14 +31,6 @@
     "Voidgloom Seraph"
    ],
    "since": "2026-12-13T13:18:45+00:00"
-  },
-  {
-   "file": "data/codex/wiki.json",
-   "pages": [
-    "Chocolate Factory",
-    "Dark Auction"
-   ],
-   "since": "2026-12-14T02:48:23+00:00"
   },
   {
    "file": "data/max/alchemy.json",
@@ -157,15 +149,17 @@
     "Anita"
    ],
    "since": "2026-12-26T21:36:36+00:00"
+  },
+  {
+   "file": "data/max/hunting.json",
+   "pages": [
+    "Charm Chance"
+   ],
+   "since": "2026-12-27T03:44:28+00:00"
   }
  ],
  "last": {
   "changed_steps": [
-   "armor_sets",
-   "codex",
-   "lore",
-   "minions",
-   "museum",
    "recipes"
   ],
   "id_renames": {},
