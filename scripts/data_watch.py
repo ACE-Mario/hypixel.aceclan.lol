@@ -109,11 +109,20 @@ WIKI_SOURCES = {
     'wiki_visitors': ['Garden Visitors/List', 'The Garden/Visitor Milestones'],
     'wiki_bingo': ['Bingo/Tasks'],
     'wiki_sacks': ['Agronomy Sack', 'Combat Sack', 'Fishing Sack', 'Foraging Sack', 'Husbandry Sack', 'Mining Sack'],
+    # Fairy Souls: the tab list + one page per island (a new island tab shows up as a change to the list page)
+    'wiki_fairy_souls': ['Fairy Souls/List'] + ['Fairy Souls/List/' + p for p in (
+        'Hub', 'The Farming Islands', 'Golemforge', 'Deep Caverns', 'Dwarven Mines', "Spider's Den", 'Crimson Isle',
+        'The End', 'The Park', 'Moonglade Marsh', 'Torrhus Canyon', 'Critter Safari', 'Backwater Bayou', 'Lotus Atoll',
+        "Jerry's Workshop", 'Rift Dimension', 'Dungeon Hub', 'Dungeons')],
+    'wiki_slayers': ['Revenant Horror', 'Tarantula Broodfather', 'Sven Packmaster', 'Voidgloom Seraph', 'Inferno Demonlord',
+                     'Riftstalker Bloodfiend'],
 }
 # wiki pages behind files copied by hand (review only): file -> pages. Max a Stat files add their own "sources".
 REVIEW_PAGES = {
     'greenhouse/data.js': ['Greenhouse', 'Mutations'],
     'data/trophy.json': ['Trophy Fish/List', 'Trophy Frogs/List', 'Odger', 'Researcher Ribery'],
+    # level XP table, Vampire XP, RNG Meter rules and dye amounts are typed into the script itself
+    'scripts/extract_slayers.py': ['Slayer', 'Template:RNG Meter/Slayer', 'Fairy Soul'],
     'data/codex/wiki.json': ['Kuudra/Loot', 'Dungeon Reward Chest', 'Dark Auction', 'Mutations', 'Potions',
                              'Chocolate Factory'],
 }
@@ -145,6 +154,10 @@ STEPS = [
      'args': ['{skyhanni}'], 'out': ['data/visitors.json']},
     {'id': 'bingo', 'srcs': ['wiki_bingo', 'skyhanni_bingo'], 'script': 'extract_bingo.py', 'args': [],
      'out': ['data/bingo.json'], 'optional': True},
+    {'id': 'fairy_souls', 'srcs': ['wiki_fairy_souls'], 'script': 'extract_fairy_souls.py', 'args': [],
+     'out': ['data/fairy_souls.json'], 'optional': True},
+    {'id': 'slayers', 'srcs': ['wiki_slayers'], 'after': ['codex'], 'script': 'extract_slayers.py', 'args': [],
+     'out': ['data/slayers.json'], 'optional': True},
     {'id': 'powers', 'srcs': ['wiki_powers'], 'script': 'extract_powers.py', 'args': [], 'out': ['data/powers.json']},
     {'id': 'island_graphs', 'srcs': ['skyhanni_graphs'], 'script': 'convert_island_graphs.py',
      'args': ['{skyhanni}/constants/island_graphs', 'data/island_graphs.json', '{skyhanni_head}'], 'out': ['data/island_graphs.json']},

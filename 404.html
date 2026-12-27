@@ -11,11 +11,11 @@
 <script>
 (function () {
   var TOOLS = ["codex", "ironman", "minions", "forge", "hotm", "hotf", "greenhouse", "garden", "shards", "uniques", "chests",
-    "progress", "max", "talismans", "museum", "visitors", "bingo", "trophy", "sacks", "events", "mayor", "drops", "map", "mod"];
+    "progress", "max", "talismans", "museum", "visitors", "bingo", "trophy", "sacks", "slayers", "fairysouls", "events", "mayor", "drops", "map", "mod"];
   var ALIAS = { craft: "ironman", crafts: "ironman", planner: "ironman", plan: "ironman", items: "codex", item: "codex",
     accessories: "talismans", accessory: "talismans", mp: "talismans", minion: "minions", shard: "shards", fusion: "shards",
     chest: "chests", croesus: "chests", kuudra: "chests", heart: "hotm", visitor: "visitors", trophies: "trophy", fish: "trophy",
-    sack: "sacks", event: "events", timers: "events", election: "mayor", tracker: "drops", trackers: "drops",
+    sack: "sacks", slayer: "slayers", slayers: "slayers", rng: "slayers", fairy: "fairysouls", souls: "fairysouls", fairysoul: "fairysouls", event: "events", timers: "events", election: "mayor", tracker: "drops", trackers: "drops",
     download: "mod", downloads: "mod", unique: "uniques" };
   var parts = location.pathname.split("/").filter(Boolean), first = (parts[0] || "").toLowerCase().replace(/\.html?$/, "");
   var tool = TOOLS.indexOf(first) >= 0 ? first : ALIAS[first], to = "";

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fairy Souls · ACE Hypixel</title>
+  <meta name="description" content="Hypixel SkyBlock Fairy Souls: every soul on every island on a map, tick off the ones you've found, the shortest walk through the rest, and what Tia gives you next.">
+  <meta name="theme-color" content="#0b0b10">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:site_name" content="ACE Hypixel">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hypixel.aceclan.lol/fairysouls/">
+  <meta property="og:title" content="Fairy Souls · ACE Hypixel">
+  <meta property="og:description" content="Hypixel SkyBlock Fairy Souls: every soul on every island on a map, tick off the ones you've found, the shortest walk through the rest, and what Tia gives you next.">
+  <meta property="og:image" content="https://hypixel.aceclan.lol/shared/ace-512.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../shared/ace.css?v=20261213a">
+  <link rel="stylesheet" href="../shared/site.css?v=20261213a">
+  <link rel="stylesheet" href="fairysouls.css?v=20261227a">
+</head>
+<body>
+  <div class="sitebar">
+    <div class="wrap sitebar-inner">
+      <a class="ace" href="../">ACE<span>.</span> <small>Hypixel</small></a>
+      <nav><a href="../">All tools</a></nav>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="page-head">
+      <div>
+        <h2>Fairy Souls</h2>
+        <p>Every Fairy Soul on a map of its island. Tick the ones you've found, and the page draws the shortest walk through the rest. Your total and Tia's exchanges come from your profile.</p>
+      </div>
+      <div class="clock">
+        <div class="k">Souls found</div>
+        <div class="v" id="total">–</div>
+        <div class="hint" id="totalInfo"></div>
+      </div>
+    </div>
+
+    <div id="profileBar"></div>
+    <div id="stats" class="stats"></div>
+
+    <!-- one tab per island, filled in by app.js -->
+    <nav class="tabs fs-tabs" role="tablist" id="tabs"></nav>
+
+    <section class="panel">
+      <div class="fs-layout">
+        <!-- the island picture with a dot per soul (SVG, so dots use real block coordinates) -->
+        <div class="fs-mapcol">
+          <div class="fs-map" id="map"></div>
+          <div class="fs-mapbar">
+            <label class="field chk"><input type="checkbox" id="showRoute" checked> Show the walk</label>
+            <label class="field chk"><input type="checkbox" id="walkOnly"> Walkable only</label>
+            <button type="button" class="btn ghost small" id="zoomReset">Fit island</button>
+          </div>
+          <p class="hint" id="routeInfo"></p>
+        </div>
+        <!-- the same souls as a list, in walking order -->
+        <div class="fs-listcol">
+          <div class="toolbar">
+            <input id="q" type="search" placeholder="Search places or how to reach…" autocomplete="off">
+            <select id="fShow">
+              <option value="left">Still to find</option>
+              <option value="">Every soul</option>
+              <option value="found">Found</option>
+            </select>
+          </div>
+          <div class="fs-bulk">
+            <button type="button" class="btn ghost small" id="allFound">Tick the whole island</button>
+            <button type="button" class="btn ghost small" id="noneFound">Untick the whole island</button>
+            <button type="button" class="btn ghost small" id="copyRoute">Copy the walk</button>
+          </div>
+          <p class="hint" id="count"></p>
+          <ol class="fs-list" id="list"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3 class="sub">Tia's rewards</h3>
+      <div id="tia"></div>
+      <h3 class="sub">Souls with no spot on a map</h3>
+      <div id="other"></div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">Soul spots, numbers and directions from the <a href="https://hypixelskyblock.minecraft.wiki/w/Fairy_Souls/List" target="_blank" rel="noopener">Hypixel SkyBlock Wiki</a> (CC BY-NC-SA 3.0), island pictures from <a href="https://github.com/dediamondpro/skyguide" target="_blank" rel="noopener">SkyGuide</a> (<a href="../map/SKYGUIDE-LICENSE.txt">GPL-3.0</a>) and the wiki. Your total from the Hypixel API (a few minutes behind the game). Not affiliated with Hypixel or Mojang.</footer>
+  <script src="../config.js"></script>
+  <script src="../shared/sb.js?v=20261215a"></script>
+  <script src="../map/islands.js?v=20261227a"></script>
+  <script src="route.js?v=20261227a"></script>
+  <script src="app.js?v=20261227a"></script>
+  <script src="../shared/nav.js?v=20261227f"></script>
+</body>
+</html>
