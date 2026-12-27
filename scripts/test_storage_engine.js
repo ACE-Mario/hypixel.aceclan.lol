@@ -117,6 +117,12 @@ function loadSB() {
     assert.strictEqual(pets[1].name, '§5Blaze');
   });
 
+  await test('U.coins: the shared short coin format', () => {
+    assert.deepStrictEqual([2.74, 950.4, 15300, 1250000, 3e9, -20000, NaN].map(n => U.coins(n)),
+      ['2.7', '950', '15.3k', '1.25M', '3B', '-20k', '?']);
+    assert.strictEqual(U.coins(undefined, ''), '');
+  });
+
   console.log(failed ? `\n${failed} failed` : '\nall passed');
   process.exit(failed ? 1 : 0);
 })();
