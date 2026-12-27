@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slayer Planner · ACE Hypixel</title>
+  <meta name="description" content="Hypixel SkyBlock Slayer Planner: bosses and coins to every slayer level, the cheapest tier for each level, and how many bosses the RNG Meter needs for the drop you want.">
+  <meta name="theme-color" content="#0b0b10">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:site_name" content="ACE Hypixel">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hypixel.aceclan.lol/slayers/">
+  <meta property="og:title" content="Slayer Planner · ACE Hypixel">
+  <meta property="og:description" content="Hypixel SkyBlock Slayer Planner: bosses and coins to every slayer level, the cheapest tier for each level, and how many bosses the RNG Meter needs for the drop you want.">
+  <meta property="og:image" content="https://hypixel.aceclan.lol/shared/ace-512.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../shared/ace.css?v=20261213a">
+  <link rel="stylesheet" href="../shared/site.css?v=20261213a">
+  <link rel="stylesheet" href="slayers.css?v=20261227a">
+</head>
+<body>
+  <div class="sitebar">
+    <div class="wrap sitebar-inner">
+      <a class="ace" href="../">ACE<span>.</span> <small>Hypixel</small></a>
+      <nav><a href="../">All tools</a></nav>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="page-head">
+      <div>
+        <h2>Slayer Planner</h2>
+        <p>How many bosses and how many coins to the next slayer level (or any level), which tier gets you there cheapest or quickest, and how long the RNG Meter takes for the drop you're after. Mayor perks count by themselves.</p>
+      </div>
+      <div class="clock">
+        <div class="k">Slayer XP</div>
+        <div class="v" id="total">–</div>
+        <div class="hint" id="totalInfo"></div>
+      </div>
+    </div>
+
+    <div id="profileBar"></div>
+    <!-- one card per slayer: level, XP bar, kills. Click one to plan it -->
+    <div id="cards" class="sl-cards"></div>
+
+    <section class="panel">
+      <div class="sl-head">
+        <h3 id="bossName">Boss</h3>
+        <div class="sl-buffs" id="buffs"></div>
+      </div>
+      <p class="hint" id="mayorLine"></p>
+
+      <h3 class="sub">Level up</h3>
+      <div class="toolbar">
+        <label class="field">Your XP<input type="number" id="xp" min="0" step="1"></label>
+        <label class="field">Goal<select id="goal"></select></label>
+      </div>
+      <div id="levelTable"></div>
+
+      <h3 class="sub">RNG Meter</h3>
+      <p class="hint">Pick a drop: the meter fills with the Slayer XP of every Tier III+ boss, and the drop gets up to 3x likelier as it fills until it's guaranteed. Shown per tier you can spawn.</p>
+      <div class="toolbar">
+        <label class="field">Drop<select id="drop"></select></label>
+        <label class="field">Meter XP stored<input type="number" id="stored" min="0" step="1" value="0"></label>
+      </div>
+      <div id="meter"></div>
+
+      <h3 class="sub">Every drop</h3>
+      <div class="toolbar">
+        <label class="field">Tier<select id="dropTier"></select></label>
+      </div>
+      <div id="drops"></div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">Costs, XP, drops and RNG Meter rules from the <a href="https://hypixelskyblock.minecraft.wiki/w/Slayer" target="_blank" rel="noopener">Hypixel SkyBlock Wiki</a> (CC BY-NC-SA 3.0), your XP and kills from the Hypixel API (a few minutes behind the game). Not affiliated with Hypixel or Mojang.</footer>
+  <script src="../config.js"></script>
+  <script src="../shared/sb.js?v=20261215a"></script>
+  <script src="../shared/mayor.js?v=20261213a"></script>
+  <script src="engine.js?v=20261227a"></script>
+  <script src="app.js?v=20261227a"></script>
+  <script src="../shared/nav.js?v=20261227g"></script>
+</body>
+</html>
