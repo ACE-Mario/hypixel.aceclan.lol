@@ -1,12 +1,18 @@
 'use strict';
-/* Forge Planner: queue forges, forge the parts they need too, see every slot's timeline,
-   the materials for the whole queue, and which forges are worth it (profit per hour, or NPC coins for Ironman). */
+/* Forge Planner (hypixel.aceclan.lol/forge/): queue forges, forge the parts they need too, see every slot's timeline,
+   the materials for the whole queue, and which forges are worth it (profit per hour, or NPC coins for Ironman).
+   Data: data/forge.json (every forge recipe: {id, name, c colour, in: [[id, n]], coins, count, dur seconds, req},
+   from scripts/extract_neu.py). Prices, unlocks, Quick Forge %, the profile's forge set-up and the slot scheduler are
+   in shared/craft.js (Craft.*), shared with the Craft Planner, which reads this page's saved settings too (slots,
+   Quick Forge, Cole) for its own forge time. Profile: what's in the forge now and your parts, via U.profileBar.
+   Links: ?queue=ID:qty,ID:qty (from the Craft Planner's "Send to Forge Planner"). No mod twin. */
 
 const KEY = 'ace-hypixel.forge.v2', OLD_KEY = 'ace-hypixel.forge.v1';
 const $ = s => document.querySelector(s);
 const COIN = Craft.COIN;
-let recipes = [], byId = new Map(), names = {};
+let recipes = [], byId = new Map(), names = {};   // forge.json recipes, by id, and item names for the inputs
 
+// Saved settings and queue. An old v1 save is turned into v2 the first time.
 function loadState() {
   const s = U.readLS(KEY, null);
   if (s) return s;
@@ -21,6 +27,7 @@ let st = loadState();
 st.have = st.have || {};
 const save = () => U.writeLS(KEY, st);
 
+// Coloured name HTML / plain name of any id (forge items, inputs, coins).
 const nameOf = id => {
   if (id === COIN) return U.named('6', 'Coins');
   const r = byId.get(id);
@@ -29,6 +36,7 @@ const nameOf = id => {
   return n ? U.named(n[0], U.sym(n[1]).trim()) : U.esc(U.pretty(id));
 };
 const plainName = id => id === COIN ? 'Coins' : U.sym((byId.get(id) || {}).name || (names[id] || [])[1] || U.pretty(id)).trim();
+// -1.5M / 2.25B / 12.5k / 999
 const coins = n => {
   if (!isFinite(n)) return '?';
   const a = Math.abs(n), s = n < 0 ? '-' : '';
@@ -44,11 +52,14 @@ let unl = null;            // Craft.unlocks() for the profile
 let molten = null, mayorInfo = null;         // Cole's Molten Forge on now? (null = couldn't tell)
 let running = [];          // in the forge now: { slot (0-based), id, start (unix s) }
 const coleOn = () => st.cole === 'on' || (st.cole === 'auto' && molten === true);
-const reduction = () => Math.min(100, Craft.quickForgePct(st.qf) + (coleOn() ? 25 : 0));
+const MOLTEN_FORGE_PCT = 25;   // Cole's Molten Forge perk: forges take 25% less time, on top of Quick Forge
+// Total % off every forge's time (Quick Forge + Molten Forge, never more than 100%).
+const reduction = () => Math.min(100, Craft.quickForgePct(st.qf) + (coleOn() ? MOLTEN_FORGE_PCT : 0));
 const forgeTime = r => r.dur * (1 - reduction() / 100);
 const runEnd = j => { const r = byId.get(j.id); return r ? j.start + forgeTime(r) : null; };
 const ready = new Map();   // part id -> unix s it comes out of the forge (things forging now)
 
+// When the queue starts (unix seconds): now, or the date/time picked.
 function startTime() {
   if (st.startMode === 'custom' && st.startAt) {
     const t = new Date(st.startAt).getTime();
@@ -79,10 +90,11 @@ function expand() {
       qty -= take;
       if (qty <= 0) return null;
     }
-    const forges = Math.ceil(qty / r.count - 1e-9);
+    const forges = Math.ceil(qty / r.count - 1e-9);   // - 1e-9: float noise mustn't add a whole forge
     let g = groups.get(key);
     if (!g) groups.set(key, g = { key, qi, id, forges: 0, need: 0, made: 0, depth, after: new Set() });
     g.forges += forges; g.need += qty; g.made += forges * r.count; g.depth = Math.min(g.depth, depth);
+    // A forge that makes more than needed leaves spares: the next place in the queue that needs this part uses them.
     const spare = forges * r.count - qty;
     if (spare > 0 && depth > 0) pool[id] = (pool[id] || 0) + spare;
     coinTotal += r.coins * forges;
@@ -133,6 +145,7 @@ function schedule(ex) {
 }
 
 /* ---------- render ---------- */
+// The unlock a recipe needs (HotM level, collection...): green if you have it, red if not, plain if unknown.
 function lockChip(r) {
   if (!r.req) return '';
   const c = unl ? unl.check(r.req) : { ok: null };
@@ -141,6 +154,7 @@ function lockChip(r) {
   return `<span class="chip req">🔒 ${U.esc(r.req)}</span>`;
 }
 
+// Slots, Quick Forge, Cole, start time and the "from your profile" line.
 function renderSettings() {
   $('#slots').value = st.slots;
   $('#qf').value = st.qf;
@@ -160,6 +174,7 @@ function renderSettings() {
   $('#cut').textContent = reduction() ? `Every forge is ${+reduction().toFixed(1)}% faster.` : '';
 }
 
+// The queue table: each item, its parts, when it's all done, and move / plan / remove buttons.
 function renderQueue(sch, ex) {
   if (!st.queue.length) {
     $('#queue').innerHTML = '<p class="empty-note">Nothing queued yet. Search above, or pick one from "Which forges are worth it" below.</p>';
@@ -214,6 +229,7 @@ function renderParts(ex) {
     <p class="hint">${U.login() ? 'Filled in from your sacks and storage. ' : ''}Parts you have (or are forging now) are used first, so fewer forges are queued.</p>`;
 }
 
+// A bar per forge slot with every job placed on the time axis (left/width as % of the whole span).
 function renderTimeline(sch) {
   if (!sch.jobs.length && sch.span <= sch.t0) { $('#timeline').innerHTML = '<p class="empty-note">Your forge slots will show up here.</p>'; return; }
   const span = Math.max(1, sch.span - sch.t0);
@@ -227,6 +243,7 @@ function renderTimeline(sch) {
     <p class="hint"><span class="key part"></span> parts · <span class="key"></span> queue items · <span class="key running"></span> forging now</p>`;
 }
 
+// Materials for the whole queue (after parts you have), with buy cost in Coins mode.
 function renderMats(ex) {
   const total = ex.mats;
   const coinMode = Craft.mode.get() === 'coins' && Craft.loaded();
@@ -257,6 +274,7 @@ function renderMats(ex) {
     <a href="../ironman/?items=${encodeURIComponent(items)}&name=${encodeURIComponent('Forge queue')}">Plan the whole queue in the Craft Planner</a> to break it all down to what you farm.</p>`;
 }
 
+// What the profile's forge is making right now and when each comes out.
 function renderNow() {
   const el = $('#forgeNow');
   if (!running.length) { el.innerHTML = ''; return; }
@@ -286,6 +304,8 @@ function unitCost(id, depth = 0) {
   costMemo.set(id, best);
   return best;
 }
+// "Which forges are worth it": every forge recipe with input cost, sell value, profit and profit per slot-hour.
+// Ironman values the result at its NPC price only (no Bazaar or Auction House).
 function bestRows() {
   costMemo.clear();
   const coinMode = Craft.mode.get() === 'coins';
@@ -295,7 +315,7 @@ function bestRows() {
     if (q && !r.name.toLowerCase().includes(q)) continue;
     const lock = r.req && unl ? unl.check(r.req) : { ok: null };
     if (st.onlyMine && lock.ok === false) continue;
-    const t = forgeTime(r), hrs = Math.max(t, 1) / 3600;
+    const t = forgeTime(r), hrs = Math.max(t, 1) / 3600;   // at least 1 s, so a 100% cut can't divide by zero
     let cost = r.coins;
     for (const [inp, n] of r.in) cost += unitCost(inp, 1) * n;
     const s = Craft.sell(r.id);
@@ -308,6 +328,7 @@ function bestRows() {
   rows.sort((a, b) => { const A = val(a), B = val(b); return (typeof A === 'string' ? A.localeCompare(B) : A - B) * dir; });
   return rows;
 }
+// Draw the "worth it" table (top 200, sortable by clicking a header).
 function renderBest() {
   const el = $('#best');
   const coinMode = Craft.mode.get() === 'coins';
@@ -337,6 +358,7 @@ function renderBest() {
   if (focus) { const i = $('#bestQ'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
 }
 
+// Work out the queue and schedule, then draw everything. Called on every change.
 function render() {
   renderSettings();
   renderNow();
@@ -350,6 +372,7 @@ function render() {
 }
 
 /* ---------- search ---------- */
+// The add-a-forge search box (every word must be in the name).
 function search() {
   const q = $('#search').value.trim().toLowerCase();
   const box = $('#results');
@@ -362,11 +385,13 @@ function search() {
       <span class="ing nowrap">${U.dur(forgeTime(r))}</span></button>`).join('')
     : '<p class="empty-note">No forge recipe matches that.</p>';
 }
+// Add to the queue, or add to the amount if it's queued already.
 function addToQueue(id, qty = 1) {
   const ex = st.queue.find(q => q.id === id);
   if (ex) ex.qty += qty; else st.queue.push({ id, qty, parts: true });
 }
 
+// Every control on the page.
 function bind() {
   $('#slots').innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n => `<option value="${n}">${n}</option>`).join('');
   $('#qf').innerHTML = Array.from({ length: 21 }, (_, l) => `<option value="${l}">${l ? 'Level ' + l : 'None'}</option>`).join('');
@@ -376,6 +401,7 @@ function bind() {
   $('#startMode').addEventListener('change', e => {
     st.startMode = e.target.value;
     if (st.startMode === 'custom' && !st.startAt) {
+      // <input type=datetime-local> wants local time as "YYYY-MM-DDTHH:MM"; toISOString is UTC, so shift by the offset.
       const d = new Date(Date.now() - new Date().getTimezoneOffset() * 60000);
       st.startAt = d.toISOString().slice(0, 16);
     }
@@ -430,6 +456,9 @@ function bind() {
 }
 
 /* ---------- profile ---------- */
+// Called by the profile bar: what's forging now (forge_processes, slots are 1-based there), the HotM forge set-up,
+// and the parts you own. Settings and "have" boxes are only overwritten when the profile changed, so your own
+// numbers stay between visits.
 async function applyProfile(d, fresh) {
   const f = (d.member.forge && d.member.forge.forge_processes) || {};
   running = [];
@@ -473,6 +502,8 @@ function openLinked() {
   if (n) save();
 }
 
+// Start: load the recipes, drop queued items that no longer exist, take a ?queue= link, draw, then fetch Cole, the
+// mayor, prices and the profile. Every minute, redraw so "ready in" times move on.
 fetch('../data/forge.json').then(r => r.json()).then(d => {
   recipes = d.forge; names = d.names;
   byId = new Map(recipes.map(r => [r.id, r]));

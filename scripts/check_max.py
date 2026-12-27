@@ -6,6 +6,14 @@
     python3 scripts/check_max.py --index              # check all, then write data/max/index.json
 
 Exit code 1 when there are errors. Warnings (unknown item ids etc.) don't fail.
+
+What it's for: the Max a Stat page (max/, shared/max_engine.js) and the mod's Java copy of that engine both read
+these hand-made files, so a typo (unknown key, a gain that doesn't add up, a condition the engine can't evaluate)
+would silently show a wrong plan. This script catches those before they're pushed. data_watch.py runs it after the
+max builders, and --index writes the small index.json the page loads first (skill list, stat list, picture map).
+
+Item ids are checked against data/codex/index.json (+ attribute shards from data/shards.json and icons/SHARD_*.png);
+those are only warnings, because a brand new item can be in the game before NEU / the Codex has it.
 """
 import json
 import os
@@ -14,6 +22,10 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAX = os.path.join(ROOT, 'data', 'max')
+
+# The allowed values for each field (see data/max/README.md). max_engine.js understands exactly these, so a new
+# kind/source/cost/condition needs adding there (and in the mod's Java copy) as well as here.
+# SKILLS is also the order of the skill list on the page; files not named here go after, A-Z.
 SKILLS = ['farming', 'mining', 'combat', 'foraging', 'fishing', 'enchanting', 'alchemy', 'taming', 'carpentry',
           'runecrafting', 'hunting', 'dungeons', 'slayers', 'kuudra']
 KINDS = {'item', 'armor', 'equipment', 'accessory', 'pet', 'enchant', 'reforge', 'upgrade', 'perk', 'level',
@@ -31,6 +43,8 @@ STAT_KEYS = {'id', 'name', 'aliases', 'symbol', 'colour', 'about', 'variants', '
 
 
 def known_ids():
+    """Every item id we know about, for the "not in the Codex" warning. None when the Codex index is missing
+    (e.g. a fresh clone without data), which turns the id check off instead of warning about everything."""
     ids = set()
     try:
         with open(os.path.join(ROOT, 'data', 'codex', 'index.json'), encoding='utf-8') as f:
@@ -40,6 +54,7 @@ def known_ids():
     try:  # attribute shards are Bazaar items but not in the Codex
         with open(os.path.join(ROOT, 'data', 'shards.json'), encoding='utf-8') as f:
             sh = json.load(f)
+        # shards.json has been both {shards: [...]} and a bare list/dict over time: accept any of them.
         rows = sh.get('shards', sh) if isinstance(sh, dict) else sh
         for r in (rows.values() if isinstance(rows, dict) else rows):
             if isinstance(r, dict) and r.get('id'):
@@ -71,16 +86,20 @@ def icon_resolver():
         pass
 
     def resolve(i):
+        # Codex index rows are [id, name, ...]; column 5 is the group (pet, book, ...) when present.
         r = rows.get(i)
         group = r[5] if r and len(r) > 5 else ''
-        cands = []
+        cands = []  # file names to try, best first
         if i.startswith('ATTRIBUTE_SHARD_') and r:
+            # "Bogged Shard" -> SHARD_BOGGED
             cands.append('SHARD_' + re.sub(r'\W+', '_', re.sub(r'\s*Shard$', '', r[1])).upper().strip('_'))
+        # Pets: NEU ids are TYPE;RARITY, the picture is PET_TYPE. (Pet potions sit in the pet group too.)
         if group == 'pet' and not i.startswith('POTION_') or i.startswith('PET_'):
             cands.append(i if i.startswith('PET_') else 'PET_' + i.split(';')[0])
         if group == 'book':
             cands.append('ENCHANTED_BOOK')
         cands.append(i)
+        # Block variants: LOG-1 is the API spelling, LOG:1 the NEU file name, LOG the plain fallback.
         m = re.match(r'^(.+)-(\d+)$', i)
         if m:
             cands += [m[1] + ':' + m[2], m[1]]
@@ -119,11 +138,14 @@ def used_icons(d):
 
 
 class Checker:
+    """Walks one or more max files and collects errors / warnings as "where: message" lines.
+    `where` is a breadcrumb like farming.stats[0] (farming_fortune).steps[3] (melon_dicer) so the line is easy to find."""
+
     def __init__(self, ids):
         self.ids = ids
         self.errors = []
         self.warnings = []
-        self.options = {}
+        self.options = {}  # the current file's options: {option id: [choice ids]}, for checking step "only"
 
     def err(self, where, msg):
         self.errors.append(f'{where}: {msg}')
@@ -132,17 +154,21 @@ class Checker:
         self.warnings.append(f'{where}: {msg}')
 
     def item(self, where, i):
+        """One item id: must be a string; warn when the Codex doesn't know it (pets are built ids, so skipped)."""
         if not isinstance(i, str) or not i:
             self.err(where, f'item id must be a string, got {i!r}')
         elif self.ids is not None and i not in self.ids and not i.startswith('PET_'):
             self.warn(where, f'item id {i} is not in the Codex (data/codex/index.json)')
 
     def cond(self, where, c, numeric=False):
+        """A condition (step have / req / levels.now). Each kind is told apart by which key it has, in the same
+        order max_engine.js checks them. numeric=True means the condition must give a number (levels.now), which
+        rules out the yes/no-only kinds (mayor, manual)."""
         if not isinstance(c, dict):
             return self.err(where, f'condition must be an object, got {c!r}')
         if 'min' in c and not isinstance(c['min'], (int, float)):
             self.err(where, 'min must be a number')
-        if 'any' in c or 'all' in c:
+        if 'any' in c or 'all' in c:  # combinators: check each part the same way
             k = 'any' if 'any' in c else 'all'
             if not isinstance(c[k], list) or not c[k]:
                 return self.err(where, f'{k} must be a non-empty list')
@@ -213,6 +239,7 @@ class Checker:
             self.err(where, f'unknown condition {json.dumps(c)[:80]}')
 
     def cost(self, where, c):
+        """A cost object: currency amounts, {ID: qty} items, or a free text."""
         if not isinstance(c, dict):
             return self.err(where, 'cost must be an object')
         for k, v in c.items():
@@ -233,6 +260,8 @@ class Checker:
                 self.err(where, f'cost.{k} must be a number')
 
     def step(self, where, s, stat, phases, variants, seen):
+        """One upgrade step. `seen` holds the step ids already used in this stat (ids must be unique per stat).
+        A step is either levelled (levels: now/max/gain, done when now >= max) or one-off (have: a condition)."""
         for k in s:
             if k not in STEP_KEYS:
                 self.err(where, f'unknown key {k}')
@@ -264,6 +293,7 @@ class Checker:
             self.err(where, 'gain must be a number')
         for i in s.get('items', []):
             self.item(where, i)
+        # "only" limits a step to some setups: a dict keyed by the file's options, or a list of the stat's variants.
         if isinstance(s.get('only'), dict):
             for k, l in s['only'].items():
                 o = self.options.get(k)
@@ -298,6 +328,8 @@ class Checker:
                 self.err(where, 'levels.now missing')
             else:
                 self.cond(f'{where}.levels.now', lv['now'], numeric=True)
+            # gain per level is either one number (same every level) or a list with one entry per level;
+            # either way the step's total gain must match it, since the page shows both.
             g = lv.get('gain')
             if isinstance(g, list):
                 if len(g) != lv.get('max'):
@@ -326,6 +358,8 @@ class Checker:
             self.warn(where, 'wiki.hypixel.net is closed: use hypixelskyblock.minecraft.wiki')
 
     def stat(self, where, st, stat_ids, aliases, skill):
+        """One stat (e.g. farming_fortune). stat_ids / aliases are shared across every file, so the same id or
+        alias in two skills is caught (the page's search box looks them up in one list)."""
         for k in st:
             if k not in STAT_KEYS:
                 self.err(where, f'unknown key {k}')
@@ -346,7 +380,7 @@ class Checker:
             if a in aliases and aliases[a] != sid:
                 self.err(where, f'alias {a} is also used by {aliases[a]}')
             aliases[a] = sid
-        if 'see' in st:
+        if 'see' in st:  # a pointer stat ("see mining_speed"): no steps of its own
             if st.get('steps'):
                 self.err(where, 'a stat with see has no steps')
             return
@@ -357,19 +391,17 @@ class Checker:
         if not isinstance(steps, list):
             return self.err(where, 'steps must be a list')
         last_phase = 0
-        slot_seen = {}
         for i, s in enumerate(steps):
             self.step(f'{where}.steps[{i}]', s, st, phases, variants, seen)
             p = phases.index(s['phase']) if s.get('phase') in phases else last_phase
             if p < last_phase:
                 self.warn(f'{where}.steps[{i}] ({s.get("id")})', f'phase {s.get("phase")} after a later phase: check the order')
             last_phase = max(last_phase, p)
-            if s.get('slot'):
-                slot_seen[s['slot']] = slot_seen.get(s['slot'], 0) + 1
         if not steps:
             self.warn(where, 'no steps yet')
 
     def file(self, path, stat_ids, aliases):
+        """Check one data/max/<skill>.json. Returns the parsed file (None when it isn't valid JSON)."""
         name = os.path.basename(path)[:-5]
         try:
             with open(path, encoding='utf-8') as f:
@@ -427,6 +459,7 @@ class Checker:
 
 
 def main(argv):
+    """Check the files, print the report, and with --index (and no errors) write data/max/index.json."""
     write_index = '--index' in argv
     files = [a for a in argv if not a.startswith('--')]
     all_files = sorted(os.path.join(MAX, f) for f in os.listdir(MAX)
@@ -451,6 +484,8 @@ def main(argv):
     if c.errors:
         return 1
     if write_index:
+        # index.json = what the page needs before it opens a skill: the skill list (with its stat list and how many
+        # distinct steps the whole-setup view has) and a flat stat list for the search box.
         idx = {'v': 1, 'skills': [], 'stats': []}
         for sk in SKILLS + sorted(k for k in loaded if k not in SKILLS):
             d = loaded.get(sk)

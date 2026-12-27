@@ -1,20 +1,37 @@
+/* Attribute Shards (hypixel.aceclan.lol/shards/): three tabs.
+ *  - Shards: every shard with its effect at your level, how to get it, level / goal tracking and what's still needed.
+ *  - Fusion planner: the cheapest way to get N of a shard (hunting, fusing, buying on the Bazaar, or a mix), with
+ *    your own swaps, the shards already in your Hunting Box, and "what can my box level right now".
+ *  - Flips: Bazaar fusion flips, cheapest chains and coins per hour from hunting.
+ * Data: data/shards.json (shards, hunt rates, levelling) + data/fusion.json (every fusion recipe), both from
+ * scripts/extract_shards.py (SkyShards). The maths is in solver.js (window.ShardSolver, also run by
+ * scripts/test_shard_solver.js); the mod's FusionHelper is a Java copy of it, so change both together.
+ * Profile: attribute levels (member.attributes.stacks) and the Hunting Box (member.shards.owned) via U.profileBar.
+ * The mod: "Push to game" / "Get from game" swap a path through Jerry (/mc/shardpath) with the same link code as the
+ * Craft Planner; in game it's /jerry shards. Bazaar prices: U.hypixel (Jerry's key relay). */
 'use strict';
 
 const KEY = 'ace-hypixel.shards.v1';
 const $ = s => document.querySelector(s);
 const RARITIES = ['COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY'];
 const RCOL = { COMMON: 'f', UNCOMMON: 'a', RARE: '9', EPIC: '5', LEGENDARY: '6' };
+// The colour names SkyShards' effect text uses -> CSS.
 const COLORS = {
   black: '#555', dark_blue: '#5555d0', dark_green: '#2fae2f', dark_aqua: '#2fb5b5', dark_red: '#d94040', dark_purple: '#b64ad0',
   gold: '#ffaa00', gray: '#aaaaaa', dark_gray: '#8a8a8a', blue: '#6f6fff', green: '#55ff55', aqua: '#55ffff', red: '#ff5555',
   light_purple: '#ff55ff', yellow: '#ffff55', white: '#ffffff',
 };
 const S = window.ShardSolver;
-const BONUS_SHARDS = S.BONUS;
+const BONUS_SHARDS = S.BONUS;   // shards whose own level changes hunt rates or fusion output (set at the top of the page)
 
+// data = shards.json; M = the solver's model; fusion = its recipe columns, one entry per recipe (out = makes, a/b =
+// inputs, q = how many it makes, rep = has a Reptile input);
+// best = time-only solve (the Shards tab), bestPlan = a solve in the picked pay mode (the Fusion planner).
 let data = null, byCode = new Map(), M = null, fusion = null, best = null, bestPlan = null;
 // Swaps, shared by every plan (and with the mod): shard code -> 'h' (hunt it), 'x' (don't hunt, fuse it) or 'A,B' (use this recipe).
 let recOf = [], pairIdx = new Map(), swapOpen = null;
+// Saved settings: hf = Hunting Fortune, penalty = seconds one fusion takes you, cham = Chameleon can be hunted (0 = leave it out), track = your
+// level and goal per shard, f = list filters, ovr = swaps, flip = Flips tab options.
 let st = U.readLS(KEY, null) || {};
 st = Object.assign({ hf: 0, penalty: 1, cham: 1, noBait: 0, kuudra: '', kMoney: '', kTime: '', track: {}, tab: 'list',
   fuse: { code: null, qty: 1, goal: 0 }, f: {}, ovr: {},
@@ -27,6 +44,7 @@ const save = () => U.writeLS(KEY, st);
 const lvlOf = code => (st.track[code] && st.track[code].lvl) || 0;
 let owned = {}; // shard code -> how many are sitting in the Hunting Box (from the profile)
 let bazaar = null, bazaarAt = 0, bazaarErr = '';
+// Shard pictures are icons/SHARD_<NAME>.png; a missing one becomes the shard's first letter.
 const iconURL = s => `../icons/${s.id}.png`;
 function icon(s, cls = '') {
   return `<span class="sh-icon ${cls}"><img src="${iconURL(s)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'vt-letter',textContent:'${U.esc(s.name.charAt(0))}'}))"></span>`;
@@ -37,12 +55,14 @@ const shardsFor = (rarity, from, to) => S.shardsFor(M, rarity, from, to);
 function textHTML(segs, lvl) {
   return segs.map(p => {
     if (Array.isArray(p)) return `<span style="color:${COLORS[p[1]] || COLORS.gray}${p[2] ? ';font-weight:700' : ''}">${U.esc(p[0])}</span>`;
+    // A {r: [level 1 value, level 10 value]} segment grows in a straight line over the 9 steps between them.
     const [a, b] = p.r, L = Math.max(1, lvl || 1);
     const v = a + (b - a) * (L - 1) / 9;
     const fmt = x => (Math.round(x * 100) / 100) + (p.u || '');
     return `<b style="color:${COLORS[p.c] || COLORS.gray}" title="Level 1: ${fmt(a)} · Level 10: ${fmt(b)}">+${fmt(v)}</b>${L < 10 ? `<span class="muted" style="font-size:11px"> (max ${fmt(b)})</span>` : ''}`;
   }).join('');
 }
+// Hours -> "2h 30m"; coins -> 1.5m / 12k (shards are cheap, so lower-case units like the Bazaar's).
 const hrs = h => !isFinite(h) ? 'not possible' : h < 1 / 60 ? '< 1m' : U.dur(h * 3600);
 const coins = c => !isFinite(c) ? 'no price' : c >= 1e9 ? (c / 1e9).toFixed(2) + 'b' : c >= 1e6 ? (c / 1e6).toFixed(2) + 'm' : c >= 1e4 ? Math.round(c / 1e3) + 'k' : U.num(Math.round(c));
 /** Cost in the planner's unit (hours or coins). */
@@ -51,12 +71,15 @@ const isIron = () => !!st.ironman;
 const planMode = () => isIron() ? 'time' : st.mode;
 
 /* ---------- hunt rates and best fusion paths ---------- */
+// What the solver needs to know about you: Hunting Fortune, bonus options and the bonus shards' levels.
 const params = () => ({ hf: st.hf, cham: st.cham, noBait: st.noBait, kuudra: st.kuudra, kMoney: st.kMoney, kTime: st.kTime,
   lv: Object.fromEntries(BONUS_SHARDS.map(c => [c, lvlOf(c)])) });
 const rateOf = s => S.rateOf(s, params());
 /** Bazaar price per shard for buying: instant buy, or what a buy order costs. */
 function buyPrices(mode = st.buy) {
   const out = {};
+  // Hypixel's quick_status is named from the seller's side: buyPrice = what insta-buy costs, sellPrice = what a buy
+  // order pays (the top order), so a buy order costs about sellPrice.
   if (!bazaar) return out;
   for (const s of data.shards) {
     const b = bazaar[s.id] && bazaar[s.id].quick_status; if (!b) continue;
@@ -82,6 +105,7 @@ function boxOpt() {
 }
 
 /* ---------- list ---------- */
+// The one-line summary on the collapsed "your stats" box.
 function renderStatsSummary() {
   const parts = [];
   if (+st.hf) parts.push(`${st.hf} Hunting Fortune`);
@@ -89,6 +113,7 @@ function renderStatsSummary() {
   if (lv.length) parts.push(lv.join(', '));
   $('#statsSummary').textContent = parts.length ? '· ' + parts.join(' · ') : '· none set';
 }
+// One shard card on the Shards tab. "Need" takes off what's already in your Hunting Box.
 function cardHTML(s) {
   const t = st.track[s.code];
   const lvl = t ? t.lvl : 0, target = t ? t.target : 10;
@@ -123,6 +148,7 @@ function cardHTML(s) {
     </div>
   </article>`;
 }
+// The Shards tab list after the filters and search words.
 function filtered() {
   const q = ($('#q').value || '').trim().toLowerCase();
   const words = q ? q.split(/\s+/) : [];
@@ -142,11 +168,13 @@ function filtered() {
     return true;
   });
 }
+// Draw the Shards tab list.
 function renderList() {
   const list = filtered();
   $('#count').textContent = `${list.length} of ${data.shards.length} shards`;
   $('#shards').innerHTML = list.length ? list.map(cardHTML).join('') : '<p class="empty-note">No shards match those filters.</p>';
 }
+// Totals over every tracked shard: shards still needed and the time to hunt/fuse them.
 function renderTotals() {
   let need = 0, time = 0, n = 0, impossible = 0;
   for (const [code, t] of Object.entries(st.track)) {
@@ -160,6 +188,7 @@ function renderTotals() {
   $('#totNeed').textContent = U.num(need);
   $('#totInfo').textContent = n ? `${n} shard${n > 1 ? 's' : ''} below goal · ≈ ${hrs(time)}${impossible ? ` (+${impossible} with no known source)` : ''}` : 'Set a level on any shard to track it';
 }
+// Re-solve (settings or swaps may have changed) and redraw the open tab. Bazaar prices load only when needed.
 function renderAll() {
   computeBest(); renderStatsSummary(); renderTotals();
   if (st.tab === 'list') renderList(); else if (st.tab === 'flip') renderFlips(); else renderFuse();
@@ -189,6 +218,7 @@ function swapList(s) {
     ${icon(r.A, 'small')} ${r.A.fuse} ${nameHTML(r.A)} + ${icon(r.B, 'small')} ${r.B.fuse} ${nameHTML(r.B)}
     <span class="muted">${isFinite(r.c) ? fmtCost(r.c) + ' each' : 'no known source'}</span></button>`).join('')}</div>`;
 }
+// The fusion tree, one row per node: leaves are hunted / bought / taken from the box, others are fused.
 function treeHTML(n) {
   const s = data.shards[n.i];
   const swapped = st.ovr[s.code] ? ' <span class="chip custom" title="You changed this">swapped</span>' : '';
@@ -230,6 +260,8 @@ function renderPlanOpts() {
   else if (!bazaar) note.textContent = bazaarErr || 'Loading Bazaar prices…';
   else note.textContent = `Bazaar prices from ${Math.max(0, Math.round((Date.now() - bazaarAt) / 60000))}m ago.` + (planMode() === 'mixed' && !(S.money(st.cph) < Infinity) ? ' Type what an hour of your time is worth to compare hunting with buying.' : '');
 }
+// The Fusion planner tab: options, goal, sync bar, then the plan for the picked shard (totals, shards to get,
+// fusions in order and the tree).
 function renderFuse() {
   const out = $('#fuseOut');
   const s = st.fuse.code && byCode.get(st.fuse.code);
@@ -249,7 +281,7 @@ function renderFuse() {
     if (L.hunt) huntH += h;
     if (L.buy) buyC += c;
     return { s: sh, L, h, c, r };
-  }).sort((x, y) => (y.c + y.h * 1e6) - (x.c + x.h * 1e6));
+  }).sort((x, y) => (y.c + y.h * 1e6) - (x.c + x.h * 1e6));   // biggest first: an hour of hunting outweighs any coin cost
   const fuseH = P.fusions * (+st.penalty || 0) / 3600;
   const direct = qty * bestPlan.direct[s.idx];
   const huntDirect = qty / rateOf(s);
@@ -294,6 +326,8 @@ function boxHTML() {
     <p class="hint">What the ${U.num(n)} shards in your Hunting Box can level right now with fusions alone, no hunting or buying.${+st.keepMine ? " Shards you're levelling are kept." : ''}</p>
     <div id="boxLevels">${boxCache ? boxCache : '<button class="btn small" id="boxRun">Work it out</button>'}</div>`;
 }
+// "Level up from your box": for each shard, the highest level reachable by fusing only what's in the box. Done by
+// solving with every owned shard priced 1 coin and nothing else buyable, then checking each plan needs no hunting.
 function boxLevels() {
   const keep = new Set();
   if (+st.keepMine) for (const [code, t] of Object.entries(st.track)) if (t.target > t.lvl) keep.add(code);
@@ -325,7 +359,9 @@ function boxLevels() {
 }
 
 /* ---------- fusion flips and money from hunting (Bazaar players) ---------- */
+// Bazaar quick_status of a shard, or undefined.
 function qs(s) { return bazaar && bazaar[s.id] && bazaar[s.id].quick_status; }
+// Flips tab: one-fusion flips, cheapest chains, or hunting for coins, after tax and a minimum traded volume.
 function renderFlips() {
   const el = $('#flipOut'), F = st.flip;
   const opts = `<div class="controls">
@@ -385,7 +421,7 @@ function renderFlips() {
       if (seen.has(key)) continue; seen.add(key);
       const pa = buyP(A), pb = buyP(B), po = sellP(O);
       if (!(pa > 0) || !(pb > 0) || !(po > 0)) continue;
-      const qq = rep[k] ? q[k] * m.croc : q[k];
+      const qq = rep[k] ? q[k] * m.croc : q[k];   // a Reptile-family input: the Crocodile bonus shard adds to the output
       const cost = A.fuse * pa + B.fuse * pb, profit = qq * po * keep - cost;
       if (profit <= 0) continue;
       const perH = Math.min(volIn(A) / A.fuse, volIn(B) / B.fuse, volOut(O) / qq) * 0.1;
@@ -403,6 +439,7 @@ function renderFlips() {
       : '<p class="empty-note">Nothing makes a profit with these settings right now.</p>'}`;
 }
 let bazaarLoading = null;
+// Load Bazaar prices once (a failed load can be tried again), then redraw.
 function loadBazaar(force) {
   if (bazaarLoading && !force) return bazaarLoading;
   bazaarLoading = U.hypixel('/v2/skyblock/bazaar').then(j => {
@@ -413,6 +450,7 @@ function loadBazaar(force) {
 }
 
 let fSugg = [];
+// Search box on the Fusion planner.
 function showFuseSuggest() {
   const q = $('#fuseSearch').value.trim().toLowerCase();
   const box = $('#fuseSuggest');
@@ -434,6 +472,7 @@ function renderGoal(s) {
       <select id="goalSel"><option value="0" ${goal ? '' : 'selected'}>Custom amount</option>${opts}</select></label>
     <button type="button" class="btn ghost small" id="goalMax" style="align-self:end" title="Enough to reach level 10">Max</button>`;
 }
+// Pick a goal level: the amount becomes the shards from your level to it, minus what's in your box.
 function setGoal(goal) {
   const s = byCode.get(st.fuse.code); if (!s) return;
   st.fuse.goal = goal;
@@ -445,6 +484,7 @@ function setGoal(goal) {
 const JERRY = 'https://jerry.aceclan.lol';
 const SYNC_KEY = 'ace-hypixel.ironman.sync';
 let syncMsg = '';
+// The shared link code (made here if the Craft Planner never made one). Same alphabet: no look-alike letters.
 function syncCode() {
   const sync = U.readLS(SYNC_KEY, null) || { on: false, code: '' };
   if (!sync.code) {
@@ -455,6 +495,7 @@ function syncCode() {
   }
   return sync.code;
 }
+// The Push / Get bar.
 function renderSync() {
   const el = $('#fuseSync');
   const s = st.fuse.code && byCode.get(st.fuse.code);
@@ -464,6 +505,7 @@ function renderSync() {
     <button class="btn small" data-sync="push" ${s ? '' : 'disabled'}>Push to game</button>
     <button class="btn small ghost" data-sync="pull">Get from game</button>`;
 }
+// Push this path to Jerry, or get the last one pushed (from the game or another browser).
 async function syncAct(act) {
   const code = syncCode();
   const body = act === 'push'
@@ -497,6 +539,7 @@ async function syncAct(act) {
   renderSync();
 }
 
+// Open a shard in the Fusion planner (a fresh pick aims for its next level).
 function pickFuse(s, qty, goal) {
   swapOpen = null;
   st.fuse = { code: s.code, qty: qty || st.fuse.qty || 1, goal: goal || 0 };
@@ -509,6 +552,7 @@ function pickFuse(s, qty, goal) {
 }
 
 /* ---------- tabs and events ---------- */
+// Switch tab (the box result is worked out again, since settings may have changed).
 function setTab(t) {
   st.tab = t; save();
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
@@ -518,6 +562,7 @@ function setTab(t) {
   boxCache = null;
   renderAll();
 }
+// Every control on the page.
 function bind() {
   document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) setTab(b.dataset.tab); });
   const lvlSel = v => Array.from({ length: 11 }, (_, k) => `<option ${k === v ? 'selected' : ''}>${k}</option>`).join('');
@@ -609,6 +654,7 @@ function bind() {
     save(); renderAll();
   });
 }
+// Set your level of a shard (and raise its goal to match if needed).
 function setLevel(code, v) {
   const r = st.track[code] || (st.track[code] = { lvl: 0, target: 10 });
   r.lvl = v;
@@ -619,6 +665,7 @@ function setLevel(code, v) {
 }
 
 /* ---------- from the logged-in profile ---------- */
+// Lower case, letters and digits only, to match ability names loosely.
 const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 /** Shards fused into an attribute -> its level. */
 function levelFromStacks(rarity, n) {
@@ -627,6 +674,8 @@ function levelFromStacks(rarity, n) {
   while (lvl < per.length && sum + per[lvl] <= n) sum += per[lvl++];
   return lvl;
 }
+// Called by the profile bar: Ironman/Stranded mode, Hunting Box contents and attribute levels. Levels are copied into
+// your tracking only when they changed (or on a fresh load), so goals you set by hand stay.
 function applyProfile(d, fresh) {
   const m = d.member;
   const stacks = (m.attributes && m.attributes.stacks) || {};

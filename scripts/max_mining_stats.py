@@ -2,10 +2,21 @@
 # Order = the advice: cheapest/earliest first. Phases follow HotM: Early = before HotM 4, Mid = HotM 4-6,
 # Late = HotM 7-9, End = HotM 10, perfect gems, attributes and other last few points.
 # Gains are from the wiki at full strength (max level, max rarity); gain_text says when it depends.
+#
+# How to read it: each block starts with stat(...) (id, name, search aliases, lore symbol, colour code, one-line
+# "about"), and every step(...) / ladder(...) / hotm_perk(...) after it belongs to that stat until the next stat().
+# The helpers (step, has, hotm, coll, ench, attr, pet, manual, shard...) are defined in max_mining.py, which exec()s
+# this file, so names like STEPS, TOOLS, DRILLS, YOG and MINING_EQUIP come from there too. Never edit
+# data/max/mining.json by hand: change it here and re-run max_mining.py, or the next run undoes the edit.
+# Aliases must be unique over every data/max file (check_max.py says when one clashes, e.g. "fortune" is taken).
 # flake8: noqa
 
 def ladder(slot, rows, stat_word):
-    """rows: (id, name_or_None, phase, total, req list, extra kwargs). gain = total minus the step before."""
+    """A line of upgrades for one slot where each replaces the one before (pickaxe -> drill -> better drill).
+    rows: (id, item id, phase, total stat of that tier, req list, extra kwargs). Each step's gain is its total minus
+    the tier before it, so adding up a whole ladder gives the best tier's total, never the sum of every tier.
+    kwargs may hold 'name' (else the item's name), 'kind', 'set' (an armour set prefix: the step is all 4 pieces)
+    and anything step() takes."""
     prev = 0
     for sid, item, phase, total, req, kw in rows:
         name = kw.pop('name', None) or nm(item)
@@ -16,13 +27,14 @@ def ladder(slot, rows, stat_word):
              have=kw.pop('have', has(*items, n=len(items))), **kw)
         prev = total
 
+# Notes and Ironman lines used by many steps.
 FIESTA = 'Only during a Mining Fiesta (Mayor Cole perk).'
 MINESHAFT = 'Only in Glacite Mineshafts.'
 CORPSE = 'Frozen Corpse loot in Glacite Mineshafts'
 SNAIL_IRON = 'Craft a Snail pet (Red Sand III: 8 Enchanted Red Sand + Super Enchanted Egg), then upgrade it at Kat (Legendary: 64 Burning Eye, 128 Enchanted Red Sand, 250k coins).'
 
 # =====================================================================================
-stat('mining_speed', 'Mining Speed', ['ms', 'speed', 'mspeed'], '⸕', '6',
+stat('mining_speed', 'Mining Speed', ['ms', 'mspeed'], '⸕', '6',
      'How fast you break blocks: block strength x 30 / Mining Speed ticks, never under 4 ticks unless you insta-break.')
 
 ladder('tool', [
@@ -79,6 +91,7 @@ ladder('engine', [
     ('engine_sapphire', 'SAPPHIRE_POLISHED_DRILL_ENGINE', 'Late', 400, [hotm(8)], {'kind': 'upgrade'}),
     ('engine_amber', 'AMBER_POLISHED_DRILL_ENGINE', 'Late', 600, [hotm(9)], {'kind': 'upgrade'}),
 ], 'Mining Speed')
+# The 5 engine steps above: a drill engine isn't an item you own but a part fitted on the drill (an attribute).
 for s_ in STEPS[-5:]:
     s_['have'] = attr('drill_part_engine', eq=s_['items'][0].lower(), on=DRILLS)
 
@@ -162,7 +175,7 @@ step('amber_scroll', 'Amber Power Scroll', 'upgrade', 'End', ['AMBER_POWER_SCROL
      gain_text='+30 for 5s after a right-click ability')
 
 # =====================================================================================
-stat('mining_fortune', 'Mining Fortune', ['mf', 'fortune', 'mnf'], '☘', '6',
+stat('mining_fortune', 'Mining Fortune', ['mnf'], '☘', '6',
      'Extra drops from ores, blocks and gemstones: every 100 is +1 drop, the rest is the chance of one more.')
 
 step('mining_skill', 'Mining skill to 60', 'level', 'Early', [], 240,
@@ -208,6 +221,7 @@ ladder('engine', [
     ('engine_sapphire', 'SAPPHIRE_POLISHED_DRILL_ENGINE', 'Late', 50, [hotm(8)], {'kind': 'upgrade'}),
     ('engine_amber', 'AMBER_POLISHED_DRILL_ENGINE', 'Late', 100, [hotm(9)], {'kind': 'upgrade'}),
 ], 'Mining Fortune')
+# The 5 engine steps above: a drill engine isn't an item you own but a part fitted on the drill (an attribute).
 for s_ in STEPS[-5:]:
     s_['have'] = attr('drill_part_engine', eq=s_['items'][0].lower(), on=DRILLS)
 step('starfall_seasoning', 'Starfall Seasoning (drill part)', 'upgrade', 'Early', ['STARFALL_SEASONING'], 10, slot='module',
@@ -540,7 +554,7 @@ step('booster_cookie', 'Booster Cookie', 'consumable', 'End', ['BOOSTER_COOKIE']
 step('mining_xp_potion', 'Mining XP Boost III potion', 'consumable', 'End', ['POTION'], 20, have=manual('Mining XP Boost III active (or a God Potion)'),
      source='craft', ironman='Brew it (Mining XP Boost needs an Enchanted Gold base... see wiki), or drink a God Potion.', page='Mining XP Boost Potion')
 step('mason_jar', 'Celestial Mason Jar (mixin)', 'consumable', 'End', ['CELESTIAL_MASON_JAR'], 3, have=manual('Celestial Mason Jar mixin active'))
-step('cole', 'Mayor Cole (Mining XP Buff + Mining Fiesta)', 'other', 'End', [], 85, have=manual('Cole is mayor'), source='event',
+step('cole', 'Mayor Cole (Mining XP Buff + Mining Fiesta)', 'other', 'End', [], 85, have={'mayor': ['Mining XP Buff']}, source='event',
      ironman='Vote for Cole in the election.', gain_text='+60 on public islands, +25 more during a Fiesta', page='Cole', icon='DIAMOND_PICKAXE')
 
 # =====================================================================================
