@@ -81,7 +81,8 @@ Most data is built from the NotEnoughUpdates item repo (NEU), the Hypixel items 
 | Data | Script | Used by |
 | --- | --- | --- |
 | `recipes.json` | `extract_recipes.py` (shared with the mod; keep the schema additive) | Codex, Craft Planner (all its recipes), mod item viewer |
-| `codex/index.json`, `codex/lore/*.json`, `codex/wiki.json` | `extract_codex.py`; wiki.json copied from project files | Codex |
+| `codex/index.json`, `codex/lore/*.json` | `extract_codex.py` | Codex |
+| `codex/wiki.json` | hand-made types (dungeon/Kuudra chests, Dark Auction, mutations, brewing, Chocolate Factory) copied from project files, plus `extract_wiki_sources.py` (run before `extract_recipes.py`): the wiki's own data tables (Bucket `mob_drops`, `merchant`, event/gem shops, bundles), trophy fish/frog tiers and shards from our files, and the "Obtaining" text of an item's page for the rest. Its rows are marked `"auto"` and become `drop` / `npc` / `wiki` recipes in `recipes.json` (so the mod gets them too). Rusty's buy-backs stay text, not a shop, so planners don't count them | Codex, mod item viewer |
 | `lore.json` | `extract_lore.py` | mod Codex tooltips |
 | `minions.json`, `forge.json` | `extract_neu.py` | minions, forge |
 | `minion_calc.json` | `extract_minion_calc.py` | minions, uniques |
