@@ -42,6 +42,10 @@ Output (compact JSON):
     chocolate_shop {"in": other items it costs, "chocolate": "2m", "level": factory level, "stock": per year}
     faction_rabbit {"faction", "rarity"}                                                    (faction rabbits)
     anvil / rune / furnace from the wiki file only when the item has none of that kind yet.
+    From the wiki's data tables (rows extract_wiki_sources.py marks "auto"):
+    drop           {"mob", "mobId"?, "chance", "amount"?, "req"?, "url"}  only for items NEU has no mob drop for
+    npc            {"npc", "in", "req"?}                                  shops NEU doesn't list for that NPC
+    wiki           {"text": how to get it, "url"}                         only for items with no other source
 
 Who reads it: the Codex (codex/app.js), the Craft and Forge planners (shared/craft.js), the Shops tab and the mod's
 item viewer / Craft Planner, which downloads this same file. So the schema above only ever grows: never rename or
@@ -133,7 +137,7 @@ def req_text(d):
 
 # Every NEU item file, by internal id. A broken file is skipped rather than stopping the whole build.
 items = {}
-for n in os.listdir(os.path.join(repo, 'items')):
+for n in sorted(os.listdir(os.path.join(repo, 'items'))):  # sorted: same order on every OS
     if not n.endswith('.json'):
         continue
     try:
@@ -592,6 +596,29 @@ def wiki_merge(path):
             ins = merge(stack(i) for i in x.get('inputs') or [])
             if ins:
                 put(out, {'type': kind, 'in': ins, 'out': 1})
+    # Rows made by extract_wiki_sources.py from the wiki's own tables ("auto": 1 in by_item):
+    #   drop -> a "drop" recipe, only for items NEU has no mob drop for (so NEU's own drop cards never double up)
+    #   npc  -> an "npc" recipe, only when NEU has no recipe from that same NPC
+    #   wiki -> {"type": "wiki", "text": how to get it, "url"}: last, and only for items that still have nothing
+    auto = [(iid, r) for iid, rows in (w.get('by_item') or {}).items() for r in rows if r.get('auto')]
+    for iid, r in auto:
+        have = recipes.get(iid, [])
+        if r.get('type') == 'drop' and not any(x.get('type') == 'drop' and x.get('src') != 'wiki' for x in have):
+            o = {'type': 'drop', 'in': [], 'out': num((r.get('amount') or '1').split('-')[0].split(',')[0]), 'mob': r.get('mob') or ''}
+            for k in ('mobId', 'chance', 'amount', 'req', 'url'):
+                if r.get(k):
+                    o[k] = r[k]
+            put(iid, o)
+        elif r.get('type') == 'npc' and r.get('npc') and not any(x.get('type') == 'npc' and x.get('npc') == r['npc'] for x in have):
+            ins = merge(stack(i) for i in r.get('inputs') or [])
+            if ins:
+                o = {'type': 'npc', 'in': ins, 'out': 1, 'npc': r['npc']}
+                if r.get('req'):
+                    o['req'] = r['req']
+                put(iid, o)
+    for iid, r in auto:
+        if r.get('type') == 'wiki' and r.get('text') and all(x.get('type') == 'wiki' for x in recipes.get(iid, [])):
+            put(iid, {'type': 'wiki', 'in': [], 'out': 1, 'text': r['text'], **({'url': r['url']} if r.get('url') else {})})
     new = len(set(recipes) - before)
     print('wiki: added', added, 'recipes;', new, 'items had no source before')
 

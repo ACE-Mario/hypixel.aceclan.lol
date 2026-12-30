@@ -612,7 +612,8 @@ function recipeHTML(out, r, showOut) {
       const stats = mobStats(m);
       body = `<div class="cx-drop">${r.mobId ? link(r.mobId, `${icon(r.mobId, 28)} ${named(r.mobId)}`) : esc(r.mob || '')}
         ${r.chance ? `<span class="cx-chance">${esc(r.chance)}</span>` : ''}${r.out > 1 ? ` <b>×${r.out}</b>` : ''}</div>
-        ${where(r.mobId, 'mob')}${stats ? `<div class="cx-note">${esc(stats)}</div>` : ''}${m.req && m.req.length ? `<div class="cx-req">Needs ${esc([].concat(m.req).join(', '))}</div>` : ''}`;
+        ${where(r.mobId, 'mob')}${stats ? `<div class="cx-note">${esc(stats)}</div>` : ''}${m.req && m.req.length ? `<div class="cx-req">Needs ${esc([].concat(m.req).join(', '))}</div>` : ''}
+        ${r.src === 'wiki' && r.url ? `<div class="cx-note">From the wiki's drop table, before Magic Find. <a href="${esc(r.url)}" target="_blank" rel="noopener" class="cx-src">wiki ↗</a></div>` : ''}`;
       break;
     }
     case 'trade': case 'anvil': case 'rune': case 'furnace':

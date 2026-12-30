@@ -137,7 +137,10 @@ HAND_FILES = ['scripts/extract_progress.py', 'scripts/build_max_farming.py', 'sc
 # args: {neu} = NEU folder, {neu_zip} = NEU zip, {skyhanni} = SkyHanni folder, {skyhanni_head} = its commit;
 # out: files/folders it writes; optional: a failure only drops this step's output instead of stopping the run.
 STEPS = [
-    {'id': 'recipes', 'srcs': ['neu'], 'script': 'extract_recipes.py', 'args': ['{neu}', '-', 'data/codex/wiki.json'],
+    # the wiki's data tables (mob drops, NPC shops, event/gem shops) -> data/codex/wiki.json, read by 'recipes' next
+    {'id': 'wiki_sources', 'srcs': ['neu'], 'net': 'wiki', 'script': 'extract_wiki_sources.py', 'args': [],
+     'out': ['data/codex/wiki.json'], 'optional': True},
+    {'id': 'recipes', 'srcs': ['neu'], 'after': ['wiki_sources'], 'script': 'extract_recipes.py', 'args': ['{neu}', '-', 'data/codex/wiki.json'],
      'out': ['data/recipes.json'], 'hand': ['data/codex/wiki.json']},
     {'id': 'shop_reqs', 'srcs': ['neu'], 'after': ['recipes'], 'net': 'wiki', 'script': 'extract_shop_reqs.py', 'args': [],
      'out': ['data/shop_reqs.json'], 'optional': True},  # also adds "req" to data/recipes.json
