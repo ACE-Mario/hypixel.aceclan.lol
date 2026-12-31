@@ -56,4 +56,10 @@
   document.head.append(css);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', draw); else draw();
   window.ACE_SECTIONS = SECTIONS;
+
+  // "Who's on the site right now" for the host's admin page (aceclan.lol/admin): see shared/presence.js.
+  const ping = document.createElement('script');
+  ping.src = root + 'shared/presence.js';
+  ping.defer = true;
+  document.head.appendChild(ping);
 })();
