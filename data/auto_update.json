@@ -1,10 +1,10 @@
 {
  "v": 1,
  "about": "Written by scripts/data_watch.py each time it updates the data.",
- "updated": "2026-12-29T02:46:59+00:00",
+ "updated": "2026-12-31T03:13:47+00:00",
  "sources": {
   "neu": "ac01500ee3e51691b5de136768edfd2aa11437b4",
-  "skyhanni_graphs": "c781793806b1af0e7c60e3e1e9e3c7158b6046ca",
+  "skyhanni_graphs": "d99071a84113879c58cfa72922151df90d79dc9d",
   "skyhanni_garden": "bc1f0ccda22b6ef53b47123b877bb3d31647c814",
   "skyhanni_bingo": "c42ca306b0c7d42f470746de7c6fdb0a82a08d09",
   "skyshards": "1986a71ba9db19cdf93d578b3a558a6be9ada3d1,34f25b80ed083850dd4657294c695c4b6c60996c,5c27e5ba733106f735f2ca904f9dd68592e60124",
@@ -26,6 +26,7 @@
    "pages": [
     "Inferno Demonlord",
     "Riftstalker Bloodfiend",
+    "Slayer",
     "Sven Packmaster",
     "Tarantula Broodfather",
     "Voidgloom Seraph"
@@ -65,6 +66,7 @@
    "pages": [
     "Catacombs",
     "Dungeoneering",
+    "Tutorial:Catacombs Guide",
     "Tutorial:Right-Click Mage Guide"
    ],
    "since": "2026-12-14T08:56:48+00:00"
@@ -146,7 +148,8 @@
   {
    "file": "data/max/farming.json",
    "pages": [
-    "Anita"
+    "Anita",
+    "Farming Wisdom"
    ],
    "since": "2026-12-26T21:36:36+00:00"
   },
@@ -163,11 +166,18 @@
     "Pets"
    ],
    "since": "2026-12-28T03:43:07+00:00"
+  },
+  {
+   "file": "scripts/extract_slayers.py",
+   "pages": [
+    "Slayer"
+   ],
+   "since": "2026-12-29T14:48:40+00:00"
   }
  ],
  "last": {
   "changed_steps": [
-   "visitors"
+   "island_graphs"
   ],
   "id_renames": {},
   "name_changes": [],
