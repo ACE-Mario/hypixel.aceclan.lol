@@ -21,6 +21,12 @@ Not in this repo: the **mod source** (Java, Fabric) is on the PC in `G:\hypixel 
 
 Person's rule: mod features must also go on this site.
 
+## Who's on (for aceclan.lol/admin)
+
+`shared/presence.js` (loaded by `shared/nav.js`, so on every page): pings `play.aceclan.lol/api/presence` every 30 s so the
+host's admin page (aceclan.lol/admin) can show who's on which page. Same file in all three site repos: change one, change
+all three. Server side: games repo `server/suite.py`.
+
 ## Five sections (`shared/nav.js` `SECTIONS`)
 
 Page addresses never move (the mod links to them). New tool: add it to `SECTIONS` and to the home page section.
