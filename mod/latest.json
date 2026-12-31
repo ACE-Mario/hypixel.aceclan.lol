@@ -1,23 +1,24 @@
 {
-  "version": "1.28.1",
-  "file": "ace-clan-hypixel-1.28.1.jar",
-  "sha256": "de2878f5f47446ca1935ffd472a643389f4e26ba8e36939bb36eb846dedef0d9",
+  "version": "1.29.0",
+  "file": "ace-clan-hypixel-1.29.0.jar",
+  "sha256": "801c4de632b7fdb1e9733036c9e2b1101e7cce5f0f13a87169dc35503caa457a",
   "builds": {
     "26.2": {
-      "file": "ace-clan-hypixel-1.28.1.jar",
-      "sha256": "de2878f5f47446ca1935ffd472a643389f4e26ba8e36939bb36eb846dedef0d9"
+      "file": "ace-clan-hypixel-1.29.0.jar",
+      "sha256": "801c4de632b7fdb1e9733036c9e2b1101e7cce5f0f13a87169dc35503caa457a"
     },
     "26.3": {
-      "file": "ace-clan-hypixel-1.28.1-mc26.3.jar",
-      "sha256": "aa4742b035e44b1fef8ca2893b8a1a64be77179c47af097ad99ab3bd5795ed8e"
+      "file": "ace-clan-hypixel-1.29.0-mc26.3.jar",
+      "sha256": "f64c9e07a100e2c18dbfbaf20a8ceb83d0613876bd20e4a4efd43a50530f99b7"
     },
     "26.4": {
-      "file": "ace-clan-hypixel-1.28.1-mc26.4.jar",
-      "sha256": "42acc8f9fc7a19b3a95798ca8de0cf9eae877bbb9d42cd5cd2d7c99ff8c71298"
+      "file": "ace-clan-hypixel-1.29.0-mc26.4.jar",
+      "sha256": "24dc88303ece8a2c6a70a96fca5c0afb99383d91445814e072ec1d1f85d0809a"
     }
   },
   "notes": [
-    "Craft plans: an item an NPC trades for items (Anita's Ring, Kuudra Key, Witch's Artifact...) is now broken down into the materials the NPC takes, instead of being one thing to get",
-    "/jerry plan: hover a trader step to see which NPC to take the materials to"
+    "ACE Codex: about 1,750 items with no recipe or drop now show how to get them, in a sentence from the wiki (Agaricus Cap, event and gem shop skins...)",
+    "ACE Codex: more mob drops and NPC shops filled in from the wiki's tables (Livid Fragment and others)",
+    "New Pet Score planner (/jerry pets, and a Pets tab in the hub): your score, Magic Find from it, pets to get next, Kat rarity upgrades and levels to max"
   ]
 }

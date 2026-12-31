@@ -1,6 +1,15 @@
 {
   "versions": [
     {
+      "version": "1.29.0",
+      "date": "2026-12-31",
+      "notes": [
+        "ACE Codex: about 1,750 items with no recipe or drop now show how to get them, in a sentence from the wiki (Agaricus Cap, event and gem shop skins...)",
+        "ACE Codex: more mob drops and NPC shops filled in from the wiki's tables (Livid Fragment and others)",
+        "New Pet Score planner (/jerry pets, and a Pets tab in the hub): your score, Magic Find from it, pets to get next, Kat rarity upgrades and levels to max"
+      ]
+    },
+    {
       "version": "1.28.1",
       "date": "2026-12-23",
       "notes": [
