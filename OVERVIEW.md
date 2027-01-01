@@ -95,7 +95,7 @@ Most data is built from the NotEnoughUpdates item repo (NEU), the Hypixel items 
 | `shards.json`, `fusion.json` | `extract_shards.py` (SkyShards, MIT) | shards |
 | `accessories.json`, `powers.json` | `extract_accessories.py`, `extract_powers.py` | talismans |
 | `museum.json` | `extract_museum.py` | museum |
-| `armor_sets.json` | `build_armor_sets.py` (Hypixel's museum sets + matching ids, set bonus from `lore.json`, upgrades from `recipes.json` and Kuudra prestiges; run after those) | Codex set pages, mod (which also bundles a copy in `assets/aceclan/`) |
+| `armor_sets.json` | `build_armor_sets.py` (Hypixel's museum sets + matching ids, set bonus from `lore.json`, upgrades from `recipes.json` and Kuudra prestiges; run after those. Two sets with one name: the copy with no real way to get it is left out, and a `wiki` note in `recipes.json` doesn't count as a way) | Codex set pages, mod (which also bundles a copy in `assets/aceclan/`) |
 | `pets.json` | `extract_pets.py` | HotM gear panel |
 | `hotm.json`, `hotf.json` | `extract_trees.py` | hotm, hotf |
 | `progress.json` | `extract_progress.py` | progress |
