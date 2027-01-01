@@ -100,7 +100,7 @@
 "TITANIUM_PICKAXE": "HotM 3"
 },
 "DRAKUU_NPC": {
-"KUUDRA_FOLLOWER_ARTIFACT": "The shop is accessed while wearing full Kuudra Follower Armor"
+"KUUDRA_FOLLOWER_ARTIFACT": "The shop is accessed while wearing full Kuudra Follower Armor during a Cataclysmic eruption"
 },
 "EINARY_NPC": {
 "BLUE_GIFT_TALISMAN": "Only sold in December!",
@@ -119,6 +119,7 @@
 "JAKE_NPC": {
 "CHICKEN_AXE": "Bringing a Chicken to Jake",
 "COW_AXE": "Bringing a Cow to Jake",
+"GOLDEN_BALL": "Bringing The Loch Emperor to Jake via Necromancy",
 "HARDENED_WOOD": "Bringing an Oasis Sheep to Jake",
 "LUCKY_DICE": "Bringing an Oasis Rabbit to Jake",
 "MUSHROOM_COW_AXE": "Bringing a Mooshroom to Jake",
@@ -156,6 +157,9 @@
 "LONELY_PHILOSOPHER_NPC": {
 "HUB_CASTLE_TRAVEL_SCROLL": "MVP+"
 },
+"LONE_ADVENTURER_NPC": {
+"VOID_SWORD": "After defeating 5 Endermen and before moving to the Dragon's Nest"
+},
 "LUCIUS_NPC": {
 "CROOKED_ARTIFACT": "3 items purchased from Dark Auction",
 "SEAL_OF_THE_FAMILY": "7 items purchased from Dark Auction",
@@ -175,6 +179,9 @@
 },
 "MASTER_TACTICIAN_FINK_RIFT_NPC": {
 "TACTICIAN_MURDER_WEAPON": "During Detective Amog's first reverse-murder quest"
+},
+"MELODY_NPC": {
+"HARP": "90% or higher on \"Greensleeves\""
 },
 "MIRIA_NPC": {
 "ATTRIBUTE_SHARD_FOREST_FELLING;1": "Miria Milestone II",
@@ -202,6 +209,7 @@
 "DIAMOND_HUNTER_CHESTPLATE": "Master Trophy Fisher",
 "DIAMOND_HUNTER_HELMET": "Master Trophy Fisher",
 "DIAMOND_HUNTER_LEGGINGS": "Master Trophy Fisher",
+"DIAMOND_THE_FISH": "Master Trophy Fisher",
 "GOLD_HUNTER_BOOTS": "Expert Trophy Fisher",
 "GOLD_HUNTER_CHESTPLATE": "Expert Trophy Fisher",
 "GOLD_HUNTER_HELMET": "Expert Trophy Fisher",
@@ -298,6 +306,7 @@
 "ARTISANAL_SHORTBOW": "Combat 4"
 },
 "WINDMILL_OPERATOR_NPC": {
+"ROOKIE_FARMING_AXE": "Farming 1",
 "ROOKIE_HOE": "Farming 1"
 }
 },

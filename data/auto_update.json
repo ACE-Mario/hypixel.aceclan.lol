@@ -1,9 +1,9 @@
 {
  "v": 1,
  "about": "Written by scripts/data_watch.py each time it updates the data.",
- "updated": "2026-12-31T03:13:47+00:00",
+ "updated": "2027-01-01T09:56:34+00:00",
  "sources": {
-  "neu": "ac01500ee3e51691b5de136768edfd2aa11437b4",
+  "neu": "31a2df0261a91e70e323c96c43b9824da6f6b935",
   "skyhanni_graphs": "d99071a84113879c58cfa72922151df90d79dc9d",
   "skyhanni_garden": "bc1f0ccda22b6ef53b47123b877bb3d31647c814",
   "skyhanni_bingo": "c42ca306b0c7d42f470746de7c6fdb0a82a08d09",
@@ -177,7 +177,13 @@
  ],
  "last": {
   "changed_steps": [
-   "island_graphs"
+   "codex",
+   "lore",
+   "minion_calc",
+   "minions",
+   "recipes",
+   "shop_reqs",
+   "wiki_sources"
   ],
   "id_renames": {},
   "name_changes": [],
