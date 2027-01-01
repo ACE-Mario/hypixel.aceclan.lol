@@ -249,10 +249,13 @@ def main():
     sets = group(items, slot)
     named = {s: set_name(s, p, names) for s, p in sets.items()}
     # Two sets with one name: a museum set keeps its museum name (Crimson Hunter = Blaze Armor plus equipment), and
-    # a copy there's no way to get any more (the first Salmon Armor) is left out
+    # a copy there's no way to get any more (the first Salmon Armor) is left out.
+    # A 'wiki' entry is only a note from the wiki ("it was given out during an event"), not a way to get the item,
+    # so it doesn't count: since the Codex started adding those notes, old copies like SALMON had one and stayed in.
     twins = lambda s: [o for o in sets if o != s and named[o] == named[s] and 'STARRED_' not in o + s]
+    gettable = lambda p: any(r.get('type') != 'wiki' for r in recipes.get(p) or [])
     for s in sorted(sets, key=lambda s: (-len(s), s)):
-        if twins(s) and not any(recipes.get(p) for p in sets[s].values()):
+        if twins(s) and not any(gettable(p) for p in sets[s].values()):
             print('left out (old copy of %s):' % twins(s)[0], s)
             del sets[s]
     for s in sets:
