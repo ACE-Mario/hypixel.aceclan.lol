@@ -1,12 +1,12 @@
 {
  "v": 1,
  "about": "Written by scripts/data_watch.py each time it updates the data.",
- "updated": "2027-01-01T09:56:34+00:00",
+ "updated": "2027-01-02T03:54:38+00:00",
  "sources": {
-  "neu": "31a2df0261a91e70e323c96c43b9824da6f6b935",
+  "neu": "552109f5d2876037f42c08b9ca29728d1f4c804b",
   "skyhanni_graphs": "d99071a84113879c58cfa72922151df90d79dc9d",
   "skyhanni_garden": "bc1f0ccda22b6ef53b47123b877bb3d31647c814",
-  "skyhanni_bingo": "c42ca306b0c7d42f470746de7c6fdb0a82a08d09",
+  "skyhanni_bingo": "e24b1e7213fb7117309266414b00e8554cc28f3f",
   "skyshards": "1986a71ba9db19cdf93d578b3a558a6be9ada3d1,34f25b80ed083850dd4657294c695c4b6c60996c,5c27e5ba733106f735f2ca904f9dd68592e60124",
   "hypixel_items": "1797634028559"
  },
@@ -177,16 +177,22 @@
  ],
  "last": {
   "changed_steps": [
+   "bingo",
    "codex",
    "lore",
-   "minion_calc",
    "minions",
+   "museum",
    "recipes",
-   "shop_reqs",
    "wiki_sources"
   ],
   "id_renames": {},
-  "name_changes": [],
+  "name_changes": [
+   [
+    "FOLLOWER_SOUL_MINIBOSS",
+    "Primal Soul (MINIBOSS)",
+    "Follower Soul (MINIBOSS)"
+   ]
+  ],
   "old_name_mentions": [],
   "max_warnings": [],
   "hypixel_new": []
